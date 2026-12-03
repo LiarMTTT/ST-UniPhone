@@ -1,0 +1,24 @@
+{
+  "extensionId": "tw-uniphone-suite",
+  "minimumClientVersion": "1.14.0",
+  "required": [
+    "SillyTavern.getContext",
+    "context.eventSource",
+    "context.eventTypes",
+    "context.extensionSettings",
+    "context.saveSettingsDebounced",
+    "context.getRequestHeaders",
+    "context.renderExtensionTemplateAsync"
+  ],
+  "optional": [
+    "context.generateRaw",
+    "context.getCharacters",
+    "context.selectCharacterById",
+    "TavernHelper"
+  ],
+  "endpoints": [
+    "/api/characters/get",
+    "/api/characters/duplicate",
+    "/api/characters/merge-attributes"
+  ]
+}

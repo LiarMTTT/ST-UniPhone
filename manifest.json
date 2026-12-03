@@ -1,0 +1,11 @@
+{
+  "display_name": "UniPhone 通用套件与注入器",
+  "loading_order": 100,
+  "js": "index.js",
+  "css": "style.css",
+  "author": "TavernWeave UniPhone",
+  "version": "1.0.0",
+  "homePage": "https://github.com/LiarMTTT/ST-UniPhone",
+  "auto_update": false,
+  "minimum_client_version": "1.14.0"
+}

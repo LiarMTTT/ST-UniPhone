@@ -1,0 +1,36 @@
+{
+  "schema": "tavernweave/uniphone-extension-payload/v3",
+  "extensionId": "tw-uniphone-suite",
+  "version": "1.0.0",
+  "buildLabel": "UniPhone v1.0.0",
+  "builtAt": "2026-12-03T12:18:48.457Z",
+  "appCount": 29,
+  "phoneBytes": 2178130,
+  "phoneSha256": "b35e42a719c76d7db990c0d49385cc10526f793b6fdf68625410a2eeb85c4d90",
+  "mediaBytes": 19436,
+  "mediaSha256": "f7f615bf3debf587b944c725e4251dad19b3e503bc9329ccbff8db8e3b85b8ba",
+  "orbBytes": 29292,
+  "orbSha256": "41cf3fd1d1ee052058f4541195ecb44578cf22b92701b3790d123edb08e752ca",
+  "modulesSha256": "6b2ad57e6c5b1c5bbf0d70536f102ba4e7951e2a36a9c52c2b654a425eea020d",
+  "availableModules": [
+    "bubble",
+    "options",
+    "dice",
+    "varbar",
+    "memory"
+  ],
+  "scripts": [
+    {
+      "id": "tw-uniphone-media-service",
+      "name": "[UniPhone] 媒体存储与本机图库服务"
+    },
+    {
+      "id": "tw-uniphone-launcher",
+      "name": "[UniPhone] 通用小手机启动器 (UniPhone v1.0.0)"
+    },
+    {
+      "id": "tw-uniphone-orb",
+      "name": "[UniPhone] 动态轮盘悬浮球"
+    }
+  ]
+}
