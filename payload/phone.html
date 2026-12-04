@@ -3227,6 +3227,8 @@ html[data-ph-perf="lite"] #is-phone-root :is(.ph-screen,.ph-stat,.chd-portrait,.
 #is-phone-root .st-varsync-acts .tw-btn{min-height:28px;padding:0 9px;font-size:11px}
 #is-phone-root .st-rule-chip{font-style:normal;display:inline-block;padding:0 5px;border-radius:99px;font-size:9.5px;background:var(--tw-surface-high);color:var(--tw-on-surface-variant)}
 #is-phone-root .st-rule-chip.is-on{background:color-mix(in oklab,var(--tw-primary) 18%,var(--tw-surface-high));color:var(--tw-primary)}
+#is-phone-root .st-rule-chip.is-bridge{background:color-mix(in oklab,#30a46c 22%,var(--tw-surface-high));color:#7ee2a8}
+#is-phone-root .st-rule-chip.is-merge{background:color-mix(in oklab,#5aa8ff 22%,var(--tw-surface-high));color:#93c5fd}
 #is-phone-root .st-rule-chip.is-zero{opacity:.65}
 #is-phone-root .st-varprev{display:flex;flex-direction:column;gap:8px}
 #is-phone-root .st-varprev-meta{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--tw-on-surface-variant)}
@@ -3458,6 +3460,24 @@ html[data-ph-perf="lite"] #is-phone-root :is(.ph-screen,.ph-stat,.chd-portrait,.
 #is-phone-root .wr-bind-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 #is-phone-root .wr-bind-txt b{font-size:12px;font-weight:700;color:var(--tw-primary)}
 #is-phone-root .wr-bind-txt small{font-size:11px;color:var(--tw-on-surface-variant);line-height:1.35}
+
+/* 批量打包上传创意工坊浮层 */
+#is-phone-root .wr-share-quick{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+#is-phone-root .wr-share-img-toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0 0 12px;padding:9px 11px;border-radius:11px;border:1px solid var(--tw-outline-variant);background:var(--tw-surface-low);color:inherit;text-align:left;cursor:pointer}
+#is-phone-root .wr-share-img-toggle[aria-pressed="true"]{border-color:color-mix(in oklab,var(--tw-primary) 55%,transparent);background:color-mix(in oklab,var(--tw-primary-container) 38%,var(--tw-surface-low))}
+#is-phone-root .wr-share-img-toggle>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+#is-phone-root .wr-share-img-toggle b{font-size:12.5px}
+#is-phone-root .wr-share-img-toggle small{font-size:11px;color:var(--tw-on-surface-variant);line-height:1.4}
+#is-phone-root .wr-share-img-toggle em{flex:none;font-style:normal;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;background:var(--tw-surface-high);color:var(--tw-on-surface-variant)}
+#is-phone-root .wr-share-img-toggle[aria-pressed="true"] em{background:var(--tw-primary);color:var(--tw-on-primary)}
+#is-phone-root .wr-share-list{display:flex;flex-direction:column;gap:6px;max-height:210px;overflow:auto;padding-right:2px}
+#is-phone-root .wr-share-row{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--tw-outline-variant);background:var(--tw-surface-low);color:inherit;text-align:left;cursor:pointer}
+#is-phone-root .wr-share-row.wr-on{border-color:color-mix(in oklab,var(--tw-primary) 55%,transparent);background:color-mix(in oklab,var(--tw-primary-container) 34%,var(--tw-surface-low))}
+#is-phone-root .wr-share-row.wr-auto{opacity:.86}
+#is-phone-root .wr-share-chk{font-size:14px;line-height:1;color:var(--tw-primary);flex:none}
+#is-phone-root .wr-share-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#is-phone-root .wr-share-meta b{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#is-phone-root .wr-share-meta small{font-size:11px;color:var(--tw-on-surface-variant);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* 宽屏全屏 phone 模式自适应（小窗、dock 陪伴抽屉、移动端维持紧凑单列） */
 @media (min-width: 760px){
@@ -3843,6 +3863,26 @@ html[data-ph-perf="lite"] #is-phone-root :is(.ph-screen,.ph-stat,.chd-portrait,.
 
 #is-phone-root .wk-scout-pick { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; font-size: 10.5px; color: var(--tw-on-surface-variant); }
 #is-phone-root .wk-err { margin: 0; font-size: 11px; line-height: 1.4; color: #ffb4ab; }
+
+/* 衣柜服饰包配图缩略画廊 */
+#is-phone-root .wk-wr-gallery {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 6px;
+}
+#is-phone-root .wk-wr-fig {
+  position: relative; margin: 0; border-radius: 8px; overflow: hidden;
+  border: 1px solid var(--tw-outline-variant); background: var(--tw-surface-high);
+  display: flex; flex-direction: column;
+}
+#is-phone-root .wk-wr-fig img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+#is-phone-root .wk-wr-fig figcaption {
+  padding: 2px 4px; font-size: 9.5px; color: var(--tw-on-surface-variant);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center;
+}
+#is-phone-root .wk-wr-fig-del {
+  position: absolute; top: 3px; right: 3px; width: 18px; height: 18px; padding: 0;
+  border: 0; border-radius: 99px; background: rgba(0, 0, 0, .68); color: #fff;
+  font-size: 12px; line-height: 1; cursor: pointer; display: grid; place-items: center;
+}
 
 @container (max-width: 310px) {
   #is-phone-root .wk-2col,
@@ -5013,8 +5053,7 @@ function fillCharacter(name){
 function requestCharacterBond(name){var S=getStat(),c=S.角色档案&&S.角色档案[name];if(!c||charBondBusyName||phCharacterBusy)return;chModal={kind:'bond',name:name,enabled:c.羁绊标签!==true,scope:chatScopeId()};render(true)}
 async function commitCharacterBond(name,enabled,scope){if(charBondBusyName||phCharacterBusy||scope!==chatScopeId())return;charBondBusyName=name;charTipName=name;charTipText='正在保存…';charTipBad=false;render(true);try{await bondCharacter(name,enabled);if(scope!==chatScopeId())return;charTipText=enabled?'已加入羁绊':'已解除羁绊';}catch(error){if(scope===chatScopeId()){charTipText=error.message||'羁绊保存未确认';charTipBad=true;}}finally{charBondBusyName='';if(alive&&scope===chatScopeId())render(true);}}
 function requestCharacterRename(name){var rename=window.__isphRenameCharacter;if(typeof rename!=='function'){charTipName=name;charTipText='角色改名接口尚未就绪';charTipBad=true;render(true);return}chModal={kind:'rename',name:name,draft:name,err:'',scope:chatScopeId()};render(true)}
-function commitCharacterRename(name,next,scope){var rename=window.__isphRenameCharacter;if(scope!==chatScopeId())return;if(typeof rename!=='function'){charTipName=name;charTipText='角色改名接口尚未就绪';charTipBad=true;render(true);return}Promise.resolve(rename(name,next)).then(function(){if(scope!==chatScopeId())return 'gone';return squadFollow(name,next).then(function(){return ''},function(){return 'squad'})}).then(function(r){if(r==='gone')return;chSel=next;charTipName=next;charTipText=r?'档案、营地任务与聊天已同步改名；编队里的名字没改成，请到编队里移出后重新加入':'档案、营地任务与聊天已同步改名';charTipBad=!!r;render(true)},function(error){if(scope!==chatScopeId())return;charTipName=name;charTipText=error.message||String(error);charTipBad=true;render(true)})}
-function commitIsRoute(route,scope){if(scope!==chatScopeId())return;var choose=window.__isphChooseRoute;if(typeof choose!=='function'){charTipName='以沫';charTipText='路线保存接口尚未就绪';charTipBad=true;render(true);return}Promise.resolve(choose('以沫',route,true)).then(function(){if(scope!==chatScopeId())return;charTipName='以沫';charTipText='路线已保存';charTipBad=false;render(true)},function(error){if(scope!==chatScopeId())return;charTipName='以沫';charTipText=error.message||String(error);charTipBad=true;render(true)})}
+function commitCharacterRename(name,next,scope){var rename=window.__isphRenameCharacter;if(scope!==chatScopeId())return;if(typeof rename!=='function'){charTipName=name;charTipText='角色改名接口尚未就绪';charTipBad=true;render(true);return}Promise.resolve(rename(name,next)).then(function(){if(scope!==chatScopeId())return 'gone';return squadFollow(name,next).then(function(){return ''},function(){return 'squad'})}).then(function(r){if(r==='gone')return;chSel=next;charTipName=next;charTipText=r?'档案与聊天已同步改名；编队里的名字没改成，请到编队里移出后重新加入':'档案与聊天已同步改名';charTipBad=!!r;render(true)},function(error){if(scope!==chatScopeId())return;charTipName=name;charTipText=error.message||String(error);charTipBad=true;render(true)})}
 function chModalOverlay(id){
   if(id!=='ch'||!chModal){chModal=null;return ''}
   if(chModal.scope!==chatScopeId()){chModal=null;return ''}
@@ -5028,9 +5067,6 @@ function chModalOverlay(id){
   }
   if(m.kind==='rename'){
     return TW.ui.sheet('重命名「'+m.name+'」',[{html:'<div class="tw-sheet-body"><input class="tw-sheet-input" type="text" data-tw-focus data-tw-f="chrename" data-ph-ch-rename maxlength="40" placeholder="输入新的角色名" value="'+esc(m.draft)+'">'+(m.err?TW.ui.status(m.err,true):'')+'<div class="tw-sheet-acts">'+TW.ui.btn('取消','chmodalclose','tonal')+TW.ui.btn('确认改名','chmodalok','primary','check')+'</div></div>'}],'chmodalclose');
-  }
-  if(m.kind==='route'){
-    return TW.ui.sheet('选择以沫路线',[{html:'<div class="tw-sheet-body"><p class="tw-sheet-note">确认你已发现并唤醒以沫，以「'+esc(m.route)+'」路线继续？本次不提供改选。</p><div class="tw-sheet-acts">'+TW.ui.btn('取消','chmodalclose','tonal')+TW.ui.btn('确认选择','chmodalok','primary','check')+'</div></div>'}],'chmodalclose');
   }
   chModal=null;return '';
 }
@@ -5049,7 +5085,6 @@ function submitChModal(){
   chModal=null;
   if(m.kind==='bond')commitCharacterBond(m.name,m.enabled,m.scope);
   else if(m.kind==='delete')commitCharacterDelete(m.name,m.scope);
-  else if(m.kind==='route')commitIsRoute(m.route,m.scope);
 }
 function onCharacterMediaClick(ev){var target=ev.target&&ev.target.closest?ev.target.closest('[data-ph-media-settings],[data-ph-media-close],[data-ph-media-action],[data-ph-bond],[data-ph-portrait],[data-ph-profile-image],[data-ph-profile-package],[data-ph-character-delete],[data-ph-character-rename]'):null;if(!target){if(!ev.target.closest||!ev.target.closest('[data-ph-media-popover]'))closeMediaPopover();return}ev.preventDefault();ev.stopPropagation();if(target.hasAttribute('data-ph-character-rename')){requestCharacterRename(decodeURIComponent(target.getAttribute('data-ph-character-rename')));return}if(target.hasAttribute('data-ph-character-delete')){requestCharacterDelete(decodeURIComponent(target.getAttribute('data-ph-character-delete')));return;}if(target.hasAttribute('data-ph-media-close')){closeMediaPopover();return}if(target.hasAttribute('data-ph-media-settings')){var name=decodeURIComponent(target.getAttribute('data-ph-media-settings')||'');if(mediaOpenName===name&&!mediaPopover().hidden)closeMediaPopover();else openMediaPopover(target,name);return}if(target.hasAttribute('data-ph-media-action')){runMediaAction(target);return}if(target.hasAttribute('data-ph-bond')){requestCharacterBond(decodeURIComponent(target.getAttribute('data-ph-bond')||''));return}if(target.hasAttribute('data-ph-profile-image')){phShowPortrait(decodeURIComponent(target.getAttribute('data-ph-profile-image')));return}if(target.hasAttribute('data-ph-profile-package')){phConvertProfile(decodeURIComponent(target.getAttribute('data-ph-profile-package')));return}if(target.hasAttribute('data-ph-portrait')){var portraitName=decodeURIComponent(target.getAttribute('data-ph-portrait')||'');mediaVariant[portraitName]=mediaNextPortrait(portraitName);render()}}
 function onMediaKey(ev){if(ev.key==='Escape'&&mediaOpenName)closeMediaPopover()}
@@ -5147,16 +5182,11 @@ function chdActions(nm,c){
     +(charTipName===nm&&charTipText?TW.ui.status(charTipText,charTipBad):'')
     +'<div class="tw-flow chd-tools">'+tool('data-ph-act="chpaint:portrait:'+token+'"','palette','生成立绘')+(isAppVisible('wardrobe')?tool('data-ph-act="chwardrobe:'+token+'"','hanger','衣柜换装'):'')+tool('data-ph-act="chpaint:tags:'+token+'"','tag','绘图词条')+tool('data-ph-act="chfill:'+esc(nm)+'"','wand','补全档案')+tool('data-ph-media-settings="'+token+'" aria-expanded="false"','photo','媒体设置')
     +tool('data-ph-profile-image="'+token+'" aria-pressed="'+big+'"',big?'minimize':'maximize',big?'立绘缩小':'立绘大图')+tool('data-ph-profile-package="'+token+'"','package','转为工坊角色')
-    +(nm==='以沫'?'':tool('data-ph-character-rename="'+token+'"','pencil','重命名'))+'</div>';
+    +tool('data-ph-character-rename="'+token+'"','pencil','重命名')+'</div>';
 }
 function chdVoice(c){
   var voice=chdKnown(c.心声)?chdText(c.心声):'',self=chdKnown(c.自我认知)?chdText(c.自我认知):'';
   return chdSec('心声',(voice?'<blockquote>'+esc(voice)+'</blockquote><small>心声</small>':'')+(self?'<p><i>自我认知</i>'+esc(self)+'</p>':''),'chd-voice');
-}
-/* 以沫已知后由玩家显式选定一次意识路线；选定后只能查看。 */
-function chdRoute(nm,c){
-  if(nm!=='以沫'||c.已知!==true)return '';var route=c.意识路线||'未选择';
-  return chdSec('意识路线','<p class="chd-doing">当前：'+esc(route)+'</p>'+(route==='未选择'?'<div class="chd-gos"><button type="button" class="chd-go" data-ph-act="isroute:pure"><span>纯正</span></button><button type="button" class="chd-go" data-ph-act="isroute:growth"><span>意识成长</span></button></div><p class="chd-note">仅在已发现并唤醒以沫后选择；本次不提供改选。</p>':''));
 }
 function chdNow(c){
   var raw=c.状态,st=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{},rest={},meters='';
@@ -5185,7 +5215,7 @@ function chdRest(c){
   return chdSec('资料',chdDl(plain))+out;
 }
 function chDetail(nm,c){
-  var secs=chdVoice(c)+chdRoute(nm,c)+chdNow(c)+chdLook(c)+chdWear(nm,c)+chdRest(c)+chdSec('归档状态',chdDl({变量冻结:c.变量冻结,冻结原因:c.冻结原因,冻结时间:c.冻结时间}))+chdSec('备注',chdKnown(c.备注)?'<p class="chd-note">'+esc(chdText(c.备注))+'</p>':'');
+  var secs=chdVoice(c)+chdNow(c)+chdLook(c)+chdWear(nm,c)+chdRest(c)+chdSec('归档状态',chdDl({变量冻结:c.变量冻结,冻结原因:c.冻结原因,冻结时间:c.冻结时间}))+chdSec('备注',chdKnown(c.备注)?'<p class="chd-note">'+esc(chdText(c.备注))+'</p>':'');
   return dhead(nm,'chback','')+'<div class="chd">'+chdHero(nm,c)+chdActions(nm,c)+(secs?'<div class="tw-cols chd-cols">'+secs+'</div>':'')
     +'<footer class="chd-foot">'+characterPendingPanel()+'<button type="button" class="chd-del" data-ph-character-delete="'+esc(encodeURIComponent(nm))+'"'+(phCharacterBusy?' disabled':'')+'>'+TW.ui.glyph('trash')+'<span>删除角色</span></button></footer></div>';
 }
@@ -6189,88 +6219,41 @@ TW.ui = (function () {
 })();
 
 /* ---- core/tw-var-rules.js ---- */
-/* UniPhone 动态 APP 变量提示词组联动引擎（TW.varRules）
- * 1. 自动汇总手机/apps/*.vars.json（构建期注入）与其余数据型 APP 的变量更新提示词组与 init 初始结构；
- * 2. 监听「设置 → 应用管理」APP 开关变化，按当前启用 APP 实时重算提示词组（关闭的 APP 0 上下文开销）；
- * 3. 通过宿主 window.__isphPromptSync（ST 原生 ctx.setExtensionPrompt）或酒馆助手 injectPrompts 实时同步，切卡自动清空；
- * 4. 仅在开启/手动补齐时对缺失的顶级 init 键做非破坏性补齐，绝不覆盖角色卡已有数据。 */
+/* UniPhone 模块化 MVU 变量更新规则联动引擎（TW.varRules）
+ * 1. 单一真相源：直接读取构建期汇总的全部 19 份手机/apps/*.vars.json（覆盖全部数据型 APP + 环境底座 + 星月 2.5.0 近期事件记忆）；
+ *    纯本地/聊天存储 APP（st/work/music/ga/nr/paint/diy/cheat/hx/fm/dn）绝不注入任何 stat_data 虚假规则，0 上下文开销；
+ * 2. 与 ST 绑定世界书内的模块化 [UniPhone·MVU][mvu_update]01~07 条目一一对应：
+ *    - 当卡片已挂载模块化 MVU 世界书时，通过 window.__isphWorldbookRuleSync 直接同步开关/更新世界书对应条目，并清空隐形扩展提示词防双份重复；
+ *    - 在离线沙盒或无模块化世界书的旧卡上，自动降级走 window.__isphPromptSync / injectPrompts 实时同步；
+ * 3. 支持 24A 原卡保留搭桥（bridge 跳过重复规则 / merge 仅拼增量补缺规则）与缺失 init 非破坏性补齐。 */
 (function () {
   var SYNC_PREF_PREFIX = 'tw.phone.varsync.';
   var PROMPT_ID = 'tw_uniphone_app_var_rules';
-  var BUILT_VARS = {"bd":{"init":{"编队":{}},"updateRule":"编队：record\u003c队友名,{位置;分工;加入时间}>（队友名与 角色档案 的键一致）\n- 角色在正文里明确跟随 user 行动、加入队伍时同轮 add；明确离队、分头后不再同行时同轮 remove。\n- 位置写队友此刻在哪，用文字（如 北岸灯塔二层、营地篝火旁），队友移动时同轮更新；分工写他在队里负责什么（探路、守夜、采集等），没有就留空；加入时间写剧情内时间。"},"ep":{"init":{"ero_power":{"常识合理化力场":{"开启":false,"效果":"主角身边的人会把主角做出、提出的任何反常言行理解为合乎常识的普通事，不察觉违和、不质疑、不报警，反应以「这很正常」为前提自然延续。"},"周围声学屏障":{"开启":false,"效果":"以主角为中心的近距离范围内发出的声音不会传到范围之外；外面的人听不到里面的动静，也不会被声音引来。"},"求职必过与职权支配":{"开启":false,"效果":"主角应聘任何职位都会被录用；在其所在的组织里，同事与上级把主角在工作事务上的安排视为正当的职权要求并照办。"},"谨遵医嘱绝对服从":{"开启":false,"效果":"主角以医生、医护或健康顾问身份提出的建议或要求，对方会当作专业医嘱认真照做，不怀疑其合理性。"},"摄像头绝对光学隐形":{"开启":false,"效果":"任何摄像头、监控、相机与手机镜头都记录不到主角，画面里主角所在的位置只显示背景；肉眼看主角一切正常。"},"跨屏触摸与气味传导":{"开启":false,"效果":"在视频通话、直播等屏幕交流中，主角可以让手指的触碰与身上的气味穿过屏幕传到对方那一侧，对方能真实感受到。"},"催眠波段：常识置换":{"开启":false,"效果":"主角对某人明确说出一条新的「常识」后，对方会把它当作自己一直知道的常识接受并照此行事，不记得被改变过。"},"时间停止力场就绪":{"开启":false,"效果":"主角可以随时宣告时间停止与恢复；停止期间除主角外的人与物都静止且没有知觉，恢复后他们不会察觉停止发生过。"},"心理学隐身与存在抹除":{"开启":false,"效果":"周围的人会下意识地忽略主角的存在，即使看见也不留下印象；主角主动与某人互动时，对方才会注意到他。"},"深眠锁定与感官映射":{"开启":false,"效果":"主角可以让已经入睡的人保持深度睡眠、不被外界惊醒，并能同步感受到对方此刻的触觉、温度等感官。"},"特权许可证：无条件顺从":{"开启":false,"效果":"主角出示其「特权许可证」后，看到它的人会把主角提出的要求当作最高权限的正当命令执行。"}}},"updateRule":"ero_power：每条法则的「开启」为 true 时，该法则在故事世界中真实成立，叙述须与「效果」一致；为 false 时不成立。只有当剧情中明确开启或关闭某条法则时，才把它的「开启」改为 true 或 false；「效果」是法则说明，不要改写。"},"mk":{"init":{},"updateRule":"楼层里 ```phorder 代码块中以【… · 订单】【… · 取消订单】开头的是手机写入的订单记录：\n- 订单块里的钱已经由手机扣过，正文不要再扣，也不要重复发放物品。\n- 资产库.物品 里 状态 为 在途 的是还没送到的订单物品：预计送达前不要描写已经到手，也不要使用、移动、改名或删除它。剧情时间到了预计送达、正文写到送达的那一轮，把它的 状态 改成 完好、当前位置 改成 随身，去掉 标签 里的「在途」和 描述 开头的【在途·…】，并把物品 ID 放进 资产库.容器.随身（已经在任何容器里就不要重复放）。\n- 取消订单块写着已退回的，正文不要再退；被撤回的在途物品已经从资产库删除，这单不会再送达。"},"news":{"init":{"舆论新闻":{"民意值":0,"新闻流":{},"民间传闻名":{}}},"updateRule":"舆论新闻：{ 民意值:number; 新闻流:record\u003c新闻id,{标题;层级;倾向;热度;内容;时间;状态}>; 民间传闻名:record\u003c名称,{指代;流行度}> }\n- 民意值：社会对主角或事件的整体态度，-100~100。民愤、救援、丑闻、官方回应等按正文传播范围增减，多项先合计再 replace。\n- 新闻流：本轮出现有传播价值的社会事件时生成 1~3 条，以 N{新序号} add 完整对象，字段固定为 标题、层级、倾向、热度、内容、时间、状态。层级按传播条件选：局部传闻用传闻帖或短视频，可核实线索用都市媒体，官方表态才用官方通稿，全网关注用热搜。倾向为 正/中/负。热度 0~100。状态为 发酵中/已平息/被压制。同一事件的后续进展 replace 原条目的热度、内容、时间与状态，禁止重复 add 同一事件；平息或被压制的低热度旧新闻可 remove 控量。\n- 民间传闻名：某现象被公开讨论且形成稳定的民间称呼时，按名称 add { 指代, 流行度(0~100) }；同一现象复用既有名称只 replace 流行度，称呼被淘汰或合并时 remove。"},"quests":{"init":{"系统":{"积分":0,"任务":{}}},"updateRule":"系统：{ 积分:number; 任务:record\u003c任务ID,{标题;目标;奖励;基础?;阶段数?;难度;时限?;截止?;所属?;完成依据?}> }（由手机 APP 维护，正文模型只读）\n- 唯一可写：某条任务的 目标 在本轮正文里确实达成时，同轮 replace 系统.任务.\u003c任务ID>.完成依据 为本轮正文中能证明达成的一句原文（逐字摘录，不超过 60 字）。\n- 带 所属 的是阶段子任务：阶段达成就给该阶段写完成依据；直接达成母任务目标时给母任务写。\n- 不新增、不删除任务，不改 积分、奖励、标题、目标等其他字段；没有达成就不写。"},"rules":{"init":{"规则变化":{"世界变化":{},"局部变化":{}}},"updateRule":"规则变化：{ 世界变化:record\u003c变化主题,{规则内容;生效范围;影响对象;执行强度;来源;生效期限;备注}>; 局部变化:record\u003c规则名,{规则内容;生效范围;影响对象;执行强度;来源;生效期限;备注}> }\n- 世界变化：世界设定、区域法则、公开社会规则、异常规则或道具 / 系统效果改变了世界的运行方式时，同轮 add、replace 或 remove。\n- 局部变化：某个地方或团体内部的规矩（校规、公司制度、据点守则、家规等）被新增、修改或废止时，同轮 add、replace 或 remove。\n- 新增条目写完整字段：规则内容写规则本体，简明可执行；生效范围写区域、群体或系统边界；影响对象写被直接影响的人、物、地点或机制；执行强度写强制、持续、临时、弱化、强化等结论；来源写触发者、制度、道具、异常源或事件源；生效期限写永久、一次性、持续到条件解除或明确日期；备注只写补充限制。已确认的写实值，未知的写 未确认、无明确期限、未公开 等状态值。"},"shop":{"init":{"系统":{"货架":{},"权益":{},"常驻":{}}},"updateRule":"系统.货架：record\u003c格位,{名称;品质;价格;类型;性质;时长?;要求?;描述;效果}>（系统商店的精选货架，由手机维护，正文模型只读）\n系统.权益：record\u003c权益ID,{名称;效果;性质;品质;时长?;到期?;要求?;获得;来源}>（在系统商店买到的效果）\n系统.常驻：record\u003c键,商品>（卡作者可选的固定商品目录，正文模型只读）\n- 购买由手机结算：扣积分、交付、回执都由手机完成。楼层里的「系统商店 · 购买回执」只是告知，正文不要重复扣积分、不要重复发放物品或效果。\n- 限时权益到了 到期 就视为失效；性质为 一次 的权益在正文里真正用掉时，同轮 remove 系统.权益.\u003c权益ID>。\n- 除此之外不新增、不修改、不删除 货架、权益、常驻 的任何条目。"},"world":{"init":{"世界演化":{"体系信任":0,"道德风气":0,"秩序稳定":0,"社会认知度":"日常","恶势力":{},"时代事件":{}}},"updateRule":"世界演化：{ 体系信任:number; 道德风气:number; 秩序稳定:number; 社会认知度:string; 恶势力:record\u003c势力名,{性质;规模;状态;备注}>; 时代事件:record\u003c事件名,{内容;影响;时间}> }\n- 三轴（体系信任、道德风气、秩序稳定）：每个有社会后果的事件分别结算，单事件通常 ±1~5，范围 -100~100；公开的善行或秩序恢复提高对应轴，恐慌、骚乱或公信破产降低对应轴；只改实际受影响的轴。\n- 社会认知度：某现象被公开讨论的程度，日常 → 私下议论 → 公开讨论 → 广为人知。只有被广泛目击、官方承认或无法再否认的事件才升档，基本只进不退；只有正文明确出现大规模遗忘或官方改口并被接受时才回退一档。\n- 恶势力：新势力实质介入剧情时按势力名 add 完整对象（性质、规模、状态、备注），路人团体不建档；性质、规模、状态或备注实质变化时 replace 对应字段。\n- 时代事件：三轴跨过 ±40 / ±70、社会认知跨档、或重大社会事件产生时代级后果时，按事件名 add 完整对象（内容、影响、时间）；同一事件推进只 replace 原条目；内容写发生了什么，影响写长期社会后果，时间写发生或更新的时点，三者不互相复述。"},"zb":{"init":{},"updateRule":"楼层里 ```phorder 代码块中以【直播 · 打赏】开头的是手机写入的打赏记录：块里的钱已经由手机从现金变量扣过、写了返现的也已经加回，正文不要再扣钱、不要再加返现，也不要按块里写的余额去改现金（标着「补写」的块写得晚，余额以变量为准）。"}};
+  var BUILT_VARS = {"bd":{"init":{"编队":{}},"updateRule":"编队：record\u003c队友名,{位置;分工;加入时间}>（队友名与 角色档案 的键一致）\n- 角色在正文里明确跟随 user 行动、加入队伍时同轮 add；明确离队、分头后不再同行时同轮 remove。\n- 位置写队友此刻在哪，用文字（如 北岸灯塔二层、营地篝火旁），队友移动时同轮更新；分工写他在队里负责什么（探路、守夜、采集等），没有就留空；加入时间写剧情内时间。"},"ch":{"init":{"角色档案":{}},"updateRule":"角色档案：record\u003c角色名,{ 姓名; 角色类型; 羁绊标签:boolean; 年龄; 身份; 与user的关系; 同行状态; 自我认知; 心声; 好感度(0~1000); 外貌描写; 身高?; 颜值评分(0~100)?; 衣着:{上装;下装;内衣;内裤;袜子;鞋子;配饰}; 位置; 状态:{姿态与交互;当前状态;体力值;饱腹值;水分值;洁净值}; 变量冻结:boolean; 冻结原因; 冻结时间; 最后互动摘要; 最后已知位置; 备注 }>\n- 首登建档：首次正式出场且有持续互动的实名角色，一次 add /角色档案/\u003c角色名> 完整基础对象（默认 羁绊标签=false、角色类型=\"当前互动\"、变量冻结=false）；路人龙套不建档。\n- 羁绊与媒体边界：既有角色的 羁绊标签 与 角色类型 仅由玩家在手机界面手动操作，模型禁止通过 JSONPatch 升格、降级或改写；角色头像/立绘存本机媒体库，禁止写入 stat_data。\n- 好感与关系：好感度按陪伴、交心、冲突或剧情结果合理增减（0~1000，显示档位 0陌生/200熟稔/400亲近/600深交/800伴侣）；与user的关系、心声、自我认知、位置与 状态 随本轮真实剧情 replace，只写当前结论不写流水账。\n- 冻结归档：普通非羁绊角色离场、暂别、断联或睡眠时，先写完本轮真实变化再 replace 变量冻结=true 并记录 冻结原因、冻结时间、最后互动摘要、最后已知位置（普通离场不 remove）；角色回归或恢复通讯时刷新位置/状态并 replace 变量冻结=false、清空冻结原因与时间。\n- 重命名合并：临时称呼确认真名时用 move（from + path）迁移或 add 新键并 remove 旧键，保留既有 羁绊标签 不得降级。"},"dz":{"init":{"配方":{}},"updateRule":"配方：record\u003c配方名,{ 名称?; 类型; 描述?; 解锁状态; 输入:{ 材料; 工具?; 条件? }; 输出:{ 产物; 副产物?; 随机产物?; 失败副产物? }; 结算:{ 成功率; 失败消耗? }; 限制? }>\n- 习得配方：剧情中学会、获得蓝图或解锁新制作配方时 add /配方/\u003c配方名> 完整对象；解锁状态变化时 replace。\n- 制造结算：玩家通过锻造 APP 发出制造指令时，先核对 资产库.物品 中对应材料数量与工具是否充足（材料或工具不足则禁止结算，只写失败原因）；充足时按成功率与正文过程结算，同轮扣减 资产库.物品 中消耗材料并将成品入库及写入容器引用。"},"env":{"init":{"环境":{"日期":"","时间":"","经过天数":1,"当前位置":"","所在位置":{"城市":"","区域":"","具体地点":"","建筑":"","楼层":""},"天气":"","温度":"","环境描述":"","近期节日":"","日程":{}}},"updateRule":"环境：{ 日期:string; 时间:string; 经过天数:number; 当前位置:string; 所在位置:{城市;区域;具体地点;建筑;楼层}; 天气:string; 温度:string; 环境描述:string; 近期节日:string; 日程:record\u003c日程名,{内容;时间;倒计时;进度}> }\n- 日期/时间/经过天数：休息、睡眠、跨日、等待、移动、事件推进或明确经过时间后 replace 最终日期、时间与经过天数（经过天数只增不减）。\n- 当前位置/所在位置：主角移动、进入新场景、切换建筑或楼层时 replace 发生变化的层级与 当前位置 摘要；未知层级保持空，不虚构精确门牌。\n- 天气/温度/环境描述：天气、气温或空间整体氛围发生明显变化时 replace 对应字段；角色动作与交互过程写各自角色档案，不塞进环境描述。\n- 日程：与主角有关的明确约定、限时事项或计划 add 完整日程对象（内容、时间、倒计时、进度）；推进时 replace，完成、取消或过期后 remove。"},"ep":{"init":{"ero_power":{"常识合理化力场":{"开启":false,"效果":"主角身边的人会把主角做出、提出的任何反常言行理解为合乎常识的普通事，不察觉违和、不质疑、不报警，反应以「这很正常」为前提自然延续。"},"周围声学屏障":{"开启":false,"效果":"以主角为中心的近距离范围内发出的声音不会传到范围之外；外面的人听不到里面的动静，也不会被声音引来。"},"求职必过与职权支配":{"开启":false,"效果":"主角应聘任何职位都会被录用；在其所在的组织里，同事与上级把主角在工作事务上的安排视为正当的职权要求并照办。"},"谨遵医嘱绝对服从":{"开启":false,"效果":"主角以医生、医护或健康顾问身份提出的建议或要求，对方会当作专业医嘱认真照做，不怀疑其合理性。"},"摄像头绝对光学隐形":{"开启":false,"效果":"任何摄像头、监控、相机与手机镜头都记录不到主角，画面里主角所在的位置只显示背景；肉眼看主角一切正常。"},"跨屏触摸与气味传导":{"开启":false,"效果":"在视频通话、直播等屏幕交流中，主角可以让手指的触碰与身上的气味穿过屏幕传到对方那一侧，对方能真实感受到。"},"催眠波段：常识置换":{"开启":false,"效果":"主角对某人明确说出一条新的「常识」后，对方会把它当作自己一直知道的常识接受并照此行事，不记得被改变过。"},"时间停止力场就绪":{"开启":false,"效果":"主角可以随时宣告时间停止与恢复；停止期间除主角外的人与物都静止且没有知觉，恢复后他们不会察觉停止发生过。"},"心理学隐身与存在抹除":{"开启":false,"效果":"周围的人会下意识地忽略主角的存在，即使看见也不留下印象；主角主动与某人互动时，对方才会注意到他。"},"深眠锁定与感官映射":{"开启":false,"效果":"主角可以让已经入睡的人保持深度睡眠、不被外界惊醒，并能同步感受到对方此刻的触觉、温度等感官。"},"特权许可证：无条件顺从":{"开启":false,"效果":"主角出示其「特权许可证」后，看到它的人会把主角提出的要求当作最高权限的正当命令执行。"}}},"updateRule":"ero_power：每条法则的「开启」为 true 时，该法则在故事世界中真实成立，叙述须与「效果」一致；为 false 时不成立。只有当剧情中明确开启或关闭某条法则时，才把它的「开启」改为 true 或 false；「效果」是法则说明，不要改写。"},"home":{"init":{"居所":{}},"updateRule":"居所：record\u003c建筑名,{ 居所类型; 所在位置; 居住状态; 安全等级; 入口列表?:string[]; 房间:record\u003c房间名,{ 房间类型?; 用途?; 空间布局?; 床位?:record\u003c床位名,{对应角色名;床位类型;使用状态;储物?;备注?}>; 人员?; 整洁度?; 隐私等级?; 舒适度?; 氛围?; 门禁状态?; 设施?; 储物?; 待办事项?; 房间状态?; 状态?; 备注? }>; 公共设施?:record; 备注? }>\n- 建筑建档：主角购置、租住、占据或长期落脚新居所时按建筑名 add 完整对象；搬入、退租、安保门禁变更、受损或修缮时 replace 对应字段；彻底失去且无需追踪时才 remove。\n- 房间与床位：确认新房间或床位分配变化时同轮 add/replace；房间状态只记空间与设施结论，人物状态与物品详情分别写角色档案与资产库。"},"me":{"init":{"user":{"姓名":"","性别":"","年龄":"","身份":"","背景":"","外貌":"","当前穿着":{"上装":"","下装":"","内衣":"","内裤":"","袜子":"","鞋子":"","配饰":""},"状态":"","体力":100,"饱腹值":100,"水分值":100,"洁净值":100,"现金":0,"存款":0}},"updateRule":"user：{ 姓名; 性别; 年龄; 身份; 背景; 外貌; 当前穿着:{上装;下装;内衣;内裤;袜子;鞋子;配饰}; 状态; 体力(0~100); 饱腹值(0~100); 水分值(0~100); 洁净值(0~100); 现金; 存款 }\n- 身份与外貌：只根据玩家 persona、玩家明确输入与已发生剧情 replace 姓名/性别/年龄/身份/背景/外貌；未知保持空，不擅自预设背景。\n- 状态与四维生理：行动、休息、进食、饮水、清洁、受伤或恢复后同轮 replace 状态及 体力/饱腹值/水分值/洁净值 最终值（严格 0~100）；状态只写当前简明结论，不写流水账。\n- 资金：现金交易 replace 现金，银行账户/转账 replace 存款，两者互转同轮同步且均不得低于 0；楼层中已由手机网购/直播/幽讯转账结算过的款项严禁重复扣款。"},"memory":{"init":{"近期事件":{}},"updateRule":"近期事件：{ [事件id:string]: { 事件id:string; 时间:string; 地点:string; 类型:string; 参与者:string; 摘要:string; 影响:string; 后续钩子:string; 重要度:number; 更新时间:string } }\n- 事件字段规则：\n  - 已发生且影响后续的事件 add；同事件推进时 replace 原事件；结果失效、合并或过期时 replace 或 remove。\n  - 事件id 使用当前存档既有编号体系（推荐 EVT001 起最大编号 +1 补足三位），事件id 字段与 record key 完全一致；同一事件推进只 replace 原事件，禁止重复 add 流水账。\n  - 新增事件对象必须一次性包含全部 10 个字段（事件id、时间、地点、类型、参与者、摘要、影响、后续钩子、重要度、更新时间）；禁止对不存在事件写子路径。\n  - 职责分离：摘要只写发生了什么；影响只写变量化后果；后续钩子只写未解决问题、后续风险或下一步触发点，三者禁止互相复述；角色当前状态/房间/任务细节已在对应根记录时只留结果索引。\n  - 任务结果、角色关系或羁绊变化、活动结算、重要物品得失、规则变化、居所/载具变化、伤病恢复和长期状态变化，必须 add 或 replace 近期事件。\n- 事件压缩规则（超 20 条自动归档）：\n  - 近期事件数量超过 20 条时，同轮执行压缩，压缩后总数必须不超过 10 条。\n  - 建立保留集（上限 9 条，同事件多条件命中只算 1 条）：先保留最近 4 条，再保留重要度最高且未重复的 2 条，再保留涉及当前互动/羁绊/关键角色的 2 条，再保留仍有后续钩子的 1 条；不足 9 条按新近度补足。\n  - 未进入保留集的旧事件合并为 1 条 类型=\"阶段归档\" 的事件（id 建议 阶段归档-起始id-结束id；已存在阶段归档则 replace 原归档，禁止重复建多个归档），摘要/影响/后续钩子须保留关键人名、关系/资源/规则变化与未结伏笔；生成或更新归档后，必须同轮 remove 所有已被归档且未进入保留集的旧事件。"},"mk":{"init":{},"updateRule":"楼层里 ```phorder 代码块中以【… · 订单】【… · 取消订单】开头的是手机写入的订单记录：\n- 订单块里的钱已经由手机扣过，正文不要再扣，也不要重复发放物品。\n- 资产库.物品 里 状态 为 在途 的是还没送到的订单物品：预计送达前不要描写已经到手，也不要使用、移动、改名或删除它。剧情时间到了预计送达、正文写到送达的那一轮，把它的 状态 改成 完好、当前位置 改成 随身，去掉 标签 里的「在途」和 描述 开头的【在途·…】，并把物品 ID 放进 资产库.容器.随身（已经在任何容器里就不要重复放）。\n- 取消订单块写着已退回的，正文不要再退；被撤回的在途物品已经从资产库删除，这单不会再送达。"},"news":{"init":{"舆论新闻":{"民意值":0,"新闻流":{},"民间传闻名":{}}},"updateRule":"舆论新闻：{ 民意值:number; 新闻流:record\u003c新闻id,{标题;层级;倾向;热度;内容;时间;状态}>; 民间传闻名:record\u003c名称,{指代;流行度}> }\n- 民意值：社会对主角或事件的整体态度，-100~100。民愤、救援、丑闻、官方回应等按正文传播范围增减，多项先合计再 replace。\n- 新闻流：本轮出现有传播价值的社会事件时生成 1~3 条，以 N{新序号} add 完整对象，字段固定为 标题、层级、倾向、热度、内容、时间、状态。层级按传播条件选：局部传闻用传闻帖或短视频，可核实线索用都市媒体，官方表态才用官方通稿，全网关注用热搜。倾向为 正/中/负。热度 0~100。状态为 发酵中/已平息/被压制。同一事件的后续进展 replace 原条目的热度、内容、时间与状态，禁止重复 add 同一事件；平息或被压制的低热度旧新闻可 remove 控量。\n- 民间传闻名：某现象被公开讨论且形成稳定的民间称呼时，按名称 add { 指代, 流行度(0~100) }；同一现象复用既有名称只 replace 流行度，称呼被淘汰或合并时 remove。"},"quests":{"init":{"系统":{"积分":0,"任务":{}}},"updateRule":"系统：{ 积分:number; 任务:record\u003c任务ID,{标题;目标;奖励;基础?;阶段数?;难度;时限?;截止?;所属?;完成依据?}> }（由手机 APP 维护，正文模型只读）\n- 唯一可写：某条任务的 目标 在本轮正文里确实达成时，同轮 replace 系统.任务.\u003c任务ID>.完成依据 为本轮正文中能证明达成的一句原文（逐字摘录，不超过 60 字）。\n- 带 所属 的是阶段子任务：阶段达成就给该阶段写完成依据；直接达成母任务目标时给母任务写。\n- 不新增、不删除任务，不改 积分、奖励、标题、目标等其他字段；没有达成就不写。"},"rules":{"init":{"规则变化":{"世界变化":{},"局部变化":{}}},"updateRule":"规则变化：{ 世界变化:record\u003c变化主题,{规则内容;生效范围;影响对象;执行强度;来源;生效期限;备注}>; 局部变化:record\u003c规则名,{规则内容;生效范围;影响对象;执行强度;来源;生效期限;备注}> }\n- 世界变化：世界设定、区域法则、公开社会规则、异常规则或道具 / 系统效果改变了世界的运行方式时，同轮 add、replace 或 remove。\n- 局部变化：某个地方或团体内部的规矩（校规、公司制度、据点守则、家规等）被新增、修改或废止时，同轮 add、replace 或 remove。\n- 新增条目写完整字段：规则内容写规则本体，简明可执行；生效范围写区域、群体或系统边界；影响对象写被直接影响的人、物、地点或机制；执行强度写强制、持续、临时、弱化、强化等结论；来源写触发者、制度、道具、异常源或事件源；生效期限写永久、一次性、持续到条件解除或明确日期；备注只写补充限制。已确认的写实值，未知的写 未确认、无明确期限、未公开 等状态值。"},"shop":{"init":{"系统":{"货架":{},"权益":{},"常驻":{}}},"updateRule":"系统.货架：record\u003c格位,{名称;品质;价格;类型;性质;时长?;要求?;描述;效果}>（系统商店的精选货架，由手机维护，正文模型只读）\n系统.权益：record\u003c权益ID,{名称;效果;性质;品质;时长?;到期?;要求?;获得;来源}>（在系统商店买到的效果）\n系统.常驻：record\u003c键,商品>（卡作者可选的固定商品目录，正文模型只读）\n- 购买由手机结算：扣积分、交付、回执都由手机完成。楼层里的「系统商店 · 购买回执」只是告知，正文不要重复扣积分、不要重复发放物品或效果。\n- 限时权益到了 到期 就视为失效；性质为 一次 的权益在正文里真正用掉时，同轮 remove 系统.权益.\u003c权益ID>。\n- 除此之外不新增、不修改、不删除 货架、权益、常驻 的任何条目。"},"summon":{"init":{"系统":{"积分":0}},"updateRule":"系统.积分（与任务/商店共用余额）：正文明确奖励或消耗系统积分时更新；仅当召唤出的角色或奖品正式进入剧情交付时写入 角色档案 或 资产库，严禁输出、读取或写入任何抽卡历史记录。"},"vehicle":{"init":{"载具":{}},"updateRule":"载具：record\u003c载具名,{ 载具类型; 品牌型号?; 车牌?; 所在位置; 移动状态; 能源?; 燃油?:{类型;余量;容量;百分比?}; 电池?:{类型;余量;容量;百分比?}; 耐久?; 性能?:{极速?;续航?;载物?}; 外观?:{颜色?;涂装特征?}; 内饰?:{风格?;配置?}; 驾驶者?; 当前乘员?; 座位详情?:record; 储物空间?; 维护状态?; 购入来源?; 备注? }>\n- 建档与更新：获得、购入、借用或长期控制载具时按稳定载具名 add 完整对象，未出场载具不建档；驾驶、停放、加油/充电、乘员上下车、受损或维修时同轮 replace 对应字段；未知性能参数保持空不虚构。\n- 移除：确认报废、售出或永久失去且无后续追踪价值时 remove。"},"wardrobe":{"init":{},"updateRule":"衣着 7 槽协同（主角写 user.当前穿着，角色写 角色档案.\u003c角色名>.衣着，固定 7 槽：上装、下装、内衣、内裤、袜子、鞋子、配饰）：\n- 剧情中主角或角色换装、脱穿衣物、湿污破损或佩戴摘除饰品时，同轮 replace 对应槽位文本；空槽写空字符串或「无」。\n- 若玩家已通过小手机衣柜 APP 直接换装（变量已被手机提前更新），正文必须直接沿用当前穿着，禁止私自改回旧衣服。"},"world":{"init":{"世界演化":{"体系信任":0,"道德风气":0,"秩序稳定":0,"社会认知度":"日常","恶势力":{},"时代事件":{}}},"updateRule":"世界演化：{ 体系信任:number; 道德风气:number; 秩序稳定:number; 社会认知度:string; 恶势力:record\u003c势力名,{性质;规模;状态;备注}>; 时代事件:record\u003c事件名,{内容;影响;时间}> }\n- 三轴（体系信任、道德风气、秩序稳定）：每个有社会后果的事件分别结算，单事件通常 ±1~5，范围 -100~100；公开的善行或秩序恢复提高对应轴，恐慌、骚乱或公信破产降低对应轴；只改实际受影响的轴。\n- 社会认知度：某现象被公开讨论的程度，日常 → 私下议论 → 公开讨论 → 广为人知。只有被广泛目击、官方承认或无法再否认的事件才升档，基本只进不退；只有正文明确出现大规模遗忘或官方改口并被接受时才回退一档。\n- 恶势力：新势力实质介入剧情时按势力名 add 完整对象（性质、规模、状态、备注），路人团体不建档；性质、规模、状态或备注实质变化时 replace 对应字段。\n- 时代事件：三轴跨过 ±40 / ±70、社会认知跨档、或重大社会事件产生时代级后果时，按事件名 add 完整对象（内容、影响、时间）；同一事件推进只 replace 原条目；内容写发生了什么，影响写长期社会后果，时间写发生或更新的时点，三者不互相复述。"},"zb":{"init":{},"updateRule":"楼层里 ```phorder 代码块中以【直播 · 打赏】开头的是手机写入的打赏记录：块里的钱已经由手机从现金变量扣过、写了返现的也已经加回，正文不要再扣钱、不要再加返现，也不要按块里写的余额去改现金（标着「补写」的块写得晚，余额以变量为准）。"},"zc":{"init":{"资产库":{"物品":{},"容器":{"随身":[],"仓储":{},"放置":{}},"流转记录":{}}},"updateRule":"资产库：{ 物品:record\u003c物品ID,{名称;类型;数量;品质;状态;归属;当前位置;标签;描述}>; 容器:{随身:string[]; 仓储:record\u003c地点名,string[]>; 放置:record\u003c地点名,string[]>}; 流转记录?:record }\n- 物品增减：获得新物品时以 I{新序号}（如 I001）一次 add 完整对象，类型选 消耗品/工具/食物/材料/情报/武器/装备/药品/饮品/衣物/其他，品质与状态按实际填写；同名同类同状态可堆叠物品直接合并数量。数量归零时 remove 物品并清除全部容器引用。\n- 容器同步：随身、仓储、放置数组是物品存放权威；获得、转移、存放或丢弃物品时同轮更新对应容器数组（追加用 /- 且去重，移出按索引 remove，禁止同一物品 ID 同时滞留多个容器）。"}};
   var BUILT_MEMORY_YAML = "近期事件:\n  type: |-\n    { [事件id:string]: { 事件id:string; 时间:string; 地点:string; 类型:string; 参与者:string; 摘要:string; 影响:string; 后续钩子:string; 重要度:number; 更新时间:string } }\n  事件字段check:\n    - 已发生且影响后续的事件 add；同事件推进时 replace 原事件；结果失效、合并或过期时 replace 或 remove。\n    - 事件id使用当前存档既有编号体系；同一事件推进只 replace 原事件，禁止重复 add 流水账。\n    - 旧档若已使用 EVT 编号，继续沿用 EVT；新增事件使用当前最大 EVT 编号 +1，补足三位，事件id 字段与 record key 完全一致。\n    - 只有确认事件 key 已存在时，才 replace /近期事件/\u003c事件id>/摘要、影响、参与者、后续钩子 等子字段。\n    - 不确定事件 key 是否存在或需要记录全新事件时，add /近期事件/\u003c新事件id> 的完整事件对象。\n    - 禁止对不存在事件执行 /近期事件/\u003c新key>/摘要、影响、参与者、后续钩子 等子字段 add 或 replace。\n    - 新增事件对象必须一次性包含 事件id、时间、地点、类型、参与者、摘要、影响、后续钩子、重要度、更新时间。\n    - 事件字段固定为 事件id、时间、地点、类型、参与者、摘要、影响、后续钩子、重要度、更新时间；涉及角色时 参与者 必须写主要角色名，影响 必须写关系、任务、资源、位置或状态后果。\n    - 近期事件偏简要：摘要只写发生了什么；影响只写变量化后果；后续钩子只写未解决问题、后续风险或下一步触发点，三者禁止互相复述。\n    - 角色名集中写入参与者；角色当前状态、身体状态、房间细节、任务进度和活动进度已在对应字段记录时，近期事件只保留结果索引，不长篇重复。\n    - 任务结果、角色关系变化、羁绊变化、活动结算、雷达目标消失、重要物品得失、规则变化、居所/载具变化、伤病恢复和长期状态变化，必须 add 或 replace 近期事件。\n  事件压缩check:\n    - 近期事件数量超过 20 条时，同轮执行压缩，压缩后总数必须不超过 10 条。\n    - 压缩前按 更新时间、时间、事件id 推断新旧顺序；无法判断时按事件id自然顺序，较大或较新的记录优先保留。\n    - 建立保留集：先保留最近 4 条，再保留重要度最高且未重复的 2 条，再保留涉及当前互动角色、羁绊角色、任务发布人、敌对角色或关键NPC且未重复的 2 条，再保留仍有后续钩子且未重复的 1 条。\n    - 保留集不足 9 条时，从剩余事件按新近度补足到 9 条；同一事件多条件命中只算 1 条。\n    - 未进入保留集的旧事件合并为 1 条 阶段归档 事件；若已存在 类型为“阶段归档”的归档事件，则 replace 原归档事件，禁止重复 add 多个归档。\n    - 阶段归档事件必须使用稳定 id，建议使用 阶段归档-起始事件id-结束事件id；事件id 字段与 record key 保持一致。\n    - 阶段归档事件的 类型 写“阶段归档”，参与者 写主要角色列表，摘要 写被压缩阶段的核心经过，影响 写长期影响，后续钩子 写仍未结清的伏笔或后续任务。\n    - 生成或更新阶段归档事件后，必须 remove 所有已被归档且未进入保留集的旧事件；禁止只新增归档而保留全部旧事件。\n    - 压缩不得丢弃关键角色名、关系变化、任务结果、地点变化、资源变化、伤病恢复、规则变化、居所/载具变化和未结清后续钩子；这些信息应写入归档事件的对应字段。";
 
-  // 其余数据型 APP 的精简通用变量更新提示词（不含任何特定世界观；已有 .vars.json 的 APP 优先用构建注入的原文）
-  var CORE_FALLBACK_RULES = {
-    me: {
-      label: '自身',
-      init: { user: { 姓名: '', 精力: 100, 现金: 0, 状态: '' } },
-      updateRule: 'user（玩家自身）：{ 姓名; 精力; 现金; 状态; 位置? }\n- 正文里玩家体力/精力变化、金钱收支或受伤/情绪状态明显改变时同轮更新；手机网购/直播已扣款的不重复扣。',
-    },
-    ch: {
-      label: '角色档案',
-      init: { 角色档案: {} },
-      updateRule: '角色档案：record<角色名,{ 姓名; 身份?; 关系?; 好感?; 当前状态?; 位置?; 当前服装?; 备注? }>\n- 新重要角色正式出场时 add 完整基础条目；既有角色位置、衣着、状态、关系或好感在正文发生明确变化时同轮 replace 对应字段。',
-    },
-    hx: {
-      label: '幽讯',
-      init: { 幽讯: { 会话: {}, 朋友圈: [] } },
-      updateRule: '幽讯：{ 会话:record<联系人,{ 未读?; 消息:[{ 发送者; 内容; 时间 }] }>; 朋友圈:[{ 作者; 内容; 时间 }] }\n- 剧情里角色发来手机消息、回复聊天或发布朋友圈动态时，同轮向对应会话或朋友圈数组尾部 /- 追加条目。',
-    },
-    zc: {
-      label: '资产',
-      init: { 资产库: { 物品: {}, 容器: {} } },
-      updateRule: '资产库：{ 物品:record<物品ID,{ 名称; 数量; 分类?; 状态?; 说明? }>; 容器:record<容器名,string[]> }\n- 正文获得新物品、消耗数量、丢弃或更换存放容器时同轮 add/replace/remove；未提及的物品保持不动。',
-    },
-    home: {
-      label: '居所',
-      init: { 居所: {} },
-      updateRule: '居所：record<居所名,{ 地址?; 设施?; 状况?; 备注? }>\n- 玩家购置、入住、改造或损坏居所设施时同轮更新，日常进出不重复写入。',
-    },
-    vehicle: {
-      label: '载具',
-      init: { 载具: {} },
-      updateRule: '载具：record<载具名,{ 类型; 状态?; 耐久?; 油量?; 停放位置?; 备注? }>\n- 获得、驾驶损耗、加油/充电、改装或停放位置变更时同轮更新。',
-    },
-    dz: {
-      label: '锻造',
-      init: { 锻造: { 配方: {}, 成品: {} } },
-      updateRule: '锻造：{ 配方:record<配方名,{ 材料; 产物; 说明? }>; 成品:record<成品名,{ 品质; 效果; 数量 }> }\n- 剧情学会新配方或完成制作打造时同轮记录，并同步扣减 资产库 中对应消耗材料。',
-    },
-    fm: {
-      label: '论坛',
-      init: { 论坛: { 帖子: [] } },
-      updateRule: '论坛：{ 帖子:[{ 板块; 标题; 作者; 热度?; 摘要; 时间 }] }\n- 剧情引发公开网络讨论或玩家发帖引起反响时，向 论坛.帖子/- 追加 1 条简明贴文。',
-    },
-    memory: {
-      label: '近期事件',
-      init: { 近期事件: {} },
-      updateRule: BUILT_MEMORY_YAML
-        ? ('近期事件（星月 2.5.0 十字段规范）：\n' + BUILT_MEMORY_YAML)
-        : '近期事件：record<事件ID,{ 标题; 时间; 地点; 相关角色; 概要; 重要度; 后续钩子; 分类; 情绪; 状态 }>\n- 仅记录对后续剧情有影响的关键事件；超过 20 条时按阶段归档压缩旧低重要度条目。',
-    },
-    wardrobe: {
-      label: '衣柜',
-      init: {},
-      updateRule: '衣柜穿搭（写入 user.衣着 或 角色档案.<角色名>.当前服装）：\n- 剧情里主角或主要角色更换服装、脱穿外套/鞋袜/配饰时同轮更新对应服装描述；若玩家已通过衣柜 APP 直接换装则正文直接沿用新穿着。',
-    },
-    dn: {
-      label: 'dark net',
-      init: { 暗网: { 委托: {}, 情报: {} } },
-      updateRule: '暗网：{ 委托:record<委托ID,{ 标题; 报酬; 状态; 详情 }>; 情报:record<情报ID,{ 标题; 内容; 可信度 }> }\n- 仅当正文涉及地下交易、匿名悬赏或隐秘情报获取时更新。',
-    },
-    summon: {
-      label: '抽卡与召唤',
-      init: { 系统: { 积分: 0 } },
-      updateRule: '系统.积分（与任务/商店共用余额）：正文明确奖励或消耗系统积分时更新；仅当召唤出的角色/奖品正式进入剧情交付时写入角色档案或资产库，严禁输出或引用抽卡历史记录。',
-    },
-  };
+  // 与绑定世界书 [UniPhone·MVU][mvu_update]01~07 一一对应的模块化分组定义
+  var MVU_RULE_GROUPS = [
+    { id: 'g01_env_me', comment: '[UniPhone·MVU][mvu_update]01·环境与主角自身', label: '环境与主角自身', appIds: ['env', 'me', 'wardrobe', 'mk'] },
+    { id: 'g02_ch_bd', comment: '[UniPhone·MVU][mvu_update]02·角色档案与编队', label: '角色档案与编队', appIds: ['ch', 'bd'] },
+    { id: 'g03_zc_home_vh_dz', comment: '[UniPhone·MVU][mvu_update]03·资产居所载具与锻造', label: '资产居所载具与锻造', appIds: ['zc', 'home', 'vehicle', 'dz'] },
+    { id: 'g04_memory', comment: '[UniPhone·MVU][mvu_update]04·近期事件与记忆压缩', label: '近期事件与记忆压缩', appIds: ['memory'] },
+    { id: 'g05_sys_quests_shop', comment: '[UniPhone·MVU][mvu_update]05·系统积分任务与商店', label: '系统积分任务与商店', appIds: ['quests', 'shop', 'summon'] },
+    { id: 'g06_news_world_rules', comment: '[UniPhone·MVU][mvu_update]06·舆论新闻世界演化与规则变化', label: '舆论新闻世界演化与规则变化', appIds: ['news', 'world', 'rules'] },
+    { id: 'g07_zb_ep', comment: '[UniPhone·MVU][mvu_update]07·直播与ero power', label: '直播与ero power', appIds: ['zb', 'ep'] },
+  ];
 
-  // 纯本地/工具/媒体型 APP（不向主对话模型注入任何变量更新提示词，0 上下文开销）
-  var ZERO_PROMPT_APPS = { st: 1, work: 1, music: 1, ga: 1, nr: 1, paint: 1, diy: 1, cheat: 1 };
+  // 纯本地工具 / 聊天独立存储 APP（不读写 stat_data，绝不注入 MVU 变量规则，0 上下文开销）
+  var ZERO_PROMPT_APPS = { st: 1, work: 1, music: 1, ga: 1, nr: 1, paint: 1, diy: 1, cheat: 1, hx: 1, fm: 1, dn: 1 };
 
-  // 快捷预设：日常精简模式启用的核心 APP（关掉高开销 RPG/世界/商店/直播/暗网/锻造/载具/ero power）
+  // 快捷预设：日常精简模式启用的核心 APP
   var LITE_PRESET_ON = { me: 1, ch: 1, hx: 1, st: 1, zc: 1, memory: 1, wardrobe: 1, ga: 1, paint: 1, diy: 1, cheat: 1, work: 1, music: 1 };
+
+  var APP_NAME_FALLBACK = {
+    env: '环境与时间', me: '自身', ch: '角色档案', zc: '资产', home: '居所', vehicle: '载具', dz: '锻造',
+    bd: '编队', news: '新闻', memory: '近期事件', shop: '系统商店', quests: '任务', world: '世界',
+    summon: '抽卡与召唤', rules: '规则变化', wardrobe: '衣柜', zb: '直播', ep: 'ero power', mk: '网购',
+  };
 
   function isObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
   function clone(v) { try { return JSON.parse(JSON.stringify(v)); } catch (e) { return v; } }
@@ -6285,9 +6268,7 @@ TW.ui = (function () {
   function readPref() {
     try {
       var raw = JSON.parse(window.localStorage.getItem(scopeKey()) || 'null');
-      if (raw && typeof raw === 'object') {
-        return { enabled: raw.enabled !== false };
-      }
+      if (raw && typeof raw === 'object') return { enabled: raw.enabled !== false };
     } catch (e) {}
     return { enabled: true };
   }
@@ -6304,9 +6285,11 @@ TW.ui = (function () {
       return { id: appId, hasRule: false, init: {}, updateRule: '', chars: 0 };
     }
     var fromFile = BUILT_VARS && BUILT_VARS[appId];
-    var fb = CORE_FALLBACK_RULES[appId];
-    var init = (fromFile && isObj(fromFile.init)) ? fromFile.init : ((fb && isObj(fb.init)) ? fb.init : {});
-    var rule = String((fromFile && fromFile.updateRule) || (fb && fb.updateRule) || '').trim();
+    var init = (fromFile && isObj(fromFile.init)) ? fromFile.init : {};
+    var rule = String((fromFile && fromFile.updateRule) || '').trim();
+    if (!rule && appId === 'memory' && BUILT_MEMORY_YAML) {
+      rule = '近期事件（星月 2.5.0 十字段与压缩规范）：\n' + BUILT_MEMORY_YAML;
+    }
     return {
       id: appId,
       hasRule: !!rule,
@@ -6319,7 +6302,9 @@ TW.ui = (function () {
   function detectHostCardInfo() {
     var rootPrefix = '';
     var cardHasNativeMvu = false;
-    var hasStaticMemoryWb = false;
+    var hasModularMvuWb = false;
+    var legacyMode = '';
+    var bridgeConfig = null;
     try {
       var hw = window;
       for (var i = 0; i < 4; i++) {
@@ -6332,45 +6317,161 @@ TW.ui = (function () {
       var sm = ch && ch.data && ch.data.extensions && ch.data.extensions.tw_uniphone_suite;
       if (sm) {
         if (sm.cardType === 'mvu-zod') cardHasNativeMvu = true;
+        if (sm.legacyMode) legacyMode = String(sm.legacyMode);
+        if (sm.bridgeConfig && isObj(sm.bridgeConfig)) bridgeConfig = sm.bridgeConfig;
         if (sm.adapterMap && sm.adapterMap.mvuRoot) rootPrefix = String(sm.adapterMap.mvuRoot).replace(/^\/+|\/+$/g, '');
-        if (sm.modules && sm.modules.memory && Array.isArray(sm.bookComments) && sm.bookComments.some(function (c) { return String(c).indexOf('近期事件') >= 0; })) {
-          hasStaticMemoryWb = true;
+        if (!rootPrefix && bridgeConfig && bridgeConfig.root) rootPrefix = String(bridgeConfig.root).replace(/^\/+|\/+$/g, '');
+        if (Array.isArray(sm.bookComments) && sm.bookComments.some(function (c) { return String(c).indexOf('[UniPhone·MVU][mvu_update]') === 0; })) {
+          hasModularMvuWb = true;
         }
       }
+      if (!bridgeConfig && hw.__twUniPhoneExt && typeof hw.__twUniPhoneExt.getActiveBridgeConfig === 'function') {
+        var liveB = hw.__twUniPhoneExt.getActiveBridgeConfig();
+        if (liveB && isObj(liveB)) bridgeConfig = liveB;
+      }
     } catch (e) {}
-    return { rootPrefix: rootPrefix, cardHasNativeMvu: cardHasNativeMvu, hasStaticMemoryWb: hasStaticMemoryWb };
+    return {
+      rootPrefix: rootPrefix,
+      cardHasNativeMvu: cardHasNativeMvu,
+      hasModularMvuWb: hasModularMvuWb,
+      legacyMode: legacyMode,
+      bridgeConfig: bridgeConfig,
+    };
   }
 
-  function compile(opts) {
-    opts = opts || {};
+  function findBridgeRuleForApp(appId, hostInfo) {
+    if (!appId || !hostInfo || !hostInfo.bridgeConfig || !Array.isArray(hostInfo.bridgeConfig.domains)) return null;
+    if (hostInfo.legacyMode === 'disable-only' || hostInfo.legacyMode === 'keep') return null;
+    var list = hostInfo.bridgeConfig.domains;
+    for (var i = 0; i < list.length; i++) {
+      var d = list[i];
+      if (!d) continue;
+      if (appId === 'env' && d.id === 'env') return d;
+      if (Array.isArray(d.appIds) && d.appIds.indexOf(appId) >= 0) return d;
+    }
+    return null;
+  }
+
+  function getBridgeStatusForApp(appId) {
+    var hostInfo = detectHostCardInfo();
+    var d = findBridgeRuleForApp(appId, hostInfo);
+    if (!d) return null;
+    return {
+      domainId: d.id || '',
+      label: d.label || '',
+      strategy: d.strategy || 'suite',
+      cardPath: d.cardPath || '',
+      phonePath: d.phonePath || '',
+      mergeFields: d.mergeFields || '',
+    };
+  }
+
+  function appLabelById(id) {
+    var allApps = (typeof APPS !== 'undefined' && Array.isArray(APPS)) ? APPS : [];
+    for (var i = 0; i < allApps.length; i++) {
+      if (allApps[i] && allApps[i].id === id) return allApps[i].n || id;
+    }
+    return APP_NAME_FALLBACK[id] || id;
+  }
+
+  function compile() {
     var pref = readPref();
     var allApps = (typeof APPS !== 'undefined' && Array.isArray(APPS)) ? APPS : [];
     var hostInfo = detectHostCardInfo();
     var activeApps = [];
     var disabledRuleApps = [];
+    var bridgedApps = [];
+    var mergedApps = [];
     var savedChars = 0;
 
-    allApps.forEach(function (a) {
-      var spec = getRuleSpec(a.id);
+    // 把核心 env 与所有注册 APP 一起按单一真相源评估
+    var evalIds = ['env'];
+    allApps.forEach(function (a) { if (a && a.id && evalIds.indexOf(a.id) < 0) evalIds.push(a.id); });
+
+    var activeById = Object.create(null);
+
+    evalIds.forEach(function (appId) {
+      var spec = getRuleSpec(appId);
       if (!spec.hasRule) return;
-      var visible = typeof isAppVisible === 'function' ? isAppVisible(a.id) : true;
-      if (visible) {
-        // 若卡内已静态挂载了 [UniPhone·记忆] 世界书，则避免重复注入同一份长 YAML，只留简短指向
-        var ruleText = (a.id === 'memory' && hostInfo.hasStaticMemoryWb && !opts.includeFullMemory)
-          ? '近期事件：已启用（遵循卡内 [UniPhone·记忆] 10 字段与超 20 条归档压缩规范，同轮只记影响后续的关键事件）。'
-          : spec.updateRule;
-        activeApps.push({ id: a.id, name: a.n, chars: ruleText.length, rule: ruleText, init: spec.init });
-      } else {
-        disabledRuleApps.push({ id: a.id, name: a.n, chars: spec.chars });
+      var appName = appLabelById(appId);
+      var visible = appId === 'env' ? true : (typeof isAppVisible === 'function' ? isAppVisible(appId) : true);
+      if (!visible) {
+        disabledRuleApps.push({ id: appId, name: appName, chars: spec.chars });
         savedChars += spec.chars;
+        return;
       }
+
+      var br = findBridgeRuleForApp(appId, hostInfo);
+      if (br && br.strategy === 'bridge') {
+        bridgedApps.push({
+          id: appId,
+          name: appName,
+          domainId: br.id || '',
+          domainLabel: br.label || '',
+          cardPath: br.cardPath || br.phonePath || '',
+          phonePath: br.phonePath || '',
+          savedChars: spec.chars,
+        });
+        savedChars += spec.chars;
+        return;
+      }
+
+      if (br && br.strategy === 'merge') {
+        var targetPath = br.cardPath || br.phonePath || appName;
+        var extra = String(br.mergeFields || br.mergeHint || '仅补充原卡缺失字段，绝不覆盖原卡既有结构').trim();
+        var mergeRule = '【字段级合并 · 保留原卡「' + targetPath + '」主根】沿用原卡既有更新规则，仅增量补缺：' + extra;
+        var saved = Math.max(0, spec.chars - mergeRule.length);
+        savedChars += saved;
+        mergedApps.push({
+          id: appId,
+          name: appName,
+          domainId: br.id || '',
+          cardPath: targetPath,
+          origChars: spec.chars,
+          chars: mergeRule.length,
+        });
+        var mergedItem = { id: appId, name: appName, chars: mergeRule.length, rule: mergeRule, init: {}, strategy: 'merge', cardPath: targetPath };
+        activeApps.push(mergedItem);
+        activeById[appId] = mergedItem;
+        return;
+      }
+
+      var item = { id: appId, name: appName, chars: spec.chars, rule: spec.updateRule, init: spec.init, strategy: (br && br.strategy) || 'suite' };
+      activeApps.push(item);
+      activeById[appId] = item;
     });
 
-    if (!pref.enabled || !activeApps.length) {
+    // 按世界书模块化分组（01~07）汇总各组开关与正文，供宿主直写绑定世界书
+    var groupStates = MVU_RULE_GROUPS.map(function (g) {
+      var chunks = [];
+      var onIds = [];
+      g.appIds.forEach(function (aid) {
+        if (activeById[aid]) {
+          onIds.push(aid);
+          var it = activeById[aid];
+          chunks.push('### [' + it.name + ' · ' + it.id + (it.strategy === 'merge' ? ' · 增量合并' : '') + ']\n' + it.rule);
+        }
+      });
+      var enabled = pref.enabled && chunks.length > 0;
+      return {
+        id: g.id,
+        comment: g.comment,
+        label: g.label,
+        appIds: g.appIds.slice(),
+        activeAppIds: onIds,
+        enabled: enabled,
+        content: chunks.length ? (g.comment + '\n\n' + chunks.join('\n\n')) : '',
+      };
+    });
+
+    if (!pref.enabled || (!activeApps.length && !bridgedApps.length)) {
       return {
         enabled: pref.enabled,
         activeApps: activeApps,
         disabledRuleApps: disabledRuleApps,
+        bridgedApps: bridgedApps,
+        mergedApps: mergedApps,
+        groupStates: groupStates,
         savedChars: savedChars,
         charCount: 0,
         promptText: '',
@@ -6379,25 +6480,43 @@ TW.ui = (function () {
     }
 
     var pathRoot = hostInfo.rootPrefix ? ('/' + hostInfo.rootPrefix + '/') : '/';
+    var keepOriginalFront = hostInfo.legacyMode === 'keep-and-bridge';
     var lines = [];
-    lines.push('<!-- UniPhone 动态 APP 变量更新规则（由小手机「应用管理」开关实时生成） -->');
+    lines.push(hostInfo.hasModularMvuWb
+      ? '<!-- UniPhone 模块化 MVU 变量更新规则（已直接同步至当前卡绑定世界书 [UniPhone·MVU][mvu_update]01~07） -->'
+      : '<!-- UniPhone 动态 APP 变量更新规则（由小手机「应用管理」开关与原卡搭桥策略实时生成） -->');
     lines.push('[UniPhone_APP_Variable_Rules]');
-    if (!hostInfo.cardHasNativeMvu) {
+    if (keepOriginalFront) {
+      lines.push('协同模式（保留原卡状态栏前端与变量更新条目）：继续完整遵循原卡自身的状态栏格式与既有变量更新规则；下方仅列小手机增量或独立模块规则，严禁破坏或重复输出原卡已有字段。');
+    } else if (!hostInfo.cardHasNativeMvu) {
       lines.push('输出格式（通用小手机变量块）：');
-      lines.push('- 回复末尾按需输出单个 `<UpdateVariable>` 块：先 `<analysis>一句话概括本轮真实变化</analysis>`，再 `<JSONPatch>[合法 JSONPatch 数组]</JSONPatch>`；本轮无状态变化可省略或输出 `[]`。');
-      lines.push('- 路径以 `' + pathRoot + '` 开头，仅提交正文实际发生的最小变更（op 支持 add / replace / remove），禁止整块覆盖未变化对象。');
+      lines.push('- 回复末尾按需输出单个 `<UpdateVariable>` 块：先 `<analysis>概括本轮真实变化</analysis>`，再 `<JSONPatch>[合法 JSONPatch 数组]</JSONPatch>`；本轮无变化输出 `[]`。');
+      lines.push('- 路径以 `' + pathRoot + '` 开头，仅提交正文实际发生的最小变更（op 支持 add / replace / remove / move），禁止整块覆盖未变化对象。');
     } else {
-      lines.push('增量规则：以下为当前在 UniPhone 中启用的模块变量更新说明（JSONPatch 根路径 `' + pathRoot + '`），按原卡 `<UpdateVariable>` 格式一并结算：');
+      lines.push('增量规则：以下为当前在 UniPhone 中启用的模块变量更新说明（JSONPatch 根路径 `' + pathRoot + '`），按 `<UpdateVariable>` 格式一并结算：');
+    }
+    if (bridgedApps.length) {
+      var seenDom = {};
+      var brParts = [];
+      bridgedApps.forEach(function (b) {
+        var k = b.domainLabel || b.name;
+        if (seenDom[k]) return;
+        seenDom[k] = 1;
+        brParts.push(k + (b.cardPath ? ('→原卡「' + b.cardPath + '」') : ''));
+      });
+      lines.push('以下变量域已与原卡双向搭桥，完全沿用原卡既有规则更新（勿另建小手机重复键）：' + brParts.join('、') + '。');
     }
     if (disabledRuleApps.length) {
       lines.push('以下模块已在小手机中关闭，严禁新增或更新其变量：' + disabledRuleApps.map(function (x) { return x.name; }).join('、') + '。');
     }
-    lines.push('');
-    activeApps.forEach(function (item) {
-      lines.push('### [' + item.name + ' · ' + item.id + ']');
-      lines.push(item.rule);
+    if (activeApps.length) {
       lines.push('');
-    });
+      activeApps.forEach(function (item) {
+        lines.push('### [' + item.name + ' · ' + item.id + (item.strategy === 'merge' ? ' · 增量合并' : '') + ']');
+        lines.push(item.rule);
+        lines.push('');
+      });
+    }
     lines.push('[/UniPhone_APP_Variable_Rules]');
     var promptText = lines.join('\n').trim();
 
@@ -6405,6 +6524,9 @@ TW.ui = (function () {
       enabled: true,
       activeApps: activeApps,
       disabledRuleApps: disabledRuleApps,
+      bridgedApps: bridgedApps,
+      mergedApps: mergedApps,
+      groupStates: groupStates,
       savedChars: savedChars,
       charCount: promptText.length,
       promptText: promptText,
@@ -6441,7 +6563,7 @@ TW.ui = (function () {
       var allApps = (typeof APPS !== 'undefined' && Array.isArray(APPS)) ? APPS : [];
       var targetIds = Array.isArray(onlyAppIds) && onlyAppIds.length
         ? onlyAppIds
-        : allApps.filter(function (a) { return typeof isAppVisible === 'function' ? isAppVisible(a.id) : true; }).map(function (a) { return a.id; });
+        : ['env'].concat(allApps.filter(function (a) { return typeof isAppVisible === 'function' ? isAppVisible(a.id) : true; }).map(function (a) { return a.id; }));
 
       var mergedInit = {};
       targetIds.forEach(function (id) {
@@ -6476,39 +6598,52 @@ TW.ui = (function () {
   function sync(opts) {
     opts = opts || {};
     var compiled = compile();
-    var sig = (compiled.enabled ? '1:' : '0:') + compiled.promptText;
+    var sig = (compiled.enabled ? '1:' : '0:') + (compiled.hostInfo.hasModularMvuWb ? 'wb:' : 'ep:') + compiled.promptText;
     if (!opts.force && sig === lastSyncedHash) {
       return compiled;
     }
     lastSyncedHash = sig;
 
-    // 1. 优先走 ST 扩展原生桥（ctx.setExtensionPrompt，零写卡、立即生效、切卡自动清空）
-    var pushed = false;
-    try {
-      if (typeof window.__isphPromptSync === 'function') {
-        window.__isphPromptSync({
-          id: PROMPT_ID,
-          enabled: compiled.enabled,
-          promptText: compiled.promptText,
-          activeIds: compiled.activeApps.map(function (x) { return x.id; }),
-          charCount: compiled.charCount,
-        });
-        pushed = true;
-      }
-    } catch (e) {}
-
-    // 2. 无 ST 扩展时降级走酒馆助手 injectPrompts / uninjectPrompts
-    if (!pushed) {
+    // 若当前卡已装模块化 MVU 世界书（[UniPhone·MVU][mvu_update]01~07），直接同步绑定世界书开关与内容，并清空隐形扩展提示词防双份重复
+    var syncedWorldbook = false;
+    if (compiled.hostInfo.hasModularMvuWb && typeof window.__isphWorldbookRuleSync === 'function') {
       try {
-        if (compiled.enabled && compiled.promptText && typeof window.injectPrompts === 'function') {
-          window.injectPrompts([{ id: PROMPT_ID, position: 'in_chat', depth: 2, role: 'system', content: compiled.promptText }]);
-        } else if (typeof window.uninjectPrompts === 'function') {
-          window.uninjectPrompts([PROMPT_ID]);
+        window.__isphWorldbookRuleSync(compiled);
+        syncedWorldbook = true;
+      } catch (e) {}
+      try {
+        if (typeof window.__isphPromptSync === 'function') {
+          window.__isphPromptSync({ id: PROMPT_ID, enabled: false, promptText: '', activeIds: [], charCount: 0 });
         }
       } catch (e) {}
     }
 
-    // 3. 当玩家手动开启某个带 init 声明的 APP 时，仅补齐其缺失的初始变量键（绝不覆盖已有数据）
+    if (!syncedWorldbook) {
+      var pushed = false;
+      try {
+        if (typeof window.__isphPromptSync === 'function') {
+          window.__isphPromptSync({
+            id: PROMPT_ID,
+            enabled: compiled.enabled,
+            promptText: compiled.promptText,
+            activeIds: compiled.activeApps.map(function (x) { return x.id; }),
+            charCount: compiled.charCount,
+          });
+          pushed = true;
+        }
+      } catch (e) {}
+
+      if (!pushed) {
+        try {
+          if (compiled.enabled && compiled.promptText && typeof window.injectPrompts === 'function') {
+            window.injectPrompts([{ id: PROMPT_ID, position: 'in_chat', depth: 2, role: 'system', content: compiled.promptText }]);
+          } else if (typeof window.uninjectPrompts === 'function') {
+            window.uninjectPrompts([PROMPT_ID]);
+          }
+        } catch (e) {}
+      }
+    }
+
     if (compiled.enabled && opts.toggledId && opts.toggledOn === true) {
       seedMissingInit([opts.toggledId]);
     }
@@ -6539,7 +6674,9 @@ TW.ui = (function () {
 
   TW.varRules = {
     PROMPT_ID: PROMPT_ID,
+    MVU_RULE_GROUPS: MVU_RULE_GROUPS,
     getRuleSpec: getRuleSpec,
+    getBridgeStatusForApp: getBridgeStatusForApp,
     isSyncEnabled: function () { return readPref().enabled; },
     setSyncEnabled: function (on) { writePref({ enabled: !!on }); return sync({ force: true }); },
     compile: compile,
@@ -9005,6 +9142,135 @@ function giWardrobeBindImage(owner, setName, itemId, asPortrait) {
   return true;
 }
 
+/* ---- 供衣柜与创意工坊互通：智能缩放压缩配图 + 导入服饰配图至本机相册 ---- */
+async function giCompressImageDataUrl(src, opts) {
+  opts = opts && typeof opts === 'object' ? opts : {};
+  var maxEdge = Math.max(192, Math.min(1280, Number(opts.maxEdge) || 720));
+  var maxBytes = Math.max(24000, Math.min(220000, Number(opts.maxBytes) || 150000));
+
+  if (typeof src === 'string') {
+    var extUrl = ThomasImages.url(src);
+    if (extUrl && opts.keepExternalUrl !== false) {
+      return { url: extUrl, dataUrl: '', mime: '', width: 0, height: 0, bytes: 0 };
+    }
+  }
+
+  var blob = src instanceof Blob ? src : giDecode(String(src || ''));
+  var rawUrl = await giDataUrl(blob);
+
+  if (typeof document === 'undefined' || typeof Image === 'undefined') {
+    if (rawUrl.length <= maxBytes) {
+      return { url: '', dataUrl: rawUrl, mime: blob.type || 'image/png', width: 0, height: 0, bytes: rawUrl.length };
+    }
+    throw new Error('图片体积过大且当前环境不支持压缩');
+  }
+
+  var img = await new Promise(function (resolve, reject) {
+    var im = new Image();
+    im.onload = function () { resolve(im); };
+    im.onerror = function () { reject(new Error('无法解码图片用于压缩')); };
+    im.src = rawUrl;
+  });
+
+  var w0 = img.naturalWidth || img.width || 0;
+  var h0 = img.naturalHeight || img.height || 0;
+  if (!w0 || !h0) {
+    if (rawUrl.length <= maxBytes) {
+      return { url: '', dataUrl: rawUrl, mime: blob.type || 'image/png', width: 0, height: 0, bytes: rawUrl.length };
+    }
+    throw new Error('图片尺寸无效');
+  }
+
+  var edges = [maxEdge, Math.min(maxEdge, 576), Math.min(maxEdge, 448), 360];
+  var qualities = [0.84, 0.72, 0.6, 0.48];
+  var best = null;
+
+  for (var ei = 0; ei < edges.length; ei++) {
+    var lim = edges[ei];
+    var scale = Math.min(1, lim / Math.max(w0, h0));
+    var cw = Math.max(1, Math.round(w0 * scale));
+    var ch = Math.max(1, Math.round(h0 * scale));
+    var cvs = document.createElement('canvas');
+    cvs.width = cw;
+    cvs.height = ch;
+    var ctx2d = cvs.getContext && cvs.getContext('2d');
+    if (!ctx2d) break;
+    ctx2d.clearRect(0, 0, cw, ch);
+    ctx2d.drawImage(img, 0, 0, cw, ch);
+
+    var mimes = ['image/webp', 'image/jpeg'];
+    for (var mi = 0; mi < mimes.length; mi++) {
+      var mime = mimes[mi];
+      for (var qi = 0; qi < qualities.length; qi++) {
+        var cand = '';
+        try { cand = cvs.toDataURL(mime, qualities[qi]); } catch (e) { cand = ''; }
+        if (!cand || cand.indexOf('data:' + mime + ';base64,') !== 0) continue;
+        if (!best || cand.length < best.bytes) {
+          best = { url: '', dataUrl: cand, mime: mime, width: cw, height: ch, bytes: cand.length };
+        }
+        if (cand.length <= maxBytes) {
+          return { url: '', dataUrl: cand, mime: mime, width: cw, height: ch, bytes: cand.length };
+        }
+      }
+    }
+  }
+
+  if (rawUrl.length <= maxBytes) {
+    return { url: '', dataUrl: rawUrl, mime: blob.type || 'image/png', width: w0, height: h0, bytes: rawUrl.length };
+  }
+  if (best && best.bytes <= 235000) return best;
+  throw new Error('图片压缩后仍超过工坊单图上限，请换一张分辨率更小的图片');
+}
+
+async function giReadWardrobeImageForPack(itemId, opts) {
+  giEnsure();
+  var item = giFind(itemId);
+  if (!item) return null;
+  var local = item.key ? await giIdbGet(item.key) : null;
+  var extUrl = ThomasImages.url(item.roleSrc || (local && !local.blob && !local.dataUrl && local.url) || '');
+  if (extUrl && extUrl.indexOf(window.location.origin + '/') !== 0) {
+    return { url: extUrl, dataUrl: '', mime: '', width: 0, height: 0, bytes: 0 };
+  }
+  var blob = await giBlob(item);
+  return giCompressImageDataUrl(blob, opts);
+}
+
+async function giImportWardrobeImage(spec) {
+  spec = spec && typeof spec === 'object' ? spec : {};
+  if (!giEnsure()) throw new Error('相册存储尚未就绪');
+  var api = shMediaVariableApi();
+  if (!api || typeof api.saveFile !== 'function') throw new Error('媒体存储桥尚未就绪');
+  var extUrl = ThomasImages.url(spec.url || '');
+  var dataStr = spec.dataUrl ? ThomasImages.data(spec.dataUrl) : '';
+  if (!extUrl && !dataStr) throw new Error('服饰配图数据无效');
+  var payload = dataStr ? giDecode(dataStr) : extUrl;
+  var context = api.context();
+  var saved = await api.saveFile(payload, {
+    source: 'wardrobe',
+    originId: String(spec.originId || ''),
+    description: String(spec.description || spec.title || '工坊导入服饰配图').slice(0, 200),
+    anonymous: true,
+    author: String(spec.author || '').slice(0, 60),
+    title: String(spec.title || '工坊服饰配图').slice(0, 120)
+  }, context);
+  api.check(context);
+  var entry = ThomasImages.entry(Object.assign({}, saved, {
+    source: 'wardrobe',
+    originId: String(spec.originId || ''),
+    description: String(spec.description || spec.title || '工坊导入服饰配图').slice(0, 200),
+    author: String(spec.author || '').slice(0, 60),
+    title: String(spec.title || '工坊服饰配图').slice(0, 120),
+    status: 'ready'
+  }));
+  if (!entry) throw new Error('服饰配图记录格式无效');
+  giCommit(function (store) {
+    var idx = store.entries.findIndex(function (x) { return x.id === entry.id; });
+    if (idx < 0) store.entries.push(entry);
+    else store.entries[idx] = entry;
+  }, giScope);
+  return entry.id;
+}
+
 /* ---- 暴露给设置页、AI 绘坊、衣柜与角色档案的汇总桥 ---- */
 if (typeof TW !== 'undefined') {
   TW.roleMediaHas = giRoleMediaHas;
@@ -9013,6 +9279,9 @@ if (typeof TW !== 'undefined') {
   TW.characterWardrobeText = giCharacterWardrobeText;
   TW.wardrobeSetsOf = giWardrobeSetsOf;
   TW.wardrobeBindImage = giWardrobeBindImage;
+  TW.mediaCompressImage = giCompressImageDataUrl;
+  TW.mediaReadWardrobeImage = giReadWardrobeImageForPack;
+  TW.mediaImportWardrobeImage = giImportWardrobeImage;
   TW.quickOutfitTags = giQuickOutfitTags;
   TW.mediaSummary = function (S) {
     var st = giSettings();
@@ -11004,8 +11273,9 @@ TW.legacy({
   function dataSourceMeta(S) {
     try {
       if (S && S.__twSource === 'uniphone-standalone') return { label: '纯通用小手机模式（未做旧卡适配）', tone: 'ok' };
+      if (S && S.__twSource === 'keep-and-bridge') return { label: '保留原卡前端 · 双向搭桥' + (S.__twBridgeLabel ? ('（' + S.__twBridgeLabel + '）') : ''), tone: 'ok' };
       if (S && S.__twSource === 'text-status-parser') return { label: '文字卡状态栏投影（可写）', tone: 'ok' };
-      if (S && S.__twSource === 'mvu-adapted') return { label: 'MVU 路径自动适配', tone: 'ok' };
+      if (S && S.__twSource === 'mvu-adapted') return { label: 'MVU 路径自动适配' + (S.__twBridgeLabel ? ('（' + S.__twBridgeLabel + '）') : ''), tone: 'ok' };
       var w = window;
       for (var i = 0; i < 4; i++) {
         if (w.__isphVars && typeof w.__isphVars.set === 'function') return { label: '宿主变量桥（实时可写）', tone: 'ok' };
@@ -21939,7 +22209,10 @@ TW.shop = (function () {
       '<div class="st-kv"><span>小手机版本</span><b>' + esc((typeof PHONE_BUILD === 'string' && PHONE_BUILD) || 'UniPhone v1.0.0') + '</b></div>' +
       '<div class="st-kv"><span>当前角色卡</span><b>' + esc(charCardName()) + '</b></div>' +
       '<div class="st-kv"><span>桌面应用</span><b>已启用 ' + enabledCnt + ' / ' + APPS.length + '</b></div>' +
-      (hasHostMgr ? '<div class="st-chips-wrap" style="margin-top:8px">' + TW.ui.btn('打开 UniPhone 套件管理窗', ctx.act('openmanager'), 'tonal', 'sliders') + '</div>' : '') +
+      (hasHostMgr ? '<div class="st-chips-wrap" style="margin-top:8px">' +
+        TW.ui.btn('打开 UniPhone 套件管理窗', ctx.act('openmanager'), 'tonal', 'sliders') +
+        TW.ui.btn('打开 Agent 助手', ctx.act('openagent'), 'tonal', 'sparkles') +
+      '</div>' : '') +
     '</section>';
 
     return h + saveBar(false);
@@ -22009,8 +22282,11 @@ TW.shop = (function () {
       return !q || (a.n + ' ' + a.id).toLowerCase().indexOf(q) >= 0;
     });
 
+    var brCnt = (compiled.bridgedApps && compiled.bridgedApps.length) || 0;
+    var mgCnt = (compiled.mergedApps && compiled.mergedApps.length) || 0;
+    var bridgeTag = (brCnt || mgCnt) ? (' · 搭桥' + brCnt + '/合并' + mgCnt) : '';
     var subLine = syncOn
-      ? ('已启用 ' + enabledCnt + '/' + APPS.length + ' · 变量提示词约 ' + compiled.charCount + ' 字' + (compiled.savedChars ? ('（关掉 ' + compiled.disabledRuleApps.length + ' 项，省 ' + compiled.savedChars + ' 字）') : ''))
+      ? ('已启用 ' + enabledCnt + '/' + APPS.length + bridgeTag + ' · 变量提示词约 ' + compiled.charCount + ' 字' + (compiled.savedChars ? ('（共省 ' + compiled.savedChars + ' 字）') : ''))
       : ('已启用 ' + enabledCnt + '/' + APPS.length + ' · 已暂停变量提示词注入（仅隐藏图标）');
 
     var h = '<section class="st-card st-apps-hero" data-tw-app-manager>' +
@@ -22038,9 +22314,14 @@ TW.shop = (function () {
       var on = isAppVisible(a.id), pos = lay[a.id];
       var where = !pos ? '' : pos.zone === 'dock' ? '底栏' : ('第 ' + pageNumber(pos.page) + ' 页');
       var spec = vr ? vr.getRuleSpec(a.id) : { hasRule: false, chars: 0 };
-      var ruleBadge = spec.hasRule
-        ? ('<em class="st-rule-chip' + (on && syncOn ? ' is-on' : '') + '">' + (on && syncOn ? ('提示词 ~' + spec.chars + '字') : '已省 ' + spec.chars + '字') + '</em>')
-        : '<em class="st-rule-chip is-zero">纯本机·0字</em>';
+      var br = (vr && typeof vr.getBridgeStatusForApp === 'function') ? vr.getBridgeStatusForApp(a.id) : null;
+      var ruleBadge = !spec.hasRule
+        ? '<em class="st-rule-chip is-zero">纯本机·0字</em>'
+        : (on && syncOn && br && br.strategy === 'bridge')
+          ? ('<em class="st-rule-chip is-bridge">原卡搭桥·省' + spec.chars + '字</em>')
+          : (on && syncOn && br && br.strategy === 'merge')
+            ? '<em class="st-rule-chip is-merge">字段合并·增量</em>'
+            : ('<em class="st-rule-chip' + (on && syncOn ? ' is-on' : '') + '">' + (on && syncOn ? ('提示词 ~' + spec.chars + '字') : '已省 ' + spec.chars + '字') + '</em>');
       return '<div class="st-app-cell' + (on ? '' : ' st-app-off') + '">' +
         ic(a, 24, 7) +
         '<div class="st-app-meta"><b>' + esc(a.n) + '</b><small>' + esc(where) + ' ' + ruleBadge + '</small></div>' +
@@ -22055,9 +22336,10 @@ TW.shop = (function () {
     var c = TW.varRules.compile();
     var body = '<div class="st-varprev">' +
       '<div class="st-varprev-meta">' +
-        '<span>同步状态：<b>' + (c.enabled ? '已开启（随开关实时推送至酒馆提示词）' : '已关闭（当前 0 字注入）') + '</b></span>' +
-        '<span>生效模块：' + c.activeApps.length + ' 个 · 共 ' + c.charCount + ' 字' + (c.savedChars ? (' · 已省 ' + c.savedChars + ' 字') : '') + '</span>' +
+        '<span>同步状态：<b>' + (c.enabled ? '已开启（随开关与搭桥策略实时推送至酒馆提示词）' : '已关闭（当前 0 字注入）') + '</b></span>' +
+        '<span>生效模块：' + c.activeApps.length + ' 个' + (c.bridgedApps && c.bridgedApps.length ? (' · 原卡搭桥 ' + c.bridgedApps.length + ' 项') : '') + (c.mergedApps && c.mergedApps.length ? (' · 字段合并 ' + c.mergedApps.length + ' 项') : '') + ' · 共 ' + c.charCount + ' 字' + (c.savedChars ? (' · 已省 ' + c.savedChars + ' 字') : '') + '</span>' +
       '</div>' +
+      (c.bridgedApps && c.bridgedApps.length ? '<p class="st-note">沿用原卡规则并搭桥（免重复提示词）：' + esc(c.bridgedApps.map(function (x) { return x.name + (x.cardPath ? ('→' + x.cardPath) : ''); }).join('、')) + '</p>' : '') +
       (c.disabledRuleApps.length ? '<p class="st-note">已排除模块（0 提示词）：' + esc(c.disabledRuleApps.map(function (x) { return x.name; }).join('、')) + '</p>' : '') +
       '<pre class="st-varprev-code">' + esc(c.promptText || '（当前未启用变量提示词注入，发送给模型时不会附加任何 UniPhone 变量规则）') + '</pre>' +
       '<div class="st-varsync-acts">' +
@@ -22191,6 +22473,20 @@ TW.shop = (function () {
           for (var mi = 0; mi < 4; mi++) {
             if (mw.__twUniPhoneExt && typeof mw.__twUniPhoneExt.openManager === 'function') {
               mw.__twUniPhoneExt.openManager();
+              break;
+            }
+            if (mw.parent === mw) break;
+            mw = mw.parent;
+          }
+        } catch (e) {}
+        return false;
+      },
+      openagent: function () {
+        try {
+          var mw = window;
+          for (var mi = 0; mi < 4; mi++) {
+            if (mw.__twUniPhoneExt && typeof mw.__twUniPhoneExt.openManager === 'function') {
+              mw.__twUniPhoneExt.openManager({ tab: 'agent' });
               break;
             }
             if (mw.parent === mw) break;
@@ -22367,7 +22663,7 @@ TW.shop = (function () {
   var COLORS = [['酒红', '#7a1f2b'], ['藏青', '#1f2d52'], ['海军', '#22305a'], ['天蓝', '#7cc0f0'], ['军绿', '#5b6b3a'], ['卡其', '#b9a27a'], ['米白', '#ece3cf'], ['驼', '#b98a5b'], ['咖', '#6b4a35'], ['棕', '#7a4f32'],
     ['黑', '#1d1d22'], ['白', '#f2f0eb'], ['米', '#e8dcc4'], ['灰', '#8b8d98'], ['银', '#c0c4cc'], ['红', '#d13a3a'], ['粉', '#f2a7c3'], ['橙', '#f08a3c'], ['黄', '#f2cf4a'], ['金', '#d4a843'],
     ['绿', '#3f9b5d'], ['青', '#2a9d9a'], ['蓝', '#3b6fd8'], ['紫', '#8a5cc8']];
-  var st = { owner: PLAYER, q: '', slot: '', f: blankTags(), sheet: '', form: null, design: null, tip: '', bad: false, gen: {} };
+  var st = { owner: PLAYER, q: '', slot: '', f: blankTags(), sheet: '', form: null, design: null, share: null, tip: '', bad: false, gen: {} };
   var loaded = {}, inflight = {}, epoch = null;
 
   // ---------- 数据 ----------
@@ -22729,6 +23025,7 @@ TW.shop = (function () {
       (x.desc ? '<p class="wr-desc">' + esc(x.desc) + '</p>' : '') + '<div class="wr-tags wr-tags-wrap">' + tagChips(x.tags) + '</div>',
       TW.ui.btn(on ? '脱下' : '换上', on ? ctx.act('off', x.slot) : ctx.act('wearitem', x.id), 'filled', null) +
       TW.ui.btn(x.image ? '重新配图' : '生成配图', ctx.act('gen', 'item', x.owner, x.id), 'tonal', 'photo', { disabled: busy }) +
+      TW.ui.btn('上传工坊', ctx.act('shareone', 'item', x.id), 'tonal', 'upload') +
       TW.ui.btn('编辑', ctx.act('sheet', 'edititem:' + x.id), 'tonal', null) + TW.ui.btn('删除', ctx.act('sheet', 'delitem:' + x.id), 'danger', 'trash'), ctx);
   }
   function setSheet(S, s, x, ctx) {
@@ -22746,6 +23043,7 @@ TW.shop = (function () {
       TW.ui.btn(worn ? '已换上' : '换上', ctx.act('wear', x.name), 'filled', null, { disabled: worn }) +
       TW.ui.btn('穿这身拍立绘', ctx.act('paintset', x.name), 'tonal', 'spark') +
       TW.ui.btn(x.image ? '重生成平铺图' : '平铺配图', ctx.act('gen', 'set', st.owner, x.name), 'tonal', 'photo', { disabled: !!st.gen['set:' + st.owner + ':' + x.name] }) +
+      TW.ui.btn('上传工坊', ctx.act('shareone', 'set', x.name), 'tonal', 'upload') +
       TW.ui.btn('编辑', ctx.act('sheet', 'editset:' + x.name), 'tonal', null) + TW.ui.btn('删除', ctx.act('sheet', 'delset:' + x.name), 'danger', 'trash'), ctx);
   }
   function itemForm(ctx) {
@@ -22785,6 +23083,235 @@ TW.shop = (function () {
       TW.ui.btn('完成', ctx.act('close'), 'filled', null) + TW.ui.btn('清除全部', ctx.act('clearf'), 'text', null), ctx);
   }
   function confirmSheet(title, body, act, ctx) { return sheetBox(title, '<p class="wr-desc">' + body + '</p>', TW.ui.btn('删除', act, 'danger', 'trash') + TW.ui.btn('取消', ctx.act('close'), 'text', null), ctx); }
+
+  // ---------- 打包上传创意工坊（单件 / 整套 / 批量含配图） ----------
+  function initShareState(s, presetKind, presetKey) {
+    var sh = { owner: st.owner, sets: {}, items: {}, withImages: true, busy: false, err: '' };
+    if (presetKind === 'item' && presetKey && s.items[presetKey]) {
+      sh.items[presetKey] = true;
+    } else if (presetKind === 'set' && presetKey && obj(s.sets[st.owner])[presetKey]) {
+      sh.sets[presetKey] = true;
+    } else {
+      setsOf(s, st.owner).forEach(function (x) { sh.sets[x.name] = true; });
+      if (!Object.keys(sh.sets).length) {
+        itemsOf(s, st.owner).forEach(function (x) { sh.items[x.id] = true; });
+      }
+    }
+    return sh;
+  }
+
+  function resolveShareSelection(s, sh) {
+    var owner = (sh && sh.owner) || st.owner;
+    var allSets = setsOf(s, owner);
+    var allItems = itemsOf(s, owner);
+    var selSets = allSets.filter(function (x) { return !!(sh && sh.sets && sh.sets[x.name]); });
+    var linkedItemIds = {};
+    selSets.forEach(function (set) {
+      SLOTS.forEach(function (sl) {
+        var id = set.slots && set.slots[sl];
+        if (id && s.items[id]) linkedItemIds[id] = true;
+      });
+    });
+    var selItems = allItems.filter(function (x) { return !!(linkedItemIds[x.id] || (sh && sh.items && sh.items[x.id])); });
+    var imgKeys = {};
+    var imgCount = 0;
+    function countImg(id) {
+      if (!id || imgKeys[id] || !giFind(id)) return;
+      imgKeys[id] = true;
+      imgCount++;
+    }
+    selSets.forEach(function (set) { countImg(set.image); countImg(set.portraitItemId); });
+    selItems.forEach(function (it) { countImg(it.image); });
+    return { owner: owner, selSets: selSets, selItems: selItems, linkedItemIds: linkedItemIds, imgCount: imgCount };
+  }
+
+  function shareSheet(s, ctx) {
+    var sh = st.share || initShareState(s);
+    st.share = sh;
+    var owner = sh.owner || st.owner;
+    var allSets = setsOf(s, owner);
+    var allItems = itemsOf(s, owner);
+    var res = resolveShareSelection(s, sh);
+    var totalChosen = res.selSets.length + res.selItems.length;
+
+    var quickRow = '<div class="wr-share-quick">' +
+      '<button type="button" class="wr-opt" data-ph-act="' + ctx.act('shareall', 'all') + '">全选当前衣柜</button>' +
+      (allSets.length ? '<button type="button" class="wr-opt" data-ph-act="' + ctx.act('shareall', 'sets') + '">全选套装</button>' : '') +
+      '<button type="button" class="wr-opt" data-ph-act="' + ctx.act('shareall', 'none') + '">清空</button>' +
+    '</div>';
+
+    var imgBar = '<button type="button" class="wr-share-img-toggle" aria-pressed="' + String(!!sh.withImages) + '" data-ph-act="' + ctx.act('shareimg') + '">' +
+      '<span><b>附带配图上传</b><small>' + (res.imgCount ? ('已选中 ' + res.imgCount + ' 张相册配图/立绘，打包时自动智能压缩适配工坊 1MB 上限') : '当前勾选衣物暂无相册配图（也可进工坊发布页额外补传本地图）') + '</small></span>' +
+      '<em>' + (sh.withImages ? '已开启' : '仅文字') + '</em>' +
+    '</button>';
+
+    var setsHtml = allSets.length ? (
+      '<div class="wr-field"><span>选择套装（勾选套装会自动打包其关联单品）</span><div class="wr-share-list">' +
+      allSets.map(function (set) {
+        var on = !!sh.sets[set.name];
+        var cnt = SLOTS.filter(function (sl) { return !!setValue(s, set, sl); }).length;
+        var hasImg = !!((set.image && giFind(set.image)) || (set.portraitItemId && giFind(set.portraitItemId)));
+        return '<button type="button" class="wr-share-row' + (on ? ' wr-on' : '') + '" aria-pressed="' + on + '" data-ph-act="' + ctx.act('shareset', set.name) + '">' +
+          '<span class="wr-share-chk">' + (on ? '☑' : '☐') + '</span>' +
+          '<span class="wr-share-meta"><b>' + esc(set.name) + '</b><small>' + cnt + ' 槽' + (hasImg ? ' · 含配图' : '') + (set.note ? ' · ' + esc(set.note) : '') + '</small></span>' +
+        '</button>';
+      }).join('') + '</div></div>'
+    ) : '';
+
+    var itemsHtml = allItems.length ? (
+      '<div class="wr-field"><span>选择单品（共 ' + allItems.length + ' 件）</span><div class="wr-share-list">' +
+      allItems.map(function (it) {
+        var autoLinked = !!res.linkedItemIds[it.id];
+        var on = autoLinked || !!sh.items[it.id];
+        var hasImg = !!(it.image && giFind(it.image));
+        return '<button type="button" class="wr-share-row' + (on ? ' wr-on' : '') + (autoLinked ? ' wr-auto' : '') + '" aria-pressed="' + on + '" data-ph-act="' + ctx.act('shareitem', it.id) + '">' +
+          '<span class="wr-share-chk">' + (on ? '☑' : '☐') + '</span>' +
+          '<span class="wr-dot" style="--sw:' + colorOf(it) + '"></span>' +
+          '<span class="wr-share-meta"><b>' + esc(it.name) + '</b><small>' + esc(it.slot) + (it.color ? ' · ' + esc(it.color) : '') + (hasImg ? ' · 含图' : '') + (autoLinked ? ' · 随套装自动打包' : '') + '</small></span>' +
+        '</button>';
+      }).join('') + '</div></div>'
+    ) : '';
+
+    var body = (!allSets.length && !allItems.length)
+      ? TW.ui.empty('shirt', owner + '的衣柜还是空的', '先新建或拆出一些单品/套装，再来打包上传创意工坊。')
+      : (quickRow + imgBar + setsHtml + itemsHtml +
+          (sh.err ? '<p class="wr-note" style="color:var(--tw-error,#e5484d)">' + esc(sh.err) + '</p>' : '') +
+          (sh.busy ? '<p class="wr-pending"><i></i>正在整理服饰并压缩配图…</p>' : ''));
+
+    var btnLabel = sh.busy
+      ? '打包中…'
+      : ('前往创意工坊上传（' + res.selSets.length + ' 套 · ' + res.selItems.length + ' 件' + (sh.withImages && res.imgCount ? (' · ' + res.imgCount + ' 图') : '') + '）');
+    return sheetBox('上传服装到创意工坊 · ' + owner, body,
+      TW.ui.btn(btnLabel, ctx.act('sharego'), 'filled', 'upload', { disabled: !totalChosen || sh.busy }) +
+      TW.ui.btn('取消', ctx.act('close'), 'text', null), ctx);
+  }
+
+  async function buildWardrobeDraftForWorkshop(s, sh) {
+    var res = resolveShareSelection(s, sh);
+    if (!res.selSets.length && !res.selItems.length) throw new Error('请至少勾选一件单品或一套套装');
+    var keyById = {};
+    var packItems = [];
+    var packSets = [];
+    var images = [];
+    var imgRefByAlbumId = {};
+    var totalImgBudget = 820 * 1024;
+    var usedImgBytes = 0;
+    var skippedImgs = 0;
+
+    async function collectImg(albumId, kind, label) {
+      if (!sh.withImages || !albumId || !giFind(albumId)) return '';
+      if (imgRefByAlbumId[albumId]) return imgRefByAlbumId[albumId];
+      if (images.length >= 24) { skippedImgs++; return ''; }
+      if (typeof TW.mediaReadWardrobeImage !== 'function') { skippedImgs++; return ''; }
+      try {
+        var remaining = totalImgBudget - usedImgBytes;
+        var perCap = Math.max(48000, Math.min(150000, Math.floor(remaining / Math.max(1, Math.min(4, 24 - images.length)))));
+        var comp = await TW.mediaReadWardrobeImage(albumId, { maxEdge: 720, maxBytes: perCap });
+        if (!comp || (!comp.url && !comp.dataUrl)) return '';
+        if (comp.dataUrl && usedImgBytes + comp.dataUrl.length > totalImgBudget) {
+          comp = await TW.mediaReadWardrobeImage(albumId, { maxEdge: 448, maxBytes: Math.max(36000, remaining - 4000) });
+        }
+        if (!comp || (comp.dataUrl && usedImgBytes + comp.dataUrl.length > totalImgBudget)) {
+          skippedImgs++;
+          return '';
+        }
+        var ref = 'img-' + String(images.length + 1).padStart(2, '0');
+        imgRefByAlbumId[albumId] = ref;
+        usedImgBytes += comp.dataUrl ? comp.dataUrl.length : 0;
+        images.push({
+          ref: ref,
+          kind: kind,
+          label: cut(label, 48),
+          mime: comp.mime || '',
+          width: comp.width || 0,
+          height: comp.height || 0,
+          url: comp.url || '',
+          dataUrl: comp.dataUrl || '',
+        });
+        return ref;
+      } catch (e) {
+        skippedImgs++;
+        return '';
+      }
+    }
+
+    for (var ii = 0; ii < res.selItems.length; ii++) {
+      var it = res.selItems[ii];
+      var key = 'it-' + (ii + 1);
+      keyById[it.id] = key;
+      var iRef = await collectImg(it.image, 'item', it.name);
+      packItems.push({
+        key: key,
+        slot: it.slot,
+        name: it.name,
+        color: it.color || '',
+        desc: it.desc || '',
+        tags: cleanTags(it.tags),
+        imageRef: iRef || '',
+      });
+    }
+
+    for (var si = 0; si < res.selSets.length; si++) {
+      var set = res.selSets[si];
+      var slotsOut = {}, textOut = {};
+      SLOTS.forEach(function (sl) {
+        var origId = set.slots && set.slots[sl];
+        if (origId && keyById[origId]) {
+          slotsOut[sl] = keyById[origId];
+          textOut[sl] = '';
+        } else {
+          slotsOut[sl] = '';
+          textOut[sl] = setValue(s, set, sl);
+        }
+      });
+      var flatRef = await collectImg(set.image, 'set', set.name + ' · 平铺图');
+      var portRef = await collectImg(set.portraitItemId, 'portrait', set.name + ' · 换装立绘');
+      packSets.push({
+        name: set.name,
+        note: set.note || '',
+        tags: cleanTags(set.tags),
+        slots: slotsOut,
+        text: textOut,
+        imageRef: flatRef || '',
+        portraitRef: portRef || '',
+      });
+    }
+
+    var defTitle = res.selSets.length === 1 && res.selItems.length <= 7
+      ? (res.selSets[0].name + ' · 套装衣柜包')
+      : (res.selSets.length === 0 && res.selItems.length === 1
+        ? (res.selItems[0].name + ' · 服装单品')
+        : (res.owner + '的服饰合集（' + (res.selSets.length ? (res.selSets.length + '套') : '') + (res.selSets.length && res.selItems.length ? '+' : '') + res.selItems.length + '件）'));
+
+    var tagPool = ['衣柜服饰'];
+    if (res.selSets.length) tagPool.push('套装');
+    if (res.selItems.length === 1 && !res.selSets.length) tagPool.push(res.selItems[0].slot);
+    res.selSets.concat(res.selItems).forEach(function (x) {
+      tagList(x.tags).forEach(function (tg) {
+        if (tagPool.indexOf(tg) < 0 && tagPool.length < 8) tagPool.push(tg);
+      });
+    });
+
+    var defSummary = '包含 ' + (packSets.length ? (packSets.length + ' 套套装、') : '') + packItems.length + ' 件单品' +
+      (images.length ? ('（附 ' + images.length + ' 张配图）') : '') +
+      (packSets.length ? ('：' + packSets.slice(0, 3).map(function (x) { return x.name; }).join('、')) : ('：' + packItems.slice(0, 4).map(function (x) { return x.name; }).join('、')));
+
+    return {
+      title: cut(defTitle, 60),
+      summary: cut(defSummary, 240),
+      tags: tagPool.join(', '),
+      sourceOwner: res.owner,
+      skippedImages: skippedImgs,
+      pack: {
+        schema: 'uniphone/wardrobe-pack/v1',
+        version: 1,
+        sourceOwner: res.owner,
+        items: packItems,
+        sets: packSets,
+      },
+      images: images,
+    };
+  }
   function designSheet(S, s, ctx) {
     var d = st.design, cur = current(S, st.owner), r = d.result;
     var body = '<div class="tw-seg wr-seg-kind">' + [['item', '设计单品'], ['set', '设计整套']].map(function (k) { return '<button type="button" aria-pressed="' + (d.kind === k[0]) + '" data-ph-act="' + ctx.act('dkind', k[0]) + '">' + k[1] + '</button>'; }).join('') + '</div>';
@@ -22921,7 +23448,11 @@ TW.shop = (function () {
       var scope = chatScopeId();
       if (owners(S).indexOf(st.owner) < 0 || st.scope !== scope) { cancelDesign(); if (owners(S).indexOf(st.owner) < 0) st.owner = PLAYER; st.scope = scope; st.design = null; st.form = null; st.sheet = ''; }
       if (!s) return TW.ui.head('衣柜', '', [], ctx.back) + TW.ui.empty('shirt', '读不到当前聊天的衣柜', '聊天存储暂时不可用，稍后再打开。');
-      var h = TW.ui.tabHead(['穿搭', '单品', '套装'], [TW.ui.iconBtn('wand', 'AI 设计', ctx.act('sheet', 'design')), TW.ui.iconBtn('plus', tabIdx === 2 ? '新建套装' : '新建单品', ctx.act('sheet', tabIdx === 2 ? 'newset' : 'newitem'), { tone: 'primary' })], ctx.back) +
+      var h = TW.ui.tabHead(['穿搭', '单品', '套装'], [
+          TW.ui.iconBtn('upload', '上传服装到创意工坊', ctx.act('sheet', 'share')),
+          TW.ui.iconBtn('wand', 'AI 设计', ctx.act('sheet', 'design')),
+          TW.ui.iconBtn('plus', tabIdx === 2 ? '新建套装' : '新建单品', ctx.act('sheet', tabIdx === 2 ? 'newset' : 'newitem'), { tone: 'primary' })
+        ], ctx.back) +
         personBar(S, ctx) + TW.ui.status(st.tip, st.bad);
       if (tabIdx === 1) h += itemsTab(S, s, ctx);
       else if (tabIdx === 2) h += setsTab(S, s, ctx);
@@ -22933,6 +23464,7 @@ TW.shop = (function () {
       var S = ctx.S, s = load(), k = st.sheet, arg = k.slice(k.indexOf(':') + 1);
       if (!s) return '';
       if (k === 'filter') return filterSheet(ctx);
+      if (k === 'share') return shareSheet(s, ctx);
       if (k === 'design' && st.design) return designSheet(S, s, ctx);
       if (k.indexOf('item:') === 0 && s.items[arg]) return itemSheet(S, s, s.items[arg], ctx);
       if (k.indexOf('set:') === 0 && obj(s.sets[st.owner])[arg]) return setSheet(S, s, Object.assign({ name: arg }, s.sets[st.owner][arg]), ctx);
@@ -22957,10 +23489,63 @@ TW.shop = (function () {
         else if (k === 'saveset') { openForm(s, 'set', true); k = 'setform'; }
         else if (k.indexOf('editset:') === 0) { openForm(s, 'set', k.slice(8)); k = 'setform'; }
         else if (k === 'design') st.design = st.design || { kind: tabIdx === 2 ? 'set' : 'item', slot: '', brief: '', tags: blankTags(), result: null, pending: '' };
+        else if (k === 'share') st.share = initShareState(s);
         st.sheet = k;
       },
+      shareone: function (ctx, kind, key) {
+        var s = load(); if (!s) return;
+        tip('');
+        st.share = initShareState(s, kind, key);
+        st.sheet = 'share';
+      },
+      shareset: function (ctx, name) {
+        if (!st.share || st.share.busy) return;
+        st.share.err = '';
+        st.share.sets[name] = !st.share.sets[name];
+      },
+      shareitem: function (ctx, id) {
+        if (!st.share || st.share.busy) return;
+        st.share.err = '';
+        st.share.items[id] = !st.share.items[id];
+      },
+      shareimg: function () {
+        if (!st.share || st.share.busy) return;
+        st.share.withImages = !st.share.withImages;
+      },
+      shareall: function (ctx, mode) {
+        var s = load(); if (!s || !st.share || st.share.busy) return;
+        st.share.sets = {};
+        st.share.items = {};
+        st.share.err = '';
+        var owner = st.share.owner || st.owner;
+        if (mode === 'all' || mode === 'sets') setsOf(s, owner).forEach(function (x) { st.share.sets[x.name] = true; });
+        if (mode === 'all') itemsOf(s, owner).forEach(function (x) { st.share.items[x.id] = true; });
+      },
+      sharego: function () {
+        var s = load();
+        if (!s || !st.share || st.share.busy) return;
+        if (typeof TW.openWorkshopPublishWardrobe !== 'function') {
+          st.share.err = '创意工坊发布接口尚未就绪，请先打开一次创意工坊';
+          return;
+        }
+        st.share.busy = true;
+        st.share.err = '';
+        TW.redraw('wardrobe');
+        buildWardrobeDraftForWorkshop(s, st.share).then(function (draft) {
+          if (st.share) st.share.busy = false;
+          st.sheet = '';
+          TW.openWorkshopPublishWardrobe(draft);
+        }, function (err) {
+          if (st.share) {
+            st.share.busy = false;
+            st.share.err = (err && err.message) || '打包服装失败';
+          }
+          TW.redraw('wardrobe');
+        });
+        return false;
+      },
       // 关掉 AI 设计面板时，进行中的生成作废（结果回来也不采用）；已填的需求与方案保留，再打开还在
-      close: function () { cancelDesign(); st.sheet = ''; st.form = null; },
+      close: function () { cancelDesign(); st.sheet = ''; st.form = null; if (st.share) st.share.busy = false; },
       slot: function (ctx, sl) { st.slot = st.slot === sl ? '' : sl; },
       untag: function (ctx, key, v) { toggleTag(st.f, key, v); },
       clearf: function () { st.f = blankTags(); st.q = ''; },
@@ -23108,6 +23693,95 @@ TW.shop = (function () {
     var targetTab = tab !== undefined ? Number(tab) : 0;
     if (root && typeof root.__isphGoto === 'function') root.__isphGoto('app', 'wardrobe', targetTab);
     else runAction('app:wardrobe');
+  };
+
+  TW.wardrobeOwners = function () {
+    return owners(getStat() || {});
+  };
+
+  TW.wardrobeImportPack = function (packData, targetOwner, imageIdMap) {
+    var s = load();
+    if (!s) throw new Error('当前聊天衣柜存储暂不可用，请先进入对话后重试');
+    var owner = text(targetOwner) || PLAYER;
+    var imgMap = obj(imageIdMap);
+    var p = obj(packData);
+    var rawItems = Array.isArray(p.items) ? p.items : [];
+    var rawSets = Array.isArray(p.sets) ? p.sets : [];
+    if (!rawItems.length && !rawSets.length) throw new Error('服饰包里没有可导入的单品或套装');
+
+    var now = Date.now();
+    var idByKey = {};
+    var addedItems = 0, skippedItems = 0, addedSets = 0, boundImages = 0;
+
+    rawItems.forEach(function (it) {
+      it = obj(it);
+      var name = cut(it.name, NAME_MAX);
+      var slot = normSlot(it.slot) || '配饰';
+      if (!name) return;
+      var newImg = (it.imageRef && imgMap[it.imageRef]) ? String(imgMap[it.imageRef]) : '';
+      var have = findItem(s, owner, slot, name);
+      if (have) {
+        skippedItems++;
+        if (newImg && !have.image) { have.image = newImg; boundImages++; }
+        if (it.key) idByKey[it.key] = have.id;
+        return;
+      }
+      var id = newId();
+      s.items[id] = {
+        id: id,
+        owner: owner,
+        slot: slot,
+        name: name,
+        desc: cut(it.desc, 160),
+        color: cut(it.color, 12),
+        tags: cleanTags(it.tags),
+        source: '创意工坊',
+        at: now++,
+        image: newImg,
+      };
+      if (newImg) boundImages++;
+      if (it.key) idByKey[it.key] = id;
+      addedItems++;
+    });
+
+    var setsMap = s.sets[owner] = s.sets[owner] || {};
+    rawSets.forEach(function (set) {
+      set = obj(set);
+      var baseName = cut(set.name, 16) || '工坊套装';
+      if (BAD_NAMES.indexOf(baseName) >= 0) baseName = '工坊套装';
+      var finalName = baseName;
+      for (var n = 2; own(setsMap, finalName); n++) finalName = cut(baseName, 12) + ' ' + n;
+      var slotsOut = {}, textOut = {};
+      var inSlots = obj(set.slots), inText = obj(set.text);
+      SLOTS.forEach(function (sl) {
+        var refKey = text(inSlots[sl]);
+        if (refKey && idByKey[refKey]) {
+          slotsOut[sl] = idByKey[refKey];
+          textOut[sl] = '';
+        } else {
+          slotsOut[sl] = '';
+          textOut[sl] = blank(inText[sl]);
+        }
+      });
+      if (!SLOTS.some(function (sl) { return slotsOut[sl] || textOut[sl]; })) return;
+      var flatImg = (set.imageRef && imgMap[set.imageRef]) ? String(imgMap[set.imageRef]) : '';
+      var portImg = (set.portraitRef && imgMap[set.portraitRef]) ? String(imgMap[set.portraitRef]) : '';
+      if (flatImg) boundImages++;
+      if (portImg) boundImages++;
+      setsMap[finalName] = {
+        slots: slotsOut,
+        text: textOut,
+        tags: cleanTags(tagCount(cleanTags(set.tags)) ? set.tags : aggregate(s, slotsOut)),
+        note: cut(set.note, 80),
+        image: flatImg,
+        portraitItemId: portImg,
+        at: now++,
+      };
+      addedSets++;
+    });
+
+    if (!save(s)) throw new Error('写入衣柜存储失败');
+    return { owner: owner, addedItems: addedItems, skippedItems: skippedItems, addedSets: addedSets, boundImages: boundImages };
   };
 })();
 
@@ -23798,6 +24472,7 @@ TW.shop = (function () {
     form: null,
     compForm: null,
     compGrants: {},
+    wardrobeOwner: '玩家',
     profileDraft: '',
     afterProfileAction: '',
     formErr: '',
@@ -23945,6 +24620,317 @@ TW.shop = (function () {
       TW.redraw('work');
       return [];
     });
+  }
+
+  function isWardrobeComp(p) {
+    if (!p || typeof p !== 'object') return false;
+    if (arr(p.tags).indexOf('uniphone-wardrobe') >= 0) return true;
+    return arr(p.files).some(function (f) { return f && String(f.path || '').toLowerCase() === 'wardrobe.json'; });
+  }
+
+  function slugifyWardrobeId(title) {
+    var base = String(title || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9._-]+/g, '-')
+      .replace(/^[^a-z0-9]+|[-._]+$/g, '')
+      .slice(0, 48);
+    var full = ('uniphone-wardrobe-' + (base ? (base + '-') : '') + Date.now().toString(36) + '-' + randomHex(2)).slice(0, 116);
+    if (!/^[a-z0-9][a-z0-9._-]{2,119}$/.test(full)) {
+      full = 'uniphone-wardrobe-' + Date.now().toString(36) + '-' + randomHex(3);
+    }
+    return full;
+  }
+
+  function newCompFormFromWardrobe(draft, existingCloud) {
+    draft = obj(draft);
+    var profName = (authState.publisherProfile && authState.publisherProfile.displayName) || (memIdentity && memIdentity.name) || '';
+    var cloud = obj(existingCloud);
+    var isEdit = Number(cloud.revision) >= 1;
+    return {
+      editingCloud: isEdit,
+      revision: isEdit ? Number(cloud.revision) : 0,
+      kind: 'wardrobe',
+      itemId: 'wardrobe-draft',
+      id: isEdit ? trim(cloud.id) : slugifyWardrobeId(draft.title || 'outfit'),
+      version: isEdit ? (function (v) {
+        var parts = String(v || '1.0.0').split('.');
+        parts[2] = String((Number(parts[2]) || 0) + 1);
+        return parts.slice(0, 3).join('.');
+      })(cloud.version) : '1.0.0',
+      title: trim(cloud.title) || trim(draft.title) || '衣柜服饰合集',
+      summary: trim(cloud.summary) || trim(draft.summary) || 'UniPhone 衣柜服饰包',
+      authorName: trim(cloud.authorName) || profName,
+      tags: arr(cloud.tags).length ? arr(cloud.tags).join(', ') : (trim(draft.tags) || '衣柜服饰'),
+      license: trim(cloud.license) || 'CC-BY-4.0',
+      wardrobeDraft: {
+        sourceOwner: trim(draft.sourceOwner) || '玩家',
+        skippedImages: Number(draft.skippedImages) || 0,
+        pack: clone(obj(draft.pack)),
+        images: arr(draft.images).map(function (im) { return Object.assign({}, im); })
+      }
+    };
+  }
+
+  function buildWardrobeComponentPackage(cf) {
+    cf = obj(cf);
+    var wd = obj(cf.wardrobeDraft);
+    var pack = obj(wd.pack);
+    var items = arr(pack.items);
+    var sets = arr(pack.sets);
+    if (!items.length && !sets.length) throw new Error('服饰包里至少需要 1 件单品或 1 套套装');
+
+    var compId = trim(cf.id).toLowerCase() || slugifyWardrobeId(cf.title);
+    if (!/^[a-z0-9][a-z0-9._-]{2,119}$/.test(compId)) {
+      throw new Error('组件包 ID 仅允许小写字母、数字和 . _ -，长度 3~120 且须以字母或数字开头');
+    }
+    var title = trim(cf.title).slice(0, 120);
+    if (!title) throw new Error('请填写服饰包标题');
+    var summary = trim(cf.summary).slice(0, 1200) || ('包含 ' + sets.length + ' 套套装、' + items.length + ' 件单品');
+    var verRaw = trim(cf.version || '1.0.0').slice(0, 40);
+    if (!/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(verRaw)) throw new Error('版本号须为语义化格式（如 1.0.0）');
+    var authorName = trim(cf.authorName).slice(0, 80);
+    if (!authorName) throw new Error('请先填写公开作者署名');
+    var license = trim(cf.license || 'CC-BY-4.0').slice(0, 80);
+    if (!/^(?:UNLICENSED|LicenseRef-[A-Za-z0-9.-]+|[A-Za-z0-9][A-Za-z0-9.+-]{1,79})$/.test(license)) {
+      throw new Error('协议标识格式无效（建议使用 CC-BY-4.0 或 MIT）');
+    }
+
+    var images = arr(wd.images).filter(function (im) { return im && im.ref && (im.dataUrl || im.url); });
+    var rawTags = Array.isArray(cf.tags) ? cf.tags : String(cf.tags || '').split(/[,，、\s]+/).filter(Boolean);
+    var baseTags = ['uniphone-wardrobe'];
+    if (images.length) baseTags.push('wardrobe-with-images');
+    if (sets.length) baseTags.push('wardrobe-sets');
+    var tagSet = [];
+    baseTags.concat(rawTags).forEach(function (t) {
+      var ct = trim(t).replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 40);
+      if (ct && tagSet.indexOf(ct) < 0 && tagSet.length < 16) tagSet.push(ct);
+    });
+
+    var files = [];
+    var imgIndex = [];
+    images.forEach(function (im, idx) {
+      if (idx >= 40) return;
+      var ref = String(im.ref || ('img-' + String(idx + 1).padStart(2, '0'))).replace(/[^a-zA-Z0-9._-]/g, '');
+      if (!ref) return;
+      if (im.dataUrl) {
+        var fPath = 'assets/' + ref + '.json';
+        var fText = JSON.stringify({
+          ref: ref,
+          kind: trim(im.kind || 'item').slice(0, 24),
+          label: trim(im.label || ref).slice(0, 60),
+          mime: trim(im.mime || 'image/webp').slice(0, 40),
+          width: Number(im.width) || 0,
+          height: Number(im.height) || 0,
+          dataUrl: String(im.dataUrl)
+        });
+        if (utf8Bytes(fText) > 256 * 1024) throw new Error('配图 ' + (im.label || ref) + ' 超过单文件 256 KB 上限，请移除或换更小图片');
+        files.push({ path: fPath, mediaType: 'application/json', text: fText });
+        imgIndex.push({ ref: ref, file: fPath, kind: trim(im.kind || 'item'), label: trim(im.label || ref) });
+      } else if (safeHttpUrl(im.url)) {
+        imgIndex.push({ ref: ref, url: safeHttpUrl(im.url), kind: trim(im.kind || 'item'), label: trim(im.label || ref) });
+      }
+    });
+
+    var validRefs = {};
+    imgIndex.forEach(function (x) { validRefs[x.ref] = true; });
+    var cleanPack = {
+      schema: 'uniphone/wardrobe-pack/v1',
+      version: 1,
+      sourceOwner: trim(wd.sourceOwner || pack.sourceOwner || '玩家').slice(0, 40),
+      items: items.map(function (it) {
+        return {
+          key: trim(it.key),
+          slot: trim(it.slot) || '配饰',
+          name: trim(it.name),
+          color: trim(it.color || ''),
+          desc: trim(it.desc || ''),
+          tags: obj(it.tags),
+          imageRef: (it.imageRef && validRefs[it.imageRef]) ? it.imageRef : ''
+        };
+      }),
+      sets: sets.map(function (s) {
+        return {
+          name: trim(s.name),
+          note: trim(s.note || ''),
+          tags: obj(s.tags),
+          slots: obj(s.slots),
+          text: obj(s.text),
+          imageRef: (s.imageRef && validRefs[s.imageRef]) ? s.imageRef : '',
+          portraitRef: (s.portraitRef && validRefs[s.portraitRef]) ? s.portraitRef : ''
+        };
+      }),
+      images: imgIndex
+    };
+
+    var manifestObj = {
+      schema: 'uniphone/wardrobe-package/v1',
+      kind: 'wardrobe',
+      targetApp: 'wardrobe',
+      itemCount: cleanPack.items.length,
+      setCount: cleanPack.sets.length,
+      imageCount: imgIndex.length,
+      coverRef: imgIndex[0] ? imgIndex[0].ref : '',
+      uniphoneVersion: '1.0.0'
+    };
+
+    var readmeLines = [
+      '# ' + title,
+      '',
+      summary,
+      '',
+      '- 类型：UniPhone 衣柜服饰包',
+      '- 包含：' + cleanPack.sets.length + ' 套套装 · ' + cleanPack.items.length + ' 件单品 · ' + imgIndex.length + ' 张配图',
+      '- 作者：' + authorName,
+      '- 版本：v' + verRaw
+    ];
+    if (cleanPack.sets.length) {
+      readmeLines.push('', '## 套装清单');
+      cleanPack.sets.slice(0, 20).forEach(function (s) { readmeLines.push('- ' + s.name + (s.note ? ('：' + s.note) : '')); });
+    }
+    if (cleanPack.items.length) {
+      readmeLines.push('', '## 单品清单');
+      cleanPack.items.slice(0, 40).forEach(function (it) { readmeLines.push('- [' + it.slot + '] ' + it.name + (it.color ? ('（' + it.color + '）') : '')); });
+    }
+
+    var allFiles = [
+      { path: 'manifest.json', mediaType: 'application/json', text: JSON.stringify(manifestObj, null, 2) },
+      { path: 'wardrobe.json', mediaType: 'application/json', text: JSON.stringify(cleanPack, null, 2) }
+    ].concat(files, [
+      { path: 'README.md', mediaType: 'text/markdown', text: readmeLines.join('\n') }
+    ]);
+
+    if (allFiles.length > 48) throw new Error('组件包文件数超过 48 个上限，请减少附带配图数量');
+    var totalFileBytes = 0;
+    allFiles.forEach(function (f) {
+      var b = utf8Bytes(f.text);
+      if (b > 256 * 1024) throw new Error('文件 ' + f.path + ' 超过单文件 256 KB 上限');
+      totalFileBytes += b;
+    });
+    if (totalFileBytes > 1024 * 1024) throw new Error('服饰包总文件体积超过 1024 KB（1 MB）上限，请移除部分配图后重试');
+
+    var pkg = {
+      format: 'rpn-component-package',
+      schemaVersion: 1,
+      id: compId,
+      title: title,
+      summary: summary,
+      version: verRaw,
+      authorName: authorName,
+      tags: tagSet,
+      license: license,
+      compatibility: { libraryVersion: '1.0.0' },
+      dependencies: [],
+      conflicts: [],
+      replaces: [],
+      replacedBy: [],
+      workflowStage: 'component_assembly',
+      files: allFiles
+    };
+    var pkgBytes = utf8Bytes(JSON.stringify(pkg));
+    if (pkgBytes > 1152 * 1024) throw new Error('完整提交载荷超过 1152 KB 上限，请移除部分配图');
+    return {
+      pkg: pkg,
+      stats: {
+        itemCount: cleanPack.items.length,
+        setCount: cleanPack.sets.length,
+        imageCount: imgIndex.length,
+        fileCount: allFiles.length,
+        totalFileBytes: totalFileBytes,
+        pkgBytes: pkgBytes
+      }
+    };
+  }
+
+  function inspectWardrobeComponentPackage(compPkg) {
+    compPkg = obj(compPkg);
+    var files = arr(compPkg.files);
+    var wFile = files.find(function (f) { return f && String(f.path || '').toLowerCase() === 'wardrobe.json'; });
+    if (!wFile || typeof wFile.text !== 'string') return null;
+    var pack;
+    try { pack = JSON.parse(wFile.text); } catch (e) { return null; }
+    pack = obj(pack);
+    var fileMap = {};
+    files.forEach(function (f) { if (f && f.path) fileMap[String(f.path).toLowerCase()] = f; });
+    var images = [];
+    arr(pack.images).forEach(function (meta) {
+      meta = obj(meta);
+      var ref = trim(meta.ref);
+      if (!ref) return;
+      var src = safeHttpUrl(meta.url || '');
+      var dataUrl = '';
+      var mime = '';
+      if (!src && meta.file) {
+        var af = fileMap[String(meta.file).toLowerCase()];
+        if (af && typeof af.text === 'string') {
+          try {
+            var parsedImg = JSON.parse(af.text);
+            if (parsedImg && typeof parsedImg.dataUrl === 'string' && /^data:image\/(?:png|jpeg|webp|gif);base64,/i.test(parsedImg.dataUrl)) {
+              dataUrl = parsedImg.dataUrl;
+              src = dataUrl;
+              mime = trim(parsedImg.mime || '');
+            }
+          } catch (e) {}
+        }
+      }
+      if (src) {
+        images.push({
+          ref: ref,
+          kind: trim(meta.kind || 'item'),
+          label: trim(meta.label || ref),
+          src: src,
+          dataUrl: dataUrl,
+          url: dataUrl ? '' : src,
+          mime: mime
+        });
+      }
+    });
+    return {
+      isWardrobe: true,
+      id: trim(compPkg.id),
+      title: trim(compPkg.title),
+      version: trim(compPkg.version || '1.0.0'),
+      authorName: trim(compPkg.authorName || '匿名'),
+      license: trim(compPkg.license || 'CC-BY-4.0'),
+      summary: trim(compPkg.summary || ''),
+      pack: pack,
+      items: arr(pack.items),
+      sets: arr(pack.sets),
+      images: images,
+      coverSrc: images[0] ? images[0].src : '',
+      files: files.map(function (f) {
+        return { path: String(f.path || ''), mediaType: String(f.mediaType || ''), bytes: utf8Bytes(f.text || '') };
+      })
+    };
+  }
+
+  async function installWardrobeComponentPackage(compPkg, targetOwner) {
+    var wRep = inspectWardrobeComponentPackage(compPkg);
+    if (!wRep) throw new Error('该组件包不包含有效的衣柜服饰数据（缺少 wardrobe.json）');
+    if (typeof TW.wardrobeImportPack !== 'function') throw new Error('衣柜导入接口尚未就绪，请先打开一次衣柜');
+    var owner = trim(targetOwner) || '玩家';
+    var imgIdMap = {};
+    var importedImgs = 0;
+    var failedImgs = 0;
+    if (wRep.images.length && typeof TW.mediaImportWardrobeImage === 'function') {
+      for (var i = 0; i < wRep.images.length; i++) {
+        var im = wRep.images[i];
+        try {
+          var newId = await TW.mediaImportWardrobeImage({
+            dataUrl: im.dataUrl,
+            url: im.url,
+            title: im.label || wRep.title,
+            author: wRep.authorName,
+            description: '工坊服饰包「' + wRep.title + '」· ' + (im.label || im.ref),
+            originId: 'work:' + wRep.id + ':' + im.ref
+          });
+          if (newId) { imgIdMap[im.ref] = newId; importedImgs++; }
+        } catch (e) {
+          failedImgs++;
+        }
+      }
+    }
+    var res = TW.wardrobeImportPack(wRep.pack, owner, imgIdMap);
+    return Object.assign({}, res, { importedImgs: importedImgs, failedImgs: failedImgs });
   }
 
   function newCompFormFromDiy(kind, itemId, existingCloud) {
@@ -24425,16 +25411,20 @@ TW.shop = (function () {
       '</div>'
     ) : '';
 
+    var wrCompCount = compCatalog.filter(isWardrobeComp).length;
+    var diyCompCount = compCatalog.length - wrCompCount;
     var typeChips = [
       { key: 'all', label: '全部', count: catalog.length },
-      { key: 'diy_comp', label: '应用与拓展', count: compCatalog.length },
+      { key: 'wardrobe_comp', label: '衣柜服饰', count: wrCompCount },
+      { key: 'diy_comp', label: '应用与拓展', count: diyCompCount },
       { key: 'character', label: '角色', count: catalog.filter(function (x) { return x.type === 'character'; }).length },
       { key: 'world_factor', label: '世界因子', count: catalog.filter(function (x) { return x.type === 'world_factor'; }).length },
       { key: 'user_identity', label: '身份', count: catalog.filter(function (x) { return x.type === 'user_identity'; }).length },
       { key: 'ext', label: '扩展', count: catalog.filter(function (x) { return !!EXT_TYPES[x.type]; }).length }
     ];
 
-    var isCompTab = st.typeFilter === 'diy_comp';
+    var isCompTab = st.typeFilter === 'diy_comp' || st.typeFilter === 'wardrobe_comp';
+    var isWardrobeTab = st.typeFilter === 'wardrobe_comp';
     var scopeBar = isCompTab ? '' : '<div class="wk-subfilters">' +
       '<div class="wk-pills">' +
         [['all', '全源']].concat(SCOPES).map(function (sc) {
@@ -24449,33 +25439,43 @@ TW.shop = (function () {
       var cloudMap = TW.diy && TW.diy.listInstalledCloudMap ? TW.diy.listInstalledCloudMap() : {};
       var q = trim(st.q).toLowerCase();
       var compList = compCatalog.filter(function (p) {
+        var isWr = isWardrobeComp(p);
+        if (isWardrobeTab ? !isWr : isWr) return false;
         if (!q) return true;
         var hay = [p.title, p.summary, p.authorName, p.id].concat(arr(p.tags)).join(' ').toLowerCase();
         return hay.indexOf(q) >= 0;
       });
       if (st.loadingCatalog && !compList.length) {
-        body = TW.ui.pending('正在同步云端「应用与拓展」目录…', '');
+        body = TW.ui.pending(isWardrobeTab ? '正在同步云端「衣柜服饰」目录…' : '正在同步云端「应用与拓展」目录…', '');
       } else if (!compList.length) {
-        body = TW.ui.empty('sparkles', '云端广场暂无匹配的 DIY 应用与拓展', '可先在「DIY 工坊」自制微应用或内容拓展包，再切到「发布」一键提交至云端组件工坊。');
+        body = isWardrobeTab
+          ? TW.ui.empty('hanger', '云端广场暂无匹配的衣柜服饰包', '可在「衣柜」勾选单件、成套或一整批服装（含配图）上传到创意工坊，或在「已装」页导入离线服饰包 JSON。')
+          : TW.ui.empty('sparkles', '云端广场暂无匹配的 DIY 应用与拓展', '可先在「DIY 工坊」自制微应用或内容拓展包，再切到「发布」一键提交至云端组件工坊。');
       } else {
         body = '<div class="wk-list">' + compList.map(function (p) {
-          var hit = cloudMap[p.id];
+          var isWr = isWardrobeComp(p);
+          var hit = !isWr ? cloudMap[p.id] : null;
           var hasUpd = !!(hit && hit.cloudVersion && p.version && hit.cloudVersion !== p.version);
-          var isMod = arr(p.tags).some(function (t) { return /^mod-/.test(t); });
-          var kindTxt = isMod ? '原生拓展' : '微应用';
-          var btnTxt = hit ? (hasUpd ? '更新 v' + p.version : '已装 · 审查') : '审查安装';
+          var isMod = !isWr && arr(p.tags).some(function (t) { return /^mod-/.test(t); });
+          var hasImgs = isWr && arr(p.tags).indexOf('wardrobe-with-images') >= 0;
+          var kindTxt = isWr ? (hasImgs ? '衣柜服饰 · 含图' : '衣柜服饰') : (isMod ? '原生拓展' : '微应用');
+          var btnTxt = isWr ? '查看装入' : (hit ? (hasUpd ? '更新 v' + p.version : '已装 · 审查') : '审查安装');
+          var cachedWr = isWr && compDetailCache[p.id] ? inspectWardrobeComponentPackage(compDetailCache[p.id]) : null;
+          var thumbHtml = cachedWr && cachedWr.coverSrc
+            ? '<span class="wk-thumb"><img src="' + esc(cachedWr.coverSrc) + '" alt=""></span>'
+            : '<span class="wk-thumb wk-comp-thumb">' + TW.ui.glyph(isWr ? 'hanger' : (isMod ? 'tools' : 'sparkles')) + '</span>';
           return '<article class="wk-card wk-comp-card">' +
             '<button type="button" class="wk-card-hit" data-ph-act="' + ctx.act('compdetail', p.id) + '">' +
-              '<span class="wk-thumb wk-comp-thumb">' + TW.ui.glyph(isMod ? 'tools' : 'sparkles') + '</span>' +
+              thumbHtml +
               '<div class="wk-card-main">' +
                 '<div class="wk-card-top">' +
                   '<span class="wk-tag wk-comp-tag">' + kindTxt + '</span>' +
                   '<span class="wk-tag">v' + esc(p.version || '1.0.0') + '</span>' +
                   '<strong>' + esc(p.title) + '</strong>' +
                 '</div>' +
-                '<p class="wk-card-sum">' + esc(p.summary || '点击查看改动范围与权限审查表') + '</p>' +
+                '<p class="wk-card-sum">' + esc(p.summary || (isWr ? '点击查看服饰清单与配图并装入衣柜' : '点击查看改动范围与权限审查表')) + '</p>' +
                 '<div class="wk-card-meta"><span>@' + esc(p.authorName || '匿名') + '</span><span>' + esc(p.license || 'MIT') + '</span>' +
-                  (arr(p.tags).slice(0, 3).map(function (tg) { return '<span>#' + esc(tg) + '</span>'; }).join('')) +
+                  (arr(p.tags).filter(function (tg) { return tg !== 'uniphone-wardrobe' && tg !== 'wardrobe-with-images'; }).slice(0, 3).map(function (tg) { return '<span>#' + esc(tg) + '</span>'; }).join('')) +
                 '</div>' +
               '</div>' +
             '</button>' +
@@ -24576,7 +25576,8 @@ TW.shop = (function () {
         '</div>' +
       '</div>' +
       '<div class="wk-row-btns">' +
-        TW.ui.btn('发布 DIY 应用/拓展', ctx.act('opencompcreate'), 'filled', 'sparkles') +
+        TW.ui.btn('上传衣柜服装', ctx.act('openwardrobeshare'), 'filled', 'hanger') +
+        TW.ui.btn('发布 DIY 应用/拓展', ctx.act('opencompcreate'), 'tonal', 'sparkles') +
         TW.ui.btn('新建设定工坊包', ctx.act('opencreate'), 'tonal', 'plus') +
         (logged ? TW.ui.btn(profName ? '公开名片' : '设置公开名片', ctx.act('openprofile'), 'tonal', 'user') : TW.ui.btn('Discord 登录', ctx.act('login'), 'tonal', 'user')) +
         (logged ? TW.ui.btn('刷新我的发布', ctx.act('refreshmine'), 'text', 'refresh') : '') +
@@ -24641,12 +25642,14 @@ TW.shop = (function () {
           (!myCompList.length ? '<p class="wk-muted-box">暂未在组件工坊发布过微应用或拓展包。点上方「发布 DIY 应用/拓展」即可打包送审。</p>' :
             '<div class="wk-list">' + myCompList.map(function (m) {
               var stCode = m.reviewStatus || 'pending';
+              var isWr = isWardrobeComp(m);
               return '<div class="wk-mine-card">' +
                 '<div class="wk-mine-row">' +
-                  '<span class="wk-thumb wk-comp-thumb">' + TW.ui.glyph('sparkles') + '</span>' +
+                  '<span class="wk-thumb wk-comp-thumb">' + TW.ui.glyph(isWr ? 'hanger' : 'sparkles') + '</span>' +
                   '<div class="wk-mine-body">' +
                     '<div class="wk-card-top">' +
                       '<span class="wk-tag wk-rev-' + esc(stCode) + '">' + esc(REVIEW_LABEL[stCode] || stCode) + '</span>' +
+                      (isWr ? '<span class="wk-tag wk-comp-tag">衣柜服饰</span>' : '') +
                       '<span class="wk-tag wk-comp-tag">v' + esc(m.version || '1.0.0') + '</span>' +
                       '<strong>' + esc(m.title) + '</strong>' +
                       '<small class="wk-rev-no">r' + (Number(m.revision) || 1) + '</small>' +
@@ -24937,6 +25940,66 @@ TW.shop = (function () {
       if (!cp) {
         return TW.ui.sheet('应用与拓展 · 权限审查', [{ html: '<p class="wk-err">' + esc(st.formErr || '未能读取该组件包详情') + '</p>' }], ctx.act('closesheet'));
       }
+      var wrRep = inspectWardrobeComponentPackage(cp);
+      if (wrRep) {
+        var ownerList = typeof TW.wardrobeOwners === 'function' ? TW.wardrobeOwners() : ['玩家'];
+        if (ownerList.indexOf(st.wardrobeOwner) < 0) st.wardrobeOwner = ownerList[0] || '玩家';
+        var galHtml = wrRep.images.length ? (
+          '<div class="wk-audit-box">' +
+            '<div class="wk-audit-hd"><b>附带配图预览</b><span>' + wrRep.images.length + ' 张（安装时自动存入本机相册「衣柜」分类）</span></div>' +
+            '<div class="wk-wr-gallery">' + wrRep.images.map(function (im) {
+              return '<figure class="wk-wr-fig"><img src="' + esc(im.src) + '" alt="' + esc(im.label) + '"><figcaption>' + esc(im.label) + '</figcaption></figure>';
+            }).join('') + '</div>' +
+          '</div>'
+        ) : '';
+        var setLines = wrRep.sets.map(function (s) {
+          var itemNames = [];
+          var inSlots = obj(s.slots), inText = obj(s.text);
+          ['上装', '下装', '内衣', '内裤', '袜子', '鞋子', '配饰'].forEach(function (sl) {
+            var k = inSlots[sl];
+            var found = k ? wrRep.items.find(function (x) { return x.key === k; }) : null;
+            var v = found ? found.name : trim(inText[sl]);
+            if (v) itemNames.push(sl + '：' + v);
+          });
+          return '<li><b>套装「' + esc(s.name) + '」</b>' + (itemNames.length ? ('：' + esc(itemNames.join(' / '))) : '') + (s.note ? ('（' + esc(s.note) + '）') : '') + '</li>';
+        });
+        var itemLines = wrRep.items.slice(0, 24).map(function (it) {
+          return '<li>[' + esc(it.slot) + '] <b>' + esc(it.name) + '</b>' + (it.color ? (' · ' + esc(it.color)) : '') + (it.desc ? (' — ' + esc(it.desc)) : '') + '</li>';
+        });
+        var wrHtml = '<div class="wk-detail">' +
+          '<div class="wk-detail-head">' +
+            (wrRep.coverSrc
+              ? '<span class="wk-thumb"><img src="' + esc(wrRep.coverSrc) + '" alt=""></span>'
+              : '<span class="wk-thumb wk-comp-thumb">' + TW.ui.glyph('hanger') + '</span>') +
+            '<div class="wk-detail-meta">' +
+              '<div class="wk-card-top">' +
+                '<span class="wk-tag wk-comp-tag">衣柜服饰</span>' +
+                '<span class="wk-tag">v' + esc(wrRep.version) + '</span>' +
+                '<span class="wk-tag">' + esc(wrRep.license) + '</span>' +
+              '</div>' +
+              '<b>' + esc(wrRep.title) + '</b>' +
+              '<small>@' + esc(wrRep.authorName) + ' · ' + wrRep.sets.length + ' 套 / ' + wrRep.items.length + ' 件 / ' + wrRep.images.length + ' 图</small>' +
+            '</div>' +
+          '</div>' +
+          (wrRep.summary ? '<p class="wk-comp-sum">' + esc(wrRep.summary) + '</p>' : '') +
+          galHtml +
+          '<div class="wk-audit-box">' +
+            '<div class="wk-audit-hd"><b>服饰内容清单</b><span>纯衣柜数据，零脚本、零敏感权限</span></div>' +
+            '<ul class="wk-audit-list">' + setLines.concat(itemLines).join('') + (wrRep.items.length > 24 ? ('<li>…以及另外 ' + (wrRep.items.length - 24) + ' 件单品</li>') : '') + '</ul>' +
+          '</div>' +
+          '<div class="wk-field"><span>导入到哪位人物的衣柜</span><div class="wk-pills">' +
+            ownerList.map(function (ow) {
+              return '<button type="button" class="wk-pill" aria-pressed="' + String(st.wardrobeOwner === ow) + '" data-ph-act="' + ctx.act('wrowner', ow) + '">' + esc(ow) + '</button>';
+            }).join('') +
+          '</div></div>' +
+          (st.formErr ? '<p class="wk-err" role="alert">' + esc(st.formErr) + '</p>' : '') +
+          '<div class="wk-row-btns">' +
+            TW.ui.btn('装入「' + st.wardrobeOwner + '」衣柜' + (wrRep.images.length ? '（含图）' : ''), ctx.act('installwardrobe', cp.id), 'filled', 'check', { disabled: !!st.busyText }) +
+            TW.ui.btn('导出服饰包 JSON', ctx.act('exportcomp', cp.id), 'tonal', 'download') +
+          '</div>' +
+        '</div>';
+        return TW.ui.sheet('衣柜服饰包 · 预览与安装', [{ html: wrHtml }], ctx.act('closesheet'), '仅写入当前聊天衣柜与本机相册「衣柜」分类，绝不改动原角色卡或剧情变量。');
+      }
       var rep = TW.diy && TW.diy.inspectComponentPackage ? TW.diy.inspectComponentPackage(cp) : null;
       var riskMap = { low: ['低风险', 'wk-risk-low'], med: ['中风险', 'wk-risk-med'], high: ['高风险', 'wk-risk-high'] };
       var permRows = [];
@@ -25001,13 +26064,30 @@ TW.shop = (function () {
 
     if (k === 'compform' && st.compForm) {
       var cf = st.compForm;
+      var isWrForm = cf.kind === 'wardrobe';
       var D = TW.diy;
       var myApps = D ? D.listApps() : [];
       var myMods = D ? D.listMods() : [];
       var curList = cf.kind === 'mod' ? myMods : myApps;
       var previewInfo = '';
       var previewErr = '';
-      if (D && cf.itemId) {
+      if (isWrForm) {
+        try {
+          var wBuilt = buildWardrobeComponentPackage(Object.assign({}, cf, {
+            id: cf.id || 'uniphone-wardrobe-preview',
+            title: cf.title || '预览',
+            summary: cf.summary || '预览简介',
+            version: cf.version || '1.0.0',
+            authorName: cf.authorName || 'preview',
+            license: cf.license || 'CC-BY-4.0'
+          }));
+          previewInfo = '已通过组件工坊契约校验 · ' + wBuilt.stats.setCount + ' 套套装 / ' + wBuilt.stats.itemCount + ' 件单品 / ' + wBuilt.stats.imageCount + ' 张配图 · ' +
+            (Math.round(wBuilt.stats.totalFileBytes / 102.4) / 10) + ' KB / 1024 KB' +
+            (cf.wardrobeDraft && cf.wardrobeDraft.skippedImages ? ('（另有 ' + cf.wardrobeDraft.skippedImages + ' 张超限图已跳过）') : '');
+        } catch (wpe) {
+          previewErr = wpe && wpe.message ? wpe.message : String(wpe);
+        }
+      } else if (D && cf.itemId) {
         try {
           var built = D.buildComponentPackage({
             kind: cf.kind,
@@ -25027,18 +26107,39 @@ TW.shop = (function () {
         }
       }
 
+      var wrFormTop = '';
+      if (isWrForm) {
+        var wd = obj(cf.wardrobeDraft), wPack = obj(wd.pack), wImgs = arr(wd.images);
+        wrFormTop = '<div class="wk-audit-box">' +
+          '<div class="wk-audit-hd"><b>待上传服饰内容</b><span>' + arr(wPack.sets).length + ' 套套装 · ' + arr(wPack.items).length + ' 件单品 · ' + wImgs.length + ' 张配图</span></div>' +
+          (wImgs.length ? (
+            '<div class="wk-wr-gallery">' + wImgs.map(function (im, idx) {
+              return '<figure class="wk-wr-fig"><img src="' + esc(im.dataUrl || im.url) + '" alt="' + esc(im.label || '') + '">' +
+                '<figcaption>' + esc(im.label || ('图 ' + (idx + 1))) + '</figcaption>' +
+                '<button type="button" class="wk-wr-fig-del" data-ph-act="' + ctx.act('rmwrimg', im.ref) + '" title="移除此配图">×</button></figure>';
+            }).join('') + '</div>'
+          ) : '<p class="wk-audit-empty">暂未附带配图，可点下方「添加本地配图」补充穿搭图或平铺图（自动压缩适配 1MB 上限）。</p>') +
+          '<div class="wk-row-btns">' +
+            '<label class="tw-btn tw-btn-tonal wk-file-btn">' + TW.ui.glyph('photo') + '<span>添加本地配图</span><input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-wk-wimg></label>' +
+            TW.ui.btn('回衣柜重选服饰', ctx.act('openwardrobeshare'), 'text', 'hanger') +
+          '</div>' +
+        '</div>';
+      }
+
       var cfHtml = '<div class="wk-form">' +
-        '<div class="wk-pills">' +
-          '<button type="button" class="wk-pill" aria-pressed="' + String(cf.kind === 'app') + '"' + (cf.editingCloud ? ' disabled' : ' data-ph-act="' + ctx.act('compkind', 'app') + '"') + '>微应用 (' + myApps.length + ')</button>' +
-          '<button type="button" class="wk-pill" aria-pressed="' + String(cf.kind === 'mod') + '"' + (cf.editingCloud ? ' disabled' : ' data-ph-act="' + ctx.act('compkind', 'mod') + '"') + '>原生拓展包 (' + myMods.length + ')</button>' +
-        '</div>' +
-        (curList.length ? (
-          '<div class="wk-field"><span>选择本地 DIY 作品</span><div class="wk-pills">' +
-            curList.slice(0, 12).map(function (it) {
-              return '<button type="button" class="wk-pill" aria-pressed="' + String(cf.itemId === it.id) + '" data-ph-act="' + ctx.act('compitem', it.id) + '">' + esc(it.name) + '</button>';
-            }).join('') +
-          '</div></div>'
-        ) : '<p class="wk-err">本地还没有可发布的' + (cf.kind === 'mod' ? '原生拓展包' : '微应用') + '，请先去「DIY 工坊」创建或安装模板。</p>') +
+        (isWrForm ? wrFormTop : (
+          '<div class="wk-pills">' +
+            '<button type="button" class="wk-pill" aria-pressed="' + String(cf.kind === 'app') + '"' + (cf.editingCloud ? ' disabled' : ' data-ph-act="' + ctx.act('compkind', 'app') + '"') + '>微应用 (' + myApps.length + ')</button>' +
+            '<button type="button" class="wk-pill" aria-pressed="' + String(cf.kind === 'mod') + '"' + (cf.editingCloud ? ' disabled' : ' data-ph-act="' + ctx.act('compkind', 'mod') + '"') + '>原生拓展包 (' + myMods.length + ')</button>' +
+          '</div>' +
+          (curList.length ? (
+            '<div class="wk-field"><span>选择本地 DIY 作品</span><div class="wk-pills">' +
+              curList.slice(0, 12).map(function (it) {
+                return '<button type="button" class="wk-pill" aria-pressed="' + String(cf.itemId === it.id) + '" data-ph-act="' + ctx.act('compitem', it.id) + '">' + esc(it.name) + '</button>';
+              }).join('') +
+            '</div></div>'
+          ) : '<p class="wk-err">本地还没有可发布的' + (cf.kind === 'mod' ? '原生拓展包' : '微应用') + '，请先去「DIY 工坊」创建或安装模板。</p>')
+        )) +
         '<div class="wk-2col">' +
           '<label class="wk-field"><span>作品标题 <i>必填</i></span><input type="text" data-tw-f="wk-ctitle" value="' + esc(cf.title) + '" placeholder="公开展示标题"></label>' +
           '<label class="wk-field"><span>语义版本号 <i>如 1.0.0</i></span><input type="text" data-tw-f="wk-cver" value="' + esc(cf.version) + '" placeholder="1.0.0"></label>' +
@@ -25048,10 +26149,10 @@ TW.shop = (function () {
           '<label class="wk-field"><span>公开作者署名 <i>必填</i></span><input type="text" data-tw-f="wk-cauthor" value="' + esc(cf.authorName) + '" placeholder="展示在广场的署名"></label>' +
         '</div>' +
         '<div class="wk-2col">' +
-          '<label class="wk-field"><span>标签 <i>逗号分隔</i></span><input type="text" data-tw-f="wk-ctags" value="' + esc(cf.tags) + '" placeholder="微应用, 效率"></label>' +
-          '<label class="wk-field"><span>开源协议</span><input type="text" data-tw-f="wk-clic" value="' + esc(cf.license) + '" placeholder="MIT"></label>' +
+          '<label class="wk-field"><span>标签 <i>逗号分隔</i></span><input type="text" data-tw-f="wk-ctags" value="' + esc(cf.tags) + '" placeholder="' + (isWrForm ? '衣柜服饰, 学院风, 套装' : '微应用, 效率') + '"></label>' +
+          '<label class="wk-field"><span>开源协议</span><input type="text" data-tw-f="wk-clic" value="' + esc(cf.license) + '" placeholder="' + (isWrForm ? 'CC-BY-4.0' : 'MIT') + '"></label>' +
         '</div>' +
-        '<label class="wk-field"><span>简介说明 <i>必填</i></span><textarea rows="2" data-tw-f="wk-csum" placeholder="说明此作品的用途、挂载位置与主要功能…">' + esc(cf.summary) + '</textarea></label>' +
+        '<label class="wk-field"><span>简介说明 <i>必填</i></span><textarea rows="2" data-tw-f="wk-csum" placeholder="' + (isWrForm ? '说明服装风格、适用场景或搭配建议…' : '说明此作品的用途、挂载位置与主要功能…') + '">' + esc(cf.summary) + '</textarea></label>' +
         (previewInfo ? '<div class="wk-audit-ok">' + esc(previewInfo) + '</div>' : '') +
         (!authState.publisherProfile && authState.loggedIn ? '<div class="wk-note-box">提示：你尚未设置「公开作者名片」，点提交时将自动引导填写公开署名。</div>' : '') +
         (st.formErr || previewErr ? (
@@ -25060,11 +26161,11 @@ TW.shop = (function () {
           '</div>'
         ) : '') +
         '<div class="wk-row-btns">' +
-          TW.ui.btn('导出合规组件 JSON', ctx.act('exportcompform'), 'tonal', 'download', { disabled: !cf.itemId }) +
-          TW.ui.btn(cf.editingCloud ? ('提交更新 r' + cf.revision) : '提交组件工坊审核', ctx.act('publishcomp'), 'filled', 'send', { disabled: !cf.itemId || !!st.busyText }) +
+          TW.ui.btn(isWrForm ? '导出离线服饰包 JSON' : '导出合规组件 JSON', ctx.act('exportcompform'), 'tonal', 'download', { disabled: !isWrForm && !cf.itemId }) +
+          TW.ui.btn(cf.editingCloud ? ('提交更新 r' + cf.revision) : (isWrForm ? '提交云端工坊审核' : '提交组件工坊审核'), ctx.act('publishcomp'), 'filled', 'send', { disabled: (!isWrForm && !cf.itemId) || !!st.busyText }) +
         '</div>' +
       '</div>';
-      return TW.ui.sheet(cf.editingCloud ? '更新云端 DIY 组件包' : '发布 DIY 应用 / 拓展到云端工坊', [{ html: cfHtml }], ctx.act('closesheet'), '将自动按 rpn-component-package 契约打包 manifest.json + unidiy.json + README.md，剥离密钥并走独立审核队列。');
+      return TW.ui.sheet(isWrForm ? '打包上传衣柜服饰到创意工坊' : (cf.editingCloud ? '更新云端 DIY 组件包' : '发布 DIY 应用 / 拓展到云端工坊'), [{ html: cfHtml }], ctx.act('closesheet'), isWrForm ? '将按 rpn-component-package 契约打包 wardrobe.json 与压缩配图，提交云端审核后全网玩家可一键装入衣柜。' : '将自动按 rpn-component-package 契约打包 manifest.json + unidiy.json + README.md，剥离密钥并走独立审核队列。');
     }
     return '';
   }
@@ -25207,7 +26308,16 @@ TW.shop = (function () {
         var parsed;
         try { parsed = JSON.parse(raw); } catch (e) { st.formErr = 'JSON 语法有误：' + e.message; return; }
         try {
-          var pkg = validatePkg(parsed.package || parsed);
+          var candidate = parsed.package || parsed;
+          if (candidate && candidate.format === 'rpn-component-package' && Array.isArray(candidate.files) && candidate.id) {
+            compDetailCache[candidate.id] = candidate;
+            if (!compCatalog.some(function (x) { return x.id === candidate.id; })) compCatalog = [candidate].concat(compCatalog);
+            st.formErr = '';
+            st.sheet = { kind: 'compdetail', id: candidate.id, loading: false };
+            setTip('已解析本地组件/服饰包「' + (candidate.title || candidate.id) + '」，请确认后安装', false);
+            return;
+          }
+          var pkg = validatePkg(candidate);
           detailCache[pkg.id] = pkg;
           if (installIntoChat(pkg)) st.sheet = null;
         } catch (e) { st.formErr = e.message || '包校验未通过'; }
@@ -25530,11 +26640,56 @@ TW.shop = (function () {
         st.formErr = '';
       },
 
+      wrowner: function (ctx, ow) {
+        st.wardrobeOwner = trim(ow) || '玩家';
+      },
+
+      rmwrimg: function (ctx, ref) {
+        if (!st.compForm || st.compForm.kind !== 'wardrobe' || !st.compForm.wardrobeDraft) return;
+        st.compForm.wardrobeDraft.images = arr(st.compForm.wardrobeDraft.images).filter(function (im) { return im.ref !== ref; });
+        st.formErr = '';
+      },
+
+      openwardrobeshare: function () {
+        if (typeof TW.openWardrobe === 'function') {
+          TW.openWardrobe(undefined, 2);
+          setTimeout(function () {
+            try { runAction('app:wardrobe'); } catch (e) {}
+          }, 0);
+        } else {
+          runAction('app:wardrobe');
+        }
+        setTip('请在衣柜右上角点「上传服装到创意工坊」勾选单件或套装', false);
+      },
+
+      installwardrobe: function (ctx, id) {
+        var cp = compDetailCache[id];
+        if (!cp) { st.formErr = '服饰包详情尚未就绪'; return; }
+        st.busyText = '正在导入服饰与配图到「' + st.wardrobeOwner + '」衣柜…';
+        st.formErr = '';
+        TW.redraw('work');
+        installWardrobeComponentPackage(cp, st.wardrobeOwner).then(function (res) {
+          st.busyText = '';
+          st.sheet = null;
+          setTip('已装入「' + res.owner + '」衣柜：套装 ' + res.addedSets + ' 套 · 新增单品 ' + res.addedItems + ' 件' +
+            (res.skippedItems ? ('（已有 ' + res.skippedItems + ' 件）') : '') +
+            (res.importedImgs ? (' · 配图 ' + res.importedImgs + ' 张') : ''), false);
+          TW.redraw('work');
+        }, function (err) {
+          st.busyText = '';
+          st.formErr = (err && err.message) || '导入衣柜失败';
+          TW.redraw('work');
+        });
+        return false;
+      },
+
       exportcompform: function () {
-        if (!st.compForm || !TW.diy) return;
+        if (!st.compForm) return;
         try {
-          var built = TW.diy.buildComponentPackage(st.compForm);
-          downloadJson(built.pkg.id + '.component.json', built.pkg);
+          var isWr = st.compForm.kind === 'wardrobe';
+          var built = isWr ? buildWardrobeComponentPackage(st.compForm) : (TW.diy && TW.diy.buildComponentPackage(st.compForm));
+          if (!built) return;
+          downloadJson(built.pkg.id + (isWr ? '.wardrobe.component.json' : '.component.json'), built.pkg);
           setTip('已导出合规组件包 JSON：' + built.pkg.id, false);
         } catch (err) {
           st.formErr = (err && err.message) || '打包校验失败';
@@ -25585,7 +26740,9 @@ TW.shop = (function () {
       },
 
       publishcomp: function () {
-        if (!st.compForm || !TW.diy) return;
+        if (!st.compForm) return;
+        var isWr = st.compForm.kind === 'wardrobe';
+        if (!isWr && !TW.diy) return;
         if (!authState.loggedIn) { st.needLoginHint = true; st.formErr = '提交云端组件工坊需先登录 Discord：'; return; }
         if (!authState.publisherProfile) {
           st.profileDraft = trim(st.compForm.authorName) || (memIdentity && memIdentity.name) || '';
@@ -25597,7 +26754,7 @@ TW.shop = (function () {
         var built;
         try {
           if (!trim(st.compForm.authorName)) st.compForm.authorName = authState.publisherProfile.displayName;
-          built = TW.diy.buildComponentPackage(st.compForm);
+          built = isWr ? buildWardrobeComponentPackage(st.compForm) : TW.diy.buildComponentPackage(st.compForm);
         } catch (err) {
           st.formErr = (err && err.message) || '组件包校验失败';
           return;
@@ -25605,7 +26762,7 @@ TW.shop = (function () {
         var updating = !!(st.compForm.editingCloud && st.compForm.revision >= 1);
         var headers = { 'content-type': 'application/json' };
         if (updating) headers['x-package-revision'] = String(st.compForm.revision);
-        st.busyText = updating ? '正在提交组件包版本更新…' : '正在提交组件工坊审核…';
+        st.busyText = updating ? '正在提交组件包版本更新…' : (isWr ? '正在提交衣柜服饰包审核…' : '正在提交组件工坊审核…');
         st.formErr = '';
         TW.redraw('work');
         gwFetch('/api/component-workshop/packages' + (updating ? '/' + encodeURIComponent(built.pkg.id) : ''), {
@@ -25632,6 +26789,30 @@ TW.shop = (function () {
       editcloudcomp: function (ctx, id) {
         var m = myCompList.find(function (x) { return x.id === id; });
         if (!m) return;
+        if (isWardrobeComp(m)) {
+          st.busyText = '正在读取云端服饰包详情…';
+          TW.redraw('work');
+          ensureCompDetail(id).then(function (full) {
+            st.busyText = '';
+            var wRep = inspectWardrobeComponentPackage(full);
+            if (!wRep) { setTip('该云端包缺少 wardrobe.json，无法作为服饰包编辑', true); TW.redraw('work'); return; }
+            st.formErr = '';
+            st.compForm = newCompFormFromWardrobe({
+              title: wRep.title,
+              summary: wRep.summary,
+              sourceOwner: wRep.pack.sourceOwner || '玩家',
+              pack: wRep.pack,
+              images: wRep.images
+            }, m);
+            st.sheet = { kind: 'compform' };
+            TW.redraw('work');
+          }, function (err) {
+            st.busyText = '';
+            setTip((err && err.message) || '读取云端服饰包失败', true);
+            TW.redraw('work');
+          });
+          return false;
+        }
         var D = TW.diy;
         var cloudMap = D && D.listInstalledCloudMap ? D.listInstalledCloudMap() : {};
         var hit = cloudMap[id];
@@ -25698,11 +26879,21 @@ TW.shop = (function () {
           var file = fileIn.files && fileIn.files[0];
           fileIn.value = '';
           if (!file) return;
-          if (file.size > 512 * 1024) { setTip('JSON 文件体积超过限制（≤512KB）', true); TW.redraw('work'); return; }
+          if (file.size > 1400 * 1024) { setTip('JSON 文件体积超过限制（≤1.4MB）', true); TW.redraw('work'); return; }
           file.text().then(function (txt) {
             try {
               var parsed = JSON.parse(txt);
-              var list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.packages) ? parsed.packages : [parsed.package || parsed]);
+              var candidate = parsed && parsed.package ? parsed.package : parsed;
+              if (candidate && candidate.format === 'rpn-component-package' && Array.isArray(candidate.files) && candidate.id) {
+                compDetailCache[candidate.id] = candidate;
+                if (!compCatalog.some(function (x) { return x.id === candidate.id; })) compCatalog = [candidate].concat(compCatalog);
+                st.formErr = '';
+                st.sheet = { kind: 'compdetail', id: candidate.id, loading: false };
+                setTip('已解析本地组件/服饰包「' + (candidate.title || candidate.id) + '」，请确认后安装', false);
+                TW.redraw('work');
+                return;
+              }
+              var list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.packages) ? parsed.packages : [candidate]);
               var count = 0;
               list.forEach(function (raw) {
                 var p = validatePkg(raw);
@@ -25768,7 +26959,53 @@ TW.shop = (function () {
           }
         });
         layer.addEventListener('change', function (e) {
-          if (ca !== 'work' || !st.form) return;
+          if (ca !== 'work') return;
+          if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-wk-wimg')) {
+            if (!st.compForm || st.compForm.kind !== 'wardrobe' || !st.compForm.wardrobeDraft) return;
+            var wFile = e.target.files && e.target.files[0];
+            e.target.value = '';
+            if (!wFile) return;
+            if (wFile.size > 10 * 1024 * 1024) { st.formErr = '单张图片不能超过 10MB'; TW.redraw('work'); return; }
+            var wr = new FileReader();
+            wr.onload = function () {
+              var dUrl = String(wr.result || '');
+              if (!/^data:image\/(?:png|jpeg|webp|gif);base64,/i.test(dUrl)) {
+                st.formErr = '配图仅支持 PNG、JPEG、WebP 或 GIF';
+                TW.redraw('work');
+                return;
+              }
+              var compressFn = typeof TW.mediaCompressImage === 'function'
+                ? TW.mediaCompressImage(dUrl, { maxEdge: 720, maxBytes: 150000 })
+                : Promise.resolve({ dataUrl: dUrl, mime: 'image/png', width: 0, height: 0, bytes: dUrl.length });
+              st.busyText = '正在压缩配图…';
+              TW.redraw('work');
+              compressFn.then(function (comp) {
+                st.busyText = '';
+                var list = st.compForm.wardrobeDraft.images = arr(st.compForm.wardrobeDraft.images);
+                var nextIdx = list.length + 1;
+                var ref = 'img-' + String(nextIdx).padStart(2, '0') + '-' + randomHex(2);
+                list.push({
+                  ref: ref,
+                  kind: 'gallery',
+                  label: trim(wFile.name.replace(/\.[^.]+$/, '')).slice(0, 32) || ('配图 ' + nextIdx),
+                  mime: comp.mime || 'image/webp',
+                  width: comp.width || 0,
+                  height: comp.height || 0,
+                  url: comp.url || '',
+                  dataUrl: comp.dataUrl || ''
+                });
+                st.formErr = '';
+                TW.redraw('work');
+              }, function (err) {
+                st.busyText = '';
+                st.formErr = (err && err.message) || '配图压缩失败';
+                TW.redraw('work');
+              });
+            };
+            wr.readAsDataURL(wFile);
+            return;
+          }
+          if (!st.form) return;
           var cimgSlot = e.target && e.target.getAttribute && e.target.getAttribute('data-wk-cimg');
           if (!cimgSlot) return;
           var file = e.target.files && e.target.files[0];
@@ -25836,6 +27073,36 @@ TW.shop = (function () {
     render(true);
     return true;
   };
+
+  TW.openWorkshopPublishWardrobe = function (draft) {
+    runAction('app:work');
+    ensureScope();
+    tabIdx = 2;
+    st.zoom = null;
+    st.formErr = '';
+    st.needLoginHint = false;
+    st.compForm = newCompFormFromWardrobe(draft, null);
+    st.sheet = { kind: 'compform' };
+    var p = obj(draft && draft.pack), imgs = arr(draft && draft.images);
+    setTip('已带入衣柜服饰（' + arr(p.sets).length + ' 套 / ' + arr(p.items).length + ' 件' + (imgs.length ? (' / ' + imgs.length + ' 图') : '') + '），核对后可提交云端工坊或导出离线包', false);
+    render(true);
+    return true;
+  };
+
+  TW.openWorkshopWardrobe = function () {
+    runAction('app:work');
+    ensureScope();
+    tabIdx = 0;
+    st.typeFilter = 'wardrobe_comp';
+    st.sheet = null;
+    st.zoom = null;
+    render(true);
+    return true;
+  };
+
+  TW.buildWardrobeComponentPackage = buildWardrobeComponentPackage;
+  TW.inspectWardrobeComponentPackage = inspectWardrobeComponentPackage;
+  TW.installWardrobeComponentPackage = installWardrobeComponentPackage;
 
   TW.openWorkshopApps = function () {
     runAction('app:work');
@@ -27199,7 +28466,6 @@ function runAction(act){
     else runAction('app:wardrobe');
   }
   else if(p[0]==='chdream'){dreamCharacter(p[1],p.slice(2).join(':'))}
-  else if(p[0]==='isroute'){var choose=window.__isphChooseRoute,route=p[1]==='pure'?'纯正':'意识成长';if(typeof choose!=='function'){charTipName='以沫';charTipText='路线保存接口尚未就绪';charTipBad=true;render(true);return}chModal={kind:'route',name:'以沫',route:route,scope:chatScopeId()};render(true)}
   else if(p[0]==='subback'){subSel='';render()}
   else if(p[0]==='chararch'){charArchOpen=!charArchOpen;var archCard=q('chararch'),archBody=q('chararchbody'),archOpen=charArchOpen?'1':'0';if(archCard){archCard.setAttribute('data-ph-open',archOpen);archCard.setAttribute('aria-expanded',charArchOpen?'true':'false')}if(archBody)archBody.setAttribute('aria-hidden',charArchOpen?'false':'true')}
   else if(p[0]==='preset'){uiPreset(p[1])}

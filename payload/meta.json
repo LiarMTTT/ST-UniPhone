@@ -3,15 +3,15 @@
   "extensionId": "tw-uniphone-suite",
   "version": "1.0.0",
   "buildLabel": "UniPhone v1.0.0",
-  "builtAt": "2026-12-03T12:18:48.457Z",
+  "builtAt": "2026-12-04T09:07:11.279Z",
   "appCount": 29,
-  "phoneBytes": 2178130,
-  "phoneSha256": "b35e42a719c76d7db990c0d49385cc10526f793b6fdf68625410a2eeb85c4d90",
+  "phoneBytes": 2247668,
+  "phoneSha256": "d049965b2f666e1cf0a39bf58f35e1f5c9e6122d40e43524e3a5c9a3208ab5ce",
   "mediaBytes": 19436,
   "mediaSha256": "f7f615bf3debf587b944c725e4251dad19b3e503bc9329ccbff8db8e3b85b8ba",
   "orbBytes": 29292,
   "orbSha256": "41cf3fd1d1ee052058f4541195ecb44578cf22b92701b3790d123edb08e752ca",
-  "modulesSha256": "6b2ad57e6c5b1c5bbf0d70536f102ba4e7951e2a36a9c52c2b654a425eea020d",
+  "modulesSha256": "96d2119d0b9e37b6653fd37510c3a4f8127a5a8bbbbcce56f2d180b4582d8f61",
   "availableModules": [
     "bubble",
     "options",
@@ -20,6 +20,14 @@
     "memory"
   ],
   "scripts": [
+    {
+      "id": "tw-uniphone-mvu-global",
+      "name": "[UniPhone·MVU] MVU Zod 脚本（国外使用·自动切国内镜像）"
+    },
+    {
+      "id": "tw-uniphone-mvu-cn",
+      "name": "[UniPhone·MVU] MVU Zod 脚本（国内镜像备用）"
+    },
     {
       "id": "tw-uniphone-media-service",
       "name": "[UniPhone] 媒体存储与本机图库服务"
