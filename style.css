@@ -1303,3 +1303,128 @@
   width: auto;
   flex: none;
 }
+
+/* 抽屉当前卡状态条、顶部更新提醒条、骰子冲突策略、孤儿世界书清理与删卡内联确认 */
+.tw-up-stub-card {
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.tw-up-top-banner {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: rgba(240, 184, 91, 0.14);
+  border: 1px solid rgba(240, 184, 91, 0.45);
+  font-size: 12px;
+  line-height: 1.45;
+  color: #fde8b8;
+}
+
+.tw-up-top-banner[hidden] {
+  display: none !important;
+}
+
+.tw-up-top-banner-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tw-up-subpolicy {
+  margin: 2px 0 4px 20px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tw-up-subpolicy.is-conflict {
+  background: rgba(240, 184, 91, 0.1);
+  border-color: rgba(240, 184, 91, 0.55);
+  border-style: solid;
+}
+
+.tw-up-subpolicy-hd {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #f6ca78;
+}
+
+.tw-up-orphan-box,
+.tw-up-del-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  background: rgba(229, 72, 77, 0.11);
+  border: 1px solid rgba(229, 72, 77, 0.42);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.tw-up-orphan-box {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  background: rgba(240, 184, 91, 0.11);
+  border-color: rgba(240, 184, 91, 0.45);
+}
+
+.tw-up-orphan-box[hidden],
+.tw-up-del-box[hidden] {
+  display: none !important;
+}
+
+.tw-up-orphan-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 180px;
+}
+
+.tw-up-del-desc {
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  opacity: 0.94;
+}
+
+.tw-up-danger-btn {
+  border-color: rgba(229, 72, 77, 0.62) !important;
+  background: rgba(229, 72, 77, 0.22) !important;
+  color: #ffd7d9 !important;
+}
+
+.tw-up-danger-btn:hover {
+  background: rgba(229, 72, 77, 0.34) !important;
+}
+
+.tw-up-wand-dot {
+  margin-left: auto;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(240, 184, 91, 0.25);
+  border: 1px solid rgba(240, 184, 91, 0.6);
+  color: #fde09b;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+

@@ -8,17 +8,25 @@
     <div class="inline-drawer-content">
       <div class="tw-up-stub">
         <div class="tw-up-meta">
-          <span class="tw-up-badge" data-tw-up-ver>UniPhone v1.0.0</span>
+          <span class="tw-up-badge" data-tw-up-ver>UniPhone v1.1.0</span>
+          <span class="tw-up-badge is-info" data-tw-up-upd-badge>版本检测中…</span>
           <span class="tw-up-badge is-ok" data-tw-up-th>检测酒馆助手…</span>
           <span data-tw-up-hash style="opacity:.75"></span>
         </div>
-        <p class="tw-up-stub-tip">平时可直接从左下角 <b>魔棒菜单 → UniPhone 套件管理</b> 打开独立浮窗 / 全屏管理窗口。</p>
+        <div id="tw_up_stub_cur_card" class="tw-up-stub-card">当前角色卡：待打开角色卡…</div>
+        <p class="tw-up-stub-tip">也可从左下角 <b>魔棒菜单 → UniPhone 套件管理</b> 打开独立浮窗 / 全屏管理窗口。</p>
         <div class="tw-up-acts">
+          <button type="button" id="tw_up_stub_quick_inject" class="menu_button tw-up-pri-btn" title="打开管理窗口并聚焦当前角色卡执行注入/升级">
+            <i class="fa-solid fa-bolt"></i><span>一键注入当前卡</span>
+          </button>
           <button type="button" id="tw_up_stub_open" class="menu_button">
-            <i class="fa-solid fa-window-restore"></i><span>打开套件管理窗口</span>
+            <i class="fa-solid fa-window-restore"></i><span>套件管理</span>
           </button>
           <button type="button" id="tw_up_stub_open_fs" class="menu_button">
-            <i class="fa-solid fa-expand"></i><span>全屏打开</span>
+            <i class="fa-solid fa-expand"></i><span>全屏</span>
+          </button>
+          <button type="button" id="tw_up_stub_upd" class="menu_button" title="检测或一键更新 UniPhone 扩展">
+            <i class="fa-solid fa-arrows-rotate"></i><span>检查更新</span>
           </button>
         </div>
       </div>
@@ -33,7 +41,7 @@
       <div class="tw-up-modal-title-wrap">
         <i class="fa-solid fa-mobile-screen-button tw-up-modal-ic"></i>
         <b id="tw_up_modal_title">UniPhone 通用套件管理</b>
-        <span class="tw-up-badge" id="tw_up_ver" data-tw-up-ver>UniPhone v1.0.0</span>
+        <span class="tw-up-badge" id="tw_up_ver" data-tw-up-ver>UniPhone v1.1.0</span>
         <span class="tw-up-badge is-ok" id="tw_up_th_stat" data-tw-up-th>检测酒馆助手…</span>
         <span class="tw-up-modal-hash" id="tw_up_hash" data-tw-up-hash></span>
       </div>
@@ -68,6 +76,13 @@
           <i class="fa-solid fa-sliders"></i><span>提醒与工具</span>
         </button>
       </div>
+      <div id="tw_up_top_banner" class="tw-up-top-banner" hidden>
+        <span id="tw_up_top_banner_msg"></span>
+        <div class="tw-up-top-banner-acts">
+          <button type="button" id="tw_up_top_banner_act" class="menu_button tw-up-pri-btn" style="flex:none;width:auto">立即处理</button>
+          <button type="button" id="tw_up_top_banner_close" class="menu_button" style="flex:none;width:auto" title="关闭提示">✕</button>
+        </div>
+      </div>
     </div>
 
     <div class="tw-up-modal-body">
@@ -83,7 +98,7 @@
               </button>
             </label>
 
-            <div id="tw_up_diag" class="tw-up-diag">选择角色卡后将自动识别卡类型与旧状态栏结构…</div>
+            <div id="tw_up_diag" class="tw-up-diag">选择角色卡后将自动识别卡类型、原卡骰子与旧状态栏结构…</div>
 
             <!-- 类 Agent 额度消耗内联确认区（零原生弹窗） -->
             <div id="tw_up_agent_box" class="tw-up-agent-box" hidden>
@@ -105,7 +120,7 @@
               <div class="tw-up-mods-hd"><b>套件世界书落点</b><small>均完整保留原卡世界书全部设定，绝不修改原卡旧书</small></div>
               <label class="tw-up-radio">
                 <input type="radio" name="tw_up_wb_mode" value="linked" checked />
-                <span><b>创建并绑定完整独立世界书（推荐）</b>（完整克隆原卡世界书全部条目 + 合并 UniPhone 模块化 MVU 与配套条目，立即绑定生效并同步写入卡内，原卡旧书零改动）</span>
+                <span><b>创建并绑定完整独立世界书（推荐）</b>（完整克隆原卡世界书全部条目 + 合并 MVU 标准三条目与配套条目，立即绑定生效；删卡/卸载时自动同步清理该独立世界书）</span>
               </label>
               <label class="tw-up-radio">
                 <input type="radio" name="tw_up_wb_mode" value="embedded" />
@@ -116,13 +131,24 @@
 
           <div class="tw-up-col">
             <div class="tw-up-mods">
-              <div class="tw-up-mods-hd"><b>注入套件模块</b><small>独立前缀，卸载零残留</small></div>
+              <div class="tw-up-mods-hd"><b>注入套件模块</b><small>严格三标准 MVU 条目，卸载零残留</small></div>
               <label class="tw-up-check"><input type="checkbox" checked disabled /><span><b>手机本体 + 双源 MVU 引擎 + 动态轮盘球 + 媒体图库</b>（29 APP + 国外/国内双源 MVU 加载器 + 粒子轮盘球）</span></label>
               <label class="tw-up-check"><input type="checkbox" id="tw_up_mod_bubble" checked /><span><b>对话头像气泡套件</b>（多皮肤气泡美化正则 + 头像/皮肤管理器 + 对话气泡格式世界书）</span></label>
               <label class="tw-up-check"><input type="checkbox" id="tw_up_mod_options" checked /><span><b>行动选项交互套件</b>（彩色分类选项正则 + 点击填框/直发桥 + 1~4 档世界书，默认仅开一档）</span></label>
               <label class="tw-up-check"><input type="checkbox" id="tw_up_mod_dice" checked /><span><b>暗骰 / 掷骰渲染套件</b>（检定美化正则 + 独立面板样式 + 通用 d20 掷骰规则）</span></label>
-              <label class="tw-up-check"><input type="checkbox" id="tw_up_mod_varbar" checked /><span><b>MVU 核心变量世界书 + 更新栏 / 万金油</b>（[initvar] + 变量输出格式 + 01~07 模块化更新规则 + OMNI 栏与金手指联动）</span></label>
-              <label class="tw-up-check"><input type="checkbox" id="tw_up_mod_memory" checked /><span><b>MVU 近期事件记忆子模块（04·变量更新规则）</b>（星月 2.5.0 十字段 + 超 20 条阶段归档压缩，归属变量更新规则模块）</span></label>
+              <div id="tw_up_dice_policy_box" class="tw-up-subpolicy" role="radiogroup" aria-label="原卡自带骰子处理策略">
+                <div id="tw_up_dice_policy_hint" class="tw-up-subpolicy-hd">原卡自带掷骰规则时的策略（防止双套检定冲突）：</div>
+                <label class="tw-up-radio">
+                  <input type="radio" name="tw_up_dice_policy" value="prefer-card" checked />
+                  <span><b>优先使用原卡骰子（推荐）</b>（检测到原卡有掷骰规则时自动跳过 UniPhone 骰子，保留原卡计算/熟练/检定体系）</span>
+                </label>
+                <label class="tw-up-radio">
+                  <input type="radio" name="tw_up_dice_policy" value="use-uniphone" />
+                  <span><b>改用 UniPhone 骰子</b>（非破坏性停用原卡掷骰条目并启用 UniPhone 暗骰套件，卸载可还原）</span>
+                </label>
+              </div>
+              <label class="tw-up-check"><input type="checkbox" id="tw_up_mod_varbar" checked /><span><b>MVU 标准三件套 + 更新栏 / 万金油</b>（<code>[initvar]变量初始化</code> + <code>[mvu_update]变量输出格式</code> + 单条目分区 <code>[mvu_update]变量更新规则</code> + OMNI 栏与金手指联动）</span></label>
+              <label class="tw-up-check"><input type="checkbox" id="tw_up_mod_memory" checked /><span><b>近期事件记忆分区</b>（星月 2.5.0 十字段 + 超 20 条归档压缩，写入 <code>[mvu_update]变量更新规则</code> 内 <code>memory</code> 分区，绝不拆出多余条目）</span></label>
             </div>
 
             <div class="tw-up-mods tw-up-legacy-box" role="radiogroup" aria-label="原版状态栏处理策略">
@@ -174,7 +200,7 @@
       <!-- Tab 2: 已装卡管理与更新 -->
       <section class="tw-up-pane" data-tw-up-pane="cards">
         <div class="tw-up-sec-bar">
-          <span>管理已接入 UniPhone 的角色卡、差异升级、整卡备份与旧状态栏还原</span>
+          <span>管理已接入 UniPhone 的角色卡、同步删除注入卡与独立世界书、差异升级与备份还原</span>
           <div class="tw-up-sec-btns">
             <label class="menu_button tw-up-file-btn" title="从先前导出的整卡备份 JSON 还原角色卡数据">
               <i class="fa-solid fa-file-import"></i><span>从备份还原</span>
@@ -186,6 +212,33 @@
             <button type="button" id="tw_up_cards_refresh" class="menu_button" style="flex:none;width:auto" title="刷新列表">
               <i class="fa-solid fa-rotate"></i>
             </button>
+          </div>
+        </div>
+        <!-- 残留孤儿 UniPhone 世界书一键清理栏 -->
+        <div id="tw_up_orphan_wb_box" class="tw-up-orphan-box" hidden>
+          <div class="tw-up-orphan-info">
+            <span class="tw-up-badge is-warn">检测到残留世界书</span>
+            <span id="tw_up_orphan_wb_msg"></span>
+          </div>
+          <button type="button" id="tw_up_orphan_wb_clean" class="menu_button tw-up-danger-btn" style="flex:none;width:auto">
+            <i class="fa-solid fa-broom"></i><span>一键清理残留世界书</span>
+          </button>
+        </div>
+        <!-- 同步删除 / 卸载内联确认区（零原生弹窗） -->
+        <div id="tw_up_del_box" class="tw-up-del-box" hidden>
+          <div class="tw-up-diff-hd">
+            <b id="tw_up_del_title">确认删除或卸载已装卡</b>
+            <span id="tw_up_del_badge" class="tw-up-badge is-warn">请核对同步清理范围</span>
+          </div>
+          <div id="tw_up_del_desc" class="tw-up-del-desc"></div>
+          <label class="tw-up-check" id="tw_up_del_chats_wrap">
+            <input type="checkbox" id="tw_up_del_chats" />
+            <span>同时删除该角色卡对应的历史聊天记录（默认不勾选，保留聊天备份）</span>
+          </label>
+          <div class="tw-up-acts">
+            <button type="button" id="tw_up_del_cancel" class="menu_button">取消</button>
+            <button type="button" id="tw_up_del_uninstall_only" class="menu_button">仅卸载套件（删套件书、保留角色卡）</button>
+            <button type="button" id="tw_up_del_confirm_all" class="menu_button tw-up-danger-btn">确认同步删除角色卡 + 独立世界书</button>
           </div>
         </div>
         <!-- 升级前逐项差异/冲突审查开关区 -->

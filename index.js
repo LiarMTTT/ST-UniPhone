@@ -23,7 +23,11 @@
     } catch (_) {}
     return `/scripts/extensions/third-party/${EXT_ID}`;
   })();
-  const EXT_FOLDER = EXT_BASE.split('/').filter(Boolean).pop() || EXT_ID;
+  const EXT_FOLDER = (() => {
+    const raw = EXT_BASE.split('/').filter(Boolean).pop() || EXT_ID;
+    try { return decodeURIComponent(raw); } catch (_) { return raw; }
+  })();
+  const EXT_VERSION = '1.1.0';
   const AI_CFG_KEY = 'tw_uniphone_ai_cfg_v1';
   const AI_SEC_KEY = 'tw_uniphone_ai_sec_v1';
   const AGENT_NOTICE_KEY = 'tw_agent_notice_v1';
@@ -31,6 +35,8 @@
   const DIY_APPS_KEY = 'tw_diy_apps_v1';
   const DIY_MODS_KEY = 'tw_diy_mods_v1';
   const DIY_HIST_KEY = 'tw_diy_history_v1';
+  const LAST_SEEN_BUILD_KEY = 'tw_uniphone_last_seen_build_v1';
+  const LAST_REMOTE_NOTIFIED_KEY = 'tw_uniphone_last_remote_notified_v1';
 
   const HIDE_LEGACY_REGEX_ID = 'tw-uniphone-hide-legacy-status';
   const MODULE_KEYS = ['bubble', 'options', 'dice', 'varbar', 'memory'];
@@ -41,42 +47,44 @@
       id: 'env',
       label: '环境与时间',
       phonePath: '环境',
-      appIds: ['world', 'news'],
+      appIds: ['env', 'world', 'news'],
       aliases: ['环境', '世界', '世界状态', '场景', '时间', '日期', '天气', '地点', '位置', 'environment', 'scene', 'world', 'time'],
       subAliases: {
+        时间: ['当前时间', '时间', '时段', '时钟', 'time'],
+        日期: ['日期', '天数', 'date'],
         当前时间: ['时间', '日期', '时段', '时钟', 'time', 'date'],
         当前位置: ['地点', '位置', '所在位置', '场景', 'location', 'place'],
         天气: ['天气', '气候', 'weather'],
       },
-      mergeHint: '仅在原卡环境对象下增量补充缺失的「当前时间 / 当前位置 / 天气」字段，绝不覆盖原卡既有键。',
+      mergeHint: '仅在原卡环境对象下增量补充缺失的「日期 / 时间 / 当前位置 / 天气」字段，绝不覆盖原卡既有键。',
     },
     {
       id: 'player',
       label: '玩家自身与资金',
       phonePath: 'user',
-      appIds: ['me', 'mk', 'zb'],
+      appIds: ['me', 'mk', 'zb', 'hx'],
       aliases: ['user', 'player', '主角', '玩家', '自身', '个人状态', '个人属性', '个人信息', '主角状态'],
       subAliases: {
         姓名: ['姓名', '名字', '称呼', 'name'],
         现金: ['现金', '金钱', '金币', '信用点', '余额', '存款', '资金', '货币', '银两', '灵石', 'cash', 'money', 'credits'],
-        精力: ['精力', '体力', '耐力', '生命', 'HP', 'stamina', 'energy'],
-        状态: ['当前状态', '状态', '情绪', '心情', 'status'],
+        体力: ['体力', '精力', '耐力', '生命', 'HP', 'stamina', 'energy'],
+        状态: ['状态', '当前状态', '情绪', '心情', 'status'],
       },
-      mergeHint: '保留原卡主角/玩家根与全部属性，仅在缺少现金/精力/当前状态时按增量补缺更新。',
+      mergeHint: '保留原卡主角/玩家根与全部属性，仅在缺少现金/体力/状态时按增量补缺更新。',
     },
     {
       id: 'characters',
       label: '角色档案与好感',
       phonePath: '角色档案',
-      appIds: ['ch', 'hx', 'bd'],
+      appIds: ['ch', 'bd'],
       aliases: ['角色档案', '角色', '人物', '人物档案', 'NPC', '同伴', '队友', '女性角色档案', '男性角色档案', '重要角色', 'characters', 'people', 'npcs', 'relations'],
       subAliases: {
         好感度: ['好感', '好感度', '亲密度', '信赖度', '关系值', 'affinity', 'favor'],
-        当前服装: ['衣着', '当前服装', '服装', '穿着', '服饰', 'outfit', 'clothes'],
-        当前状态: ['当前状态', '状态', '心情', '情绪', '神态', 'status'],
+        衣着: ['衣着', '当前穿着', '当前服装', '服装', '穿着', '服饰', 'outfit', 'clothes'],
+        状态: ['状态', '当前状态', '心情', '情绪', '神态', 'status'],
         位置: ['位置', '地点', '所在', 'location'],
       },
-      mergeHint: '保留原卡角色档案与原有好感/性格字段，仅增量补缺「位置 / 当前服装 / 当前状态 / 备注」等小手机联动字段。',
+      mergeHint: '保留原卡角色档案与原有好感/性格字段，仅增量补缺「位置 / 衣着 / 状态 / 备注」等小手机联动字段。',
     },
     {
       id: 'inventory',
@@ -85,7 +93,7 @@
       appIds: ['zc'],
       aliases: ['资产库', '背包', '物品', '物品栏', '持有物', '道具', '装备', '仓库', '储物', 'inventory', 'items', 'bag'],
       subAliases: {},
-      mergeHint: '保留原卡背包/道具结构，仅在缺少数量、存放位置或分类字段时增量补充。',
+      mergeHint: '保留原卡背包/道具结构，仅在缺少数量、存放位置或类型字段时增量补充。',
     },
     {
       id: 'wardrobe',
@@ -109,7 +117,7 @@
       id: 'shop',
       label: '积分与系统商店',
       phonePath: '系统',
-      appIds: ['shop', 'summon'],
+      appIds: ['shop'],
       aliases: ['系统', '商店', '商城', '积分', '点数', '兑换', 'shop', 'store', 'points'],
       subAliases: {},
       mergeHint: '保留原卡积分/商店字段，小手机商店仅增量使用货架与权益子字段，绝不重复扣原卡积分。',
@@ -141,6 +149,7 @@
     modBubble: true,
     modOptions: true,
     modDice: true,
+    dicePolicy: 'prefer-card',
     modVarbar: true,
     modMemory: true,
     disableLegacy: true,
@@ -148,6 +157,7 @@
     worldbookMode: 'linked',
     showLauncherQr: false,
     showMvuQr: true,
+    installedRegistry: {},
   });
 
   const REPO_URL = 'https://github.com/LiarMTTT/ST-UniPhone';
@@ -159,6 +169,8 @@
   const MVU_QR_LABELS = new Set(['重新处理变量', '重新读取初始变量', '重试额外模型解析']);
   let qrBarObserver = null;
   let lastUpdateCheck = null;
+  let pendingDeletePlan = null;
+  let topBannerAction = null;
 
   let initialized = false;
   let payloadMeta = null;
@@ -179,6 +191,7 @@
   let textStatusMemo = { key: '', value: null };
   let phoneDirtyWhileClosed = false;
   const appliedFallbackPatchKeys = new Set();
+  const deletingAvatarsInFlight = new Set();
 
   let runtime = {
     mounted: false,
@@ -543,12 +556,119 @@
     return !!(entry && typeof entry === 'object' && String(entry.id || '').startsWith('tw-uniphone-'));
   }
 
+  const RULES_START_MARK = '<!-- @uniphone-rules:start -->';
+  const RULES_END_MARK = '<!-- @uniphone-rules:end -->';
+
   function isUniPhoneBookEntry(entry) {
     if (!entry || typeof entry !== 'object') return false;
     if (entry.tw_uniphone_module) return true;
     if (entry.extensions && entry.extensions.tw_uniphone_module) return true;
     const c = String(entry.comment || entry.name || '');
-    return c.startsWith('[UniPhone·');
+    if (c.startsWith('[UniPhone·')) return true;
+    const body = String(entry.content || '').trim();
+    if (body.startsWith('<!-- @uniphone-mvu:output_format -->')) return true;
+    if (body.startsWith(RULES_START_MARK) && body.endsWith(RULES_END_MARK)) return true;
+    return false;
+  }
+
+  function isStandardInitVarEntry(e) {
+    if (!e || typeof e !== 'object') return false;
+    if (e.tw_uniphone_group === 'initvar' || (e.extensions && e.extensions.tw_uniphone_group === 'initvar')) return true;
+    const c = String(e.comment || e.name || '').trim();
+    return /^\[initvar\]|^\[InitialVariables\]/i.test(c);
+  }
+
+  function isStandardMvuFormatEntry(e) {
+    if (!e || typeof e !== 'object') return false;
+    if (e.tw_uniphone_group === 'output_format' || (e.extensions && e.extensions.tw_uniphone_group === 'output_format')) return true;
+    const c = String(e.comment || e.name || '').trim();
+    return /\[mvu_update\].*(?:变量输出格式|输出格式|format)/i.test(c);
+  }
+
+  function isStandardMvuRulesEntry(e) {
+    if (!e || typeof e !== 'object') return false;
+    if (e.tw_uniphone_group === 'update_rules' || (e.extensions && e.extensions.tw_uniphone_group === 'update_rules')) return true;
+    const c = String(e.comment || e.name || '').trim();
+    return /\[mvu_update\].*(?:变量更新规则|更新规则)/i.test(c);
+  }
+
+  function stripUniPhoneRuleBlock(content) {
+    const s = String(content || '');
+    const re = /\n*<!-- @uniphone-rules:start -->[\s\S]*?<!-- @uniphone-rules:end -->\n*/g;
+    return s.replace(re, '\n').trim();
+  }
+
+  function upsertUniPhoneRuleBlock(existingContent, newRulesBlock) {
+    const base = String(existingContent || '');
+    const block = String(newRulesBlock || '').trim();
+    const re = /<!-- @uniphone-rules:start -->[\s\S]*?<!-- @uniphone-rules:end -->/;
+    if (!block) return stripUniPhoneRuleBlock(base);
+    if (re.test(base)) {
+      return base.replace(re, () => block).trim();
+    }
+    const cleanBase = base.trim();
+    return cleanBase ? `${cleanBase}\n\n${block}` : block;
+  }
+
+  function filterUniPhoneRuleSections(rawContent, opts) {
+    opts = opts || {};
+    const includeMemory = opts.includeMemory !== false;
+    const bridgeByApp = opts.bridgeStrategyByApp instanceof Map ? opts.bridgeStrategyByApp : new Map();
+    const applyBridge = opts.legacyMode === 'keep-and-bridge' || opts.legacyMode === 'disable-and-adapt';
+    const secRe = /<!-- @uniphone-section:([a-z0-9_]+) -->\n### \[([^\]]+)\]\n([\s\S]*?)\n<!-- \/@uniphone-section:\1 -->/g;
+    const keptBlocks = [];
+    const bridgedNotes = [];
+    const seenBridge = new Set();
+    let m;
+    while ((m = secRe.exec(String(rawContent || ''))) !== null) {
+      const id = m[1];
+      const title = m[2];
+      const body = m[3];
+      if (id === 'memory' && !includeMemory) continue;
+      const bd = applyBridge ? bridgeByApp.get(id) : null;
+      if (bd && bd.strategy === 'bridge') {
+        const k = bd.label || id;
+        if (!seenBridge.has(k)) {
+          seenBridge.add(k);
+          bridgedNotes.push(`${k}${bd.cardPath ? `→原卡「${bd.cardPath}」` : ''}`);
+        }
+        continue;
+      }
+      if (bd && bd.strategy === 'merge') {
+        const targetPath = bd.cardPath || bd.phonePath || title;
+        const extra = String(bd.mergeFields || bd.mergeHint || '仅补充原卡缺失字段，绝不覆盖原卡既有结构').trim();
+        keptBlocks.push(
+          `<!-- @uniphone-section:${id} -->\n### [${title} · 增量合并]\n【字段级合并 · 保留原卡「${targetPath}」主根】沿用原卡既有更新规则，仅增量补缺：${extra}\n<!-- /@uniphone-section:${id} -->`
+        );
+        continue;
+      }
+      keptBlocks.push(`<!-- @uniphone-section:${id} -->\n### [${title}]\n${body}\n<!-- /@uniphone-section:${id} -->`);
+    }
+    if (!keptBlocks.length && !bridgedNotes.length) return '';
+    const parts = [RULES_START_MARK];
+    if (bridgedNotes.length) {
+      parts.push(`以下变量域已与原卡双向搭桥，沿用原卡既有规则更新（勿另建小手机重复键）：${bridgedNotes.join('、')}。`);
+    }
+    keptBlocks.forEach((b) => parts.push(b));
+    parts.push(RULES_END_MARK);
+    return parts.join('\n\n');
+  }
+
+  function filterInitVarJson(rawContent, opts) {
+    opts = opts || {};
+    try {
+      const obj = JSON.parse(String(rawContent || '{}'));
+      if (!isPlainObj(obj)) return String(rawContent || '');
+      if (opts.includeMemory === false) delete obj['近期事件'];
+      if (opts.skipExistingKeys instanceof Set && opts.skipExistingKeys.size) {
+        opts.skipExistingKeys.forEach((k) => {
+          if (Object.prototype.hasOwnProperty.call(obj, k)) delete obj[k];
+        });
+      }
+      return JSON.stringify(obj, null, 2);
+    } catch (_) {
+      return String(rawContent || '');
+    }
   }
 
   function cardHasUniPhone(charObj) {
@@ -591,6 +711,27 @@
     return /状态栏|旧手机|小手机|statusbar|status[-_]?bar|phone[-_]?ui|hud/i.test(combined);
   }
 
+  function isOrigDiceBookEntry(e) {
+    if (!e || typeof e !== 'object' || isUniPhoneBookEntry(e)) return false;
+    const name = String(e.comment || e.name || '').trim();
+    const body = String(e.content || '').slice(0, 1000);
+    if (/掷骰|骰子|暗骰|dice|roll[\s_-]?rule|检定规则/i.test(name)) return true;
+    if (/\{\{roll:|\bd20\b|\bd100\b/i.test(body) && /检定|掷骰|骰子|难度|DC|大成功|大失败/i.test(body)) return true;
+    return false;
+  }
+
+  function isOrigDiceRegex(r) {
+    if (!r || typeof r !== 'object' || isUniPhoneRegex(r)) return false;
+    const combined = `${r.scriptName || ''} ${r.findRegex || ''}`;
+    return /掷骰|骰子|暗骰|dice|roll[-_]?panel/i.test(combined);
+  }
+
+  function isOrigDiceScript(sc) {
+    if (!sc || typeof sc !== 'object' || isUniPhoneScript(sc)) return false;
+    const combined = `${sc.id || ''} ${sc.name || ''}`;
+    return /掷骰|骰子|暗骰|dice/i.test(combined);
+  }
+
   function bookEntryId(e) {
     if (!e || typeof e !== 'object') return '';
     if (e.id != null && e.id !== '') return `id:${e.id}`;
@@ -623,7 +764,7 @@
     const summaries = extractDetailSummaries(firstMes);
     const suiteMeta = (card && card.data && card.data.extensions && card.data.extensions.tw_uniphone_suite) || null;
 
-    // 排除 UniPhone 自身注入的模块，只根据原卡自身特征识别 MVU vs 老卡文字状态栏
+    // 排除 UniPhone 自身注入的模块，只根据原卡自身特征识别 MVU vs 老卡文字状态栏 vs 原卡自带骰子
     const origScripts = scripts.filter((s) => !isUniPhoneScript(s));
     const origRegexes = regexes.filter((r) => !isUniPhoneRegex(r));
     const origBooks = books.filter((b) => !isUniPhoneBookEntry(b));
@@ -633,6 +774,12 @@
     const hasMvuBook = origBooks.some((b) => /\[mvu_|\[initvar\]|\[InitialVariables\]|UpdateVariable|JSONPatch|stat_data/i.test(`${b.comment || ''} ${String(b.content || '').slice(0, 600)}`));
     const hasMvuRegex = origRegexes.some((r) => /UpdateVariable|JSONPatch|omni/i.test(`${r.scriptName || ''} ${r.findRegex || ''}`));
     const isMvu = hasMvuScript || hasMvuBook || hasMvuRegex;
+
+    // 检测原卡自带骰子特征
+    const origDiceBooks = origBooks.filter(isOrigDiceBookEntry);
+    const origDiceRegexes = origRegexes.filter(isOrigDiceRegex);
+    const origDiceScripts = origScripts.filter(isOrigDiceScript);
+    const hasOrigDice = origDiceBooks.length > 0 || origDiceRegexes.length > 0 || origDiceScripts.length > 0;
 
     // 检测旧文字状态栏特征（正则 / 世界书状态栏条目 / 旧手机脚本）
     const legacyBooks = origBooks.filter(isLegacyStatusBookEntry);
@@ -669,6 +816,10 @@
       totalRegexes: regexes.length,
       totalBookEntries: books.length,
       origBookCount: origBooks.length,
+      hasOrigDice,
+      origDiceBooks: origDiceBooks.map((b) => ({ id: bookEntryId(b), name: String(b.comment || b.name || bookEntryId(b)), disabled: isBookEntryDisabled(b) })),
+      origDiceRegexes: origDiceRegexes.map((r) => ({ id: r.id || r.scriptName, name: r.scriptName || r.id, disabled: !!r.disabled })),
+      origDiceScripts: origDiceScripts.map((s) => ({ id: s.id || s.name, name: s.name || s.id, enabled: s.enabled !== false })),
       legacyBooks: legacyBooks.map((b) => ({ id: bookEntryId(b), name: String(b.comment || b.name || bookEntryId(b)), disabled: isBookEntryDisabled(b) })),
       legacyRegexes: legacyRegexes.map((r) => ({ id: r.id || r.scriptName, name: r.scriptName || r.id, disabled: !!r.disabled })),
       legacyScripts: legacyScripts.map((s) => ({ id: s.id || s.name, name: s.name || s.id, enabled: s.enabled !== false })),
@@ -1086,6 +1237,145 @@
     return '关闭原版状态栏条目与正则，并自动适配到小手机';
   }
 
+  async function refreshStWorldInfoList() {
+    try {
+      const ctx = getCtx();
+      if (ctx && typeof ctx.updateWorldInfoList === 'function') {
+        await ctx.updateWorldInfoList();
+        return true;
+      }
+    } catch (_) {}
+    return false;
+  }
+
+  function recordInstalledRegistry(avatar, entry) {
+    if (!avatar) return;
+    deletingAvatarsInFlight.delete(avatar);
+    const settings = getSettings();
+    if (!isPlainObj(settings.installedRegistry)) settings.installedRegistry = {};
+    settings.installedRegistry[avatar] = Object.assign({
+      avatar,
+      updatedAt: new Date().toISOString(),
+    }, entry || {});
+    saveSettings();
+  }
+
+  function removeInstalledRegistry(avatar) {
+    if (!avatar) return;
+    const settings = getSettings();
+    if (isPlainObj(settings.installedRegistry) && Object.prototype.hasOwnProperty.call(settings.installedRegistry, avatar)) {
+      delete settings.installedRegistry[avatar];
+      saveSettings();
+    }
+  }
+
+  function isWorldbookUsedByOtherCards(wbName, ignoreAvatar) {
+    const name = String(wbName || '').trim();
+    if (!name) return false;
+    const ctx = getCtx();
+    const chars = (ctx && Array.isArray(ctx.characters)) ? ctx.characters : [];
+    return chars.some((c) => {
+      if (!c || !c.avatar || c.avatar === ignoreAvatar) return false;
+      const ext = c.data && c.data.extensions;
+      if (!ext) return false;
+      if (String(ext.world || '').trim() === name) return true;
+      if (ext.tw_uniphone_suite && String(ext.tw_uniphone_suite.linkedWorldbook || '').trim() === name) return true;
+      return false;
+    });
+  }
+
+  function collectCardUniPhoneWorldbooks(card, prevMeta, regEntry) {
+    const out = new Set();
+    const pm = isPlainObj(prevMeta) ? prevMeta : ((card && card.data && card.data.extensions && card.data.extensions.tw_uniphone_suite) || {});
+    const reg = isPlainObj(regEntry) ? regEntry : {};
+    const prevOrig = String(pm.previousLinkedWorld || reg.previousLinkedWorld || '').trim();
+    const addCandidate = (name) => {
+      const s = String(name || '').trim();
+      if (!s) return;
+      if (prevOrig && s === prevOrig) return; // 绝不误删原卡原有世界书
+      out.add(s);
+    };
+    addCandidate(pm.linkedWorldbook);
+    addCandidate(reg.linkedWorldbook);
+    const extWorld = String((card && card.data && card.data.extensions && card.data.extensions.world) || '').trim();
+    if (extWorld && /UniPhone(?:套件|世界书)/.test(extWorld)) {
+      addCandidate(extWorld);
+    }
+    // 副本卡若通过 ST 按钮把内嵌 character_book 导入成独立世界书，也纳入同步删除候选
+    const isDup = !!(pm.duplicatedFrom || reg.duplicatedFrom);
+    const charBookName = String((card && card.data && card.data.character_book && card.data.character_book.name) || '').trim();
+    if (isDup && extWorld && charBookName && extWorld === charBookName) {
+      addCandidate(extWorld);
+    }
+    return Array.from(out);
+  }
+
+  async function deleteWorldbookIfSafe(wbName, ignoreAvatar, previousLinkedWorld) {
+    const name = String(wbName || '').trim();
+    if (!name) return { deleted: false, reason: 'empty' };
+    if (previousLinkedWorld && name === String(previousLinkedWorld).trim()) {
+      return { deleted: false, reason: 'original-worldbook-protected' };
+    }
+    if (isWorldbookUsedByOtherCards(name, ignoreAvatar)) {
+      return { deleted: false, reason: 'used-by-other-card' };
+    }
+    try {
+      await stPostJson('/api/worldinfo/delete', { name });
+      await refreshStWorldInfoList();
+      return { deleted: true, name };
+    } catch (e) {
+      return { deleted: false, name, reason: e && e.message ? e.message : String(e) };
+    }
+  }
+
+  function listOrphanUniPhoneWorldbooks() {
+    const ctx = getCtx();
+    const allNames = (ctx && typeof ctx.getWorldInfoNames === 'function') ? ctx.getWorldInfoNames() : [];
+    if (!Array.isArray(allNames) || !allNames.length) return [];
+    const chars = (ctx && Array.isArray(ctx.characters)) ? ctx.characters : [];
+    const bound = new Set();
+    chars.forEach((c) => {
+      const ext = c && c.data && c.data.extensions;
+      if (!ext) return;
+      if (ext.world) bound.add(String(ext.world).trim());
+      if (ext.tw_uniphone_suite && ext.tw_uniphone_suite.linkedWorldbook) {
+        bound.add(String(ext.tw_uniphone_suite.linkedWorldbook).trim());
+      }
+    });
+    return allNames.filter((n) => {
+      const s = String(n || '').trim();
+      return s && /UniPhone(?:套件|世界书)/.test(s) && !bound.has(s);
+    });
+  }
+
+  async function cleanOrphanUniPhoneWorldbooks() {
+    const orphans = listOrphanUniPhoneWorldbooks();
+    const deleted = [];
+    const failed = [];
+    for (const name of orphans) {
+      const r = await deleteWorldbookIfSafe(name, '', '');
+      if (r.deleted) deleted.push(name);
+      else failed.push({ name, reason: r.reason || 'failed' });
+    }
+    if (deleted.length) await refreshStWorldInfoList();
+    return { total: orphans.length, deleted, failed };
+  }
+
+  function cleanupCardLocalState(avatarUrl) {
+    if (!avatarUrl) return;
+    try {
+      const prefix = `${TEXT_STATE_PREFIX}${avatarUrl}::`;
+      const keysToRemove = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && (k.startsWith(prefix) || k === `tw.phone.apps.${avatarUrl}` || k === `tw.phone.varsync.${avatarUrl}`)) {
+          keysToRemove.push(k);
+        }
+      }
+      keysToRemove.forEach((k) => { try { localStorage.removeItem(k); } catch (_) {} });
+    } catch (_) {}
+  }
+
   function buildModuleOptionsFromUi() {
     const getChk = (id, fb) => {
       const el = document.getElementById(id);
@@ -1095,6 +1385,8 @@
     const legacyMode = normalizeLegacyMode({ legacyMode: (radio && radio.value) || 'disable-and-adapt' });
     const wbRadio = document.querySelector('#tw_uniphone_manager_modal input[name="tw_up_wb_mode"]:checked');
     const worldbookMode = (wbRadio && wbRadio.value === 'embedded') ? 'embedded' : 'linked';
+    const diceRadio = document.querySelector('#tw_uniphone_manager_modal input[name="tw_up_dice_policy"]:checked');
+    const dicePolicy = (diceRadio && diceRadio.value === 'use-uniphone') ? 'use-uniphone' : 'prefer-card';
     const disableLegacy = legacyMode === 'disable-only' || legacyMode === 'disable-and-adapt';
     const autoAdapt = legacyMode === 'disable-and-adapt' || legacyMode === 'keep-and-bridge';
     return {
@@ -1106,6 +1398,7 @@
         varbar: getChk('tw_up_mod_varbar', true),
         memory: getChk('tw_up_mod_memory', true),
       },
+      dicePolicy,
       legacyMode,
       worldbookMode,
       disableLegacy,
@@ -1201,12 +1494,17 @@
     const wbInfo = await loadEffectiveCardWorldbook(card);
     const diag = inspectCardObject(card, wbInfo.entries, wbInfo.sourceKind === 'linked' ? `独立书「${wbInfo.sourceName}」` : '内嵌 character_book');
     const selMods = Object.assign({ bubble: true, options: true, dice: true, varbar: true, memory: true }, opts.modules || {});
+    const dicePolicy = opts.dicePolicy === 'use-uniphone' ? 'use-uniphone' : 'prefer-card';
+    const skippedUniDiceForOrig = !!(diag.hasOrigDice && selMods.dice && dicePolicy === 'prefer-card');
+    const willDisableOrigDice = !!(diag.hasOrigDice && selMods.dice && dicePolicy === 'use-uniphone');
+    const effectiveMods = Object.assign({}, selMods, { dice: selMods.dice && !skippedUniDiceForOrig });
+
     const addScripts = tpl.slice();
     const addRegexes = [];
     const addBooks = [];
 
     MODULE_KEYS.forEach((k) => {
-      if (!selMods[k] || !modMap[k]) return;
+      if (!effectiveMods[k] || !modMap[k]) return;
       if (Array.isArray(modMap[k].scripts)) addScripts.push(...modMap[k].scripts);
       if (Array.isArray(modMap[k].regex)) addRegexes.push(...modMap[k].regex);
       if (Array.isArray(modMap[k].worldbook)) addBooks.push(...modMap[k].worldbook);
@@ -1233,18 +1531,23 @@
       cardType: diag.cardType,
       cardTypeLabel: diag.cardTypeLabel,
       summaries: diag.summaries,
+      hasOrigDice: diag.hasOrigDice,
+      origDiceNames: diag.origDiceBooks.map((x) => x.name),
+      dicePolicy,
+      skippedUniDiceForOrig,
+      willDisableOrigDice,
       duplicateFirst: !!opts.duplicateFirst,
       payloadVersion: meta.buildLabel || meta.version,
       phoneSha256: meta.phoneSha256,
-      modules: selMods,
+      modules: effectiveMods,
       legacyMode,
       legacyModeLabel: legacyModeLabel(legacyMode),
       disableLegacy,
       autoAdapt,
       bridgeConfig,
-      willDisableBooks: disableLegacy ? diag.legacyBooks.filter((b) => !b.disabled) : [],
-      willDisableRegexes: disableLegacy ? diag.legacyRegexes.filter((r) => !r.disabled) : [],
-      willDisableScripts: disableLegacy ? diag.legacyScripts.filter((s) => s.enabled) : [],
+      willDisableBooks: (disableLegacy ? diag.legacyBooks.filter((b) => !b.disabled) : []).concat(willDisableOrigDice ? diag.origDiceBooks.filter((b) => !b.disabled) : []),
+      willDisableRegexes: (disableLegacy ? diag.legacyRegexes.filter((r) => !r.disabled) : []).concat(willDisableOrigDice ? diag.origDiceRegexes.filter((r) => !r.disabled) : []),
+      willDisableScripts: (disableLegacy ? diag.legacyScripts.filter((s) => s.enabled) : []).concat(willDisableOrigDice ? diag.origDiceScripts.filter((s) => s.enabled) : []),
       keptScripts: keptScripts.length,
       injectingScripts: addScripts.map((s) => `${s.id} (${s.name})`),
       keptRegexes: keptRegexes.length,
@@ -1281,6 +1584,11 @@
       : origName;
 
     const selMods = Object.assign({ bubble: true, options: true, dice: true, varbar: true, memory: true }, opts.modules || {});
+    const dicePolicy = opts.dicePolicy === 'use-uniphone' ? 'use-uniphone' : 'prefer-card';
+    const skippedUniDiceForOrig = !!(diag.hasOrigDice && selMods.dice && dicePolicy === 'prefer-card');
+    const disableOrigDice = !!(diag.hasOrigDice && selMods.dice && dicePolicy === 'use-uniphone');
+    const effectiveMods = Object.assign({}, selMods, { dice: selMods.dice && !skippedUniDiceForOrig });
+
     const legacyMode = normalizeLegacyMode(opts);
     const disableLegacy = legacyMode === 'disable-only' || legacyMode === 'disable-and-adapt';
     const autoAdapt = legacyMode === 'disable-and-adapt' || legacyMode === 'keep-and-bridge';
@@ -1290,26 +1598,29 @@
       ? normalizeBridgeConfig(opts.bridgeConfig || prevMeta.bridgeConfig, diag, legacyMode)
       : (isPlainObj(prevMeta.bridgeConfig) ? prevMeta.bridgeConfig : null);
 
-    // 1. 组装脚本（保留全部原卡脚本，仅非破坏性停用旧状态栏脚本；检测原卡是否已有启用中的 MVU 引擎避免双开冲突）
+    // 1. 组装脚本（保留全部原卡脚本，仅非破坏性停用旧状态栏脚本或被替换的原卡骰子脚本）
     const allCardScripts = extractThScripts(card);
     const curUniScriptsById = new Map(allCardScripts.filter(isUniPhoneScript).map((s) => [String(s.id || ''), s]));
     const existingScripts = allCardScripts.filter((s) => !isUniPhoneScript(s));
     const disabledScriptIds = new Set(Array.isArray(prevMeta.disabledLegacy && prevMeta.disabledLegacy.scriptIds) ? prevMeta.disabledLegacy.scriptIds : []);
     const nextExistingScripts = existingScripts.map((s) => {
       const copy = cloneJson(s);
-      if (disableLegacy && isLegacyPhoneOrStatusScript(copy) && copy.enabled !== false) {
+      const sid = copy.id || copy.name;
+      const shouldDisable = (disableLegacy && isLegacyPhoneOrStatusScript(copy)) || (disableOrigDice && isOrigDiceScript(copy));
+      if (shouldDisable && copy.enabled !== false) {
         copy.enabled = false;
-        disabledScriptIds.add(copy.id || copy.name);
-      } else if (!disableLegacy && (disabledScriptIds.has(copy.id) || disabledScriptIds.has(copy.name))) {
+        disabledScriptIds.add(sid);
+      } else if (!shouldDisable && (disabledScriptIds.has(copy.id) || disabledScriptIds.has(copy.name))) {
         copy.enabled = true;
+        disabledScriptIds.delete(copy.id);
+        disabledScriptIds.delete(copy.name);
       }
       return copy;
     });
-    if (!disableLegacy) disabledScriptIds.clear();
     const origHasEnabledMvuScript = nextExistingScripts.some((s) => s && s.enabled !== false && /mvu|zod|magvarupdate/i.test(`${s.id || ''} ${s.name || ''}`));
     const rawAddedScripts = cloneJson(tpl);
     MODULE_KEYS.forEach((mk) => {
-      if (selMods[mk] && modMap[mk] && Array.isArray(modMap[mk].scripts)) {
+      if (effectiveMods[mk] && modMap[mk] && Array.isArray(modMap[mk].scripts)) {
         rawAddedScripts.push(...cloneJson(modMap[mk].scripts));
       }
     });
@@ -1320,7 +1631,6 @@
         if (curUniScriptsById.has(id)) addedScripts.push(cloneJson(curUniScriptsById.get(id)));
         return;
       }
-      // 原卡已启用自有 MVU 核心脚本时，默认停用 UniPhone MVU 加载器以免双开冲突；无原卡 MVU 时默认启用
       if (id === 'tw-uniphone-mvu-global' && origHasEnabledMvuScript) {
         sc.enabled = false;
       }
@@ -1331,25 +1641,28 @@
     });
     const nextScripts = nextExistingScripts.concat(addedScripts);
 
-    // 2. 组装正则（保留全部原卡正则，仅非破坏性禁用旧状态栏正则；差异升级尊重逐项勾选）
+    // 2. 组装正则（保留全部原卡正则，非破坏性停用旧状态栏正则或被替换的原卡骰子正则）
     const allCardRegexes = extractRegexScripts(card);
     const curUniRegexById = new Map(allCardRegexes.filter(isUniPhoneRegex).map((r) => [String(r.id || ''), r]));
     const existingRegexes = allCardRegexes.filter((r) => !isUniPhoneRegex(r));
     const disabledRegexIds = new Set(Array.isArray(prevMeta.disabledLegacy && prevMeta.disabledLegacy.regexIds) ? prevMeta.disabledLegacy.regexIds : []);
     const nextExistingRegexes = existingRegexes.map((r) => {
       const copy = cloneJson(r);
-      if (disableLegacy && isLegacyStatusRegex(copy) && !copy.disabled) {
+      const rid = copy.id || copy.scriptName;
+      const shouldDisable = (disableLegacy && isLegacyStatusRegex(copy)) || (disableOrigDice && isOrigDiceRegex(copy));
+      if (shouldDisable && !copy.disabled) {
         copy.disabled = true;
-        disabledRegexIds.add(copy.id || copy.scriptName);
-      } else if (!disableLegacy && (disabledRegexIds.has(copy.id) || disabledRegexIds.has(copy.scriptName))) {
+        disabledRegexIds.add(rid);
+      } else if (!shouldDisable && (disabledRegexIds.has(copy.id) || disabledRegexIds.has(copy.scriptName))) {
         copy.disabled = false;
+        disabledRegexIds.delete(copy.id);
+        disabledRegexIds.delete(copy.scriptName);
       }
       return copy;
     });
-    if (!disableLegacy) disabledRegexIds.clear();
     const rawAddedRegexes = [];
     MODULE_KEYS.forEach((mk) => {
-      if (selMods[mk] && modMap[mk] && Array.isArray(modMap[mk].regex)) {
+      if (effectiveMods[mk] && modMap[mk] && Array.isArray(modMap[mk].regex)) {
         rawAddedRegexes.push(...cloneJson(modMap[mk].regex));
       }
     });
@@ -1367,7 +1680,7 @@
     });
     const nextRegexes = nextExistingRegexes.concat(addedRegexes);
 
-    // 3. 组装世界书（基于原卡真实生效世界书 100% 完整保留原卡全部条目 + 合并模块化 MVU 与套件条目）
+    // 3. 组装世界书（严格遵守 MVU 三标准条目：[initvar]变量初始化 / [mvu_update]变量输出格式 / 单条目分区 [mvu_update]变量更新规则，绝不拆成 01~07！）
     const origBook = (card.data && card.data.character_book && isPlainObj(card.data.character_book))
       ? cloneJson(card.data.character_book)
       : { name: `${nextName} · 绑定世界书`, entries: [] };
@@ -1375,18 +1688,33 @@
     const disabledBookIds = new Set(Array.isArray(prevMeta.disabledLegacy && prevMeta.disabledLegacy.bookIds) ? prevMeta.disabledLegacy.bookIds : []);
     const keptOrigStEntries = wbInfo.origEntries.map((b, idx) => {
       const copy = charBookEntryToStWorldEntry(b, idx);
+      // 先清除原卡条目内先前合并过的 UniPhone 分区块（避免重复累积）
+      if (copy.content && copy.content.indexOf(RULES_START_MARK) >= 0) {
+        copy.content = stripUniPhoneRuleBlock(copy.content);
+      }
       const bid = bookEntryId(copy);
-      if (disableLegacy && isLegacyStatusBookEntry(copy) && !isBookEntryDisabled(copy)) {
+      const shouldDisable = (disableLegacy && isLegacyStatusBookEntry(copy)) || (disableOrigDice && isOrigDiceBookEntry(copy));
+      if (shouldDisable && !isBookEntryDisabled(copy)) {
         copy.disable = true;
         disabledBookIds.add(bid);
-      } else if (!disableLegacy && disabledBookIds.has(bid)) {
+      } else if (!shouldDisable && disabledBookIds.has(bid)) {
         copy.disable = false;
+        disabledBookIds.delete(bid);
       }
       return copy;
     });
-    if (!disableLegacy) disabledBookIds.clear();
 
-    const origHasActiveMvuFormat = keptOrigStEntries.some((e) => !e.disable && /\[mvu_update\].*(?:格式|format)|<UpdateVariable>[\s\S]{0,200}<JSONPatch>/i.test(`${e.comment || ''} ${String(e.content || '').slice(0, 500)}`));
+    const origInitEntry = keptOrigStEntries.find((e) => isStandardInitVarEntry(e));
+    const origInitKeys = new Set();
+    if (origInitEntry) {
+      try {
+        const parsedInit = JSON.parse(String(origInitEntry.content || '{}'));
+        if (isPlainObj(parsedInit)) Object.keys(parsedInit).forEach((k) => origInitKeys.add(k));
+      } catch (_) {}
+    }
+    const origHasActiveMvuFormat = keptOrigStEntries.some((e) => !e.disable && (isStandardMvuFormatEntry(e) || /<UpdateVariable>[\s\S]{0,200}<JSONPatch>/i.test(String(e.content || '').slice(0, 500))));
+    const origMvuRulesEntry = keptOrigStEntries.find((e) => !e.disable && isStandardMvuRulesEntry(e));
+
     const bridgeStrategyByApp = new Map();
     if (autoAdapt && bridgeConfig && Array.isArray(bridgeConfig.domains)) {
       bridgeConfig.domains.forEach((d) => {
@@ -1397,8 +1725,11 @@
     }
 
     const addedBooks = [];
+    let mvuRulesTargetComment = '';
+    let mvuRulesMergedIntoOrig = false;
+
     MODULE_KEYS.forEach((mk) => {
-      if (!selMods[mk] || !modMap[mk] || !Array.isArray(modMap[mk].worldbook)) return;
+      if (!effectiveMods[mk] || !modMap[mk] || !Array.isArray(modMap[mk].worldbook)) return;
       modMap[mk].worldbook.forEach((raw) => {
         const cmt = String(raw.comment || raw.name || '');
         if (selDiff && selDiff.worldbook && !selDiff.worldbook.has(cmt)) {
@@ -1408,17 +1739,36 @@
           return;
         }
         const entry = charBookEntryToStWorldEntry(raw, 0);
-        // keep-and-bridge 模式下避免与原卡 MVU 格式或已搭桥域重复注入
-        if (legacyMode === 'keep-and-bridge') {
-          if (entry.tw_uniphone_group === 'format' && origHasActiveMvuFormat) {
+        if (entry.tw_uniphone_group === 'initvar') {
+          entry.content = filterInitVarJson(entry.content, {
+            includeMemory: effectiveMods.memory !== false,
+            skipExistingKeys: origInitKeys.size ? origInitKeys : null,
+          });
+          // 若原卡 [initvar] 已覆盖全部根键则不再重复新建第二个 [initvar]
+          try {
+            const left = JSON.parse(entry.content || '{}');
+            if (origInitEntry && isPlainObj(left) && !Object.keys(left).length) return;
+          } catch (_) {}
+        } else if (entry.tw_uniphone_group === 'output_format') {
+          if (origHasActiveMvuFormat) {
             entry.disable = true;
-          } else if (Array.isArray(entry.tw_uniphone_app_ids) && entry.tw_uniphone_app_ids.length) {
-            const allBridged = entry.tw_uniphone_app_ids.every((aid) => {
-              const bd = bridgeStrategyByApp.get(aid);
-              return bd && bd.strategy === 'bridge';
-            });
-            if (allBridged) entry.disable = true;
           }
+        } else if (entry.tw_uniphone_group === 'update_rules') {
+          const filteredBlock = filterUniPhoneRuleSections(entry.content, {
+            includeMemory: effectiveMods.memory !== false,
+            bridgeStrategyByApp,
+            legacyMode,
+          });
+          if (!filteredBlock) return;
+          // 若原卡已有标准 [mvu_update]变量更新规则，按条目内容识别分区原地并入，绝不建第二条变量更新规则！
+          if (origMvuRulesEntry) {
+            origMvuRulesEntry.content = upsertUniPhoneRuleBlock(origMvuRulesEntry.content, filteredBlock);
+            mvuRulesTargetComment = origMvuRulesEntry.comment || '[mvu_update]变量更新规则';
+            mvuRulesMergedIntoOrig = true;
+            return;
+          }
+          entry.content = filteredBlock;
+          mvuRulesTargetComment = entry.comment || '[mvu_update]变量更新规则';
         }
         addedBooks.push(entry);
       });
@@ -1450,17 +1800,10 @@
         name: linkedWorldbook,
         data: { entries: outMap },
       });
+      await refreshStWorldInfoList();
     } else if (prevMeta.linkedWorldbook) {
-      // 从 linked 切回 embedded 时，不再改动原卡旧书，只解绑旧 UniPhone 独立书
-      try {
-        const oldW = await fetchStWorldbookEntries(prevMeta.linkedWorldbook);
-        if (Array.isArray(oldW)) {
-          const remain = oldW.filter((e) => !isUniPhoneBookEntry(e));
-          const cleanMap = {};
-          remain.forEach((e, idx) => { const cp = cloneJson(e); cp.uid = idx; cp.displayIndex = idx; cleanMap[String(idx)] = cp; });
-          await stPostJson('/api/worldinfo/edit', { name: prevMeta.linkedWorldbook, data: { entries: cleanMap } });
-        }
-      } catch (_) {}
+      // 从 linked 切回 embedded 时，同步删除不再使用的 UniPhone 独立世界书
+      await deleteWorldbookIfSafe(prevMeta.linkedWorldbook, targetAvatar, previousLinkedWorld);
     }
 
     const oldTh = (card.data && card.data.extensions && card.data.extensions.tavern_helper && !Array.isArray(card.data.extensions.tavern_helper))
@@ -1485,11 +1828,15 @@
       duplicatedFrom: duplicatedFrom || prevMeta.duplicatedFrom || null,
       injectedAt: new Date().toISOString(),
       cardType: diag.cardType,
-      modules: selMods,
+      modules: effectiveMods,
+      dicePolicy,
+      skippedUniDiceForOrig,
       legacyMode,
       worldbookMode,
       linkedWorldbook: linkedWorldbook || null,
       previousLinkedWorld: previousLinkedWorld || '',
+      mvuRulesTargetComment: mvuRulesTargetComment || '',
+      mvuRulesMergedIntoOrig,
       disableLegacy,
       autoAdapt,
       disabledLegacy: {
@@ -1512,7 +1859,6 @@
     if (worldbookMode === 'linked' && linkedWorldbook) {
       nextExtensions.world = linkedWorldbook;
     } else if (duplicatedFrom && existingLinkedWorld) {
-      // 复制独立副本并选纯内嵌模式时，解绑对原卡旧世界书的引用，避免酒馆打开副本后继续错读原卡旧书
       nextExtensions.world = '';
     } else if (prevMeta.linkedWorldbook) {
       nextExtensions.world = previousLinkedWorld || '';
@@ -1529,9 +1875,16 @@
     };
 
     await stPostJson('/api/characters/merge-attributes', patch);
+    recordInstalledRegistry(targetAvatar, {
+      name: nextName,
+      linkedWorldbook: linkedWorldbook || null,
+      previousLinkedWorld: previousLinkedWorld || '',
+      duplicatedFrom: suiteMeta.duplicatedFrom,
+      worldbookMode,
+    });
     if (autoAdapt && bridgeConfig) syncSeparateHiddenAppsForCard(targetAvatar, bridgeConfig);
 
-    // 回读校验（同时校验角色卡本体 + 独立世界书，绝不允许丢原卡条目或漏核心 MVU 条目）
+    // 回读校验
     const verifyCard = await stPostJson('/api/characters/get', { avatar_url: targetAvatar });
     const verifyScripts = extractThScripts(verifyCard).filter(isUniPhoneScript).map((s) => s.id);
     const verifyRegexes = extractRegexScripts(verifyCard).filter(isUniPhoneRegex).map((r) => r.id);
@@ -1564,7 +1917,6 @@
       try { await ctx.getCharacters(); } catch (_) {}
     }
 
-    // 如果当前正打开此卡，立即重新挂载手机、动态轮盘悬浮球与配套楼层模块
     const curCh = ctx && ctx.characters && ctx.characters[ctx.characterId];
     if (curCh && curCh.avatar === targetAvatar) {
       mountUniPhone({ cardAvatar: targetAvatar, reason: 'post-inject', autoOpen: false }).catch((err) => {
@@ -1581,9 +1933,15 @@
       cardTypeLabel: diag.cardTypeLabel,
       legacyMode,
       legacyModeLabel: legacyModeLabel(legacyMode),
+      dicePolicy,
+      skippedUniDiceForOrig,
+      disableOrigDice,
+      disabledOrigDice: disableOrigDice,
       bridgeConfig,
       worldbookMode,
       linkedWorldbook: linkedWorldbook || null,
+      mvuRulesTargetComment,
+      mvuRulesMergedIntoOrig,
       origHasEnabledMvuScript,
       verifiedScripts: verifyScripts,
       verifiedRegexes: verifyRegexes,
@@ -1602,7 +1960,7 @@
     const mods = {
       bubble: prevMods.bubble !== false,
       options: prevMods.options !== false,
-      dice: prevMods.dice !== false,
+      dice: prevMods.dice !== false || prevMeta.skippedUniDiceForOrig === true,
       varbar: prevMods.varbar !== false,
       memory: prevMods.memory !== false,
     };
@@ -1612,6 +1970,7 @@
     return injectIntoCharacter(avatarUrl, {
       duplicateFirst: false,
       modules: mods,
+      dicePolicy: prevMeta.dicePolicy === 'use-uniphone' ? 'use-uniphone' : 'prefer-card',
       legacyMode,
       worldbookMode: prevMeta.worldbookMode === 'linked' ? 'linked' : 'embedded',
       disableLegacy,
@@ -1628,26 +1987,23 @@
       loadThScriptsTemplate(),
       loadSuiteModules(),
     ]);
+    const wbInfo = await loadEffectiveCardWorldbook(card);
+    const diag = inspectCardObject(card, wbInfo.entries, wbInfo.sourceKind === 'linked' ? `独立书「${wbInfo.sourceName}」` : '内嵌 character_book');
     const prevMeta = (card.data && card.data.extensions && card.data.extensions.tw_uniphone_suite) || {};
     const prevMods = isPlainObj(prevMeta.modules) ? prevMeta.modules : {};
+    const dicePolicy = prevMeta.dicePolicy === 'use-uniphone' ? 'use-uniphone' : 'prefer-card';
+    const skipDice = !!(diag.hasOrigDice && dicePolicy === 'prefer-card');
     const mods = {
       bubble: prevMods.bubble !== false,
       options: prevMods.options !== false,
-      dice: prevMods.dice !== false,
+      dice: (prevMods.dice !== false) && !skipDice,
       varbar: prevMods.varbar !== false,
       memory: prevMods.memory !== false,
     };
 
     const curScripts = new Map(extractThScripts(card).filter(isUniPhoneScript).map((s) => [String(s.id || ''), s]));
     const curRegex = new Map(extractRegexScripts(card).filter(isUniPhoneRegex).map((r) => [String(r.id || ''), r]));
-    let curBookList = extractBookEntries(card);
-    if (prevMeta.worldbookMode === 'linked' && prevMeta.linkedWorldbook) {
-      try {
-        const lw = await stPostJson('/api/worldinfo/get', { name: prevMeta.linkedWorldbook });
-        if (lw && isPlainObj(lw.entries)) curBookList = Object.values(lw.entries);
-      } catch (_) {}
-    }
-    const curBooks = new Map(curBookList.filter(isUniPhoneBookEntry).map((b) => [String(b.comment || b.name || ''), b]));
+    const curBooks = new Map(wbInfo.uniEntries.map((b) => [String(b.comment || b.name || ''), b]));
 
     const items = [];
     const targetScripts = cloneJson(tpl);
@@ -1840,9 +2196,100 @@
     return { ok: true, avatarUrl, restoredBooks, restoredRegex, restoredScripts };
   }
 
-  async function uninstallFromCharacter(avatarUrl) {
+  async function stripUniPhoneFromWorldbookInPlace(wbName) {
+    const name = String(wbName || '').trim();
+    if (!name) return false;
+    try {
+      const curW = await stPostJson('/api/worldinfo/get', { name });
+      if (!curW || !isPlainObj(curW.entries)) return false;
+      const remain = Object.values(curW.entries)
+        .filter((e) => e && !isUniPhoneBookEntry(e))
+        .map((e) => {
+          const cp = cloneJson(e);
+          if (cp.content && cp.content.indexOf(RULES_START_MARK) >= 0) {
+            cp.content = stripUniPhoneRuleBlock(cp.content);
+          }
+          return cp;
+        });
+      const cleanMap = {};
+      remain.forEach((e, idx) => {
+        e.uid = idx;
+        e.displayIndex = idx;
+        cleanMap[String(idx)] = e;
+      });
+      await stPostJson('/api/worldinfo/edit', { name, data: { entries: cleanMap } });
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  async function uninstallFromCharacter(avatarUrl, opts) {
+    opts = opts || {};
+    const deleteCard = !!opts.deleteCard;
+    const deleteChats = !!opts.deleteChats;
     const card = await stPostJson('/api/characters/get', { avatar_url: avatarUrl });
+    const cardName = (card.data && card.data.name) || card.name || avatarUrl;
     const prevMeta = (card.data && card.data.extensions && card.data.extensions.tw_uniphone_suite) || {};
+    const settings = getSettings();
+    const regEntry = (isPlainObj(settings.installedRegistry) && settings.installedRegistry[avatarUrl]) || null;
+    const prevOrigWorld = String(prevMeta.previousLinkedWorld || (regEntry && regEntry.previousLinkedWorld) || '').trim();
+    const candidateWbs = collectCardUniPhoneWorldbooks(card, prevMeta, regEntry);
+    const ctx = getCtx();
+    const activeChar = ctx && ctx.characters && ctx.characters[ctx.characterId];
+    const isCurrentActive = !!(activeChar && activeChar.avatar === avatarUrl);
+
+    if (deleteCard) {
+      if (isCurrentActive || runtime.cardAvatar === avatarUrl) unmountUniPhone();
+      deletingAvatarsInFlight.add(avatarUrl);
+      try {
+        await stPostJson('/api/characters/delete', {
+          avatar_url: avatarUrl,
+          delete_chats: deleteChats,
+        });
+      } finally {
+        setTimeout(() => deletingAvatarsInFlight.delete(avatarUrl), 4000);
+      }
+
+      const deletedWorldbooks = [];
+      const skippedWorldbooks = [];
+      for (const wbName of candidateWbs) {
+        const r = await deleteWorldbookIfSafe(wbName, avatarUrl, prevOrigWorld);
+        if (r.deleted) deletedWorldbooks.push(wbName);
+        else skippedWorldbooks.push({ name: wbName, reason: r.reason || 'skipped' });
+      }
+      if (prevMeta.linkedWorldbook && prevOrigWorld && prevMeta.linkedWorldbook === prevOrigWorld) {
+        await stripUniPhoneFromWorldbookInPlace(prevOrigWorld);
+      }
+
+      removeInstalledRegistry(avatarUrl);
+      cleanupCardLocalState(avatarUrl);
+      if (ctx && typeof ctx.getCharacters === 'function') {
+        try { await ctx.getCharacters(); } catch (_) {}
+      }
+      await refreshStWorldInfoList();
+      if (isCurrentActive) {
+        try {
+          if (ctx && typeof ctx.clearChat === 'function') await ctx.clearChat();
+          const closeBtn = document.getElementById('character_cross');
+          if (closeBtn && typeof closeBtn.click === 'function') closeBtn.click();
+        } catch (_) {}
+      }
+      return {
+        ok: true,
+        avatarUrl,
+        cardName,
+        deletedCard: true,
+        deleteChats,
+        deletedWorldbooks,
+        skippedWorldbooks,
+        removedScripts: 0,
+        removedRegexes: 0,
+        removedBooks: 0,
+        remainingScripts: 0,
+      };
+    }
+
     const legacy = prevMeta.disabledLegacy || { bookIds: [], regexIds: [], scriptIds: [] };
     const bSet = new Set(Array.isArray(legacy.bookIds) ? legacy.bookIds : []);
     const rSet = new Set(Array.isArray(legacy.regexIds) ? legacy.regexIds : []);
@@ -1878,6 +2325,9 @@
         .filter((b) => !isUniPhoneBookEntry(b))
         .map((b) => {
           const copy = cloneJson(b);
+          if (copy.content && copy.content.indexOf(RULES_START_MARK) >= 0) {
+            copy.content = stripUniPhoneRuleBlock(copy.content);
+          }
           if (bSet.has(bookEntryId(copy))) {
             copy.enabled = true;
             copy.disable = false;
@@ -1899,17 +2349,8 @@
       },
     };
     if (origBook) patchData.character_book = origBook;
-    if (prevMeta.linkedWorldbook) {
-      patchData.extensions.world = typeof prevMeta.previousLinkedWorld === 'string' ? prevMeta.previousLinkedWorld : '';
-      try {
-        const curW = await stPostJson('/api/worldinfo/get', { name: prevMeta.linkedWorldbook });
-        if (curW && isPlainObj(curW.entries)) {
-          const remain = Object.values(curW.entries).filter((e) => e && !isUniPhoneBookEntry(e));
-          const cleanMap = {};
-          remain.forEach((e, idx) => { const cp = cloneJson(e); cp.uid = idx; cp.displayIndex = idx; cleanMap[String(idx)] = cp; });
-          await stPostJson('/api/worldinfo/edit', { name: prevMeta.linkedWorldbook, data: { entries: cleanMap } });
-        }
-      } catch (_) {}
+    if (prevMeta.linkedWorldbook || candidateWbs.length) {
+      patchData.extensions.world = prevOrigWorld;
     }
 
     await stPostJson('/api/characters/merge-attributes', {
@@ -1917,18 +2358,70 @@
       data: patchData,
     });
 
-    const ctx = getCtx();
+    const deletedWorldbooks = [];
+    const skippedWorldbooks = [];
+    for (const wbName of candidateWbs) {
+      const r = await deleteWorldbookIfSafe(wbName, avatarUrl, prevOrigWorld);
+      if (r.deleted) deletedWorldbooks.push(wbName);
+      else skippedWorldbooks.push({ name: wbName, reason: r.reason || 'skipped' });
+    }
+    if (prevMeta.linkedWorldbook && prevOrigWorld && prevMeta.linkedWorldbook === prevOrigWorld) {
+      await stripUniPhoneFromWorldbookInPlace(prevOrigWorld);
+    }
+
+    removeInstalledRegistry(avatarUrl);
+    cleanupCardLocalState(avatarUrl);
+    if (isCurrentActive || runtime.cardAvatar === avatarUrl) unmountUniPhone();
+
     if (ctx && typeof ctx.getCharacters === 'function') {
       try { await ctx.getCharacters(); } catch (_) {}
     }
+    await refreshStWorldInfoList();
     return {
       ok: true,
       avatarUrl,
+      cardName,
+      deletedCard: false,
+      deletedWorldbooks,
+      skippedWorldbooks,
       removedScripts,
       removedRegexes,
       removedBooks,
       remainingScripts: keptScripts.length,
     };
+  }
+
+  async function onCharacterDeleted(payload) {
+    try {
+      const ch = payload && isPlainObj(payload.character) ? payload.character : (isPlainObj(payload) ? payload : null);
+      const avatar = String((ch && ch.avatar) || (payload && payload.avatar) || (typeof payload === 'string' ? payload : '') || '').trim();
+      if (!avatar || deletingAvatarsInFlight.has(avatar)) return;
+      const settings = getSettings();
+      const regEntry = (isPlainObj(settings.installedRegistry) && settings.installedRegistry[avatar]) || null;
+      const sm = (ch && ch.data && ch.data.extensions && ch.data.extensions.tw_uniphone_suite) || null;
+      const candidateWbs = collectCardUniPhoneWorldbooks(ch, sm, regEntry);
+      if (!regEntry && !(sm && sm.installed) && !candidateWbs.length) return;
+
+      const prevOrigWorld = String((sm && sm.previousLinkedWorld) || (regEntry && regEntry.previousLinkedWorld) || '').trim();
+      const deletedWbs = [];
+      for (const wbName of candidateWbs) {
+        const r = await deleteWorldbookIfSafe(wbName, avatar, prevOrigWorld);
+        if (r.deleted) deletedWbs.push(wbName);
+      }
+      removeInstalledRegistry(avatar);
+      cleanupCardLocalState(avatar);
+      if (runtime.cardAvatar === avatar) unmountUniPhone();
+      populateCharacterSelect();
+      renderInstalledCardsList();
+      if (typeof refreshDrawerStubStatus === 'function') refreshDrawerStubStatus();
+      if (deletedWbs.length) {
+        const msg = `检测到角色卡「${(ch && ch.name) || (regEntry && regEntry.cardName) || avatar}」已删除，已同步清理其 UniPhone 独立世界书：${deletedWbs.join('、')}`;
+        appendLog(msg);
+        notify(msg, 'info');
+      }
+    } catch (err) {
+      console.warn('[UniPhone] onCharacterDeleted sync cleanup warn:', err);
+    }
   }
 
   /* ---- 零额度文字状态栏实时解析器 + 可写叠加层（让老卡也能填满自身/角色档案/世界/衣柜/金手指） ---- */
@@ -2055,20 +2548,34 @@
 
       if (isEnv) {
         Object.assign(base.环境, kv);
+        if (!base.环境.日期 && kv.日期) base.环境.日期 = String(kv.日期);
+        if (!base.环境.时间 && (kv.时间 || kv.当前时间)) base.环境.时间 = String(kv.时间 || kv.当前时间);
         if (!base.环境.当前时间 && (kv.时间 || kv.日期)) base.环境.当前时间 = String(kv.时间 || kv.日期);
-        if (!base.环境.当前位置 && (kv.地点 || kv.位置 || kv.场景)) base.环境.当前位置 = String(kv.地点 || kv.位置 || kv.场景);
+        const loc = kv.当前位置 || kv.所在位置 || kv.地点 || kv.位置 || kv.场景;
+        if (loc) {
+          if (!base.环境.当前位置) base.环境.当前位置 = String(loc);
+          if (!base.环境.所在位置) base.环境.所在位置 = String(loc);
+        }
         if (!base.环境.天气 && kv.天气) base.环境.天气 = String(kv.天气);
       } else if (isPlayer) {
         Object.assign(base.user, kv);
         if (!base.user.姓名) base.user.姓名 = playerName;
-        if (kv.位置 || kv.地点) base.环境.当前位置 = base.环境.当前位置 || String(kv.位置 || kv.地点);
+        const pLoc = kv.位置 || kv.地点 || kv.当前位置 || kv.所在位置;
+        if (pLoc) {
+          base.环境.当前位置 = base.环境.当前位置 || String(pLoc);
+          base.环境.所在位置 = base.环境.所在位置 || String(pLoc);
+        }
       } else if (isChar) {
         const roleObj = Object.assign({ 姓名: title }, kv);
-        if (!roleObj.当前服装 && (kv.衣着 || kv.穿着 || kv.服装 || kv.服饰)) {
-          roleObj.当前服装 = String(kv.衣着 || kv.穿着 || kv.服装 || kv.服饰);
+        const outfit = kv.衣着 || kv.穿着 || kv.服装 || kv.服饰 || kv.当前服装;
+        if (outfit) {
+          if (!roleObj.衣着) roleObj.衣着 = String(outfit);
+          if (!roleObj.当前服装) roleObj.当前服装 = String(outfit);
         }
-        if (!roleObj.当前状态 && (kv.状态 || kv.神态 || kv.情绪 || kv.心情)) {
-          roleObj.当前状态 = String(kv.状态 || kv.神态 || kv.情绪 || kv.心情);
+        const statusVal = kv.状态 || kv.当前状态 || kv.神态 || kv.情绪 || kv.心情;
+        if (statusVal) {
+          if (!roleObj.状态) roleObj.状态 = String(statusVal);
+          if (!roleObj.当前状态) roleObj.当前状态 = String(statusVal);
         }
         if (!roleObj.位置 && (kv.地点 || kv.所在)) roleObj.位置 = String(kv.地点 || kv.所在);
         base.角色档案[title] = roleObj;
@@ -2438,10 +2945,68 @@
       return bridgeConfig ? applyBridgeReadProjection(parsed, bridgeConfig, legacyMode) : parsed;
     });
 
-    // 3. 可写变量桥（供 金手指 / 近期事件 / DIY / Agent 等契约与工具读写最新楼层 MVU 或文字卡叠加层，支持 24A 双向路径回译）
+    // 3. 可写变量桥（供 金手指 / 近期事件 / DIY / Agent 等契约与工具读写最新楼层 MVU 或文字卡叠加层，支持 24A 双向路径回译与整表原子提交）
+    function collectLeafDiffs(beforeObj, afterObj, prefix, out) {
+      prefix = prefix || [];
+      out = out || { sets: [], dels: [] };
+      const bObj = isPlainObj(beforeObj) ? beforeObj : {};
+      const aObj = isPlainObj(afterObj) ? afterObj : {};
+      Object.keys(aObj).forEach((k) => {
+        if (/^__/.test(k)) return;
+        const hasB = Object.prototype.hasOwnProperty.call(bObj, k);
+        const bv = hasB ? bObj[k] : undefined;
+        const av = aObj[k];
+        if (isPlainObj(av)) {
+          if (isPlainObj(bv)) {
+            if (JSON.stringify(bv) === JSON.stringify(av)) return;
+            collectLeafDiffs(bv, av, prefix.concat(k), out);
+          } else if (prefix.length === 0 && Object.keys(av).length > 0) {
+            collectLeafDiffs({}, av, prefix.concat(k), out);
+          } else {
+            out.sets.push({ path: prefix.concat(k), value: av });
+          }
+        } else if (!hasB || JSON.stringify(bv) !== JSON.stringify(av)) {
+          out.sets.push({ path: prefix.concat(k), value: av });
+        }
+      });
+      Object.keys(bObj).forEach((k) => {
+        if (/^__/.test(k)) return;
+        if (!Object.prototype.hasOwnProperty.call(aObj, k)) {
+          out.dels.push(prefix.concat(k));
+        }
+      });
+      return out;
+    }
+
+    function applyPathSetOnTarget(rootTarget, segs, val) {
+      let node = rootTarget;
+      for (let i = 0; i < segs.length - 1; i++) {
+        const k = segs[i];
+        if (!isPlainObj(node[k])) node[k] = {};
+        node = node[k];
+      }
+      node[segs[segs.length - 1]] = cloneJson(val);
+    }
+
+    function applyPathDelOnTarget(rootTarget, segs, asTombstone) {
+      let node = rootTarget;
+      for (let i = 0; i < segs.length - 1; i++) {
+        const k = segs[i];
+        if (!isPlainObj(node[k])) {
+          if (!asTombstone) return;
+          node[k] = {};
+        }
+        node = node[k];
+      }
+      if (asTombstone) node[segs[segs.length - 1]] = '__TW_DELETED__';
+      else delete node[segs[segs.length - 1]];
+    }
+
     setGlobal('__isphVars', {
-      async set(pathArr, nextVal) {
-        if (!Array.isArray(pathArr) || !pathArr.length) throw new Error('变量路径不能为空');
+      async set(pathArr, nextVal, meta) {
+        if (!Array.isArray(pathArr)) throw new Error('变量路径必须是数组');
+        const isWholeTable = pathArr.length === 0;
+        if (isWholeTable && !isPlainObj(nextVal)) throw new Error('整表写入必须传入对象');
         const suiteMeta = currentCardSuiteMeta();
         const legacyMode = normalizeLegacyMode(suiteMeta);
         const autoAdapt = legacyMode === 'disable-and-adapt' || legacyMode === 'keep-and-bridge';
@@ -2454,32 +3019,62 @@
           let target = data.stat_data;
           const rootName = (bridgeConfig && bridgeConfig.root) || (adapterMap && adapterMap.mvuRoot) || (isPlainObj(target.island) && !target.环境 && !target.角色档案 ? 'island' : '');
           if (rootName && isPlainObj(target[rootName])) target = target[rootName];
-          const realPath = bridgeConfig ? translatePhonePathToCardPath(pathArr, bridgeConfig, target) : pathArr;
-          let node = target;
-          for (let i = 0; i < realPath.length - 1; i++) {
-            const k = realPath[i];
-            if (!isPlainObj(node[k])) node[k] = {};
-            node = node[k];
+
+          let syncPath = '';
+          if (isWholeTable) {
+            const beforeSnap = (meta && isPlainObj(meta.before))
+              ? meta.before
+              : (bridgeConfig ? applyBridgeReadProjection(target, bridgeConfig, legacyMode) : target);
+            const diff = collectLeafDiffs(beforeSnap, nextVal);
+            if (!diff.sets.length && !diff.dels.length) return true;
+            diff.sets.forEach((item) => {
+              const realPath = bridgeConfig ? translatePhonePathToCardPath(item.path, bridgeConfig, target) : item.path;
+              if (realPath.length) applyPathSetOnTarget(target, realPath, item.value);
+            });
+            diff.dels.forEach((delPath) => {
+              const realPath = bridgeConfig ? translatePhonePathToCardPath(delPath, bridgeConfig, target) : delPath;
+              if (realPath.length) applyPathDelOnTarget(target, realPath, false);
+            });
+            syncPath = diff.sets.map((x) => x.path.join('/')).concat(diff.dels.map((x) => '-' + x.join('/'))).slice(0, 6).join(',');
+          } else {
+            const realPath = bridgeConfig ? translatePhonePathToCardPath(pathArr, bridgeConfig, target) : pathArr;
+            applyPathSetOnTarget(target, realPath, nextVal);
+            syncPath = realPath.join('/');
           }
-          node[realPath[realPath.length - 1]] = cloneJson(nextVal);
+
           await mvuHit.mvu.replaceMvuData(data, { type: 'message', message_id: 'latest' });
-          window.dispatchEvent(new CustomEvent('tw-var-tree-sync', { detail: { source: 'host-vars', path: realPath.join('/'), ts: Date.now() } }));
+          window.dispatchEvent(new CustomEvent('tw-var-tree-sync', { detail: { source: 'host-vars', path: syncPath, ts: Date.now() } }));
           refreshMountedPhone();
           return true;
         }
 
         // 文字卡状态栏可写叠加层
         const overlay = readTextOverlay();
-        const realPath = bridgeConfig ? translatePhonePathToCardPath(pathArr, bridgeConfig, overlay) : pathArr;
-        let node = overlay;
-        for (let i = 0; i < realPath.length - 1; i++) {
-          const k = realPath[i];
-          if (!isPlainObj(node[k])) node[k] = {};
-          node = node[k];
+        let syncPath = '';
+        if (isWholeTable) {
+          const ctx = getCtx();
+          const curParsed = parseTextCardStatus(ctx, adapterMap);
+          const beforeSnap = (meta && isPlainObj(meta.before))
+            ? meta.before
+            : (bridgeConfig ? applyBridgeReadProjection(curParsed, bridgeConfig, legacyMode) : curParsed);
+          const diff = collectLeafDiffs(beforeSnap, nextVal);
+          if (!diff.sets.length && !diff.dels.length) return true;
+          diff.sets.forEach((item) => {
+            const realPath = bridgeConfig ? translatePhonePathToCardPath(item.path, bridgeConfig, overlay) : item.path;
+            if (realPath.length) applyPathSetOnTarget(overlay, realPath, item.value);
+          });
+          diff.dels.forEach((delPath) => {
+            const realPath = bridgeConfig ? translatePhonePathToCardPath(delPath, bridgeConfig, overlay) : delPath;
+            if (realPath.length) applyPathDelOnTarget(overlay, realPath, true);
+          });
+          syncPath = diff.sets.map((x) => x.path.join('/')).concat(diff.dels.map((x) => '-' + x.join('/'))).slice(0, 6).join(',');
+        } else {
+          const realPath = bridgeConfig ? translatePhonePathToCardPath(pathArr, bridgeConfig, overlay) : pathArr;
+          applyPathSetOnTarget(overlay, realPath, nextVal);
+          syncPath = realPath.join('/');
         }
-        node[realPath[realPath.length - 1]] = cloneJson(nextVal);
         writeTextOverlay(overlay);
-        window.dispatchEvent(new CustomEvent('tw-var-tree-sync', { detail: { source: 'host-vars', path: realPath.join('/'), ts: Date.now() } }));
+        window.dispatchEvent(new CustomEvent('tw-var-tree-sync', { detail: { source: 'host-vars', path: syncPath, ts: Date.now() } }));
         refreshMountedPhone();
         return true;
       },
@@ -2542,10 +3137,12 @@
       return String(text || '');
     });
 
-    // 5. 动态 APP 变量规则同步桥：优先直接同步绑定世界书内 [UniPhone·MVU][mvu_update]01~07 条目开关与内容，无模块化世界书时退回 setExtensionPrompt
+    // 5. 动态 APP 变量规则同步桥：严格保持标准三条目结构，仅原地识别并同步单个 [mvu_update]变量更新规则 条目内的分区提示词组
     let wbRuleSyncTimer = 0;
     setGlobal('__isphWorldbookRuleSync', function (compiled) {
-      if (!compiled || !Array.isArray(compiled.groupStates)) return false;
+      if (!compiled || typeof compiled !== 'object' || (typeof compiled.rulesBlock !== 'string' && !Array.isArray(compiled.sectionStates))) {
+        return false;
+      }
       if (wbRuleSyncTimer) clearTimeout(wbRuleSyncTimer);
       wbRuleSyncTimer = setTimeout(async () => {
         wbRuleSyncTimer = 0;
@@ -2558,22 +3155,40 @@
           if (!worldName) return;
           const list = await fetchStWorldbookEntries(worldName);
           if (!Array.isArray(list) || !list.length) return;
-          const byGrp = new Map(compiled.groupStates.map((g) => [g.id, g]));
-          const byCmt = new Map(compiled.groupStates.map((g) => [g.comment, g]));
+
+          const targetComment = String(sm.mvuRulesTargetComment || compiled.targetEntryComment || '').trim();
+          let targetIdx = list.findIndex((e) => e && (e.tw_uniphone_group === 'update_rules' || (e.extensions && e.extensions.tw_uniphone_group === 'update_rules')));
+          if (targetIdx < 0 && targetComment) {
+            targetIdx = list.findIndex((e) => e && String(e.comment || '').trim() === targetComment);
+          }
+          if (targetIdx < 0) {
+            targetIdx = list.findIndex((e) => e && !e.disable && isStandardMvuRulesEntry(e));
+          }
+          if (targetIdx < 0) {
+            targetIdx = list.findIndex((e) => e && isStandardMvuRulesEntry(e));
+          }
+          if (targetIdx < 0) {
+            targetIdx = list.findIndex((e) => e && String(e.content || '').indexOf(RULES_START_MARK) >= 0);
+          }
+          if (targetIdx < 0) return;
+
+          const nextBlock = compiled.enabled ? String(compiled.rulesBlock || '').trim() : '';
           let changed = false;
           const outMap = {};
           list.forEach((entry, idx) => {
             const cp = cloneJson(entry);
-            const g = (cp.tw_uniphone_group && byGrp.get(cp.tw_uniphone_group)) || byCmt.get(cp.comment);
-            if (g) {
-              const nextDisable = !g.enabled;
-              if (cp.disable !== nextDisable) {
-                cp.disable = nextDisable;
+            if (idx === targetIdx) {
+              const nextContent = upsertUniPhoneRuleBlock(cp.content, nextBlock);
+              if (cp.content !== nextContent) {
+                cp.content = nextContent;
                 changed = true;
               }
-              if (g.enabled && g.content && cp.content !== g.content) {
-                cp.content = g.content;
-                changed = true;
+              if (isUniPhoneBookEntry(cp)) {
+                const nextDisable = !compiled.enabled || !nextContent.trim();
+                if (cp.disable !== nextDisable) {
+                  cp.disable = nextDisable;
+                  changed = true;
+                }
               }
             }
             cp.uid = idx;
@@ -2583,6 +3198,13 @@
           if (changed) {
             await stPostJson('/api/worldinfo/edit', { name: worldName, data: { entries: outMap } });
           }
+          runtime.promptSync = {
+            id: 'worldbook:' + (list[targetIdx].comment || '[mvu_update]变量更新规则'),
+            enabled: !!compiled.enabled,
+            activeIds: Array.isArray(compiled.activeApps) ? compiled.activeApps.map((x) => x.id) : [],
+            charCount: nextBlock.length,
+            updatedAt: Date.now(),
+          };
         } catch (err) {
           console.warn('[UniPhone] worldbook rule sync warn:', err);
         }
@@ -2962,12 +3584,49 @@
   }
 
   /* ---- 扩展版本检测与一键更新（ST 官方 /api/extensions/* + GitHub/jsDelivr 载荷哈希兜底） ---- */
+  function setTopBanner(msg, btnLabel, onAction) {
+    const box = document.getElementById('tw_up_top_banner');
+    const txt = document.getElementById('tw_up_top_banner_msg');
+    const btn = document.getElementById('tw_up_top_banner_act');
+    if (!box || !txt) return;
+    if (!msg) {
+      box.hidden = true;
+      topBannerAction = null;
+      return;
+    }
+    txt.textContent = String(msg);
+    if (btn) {
+      btn.textContent = btnLabel || '立即处理';
+      btn.hidden = typeof onAction !== 'function';
+    }
+    topBannerAction = typeof onAction === 'function' ? onAction : null;
+    box.hidden = false;
+  }
+
+  function updateWandUpdateDot(show) {
+    const item = document.getElementById('tw_uniphone_wand_item');
+    if (!item) return;
+    let dot = item.querySelector('.tw-up-wand-dot');
+    if (show) {
+      if (!dot) {
+        dot = document.createElement('span');
+        dot.className = 'tw-up-wand-dot';
+        dot.title = 'UniPhone 有新版本或待同步卡片';
+        item.appendChild(dot);
+      }
+    } else if (dot) {
+      dot.remove();
+    }
+  }
+
   async function detectExtensionInstallInfo() {
     let extName = EXT_FOLDER;
     let isGlobal = false;
     let installType = 'local';
     try {
-      const res = await fetch('/api/extensions/discover', { cache: 'no-store' });
+      const ctx = getCtx();
+      const headers = ctx && typeof ctx.getRequestHeaders === 'function' ? ctx.getRequestHeaders() : {};
+      const res = await fetch('/api/extensions/discover', { cache: 'no-store', headers });
       if (res.ok) {
         const list = await res.json();
         if (Array.isArray(list)) {
@@ -3011,35 +3670,58 @@
 
   function renderUpdateStatusUi(info) {
     const hdBtn = document.getElementById('tw_up_hd_check_upd');
+    const stubUpdBtn = document.getElementById('tw_up_stub_upd');
     const badge = document.getElementById('tw_up_upd_badge');
     const box = document.getElementById('tw_up_upd_info');
     const doBtn = document.getElementById('tw_up_btn_do_upd');
     const reloadBtn = document.getElementById('tw_up_btn_reload');
     if (!info) return;
 
+    const badgeText = info.badgeText || '已检测';
+    const badgeClass = 'tw-up-badge ' + (info.badgeClass || 'is-info');
     if (badge) {
-      badge.textContent = info.badgeText || '已检测';
-      badge.className = 'tw-up-badge ' + (info.badgeClass || 'is-info');
+      badge.textContent = badgeText;
+      badge.className = badgeClass;
     }
+    document.querySelectorAll('[data-tw-up-upd-badge]').forEach((el) => {
+      el.textContent = badgeText;
+      el.className = badgeClass;
+    });
     if (box) box.textContent = info.summaryText || '';
-    if (hdBtn) {
-      const span = hdBtn.querySelector('span');
+    [hdBtn, stubUpdBtn].forEach((btn) => {
+      if (!btn) return;
+      const span = btn.querySelector('span');
       if (info.hasUpdate) {
-        hdBtn.classList.add('is-upd');
+        btn.classList.add('is-upd');
         if (span) span.textContent = '发现新版 · 更新';
-        hdBtn.title = '检测到 UniPhone 扩展有新版本，点击前往更新';
+        btn.title = '检测到 UniPhone 扩展有新版本，点击前往更新';
+      } else if (info.needReload) {
+        btn.classList.add('is-upd');
+        if (span) span.textContent = '待刷新生效';
+        btn.title = '扩展已拉取新版，请刷新页面生效';
       } else {
-        hdBtn.classList.remove('is-upd');
+        btn.classList.remove('is-upd');
         if (span) span.textContent = '检查更新';
-        hdBtn.title = '检测 UniPhone 扩展是否有新版本';
+        btn.title = '检测 UniPhone 扩展是否有新版本';
       }
-    }
+    });
     if (doBtn) {
       doBtn.disabled = !!info.busy;
       const span = doBtn.querySelector('span');
       if (span) span.textContent = info.busy ? '处理中…' : (info.hasUpdate ? '立即更新到最新版' : '重新拉取更新');
     }
     if (reloadBtn) reloadBtn.hidden = !info.needReload;
+    updateWandUpdateDot(!!info.hasUpdate || !!info.needReload);
+    if (info.needReload) {
+      setTopBanner('UniPhone 扩展已更新至最新提交，请点击右侧按钮刷新页面以加载新版界面。', '刷新页面生效', () => {
+        try { window.location.reload(); } catch (_) {}
+      });
+    } else if (info.hasUpdate) {
+      const remoteVer = (info.remoteMeta && (info.remoteMeta.buildLabel || ('v' + info.remoteMeta.version))) || '最新版';
+      setTopBanner(`检测到 UniPhone 新版本（${remoteVer}），建议立即一键更新。`, '前往一键更新', () => {
+        switchPanelTab('tools');
+      });
+    }
   }
 
   async function checkExtensionUpdate(opts) {
@@ -3052,7 +3734,7 @@
     });
 
     const install = await detectExtensionInstallInfo();
-    const localMeta = await loadPayloadMeta(true).catch(() => ({ version: '1.0.0', phoneSha256: '', modulesSha256: '' }));
+    const localMeta = await loadPayloadMeta(true).catch(() => ({ version: EXT_VERSION, phoneSha256: '', modulesSha256: '' }));
     let gitVer = null;
     let gitErr = '';
     try {
@@ -3084,7 +3766,7 @@
     const bothFailed = !hasGit && !remoteMeta;
 
     const lines = [
-      `本地版本：${localMeta.buildLabel || ('UniPhone v' + (localMeta.version || '1.0.0'))} · 载荷 ${String(localMeta.phoneSha256 || '').slice(0, 12) || '未知'}`,
+      `本地版本：${localMeta.buildLabel || ('UniPhone v' + (localMeta.version || EXT_VERSION))} · 载荷 ${String(localMeta.phoneSha256 || '').slice(0, 12) || '未知'}`,
       `安装目录：third-party/${install.extensionName}（${install.isGlobal ? '全局' : '用户目录'}）`,
     ];
     if (hasGit) {
@@ -3093,7 +3775,7 @@
       lines.push(`本地 Git：未检测到 .git 仓库${gitErr ? `（${gitErr}）` : '（可能是手动拷贝目录；用 ST Git 链接重装即可支持一键拉取）'}`);
     }
     if (remoteMeta) {
-      lines.push(`远端最新：${remoteMeta.buildLabel || ('v' + (remoteMeta.version || '1.0.0'))} · 载荷 ${String(remoteMeta.phoneSha256 || '').slice(0, 12) || '未知'}${remoteMeta.builtAt ? ' · 构建 ' + String(remoteMeta.builtAt).slice(0, 16).replace('T', ' ') : ''}`);
+      lines.push(`远端最新：${remoteMeta.buildLabel || ('v' + (remoteMeta.version || EXT_VERSION))} · 载荷 ${String(remoteMeta.phoneSha256 || '').slice(0, 12) || '未知'}${remoteMeta.builtAt ? ' · 构建 ' + String(remoteMeta.builtAt).slice(0, 16).replace('T', ' ') : ''}`);
     } else if (remoteErr) {
       lines.push(`远端比对：暂未连上 GitHub/镜像（${remoteErr}）`);
     }
@@ -3118,6 +3800,15 @@
       if (bothFailed) notify('暂时无法检测更新，请检查网络或 ST 服务状态', 'warning');
       else if (hasUpdate) notify('检测到 UniPhone 有新版本，可点击「立即更新扩展」一键拉取', 'info');
       else notify('UniPhone 已是最新版本', 'success');
+    } else if (opts.autoToastOnce && hasUpdate) {
+      try {
+        const remoteSig = `${(remoteMeta && (remoteMeta.version || remoteMeta.phoneSha256)) || ''}|${(gitVer && gitVer.currentCommitHash) || ''}|${gitBehind ? '1' : '0'}`;
+        if (localStorage.getItem(LAST_REMOTE_NOTIFIED_KEY) !== remoteSig) {
+          localStorage.setItem(LAST_REMOTE_NOTIFIED_KEY, remoteSig);
+          const remoteVer = (remoteMeta && (remoteMeta.buildLabel || ('v' + remoteMeta.version))) || '最新版';
+          notify(`检测到 UniPhone 新版本（${remoteVer}），请在「UniPhone 套件管理 → 提醒与工具」一键更新`, 'info');
+        }
+      } catch (_) {}
     }
     return result;
   }
@@ -3752,7 +4443,8 @@
         return;
       }
       const sc = document.createElement('script');
-      sc.src = `${EXT_BASE}/agent-console.js?v=24`;
+      const acVer = (payloadMeta && payloadMeta.phoneSha256 ? payloadMeta.phoneSha256.slice(0, 12) : '') || EXT_VERSION;
+      sc.src = `${EXT_BASE}/agent-console.js?v=${encodeURIComponent(acVer)}`;
       sc.async = true;
       sc.onload = mountNow;
       sc.onerror = () => {
@@ -3777,9 +4469,42 @@
     });
   }
 
+  function refreshDrawerStubStatus() {
+    const line = document.getElementById('tw_up_stub_cur_card');
+    const qBtn = document.getElementById('tw_up_stub_quick_inject');
+    const ctx = getCtx();
+    const ch = ctx && ctx.characters && ctx.characters[ctx.characterId];
+    const installedCount = listInstalledCharacters().length;
+    if (line) {
+      if (ch && ch.avatar) {
+        const hasUp = cardHasUniPhone(ch);
+        const sm = (ch.data && ch.data.extensions && ch.data.extensions.tw_uniphone_suite) || {};
+        const upToDate = !!(hasUp && payloadMeta && sm.phoneSha256 === payloadMeta.phoneSha256 && (!payloadMeta.modulesSha256 || sm.modulesSha256 === payloadMeta.modulesSha256));
+        const stText = !hasUp ? '未注入 UniPhone' : (upToDate ? `已装 ${sm.buildLabel || ('v' + (sm.version || EXT_VERSION))}` : `已装旧版（可升级）`);
+        line.textContent = `当前角色卡：${ch.name || ch.avatar} · ${stText}（已装总计 ${installedCount} 张）`;
+      } else {
+        line.textContent = `当前未打开角色卡 · 已装 UniPhone 角色卡 ${installedCount} 张`;
+      }
+    }
+    if (qBtn) {
+      const span = qBtn.querySelector('span');
+      if (ch && ch.avatar) {
+        const hasUp = cardHasUniPhone(ch);
+        const sm = (ch.data && ch.data.extensions && ch.data.extensions.tw_uniphone_suite) || {};
+        const upToDate = !!(hasUp && payloadMeta && sm.phoneSha256 === payloadMeta.phoneSha256 && (!payloadMeta.modulesSha256 || sm.modulesSha256 === payloadMeta.modulesSha256));
+        if (span) span.textContent = !hasUp ? '一键注入当前卡' : (upToDate ? '管理当前卡' : '升级当前卡');
+      } else if (span) {
+        span.textContent = '选择角色卡注入';
+      }
+    }
+  }
+
   function populateCharacterSelect() {
     const sel = document.getElementById('tw_up_char_sel');
-    if (!sel) return;
+    if (!sel) {
+      refreshDrawerStubStatus();
+      return;
+    }
     const ctx = getCtx();
     const chars = (ctx && Array.isArray(ctx.characters)) ? ctx.characters : [];
     const settings = getSettings();
@@ -3792,6 +4517,7 @@
       opt.textContent = '（暂未读取到角色卡，请点击右侧刷新）';
       sel.appendChild(opt);
       updateInstalledCountBadge();
+      refreshDrawerStubStatus();
       return;
     }
 
@@ -3811,6 +4537,7 @@
       if (active && active.avatar) sel.value = active.avatar;
     }
     updateInstalledCountBadge();
+    refreshDrawerStubStatus();
     refreshSelectedCardDiag();
   }
 
@@ -3831,22 +4558,52 @@
       box.textContent = '请选择一张角色卡以查看自动识别结果。';
       return;
     }
-    box.textContent = '正在扫描角色卡结构与旧状态栏…';
+    box.textContent = '正在扫描角色卡结构、原卡骰子与旧状态栏…';
     try {
       const card = await stPostJson('/api/characters/get', { avatar_url: avatar });
       const d = await inspectCardObjectAsync(card);
       currentDiagCache = d;
+      const settings = getSettings();
       const savedCardMode = d.suiteMeta && d.suiteMeta.legacyMode ? normalizeLegacyMode(d.suiteMeta) : currentSelectedLegacyMode();
       if (d.suiteMeta && d.suiteMeta.legacyMode) {
         document.querySelectorAll('#tw_uniphone_manager_modal input[name="tw_up_legacy_mode"]').forEach((rad) => {
           rad.checked = rad.value === savedCardMode;
         });
       }
+      const savedDicePolicy = (d.suiteMeta && d.suiteMeta.dicePolicy === 'use-uniphone')
+        ? 'use-uniphone'
+        : ((d.suiteMeta && d.suiteMeta.dicePolicy === 'prefer-card') ? 'prefer-card' : (settings.dicePolicy === 'use-uniphone' ? 'use-uniphone' : 'prefer-card'));
+      document.querySelectorAll('#tw_uniphone_manager_modal input[name="tw_up_dice_policy"]').forEach((rad) => {
+        rad.checked = rad.value === savedDicePolicy;
+      });
+      const diceBox = document.getElementById('tw_up_dice_policy_box');
+      const diceHint = document.getElementById('tw_up_dice_policy_hint');
+      if (diceBox) diceBox.classList.toggle('is-conflict', !!d.hasOrigDice);
+      if (diceHint) {
+        if (d.hasOrigDice) {
+          const diceNames = []
+            .concat((d.origDiceBooks || []).map((x) => x.name))
+            .concat((d.origDiceRegexes || []).map((x) => x.name))
+            .concat((d.origDiceScripts || []).map((x) => x.name))
+            .filter(Boolean)
+            .slice(0, 4)
+            .join('、');
+          diceHint.textContent = `⚠ 检测到原卡自带掷骰规则（${diceNames || '原卡骰子'}），建议保留「优先使用原卡骰子」防止双套检定冲突：`;
+        } else {
+          diceHint.textContent = '原卡未检测到自带掷骰规则，勾选上方「暗骰套件」时将直接启用 UniPhone 骰子：';
+        }
+      }
+
       currentBridgeDraft = buildBridgeConfigForCard(d, savedCardMode, d.suiteMeta && d.suiteMeta.bridgeConfig);
       renderBridgeConfigPanel();
       const tone = d.cardType === 'mvu-zod' ? 'is-info' : (d.cardType === 'text-status' ? 'is-warn' : 'is-ok');
       const legacyInfo = [];
       if (d.summaries.length) legacyInfo.push(`识别到 ${d.summaries.length} 个折叠状态块（${d.summaries.slice(0, 4).join(' / ')}）`);
+      if (d.hasOrigDice) {
+        const dCnt = (d.origDiceBooks || []).length + (d.origDiceRegexes || []).length + (d.origDiceScripts || []).length;
+        const dNames = (d.origDiceBooks || []).concat(d.origDiceRegexes || []).map((x) => x.name).slice(0, 3).join('、');
+        legacyInfo.push(`检测到原卡自带骰子 ${dCnt} 项${dNames ? '（' + dNames + '）' : ''}，默认优先沿用原卡骰子`);
+      }
       if (d.legacyBooks.length) legacyInfo.push(`旧状态栏世界书条目 ${d.legacyBooks.length} 条（${d.legacyBooks.map((b) => b.name + (b.disabled ? '[已停用]' : '[启用中]')).join('、')}）`);
       if (d.legacyRegexes.length) legacyInfo.push(`旧状态栏正则 ${d.legacyRegexes.length} 条（${d.legacyRegexes.map((r) => r.name + (r.disabled ? '[已停用]' : '[启用中]')).join('、')}）`);
       if (d.legacyScripts.length) legacyInfo.push(`旧手机/状态栏脚本 ${d.legacyScripts.length} 条`);
@@ -3855,7 +4612,7 @@
         const names = d.varScan.domains.filter((x) => x.detected).map((x) => `${x.label}(${x.cardPath})`).join('、');
         legacyInfo.push(`发现 ${d.varScan.overlapCount} 个重叠变量域：${names}`);
       }
-      if (!legacyInfo.length) legacyInfo.push('未发现冲突的旧状态栏条目/正则/脚本，可直接接入通用套件');
+      if (!legacyInfo.length) legacyInfo.push('未发现冲突的旧状态栏/骰子条目，可直接接入通用套件');
 
       box.innerHTML =
         `<div class="tw-up-diag-hd"><b>${escHtml(d.cardName)}</b><span class="tw-up-badge ${tone}">${escHtml(d.cardTypeLabel)}</span></div>` +
@@ -3874,29 +4631,84 @@
     return chars.filter((c) => c && c.avatar && cardHasUniPhone(c));
   }
 
+  async function openDeleteCardConfirm(avatarUrl) {
+    const box = document.getElementById('tw_up_del_box');
+    const titleEl = document.getElementById('tw_up_del_title');
+    const descEl = document.getElementById('tw_up_del_desc');
+    const chatsChk = document.getElementById('tw_up_del_chats');
+    if (!box || !descEl) return;
+
+    const card = await stPostJson('/api/characters/get', { avatar_url: avatarUrl });
+    const cardName = (card.data && card.data.name) || card.name || avatarUrl;
+    const prevMeta = (card.data && card.data.extensions && card.data.extensions.tw_uniphone_suite) || {};
+    const settings = getSettings();
+    const regEntry = (isPlainObj(settings.installedRegistry) && settings.installedRegistry[avatarUrl]) || null;
+    const prevOrigWorld = String(prevMeta.previousLinkedWorld || (regEntry && regEntry.previousLinkedWorld) || '').trim();
+    const candidateWbs = collectCardUniPhoneWorldbooks(card, prevMeta, regEntry);
+    const isDup = !!(prevMeta.duplicatedFrom || (regEntry && regEntry.duplicatedFrom));
+
+    pendingDeletePlan = {
+      avatarUrl,
+      cardName,
+      candidateWbs,
+      prevOrigWorld,
+      isDup,
+    };
+
+    if (titleEl) titleEl.textContent = `同步删除 / 卸载 · ${cardName}`;
+    const lines = [
+      `目标角色卡：${cardName}（${avatarUrl}）${isDup ? ` · 由原卡「${prevMeta.duplicatedFrom || regEntry.duplicatedFrom}」复制的副本` : ' · 直接写入的原卡'}`,
+      candidateWbs.length
+        ? `将同步删除 UniPhone 独立世界书：${candidateWbs.join('、')}`
+        : '该卡未绑定额外的 UniPhone 独立世界书（内嵌 character_book 将随删卡/卸载一并清理）。',
+      prevOrigWorld
+        ? `安全保护：原卡原有世界书「${prevOrigWorld}」不会被删除，卸载时将自动恢复绑定。`
+        : '安全保护：绝不会误删其他角色卡或非 UniPhone 生成的世界书。',
+    ];
+    descEl.innerHTML = lines.map((l) => `<div>${escHtml(l)}</div>`).join('');
+    if (chatsChk) chatsChk.checked = false;
+    box.hidden = false;
+    try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {}
+  }
+
   async function renderInstalledCardsList() {
     const listEl = document.getElementById('tw_up_cards_list');
     if (!listEl) return;
     const meta = await loadPayloadMeta().catch(() => null);
     const installed = listInstalledCharacters();
     updateInstalledCountBadge();
+    refreshDrawerStubStatus();
+
+    const orphanBox = document.getElementById('tw_up_orphan_wb_box');
+    const orphanMsg = document.getElementById('tw_up_orphan_wb_msg');
+    const orphans = listOrphanUniPhoneWorldbooks();
+    if (orphanBox && orphanMsg) {
+      if (orphans.length) {
+        orphanMsg.textContent = `发现 ${orphans.length} 本无主 UniPhone 独立世界书（${orphans.slice(0, 4).join('、')}${orphans.length > 4 ? ' 等' : ''}），多为此前在酒馆直接删卡遗留。`;
+        orphanBox.hidden = false;
+      } else {
+        orphanBox.hidden = true;
+      }
+    }
 
     if (!installed.length) {
       listEl.innerHTML = '<div class="tw-up-empty">当前还没有角色卡安装 UniPhone，可在「注入与适配」页签一键接入。</div>';
       return;
     }
 
+    let outdatedCount = 0;
     listEl.innerHTML = installed.map((c) => {
       const m = (c.data && c.data.extensions && c.data.extensions.tw_uniphone_suite) || {};
       const upToDate = !!(meta && m.phoneSha256 === meta.phoneSha256 && (!meta.modulesSha256 || m.modulesSha256 === meta.modulesSha256));
+      if (!upToDate) outdatedCount++;
       const mods = isPlainObj(m.modules) ? m.modules : {};
       const modChips = [
         '手机+轮盘球',
         mods.bubble ? '气泡头像' : '',
         mods.options ? '行动选项' : '',
-        mods.dice ? '骰子' : '',
-        mods.varbar ? '万金油' : '',
-        mods.memory ? 'MVU记忆' : '',
+        mods.dice ? (m.skippedUniDiceForOrig ? '原卡骰子' : '骰子') : '',
+        mods.varbar ? 'MVU三件套' : '',
+        mods.memory ? '记忆分区' : '',
       ].filter(Boolean);
       const disBooks = (m.disabledLegacy && m.disabledLegacy.bookIds && m.disabledLegacy.bookIds.length) || 0;
       const disRegex = (m.disabledLegacy && m.disabledLegacy.regexIds && m.disabledLegacy.regexIds.length) || 0;
@@ -3921,7 +4733,8 @@
         <div class="tw-up-item-meta">
           <span>版本 ${escHtml(m.buildLabel || m.version || '旧版')}</span>
           <span>· 模块：${escHtml(modChips.join(' / '))}</span>
-          ${m.worldbookMode === 'linked' ? `<span class="tw-up-badge is-info">独立世界书：${escHtml(m.linkedWorldbook || '')}</span>` : ''}
+          ${m.duplicatedFrom ? `<span class="tw-up-badge">副本卡（源于 ${escHtml(m.duplicatedFrom)}）</span>` : ''}
+          ${m.worldbookMode === 'linked' && m.linkedWorldbook ? `<span class="tw-up-badge is-info">独立世界书：${escHtml(m.linkedWorldbook)}</span>` : ''}
           <span class="tw-up-badge ${hasLegacyHidden ? 'is-info' : ''}">${escHtml(modeBadge)}${disCount ? `（条目${disBooks}/正则${disRegex}）` : ''}</span>
         </div>
         <div class="tw-up-item-acts">
@@ -3935,12 +4748,21 @@
             <i class="fa-solid fa-floppy-disk"></i><span>备份</span>
           </button>
           ${hasLegacyHidden ? `<button type="button" class="menu_button" data-tw-card-act="restore" data-avatar="${escHtml(c.avatar)}"><i class="fa-solid fa-rotate-left"></i><span>还原旧状态栏</span></button>` : ''}
-          <button type="button" class="menu_button" data-tw-card-act="uninstall" data-avatar="${escHtml(c.avatar)}">
-            <i class="fa-solid fa-trash-can"></i><span>卸载</span>
+          <button type="button" class="menu_button" data-tw-card-act="uninstall" data-avatar="${escHtml(c.avatar)}" title="仅卸载 UniPhone 套件并删独立世界书，保留该角色卡">
+            <i class="fa-solid fa-eject"></i><span>卸载套件</span>
+          </button>
+          <button type="button" class="menu_button tw-up-danger-btn" data-tw-card-act="delete" data-avatar="${escHtml(c.avatar)}" title="同步删除此被注入的角色卡及其对应的 UniPhone 独立世界书">
+            <i class="fa-solid fa-trash-can"></i><span>删除卡+书</span>
           </button>
         </div>
       </div>`;
     }).join('');
+
+    if (outdatedCount > 0 && !(lastUpdateCheck && (lastUpdateCheck.hasUpdate || lastUpdateCheck.needReload))) {
+      setTopBanner(`当前有 ${outdatedCount} 张已装角色卡落后于插件新版（${(meta && meta.buildLabel) || ('v' + EXT_VERSION)}），可一键升级同步标准 MVU 与脚本。`, '前往批量升级', () => {
+        switchPanelTab('cards');
+      });
+    }
   }
 
   /* ---- DIY 版本管理（直连 localStorage['tw_diy_apps_v1' / 'tw_diy_mods_v1' / 'tw_diy_history_v1']） ---- */
@@ -4109,6 +4931,7 @@
       fallbackTimer = 0;
     }
     textStatusMemo = { key: '', value: null };
+    refreshDrawerStubStatus();
     const ctx = getCtx();
     const ch = ctx && ctx.characters && ctx.characters[ctx.characterId];
     if (!ch || !cardHasUniPhone(ch)) {
@@ -4147,19 +4970,36 @@
     const ctx = getCtx();
     if (!ctx) return;
 
+    const bootMeta = await loadPayloadMeta(true).catch(() => null);
+    const verTag = (bootMeta && bootMeta.phoneSha256 ? bootMeta.phoneSha256.slice(0, 12) : '') || EXT_VERSION;
+
+    // 主动为扩展样式表追加版本号参数，避免 ST 原地更新后浏览器继续命中旧 style.css 缓存
+    try {
+      const cssLinks = Array.from(document.querySelectorAll('link[rel="stylesheet"][href*="/style.css"]'));
+      const myCss = cssLinks.find((el) => (el.getAttribute('href') || '').includes(EXT_BASE) || /uniphone/i.test(el.href || ''));
+      if (myCss) {
+        const curHref = myCss.getAttribute('href') || '';
+        if (!curHref.includes(`v=${verTag}`)) {
+          const cleanHref = curHref.replace(/[?&]v=[^&]*/g, '').replace(/[?&]$/, '');
+          myCss.setAttribute('href', `${cleanHref}${cleanHref.includes('?') ? '&' : '?'}v=${encodeURIComponent(verTag)}`);
+        }
+      }
+    } catch (_) {}
+
     if (!document.getElementById('tw_uniphone_suite_settings')) {
       let html = '';
-      if (typeof ctx.renderExtensionTemplateAsync === 'function') {
+      // 优先以 no-store + 版本号直拉 settings.html，彻底绕过 ST renderExtensionTemplateAsync 的无缓存破坏 XHR 与内存 TEMPLATE_CACHE
+      try {
+        const res = await fetch(`${EXT_BASE}/settings.html?v=${encodeURIComponent(verTag)}`, { cache: 'no-store' });
+        if (res.ok) html = await res.text();
+      } catch (_) {}
+      if (!html && typeof ctx.renderExtensionTemplateAsync === 'function') {
         try {
           html = await ctx.renderExtensionTemplateAsync(`third-party/${EXT_FOLDER}`, 'settings');
         } catch (_) {}
       }
-      if (!html) {
-        const res = await fetch(`${EXT_BASE}/settings.html`);
-        html = await res.text();
-      }
       const container = document.getElementById('extensions_settings2') || document.getElementById('extensions_settings');
-      if (container) jQuery(container).append(html);
+      if (container && html) jQuery(container).append(html);
     }
 
     const settings = getSettings();
@@ -4168,16 +5008,57 @@
     bindManagerModalChrome();
     mountWandMenuEntry(0);
 
-    // 绑定 4 页签切换
+    // 绑定 5 页签切换
     document.querySelectorAll('#tw_uniphone_manager_modal .tw-up-tab').forEach((btn) => {
       btn.addEventListener('click', () => switchPanelTab(btn.getAttribute('data-tw-up-tab')));
     });
 
-    // 扩展抽屉轻量入口按钮
+    // 扩展抽屉轻量入口与快捷注入/更新按钮
     const stubOpen = document.getElementById('tw_up_stub_open');
     if (stubOpen) stubOpen.addEventListener('click', () => openManagerModal({ fullscreen: false }));
     const stubOpenFs = document.getElementById('tw_up_stub_open_fs');
     if (stubOpenFs) stubOpenFs.addEventListener('click', () => openManagerModal({ fullscreen: true }));
+    const stubQuickInject = document.getElementById('tw_up_stub_quick_inject');
+    if (stubQuickInject) {
+      stubQuickInject.addEventListener('click', () => {
+        const nowCtx = getCtx();
+        const activeCh = nowCtx && nowCtx.characters && nowCtx.characters[nowCtx.characterId];
+        const hasUp = !!(activeCh && cardHasUniPhone(activeCh));
+        const sm = (activeCh && activeCh.data && activeCh.data.extensions && activeCh.data.extensions.tw_uniphone_suite) || {};
+        const outdated = !!(hasUp && payloadMeta && (sm.phoneSha256 !== payloadMeta.phoneSha256 || (payloadMeta.modulesSha256 && sm.modulesSha256 !== payloadMeta.modulesSha256)));
+        openManagerModal({ tab: outdated ? 'cards' : 'inject', fullscreen: false });
+        if (!outdated && activeCh && activeCh.avatar) {
+          const selEl = document.getElementById('tw_up_char_sel');
+          if (selEl && Array.from(selEl.options).some((o) => o.value === activeCh.avatar)) {
+            selEl.value = activeCh.avatar;
+            settings.lastTargetAvatar = activeCh.avatar;
+            saveSettings();
+            refreshSelectedCardDiag();
+          }
+        }
+      });
+    }
+    const stubUpd = document.getElementById('tw_up_stub_upd');
+    if (stubUpd) {
+      stubUpd.addEventListener('click', () => {
+        openManagerModal({ tab: 'tools', fullscreen: false });
+        if (!lastUpdateCheck || (!lastUpdateCheck.hasUpdate && !lastUpdateCheck.needReload)) {
+          checkExtensionUpdate({ silent: false }).catch(() => {});
+        }
+      });
+    }
+
+    // 顶部通知横幅动作
+    const bannerAct = document.getElementById('tw_up_top_banner_act');
+    if (bannerAct) {
+      bannerAct.addEventListener('click', () => {
+        if (typeof topBannerAction === 'function') topBannerAction();
+      });
+    }
+    const bannerClose = document.getElementById('tw_up_top_banner_close');
+    if (bannerClose) {
+      bannerClose.addEventListener('click', () => setTopBanner(''));
+    }
 
     // 绑定模块复选框与复制副本开关
     const bindChk = (id, key, onChg) => {
@@ -4196,6 +5077,18 @@
     bindChk('tw_up_mod_dice', 'modDice');
     bindChk('tw_up_mod_varbar', 'modVarbar');
     bindChk('tw_up_mod_memory', 'modMemory');
+
+    // 原卡骰子冲突策略单选
+    const savedDicePolicy = settings.dicePolicy === 'use-uniphone' ? 'use-uniphone' : 'prefer-card';
+    document.querySelectorAll('#tw_uniphone_manager_modal input[name="tw_up_dice_policy"]').forEach((rad) => {
+      rad.checked = rad.value === savedDicePolicy;
+      rad.addEventListener('change', () => {
+        if (!rad.checked) return;
+        settings.dicePolicy = rad.value === 'use-uniphone' ? 'use-uniphone' : 'prefer-card';
+        saveSettings();
+      });
+    });
+
     const savedMode = normalizeLegacyMode(settings);
     document.querySelectorAll('#tw_uniphone_manager_modal input[name="tw_up_legacy_mode"]').forEach((rad) => {
       rad.checked = rad.value === savedMode;
@@ -4293,12 +5186,15 @@
       el.className = 'tw-up-badge ' + (hasTh ? 'is-ok' : 'is-warn');
     });
 
-    loadPayloadMeta().then((m) => {
-      const verText = m.buildLabel || m.version || 'UniPhone v1.0.0';
+    const applyMetaBadges = (m) => {
+      if (!m) return;
+      const verText = m.buildLabel || (`UniPhone v${m.version || EXT_VERSION}`);
       const hashText = `载荷 ${String(m.phoneSha256 || '').slice(0, 12)} · ${m.appCount || 29} APP`;
       document.querySelectorAll('[data-tw-up-ver]').forEach((el) => { el.textContent = verText; });
       document.querySelectorAll('[data-tw-up-hash]').forEach((el) => { el.textContent = hashText; });
-    }).catch((e) => appendLog(`读取载荷信息失败：${e.message}`));
+    };
+    if (bootMeta) applyMetaBadges(bootMeta);
+    else loadPayloadMeta().then(applyMetaBadges).catch((e) => appendLog(`读取载荷信息失败：${e.message}`));
 
     populateCharacterSelect();
     renderDiyVersionList();
@@ -4330,16 +5226,22 @@
       if (!avatar) { notify('请先选择一张角色卡', 'warning'); return; }
       try {
         const rep = await dryRunInject(avatar, buildModuleOptionsFromUi());
+        const diceNote = rep.hasOrigDice
+          ? (rep.skippedUniDiceForOrig
+            ? '骰子策略：检测到原卡自带掷骰规则 → 优先沿用原卡骰子（跳过 UniPhone 骰子）'
+            : (rep.willDisableOrigDice ? '骰子策略：将非破坏性停用原卡掷骰规则，改用 UniPhone 骰子（卸载可还原）' : '骰子策略：保留原卡骰子'))
+          : '骰子策略：原卡无自带骰子，按模块勾选正常处理';
         appendLog([
           '=== Dry-Run 套件注入预览（未写入任何文件） ===',
           `目标卡：${rep.cardName} (${rep.avatarUrl}) · 识别类型：${rep.cardTypeLabel}`,
           `状态栏策略：${rep.legacyModeLabel}`,
+          diceNote,
           formatBridgeSummaryLine(rep.bridgeConfig),
           `操作模式：${rep.duplicateFirst ? '先复制独立副本再注入（原卡零改动）' : '直接写入所选卡'}`,
           `载荷版本：${rep.payloadVersion} (${rep.phoneSha256.slice(0, 16)}…)`,
-          `保留原卡世界书：${rep.keptBookEntries} 条（将停用旧状态栏条目 ${rep.willDisableBooks.length} 条${rep.willDisableBooks.length ? '：' + rep.willDisableBooks.map((b) => b.name).join('、') : ''}，新增套件规则 ${rep.injectingBookEntries.length} 条）`,
-          `保留原卡正则：${rep.keptRegexes} 条（将停用旧状态栏正则 ${rep.willDisableRegexes.length} 条，新增套件正则 ${rep.injectingRegexes.length} 条）`,
-          `保留原卡脚本：${rep.keptScripts} 条（将停用旧状态栏脚本 ${rep.willDisableScripts.length} 条，写入脚本 ${rep.injectingScripts.length} 条）`,
+          `保留原卡世界书：${rep.keptBookEntries} 条（将停用旧条目 ${rep.willDisableBooks.length} 条${rep.willDisableBooks.length ? '：' + rep.willDisableBooks.map((b) => b.name).join('、') : ''}，新增套件规则 ${rep.injectingBookEntries.length} 条）`,
+          `保留原卡正则：${rep.keptRegexes} 条（将停用旧正则 ${rep.willDisableRegexes.length} 条，新增套件正则 ${rep.injectingRegexes.length} 条）`,
+          `保留原卡脚本：${rep.keptScripts} 条（将停用旧脚本 ${rep.willDisableScripts.length} 条，写入脚本 ${rep.injectingScripts.length} 条）`,
           rep.injectingBookEntries.length ? `新增世界书：${rep.injectingBookEntries.join('、')}` : '',
         ].filter(Boolean).join('\n'));
       } catch (e) {
@@ -4352,7 +5254,7 @@
       const avatar = sel && sel.value;
       if (!avatar) { notify('请先选择一张角色卡', 'warning'); return; }
       try {
-        appendLog('正在执行套件注入、旧状态栏安全停用与回读校验…');
+        appendLog('正在执行套件注入、标准三条目 MVU 合并与回读校验…');
         const res = await injectIntoCharacter(avatar, buildModuleOptionsFromUi());
         populateCharacterSelect();
         if (sel) sel.value = res.targetAvatar;
@@ -4363,13 +5265,17 @@
           res.duplicatedFrom ? `已从原卡「${res.duplicatedFrom}」复制独立副本：${res.targetAvatar}` : `已更新：${res.targetAvatar}`,
           `显示名：${res.targetName} · 识别类型：${res.cardTypeLabel}`,
           `状态栏策略：${res.legacyModeLabel}`,
+          res.skippedUniDiceForOrig
+            ? '骰子处理：检测到原卡自带骰子 → 已保留原卡骰子并跳过 UniPhone 骰子'
+            : (res.disabledOrigDice ? '骰子处理：已非破坏性停用原卡骰子并启用 UniPhone 骰子（卸载可还原）' : ''),
           formatBridgeSummaryLine(res.bridgeConfig),
           `已校验脚本 (${res.verifiedScripts.length})：${res.verifiedScripts.join(', ')}`,
           `已校验正则 (${res.verifiedRegexes.length})：${res.verifiedRegexes.join(', ') || '无'}`,
           `世界书落点：${res.worldbookMode === 'linked' ? `独立世界书「${res.linkedWorldbook}」（原卡旧书零改动）` : '仅角色卡内嵌 character_book'}`,
-          `原卡世界书完整保留 ${res.preservedBookEntries} 条 + 新增套件规则 ${res.addedBookCount} 条（共 ${res.totalBookEntries} 条，已回读核验）`,
+          `原卡世界书完整保留 ${res.preservedBookEntries} 条 + 新增套件条目 ${res.addedBookCount} 条（共 ${res.totalBookEntries} 条，已回读核验）`,
+          res.mvuRulesTargetComment ? `MVU 分区规则目标条目：${res.mvuRulesTargetComment}（严格单条目分区维护）` : '',
           res.origHasEnabledMvuScript ? 'MVU 引擎：检测到原卡已有启用中的 MVU 脚本，UniPhone MVU 加载器已置为备用禁用（防双开冲突）' : 'MVU 引擎：已启用 UniPhone 国外/国内双源 MVU 加载器（附国内镜像备用）',
-          `已非破坏性停用旧状态栏：世界书条目 ${(res.disabledLegacy.bookIds || []).length} 条 / 正则 ${(res.disabledLegacy.regexIds || []).length} 条 / 脚本 ${(res.disabledLegacy.scriptIds || []).length} 条（可随时一键还原）`,
+          `已非破坏性停用旧条目：世界书 ${(res.disabledLegacy.bookIds || []).length} 条 / 正则 ${(res.disabledLegacy.regexIds || []).length} 条 / 脚本 ${(res.disabledLegacy.scriptIds || []).length} 条（可随时一键还原）`,
         ].filter(Boolean).join('\n'));
         notify(`已注入「${res.targetName}」并回读通过`, 'success');
       } catch (e) {
@@ -4461,11 +5367,15 @@
             appendLog(`已还原 ${avatar} 的旧状态栏（恢复世界书条目 ${res.restoredBooks} 条、正则 ${res.restoredRegex} 条、脚本 ${res.restoredScripts} 条）。`);
             notify('已还原旧状态栏', 'info');
           } else if (act === 'uninstall') {
-            const res = await uninstallFromCharacter(avatar);
-            const active = ctx.characters && ctx.characters[ctx.characterId];
-            if (active && active.avatar === avatar) unmountUniPhone();
-            appendLog(`已卸载 ${res.avatarUrl}（移除脚本 ${res.removedScripts} · 正则 ${res.removedRegexes} · 世界书 ${res.removedBooks}，原卡已还原）。`);
-            notify('卸载完成并已还原原卡', 'info');
+            const res = await uninstallFromCharacter(avatar, { deleteCard: false });
+            const wbNote = res.deletedWorldbooks && res.deletedWorldbooks.length
+              ? ` · 已同步删除独立世界书：${res.deletedWorldbooks.join('、')}`
+              : '';
+            appendLog(`已卸载「${res.cardName}」（移除脚本 ${res.removedScripts} · 正则 ${res.removedRegexes} · 内嵌条目 ${res.removedBooks}${wbNote}，原卡已还原）。`);
+            notify(`已卸载套件${res.deletedWorldbooks && res.deletedWorldbooks.length ? '并清理独立世界书' : ''}`, 'info');
+          } else if (act === 'delete') {
+            await openDeleteCardConfirm(avatar);
+            return;
           }
           populateCharacterSelect();
           await renderInstalledCardsList();
@@ -4477,6 +5387,77 @@
         }
       });
     }
+
+    // Tab 2 同步删除/卸载确认区与残留孤儿世界书一键清理
+    bindBtn('tw_up_del_cancel', () => {
+      const box = document.getElementById('tw_up_del_box');
+      if (box) box.hidden = true;
+      pendingDeletePlan = null;
+    });
+
+    bindBtn('tw_up_del_uninstall_only', async () => {
+      const plan = pendingDeletePlan;
+      if (!plan) return;
+      const box = document.getElementById('tw_up_del_box');
+      try {
+        const res = await uninstallFromCharacter(plan.avatarUrl, { deleteCard: false });
+        if (box) box.hidden = true;
+        pendingDeletePlan = null;
+        populateCharacterSelect();
+        await renderInstalledCardsList();
+        const wbNote = res.deletedWorldbooks && res.deletedWorldbooks.length
+          ? `，并同步删除独立世界书：${res.deletedWorldbooks.join('、')}`
+          : '';
+        appendLog(`已卸载「${res.cardName}」UniPhone 套件（保留角色卡${wbNote}）。`);
+        notify(`已卸载「${res.cardName}」套件${wbNote}`, 'info');
+      } catch (e) {
+        appendLog(`卸载失败：${e.message}`);
+        notify(e.message, 'error');
+      }
+    });
+
+    bindBtn('tw_up_del_confirm_all', async () => {
+      const plan = pendingDeletePlan;
+      if (!plan) return;
+      const box = document.getElementById('tw_up_del_box');
+      const chatsChk = document.getElementById('tw_up_del_chats');
+      const delChats = !!(chatsChk && chatsChk.checked);
+      try {
+        appendLog(`正在同步删除角色卡「${plan.cardName}」及关联 UniPhone 独立世界书…`);
+        const res = await uninstallFromCharacter(plan.avatarUrl, { deleteCard: true, deleteChats: delChats });
+        if (box) box.hidden = true;
+        pendingDeletePlan = null;
+        populateCharacterSelect();
+        await renderInstalledCardsList();
+        const wbMsg = res.deletedWorldbooks && res.deletedWorldbooks.length
+          ? `，并已同步删除独立世界书：${res.deletedWorldbooks.join('、')}`
+          : '';
+        const skipMsg = res.skippedWorldbooks && res.skippedWorldbooks.length
+          ? `（已保护未删：${res.skippedWorldbooks.map((x) => x.name).join('、')}）`
+          : '';
+        appendLog(`=== 同步删除完成 ===\n已删除角色卡「${res.cardName}」${delChats ? '及历史聊天' : '（已保留历史聊天）'}${wbMsg}${skipMsg}。`);
+        notify(`已同步删除「${res.cardName}」${res.deletedWorldbooks && res.deletedWorldbooks.length ? '与独立世界书' : ''}`, 'success');
+      } catch (e) {
+        appendLog(`同步删除失败：${e.message}`);
+        notify(e.message, 'error');
+      }
+    });
+
+    bindBtn('tw_up_orphan_wb_clean', async () => {
+      try {
+        const res = await cleanOrphanUniPhoneWorldbooks();
+        await renderInstalledCardsList();
+        if (res.deleted.length) {
+          appendLog(`=== 残留孤儿世界书清理完成 ===\n已删除 ${res.deleted.length} 本：${res.deleted.join('、')}`);
+          notify(`已清理 ${res.deleted.length} 本无主 UniPhone 独立世界书`, 'success');
+        } else {
+          notify('未发现可删除的无主 UniPhone 世界书', 'info');
+        }
+      } catch (e) {
+        appendLog(`清理残留世界书失败：${e.message}`);
+        notify(e.message, 'error');
+      }
+    });
 
     bindBtn('tw_up_diff_cancel', () => {
       const box = document.getElementById('tw_up_diff_box');
@@ -4535,6 +5516,7 @@
       if (typeof ctx.getCharacters === 'function') {
         try { await ctx.getCharacters(); } catch (_) {}
       }
+      await refreshStWorldInfoList();
       await renderInstalledCardsList();
     });
 
@@ -4600,7 +5582,7 @@
       notify(`已导出 ${store.apps.length} 应用 + ${store.mods.length} 拓展包`, 'info');
     });
 
-    // Tab 4 工具按钮（执行后自动关闭管理窗，方便立即看小手机）
+    // Tab 5 工具按钮（执行后自动关闭管理窗，方便立即看小手机）
     bindBtn('tw_up_toggle_phone', () => {
       if (!document.getElementById('is-phone-root')) {
         notify('当前角色卡尚未挂载 UniPhone，请先打开已注入的卡', 'warning');
@@ -4651,7 +5633,7 @@
     });
 
     bindBtn('tw_up_hd_check_upd', () => {
-      if (lastUpdateCheck && lastUpdateCheck.hasUpdate) {
+      if (lastUpdateCheck && (lastUpdateCheck.hasUpdate || lastUpdateCheck.needReload)) {
         switchPanelTab('tools');
         return;
       }
@@ -4688,7 +5670,7 @@
     // 暴露给卡内酒馆助手脚本、动态轮盘悬浮球、楼层万金油工具与调试调用的稳定宿主入口
     window.__twUniPhoneExt = {
       id: EXT_ID,
-      version: '1.0.0',
+      version: (bootMeta && bootMeta.version) || EXT_VERSION,
       mount: mountUniPhone,
       unmount: unmountUniPhone,
       isCurrentCardInstalled,
@@ -4716,6 +5698,8 @@
       restoreCharacterFromBackup,
       restoreLegacyStatusBar,
       uninstallFromCharacter,
+      listOrphanUniPhoneWorldbooks,
+      cleanOrphanUniPhoneWorldbooks,
       runAgentCardAdapt,
       listInstalledCharacters,
       isAgentNoticeMuted,
@@ -4724,6 +5708,7 @@
       checkExtensionUpdate,
       runExtensionUpdate,
       refreshCharacters: populateCharacterSelect,
+      refreshDrawerStubStatus,
       refreshDiy: renderDiyVersionList,
       getStatus() {
         const root = document.getElementById('is-phone-root');
@@ -4734,6 +5719,7 @@
           cardAvatar: runtime.cardAvatar,
           extBase: EXT_BASE,
           extFolder: EXT_FOLDER,
+          version: (bootMeta && bootMeta.version) || EXT_VERSION,
           fullscreen: !!(root && root.getAttribute('data-ph-fullscreen') === '1'),
           story: root && root.__isphStory ? root.__isphStory.getState() : null,
           agentNoticeMuted: isAgentNoticeMuted(),
@@ -4750,6 +5736,8 @@
     if (ctx.eventSource) {
       if (ev.CHAT_CHANGED) ctx.eventSource.on(ev.CHAT_CHANGED, onChatChanged);
       if (ev.CHARACTER_PAGE_LOADED) ctx.eventSource.on(ev.CHARACTER_PAGE_LOADED, populateCharacterSelect);
+      const charDelEv = ev.CHARACTER_DELETED || 'characterDeleted';
+      ctx.eventSource.on(charDelEv, onCharacterDeleted);
       if (ev.MESSAGE_RECEIVED) {
         ctx.eventSource.on(ev.MESSAGE_RECEIVED, () => {
           applyFallbackJsonPatchFromLatestMessage().catch(() => {});
@@ -4760,6 +5748,35 @@
         if (evName) ctx.eventSource.on(evName, () => refreshMountedPhone());
       });
     }
+
+    // 本地构建号变化提醒（扩展升级后首次打开页面提示同步旧卡）
+    try {
+      const curBuildSig = `${(bootMeta && bootMeta.version) || EXT_VERSION}:${verTag}`;
+      const prevBuildSig = localStorage.getItem(LAST_SEEN_BUILD_KEY) || '';
+      if (prevBuildSig && prevBuildSig !== curBuildSig) {
+        const installed = listInstalledCharacters();
+        const outdated = installed.filter((c) => {
+          const m = (c.data && c.data.extensions && c.data.extensions.tw_uniphone_suite) || {};
+          return bootMeta && (m.phoneSha256 !== bootMeta.phoneSha256 || (bootMeta.modulesSha256 && m.modulesSha256 !== bootMeta.modulesSha256));
+        });
+        const label = (bootMeta && bootMeta.buildLabel) || (`UniPhone v${EXT_VERSION}`);
+        if (outdated.length) {
+          notify(`${label} 已生效！检测到 ${outdated.length} 张已装角色卡可前往「已装卡」一键升级同步`, 'info');
+          setTopBanner(`${label} 已生效：检测到 ${outdated.length} 张已装角色卡需要升级同步。`, '前往一键升级', () => {
+            switchPanelTab('cards');
+          });
+          updateWandUpdateDot(true);
+        } else {
+          notify(`${label} 已更新并生效`, 'success');
+        }
+      }
+      localStorage.setItem(LAST_SEEN_BUILD_KEY, curBuildSig);
+    } catch (_) {}
+
+    // 启动后静默检测远端新版本，自动刷新抽屉角标 / 魔棒红点 / 弹窗横幅（每个新版仅轻提示一次）
+    setTimeout(() => {
+      checkExtensionUpdate({ silent: true, autoToastOnce: true }).catch(() => {});
+    }, 2500);
 
     onChatChanged();
   }
