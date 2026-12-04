@@ -1,17 +1,19 @@
 {
   "schema": "tavernweave/uniphone-extension-payload/v3",
   "extensionId": "tw-uniphone-suite",
-  "version": "1.1.0",
-  "buildLabel": "UniPhone v1.1.0",
-  "builtAt": "2026-12-04T11:19:48.009Z",
+  "version": "1.1.1",
+  "buildLabel": "UniPhone v1.1.1",
+  "builtAt": "2026-12-04T12:52:47.182Z",
   "appCount": 29,
-  "phoneBytes": 2251072,
-  "phoneSha256": "04ce4644c9e60f1b98b27ebfc73d3bb570f85dd33773ee4369e34ceedf0f79bc",
+  "phoneBytes": 2251381,
+  "phoneSha256": "cd20d795247db429b4a00f8a94e71219ce18a8a854da8a4d74618368b573d301",
   "mediaBytes": 19436,
   "mediaSha256": "f7f615bf3debf587b944c725e4251dad19b3e503bc9329ccbff8db8e3b85b8ba",
+  "zodSchemaBytes": 26439,
+  "zodSchemaSha256": "9427403c9a919d245d832cedcb6771cb3aded66ae58f2cfd659251a75cad26de",
   "orbBytes": 29292,
   "orbSha256": "41cf3fd1d1ee052058f4541195ecb44578cf22b92701b3790d123edb08e752ca",
-  "modulesSha256": "06cd470395c58516540b7597e8d23636bcb765102cfbf5e4ca751ecd0a1a9676",
+  "modulesSha256": "bde7da9213714667d5f7a101f188073cd2f788ba3d1d80078cee1561c9d07aa7",
   "availableModules": [
     "bubble",
     "options",
@@ -20,6 +22,10 @@
     "memory"
   ],
   "scripts": [
+    {
+      "id": "tw-uniphone-zod-schema",
+      "name": "[UniPhone·MVU] UniPhone Zod Schema"
+    },
     {
       "id": "tw-uniphone-mvu-global",
       "name": "[UniPhone·MVU] MVU Zod 脚本（国外使用·自动切国内镜像）"
@@ -34,7 +40,7 @@
     },
     {
       "id": "tw-uniphone-launcher",
-      "name": "[UniPhone] 通用小手机启动器 (UniPhone v1.1.0)"
+      "name": "[UniPhone] 通用小手机启动器 (UniPhone v1.1.1)"
     },
     {
       "id": "tw-uniphone-orb",

@@ -4,7 +4,7 @@
   "js": "index.js",
   "css": "style.css",
   "author": "TavernWeave UniPhone",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "homePage": "https://github.com/LiarMTTT/ST-UniPhone",
   "auto_update": true,
   "minimum_client_version": "1.14.0"

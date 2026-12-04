@@ -27,7 +27,7 @@
     const raw = EXT_BASE.split('/').filter(Boolean).pop() || EXT_ID;
     try { return decodeURIComponent(raw); } catch (_) { return raw; }
   })();
-  const EXT_VERSION = '1.1.0';
+  const EXT_VERSION = '1.1.1';
   const AI_CFG_KEY = 'tw_uniphone_ai_cfg_v1';
   const AI_SEC_KEY = 'tw_uniphone_ai_sec_v1';
   const AGENT_NOTICE_KEY = 'tw_agent_notice_v1';
@@ -563,12 +563,21 @@
     if (!entry || typeof entry !== 'object') return false;
     if (entry.tw_uniphone_module) return true;
     if (entry.extensions && entry.extensions.tw_uniphone_module) return true;
+    const autoId = String(entry.automationId || (entry.extensions && entry.extensions.automation_id) || '');
+    if (autoId.startsWith('tw-uniphone-')) return true;
     const c = String(entry.comment || entry.name || '');
     if (c.startsWith('[UniPhone·')) return true;
     const body = String(entry.content || '').trim();
     if (body.startsWith('<!-- @uniphone-mvu:output_format -->')) return true;
     if (body.startsWith(RULES_START_MARK) && body.endsWith(RULES_END_MARK)) return true;
     return false;
+  }
+
+  function isStandardVarListEntry(e) {
+    if (!e || typeof e !== 'object') return false;
+    if (e.tw_uniphone_group === 'var_list' || (e.extensions && e.extensions.tw_uniphone_group === 'var_list')) return true;
+    const body = String(e.content || '');
+    return /\{\{\s*(?:format|get)_message_variable::stat_data\s*\}\}|<status_current_variables>/i.test(body);
   }
 
   function isStandardInitVarEntry(e) {
@@ -1617,7 +1626,16 @@
       }
       return copy;
     });
-    const origHasEnabledMvuScript = nextExistingScripts.some((s) => s && s.enabled !== false && /mvu|zod|magvarupdate/i.test(`${s.id || ''} ${s.name || ''}`));
+    const origHasEnabledSchemaScript = nextExistingScripts.some((s) => s && s.enabled !== false && /schema|registerMvuSchema|__phMvuSchema|__kaidanMvuSchema/i.test(`${s.id || ''} ${s.name || ''} ${String(s.content || '').slice(0, 800)}`));
+    const origHasEnabledMvuScript = nextExistingScripts.some((s) => {
+      if (!s || s.enabled === false) return false;
+      const metaText = `${s.id || ''} ${s.name || ''}`;
+      const bodyHead = String(s.content || '').slice(0, 800);
+      if (/magvarupdate/i.test(`${metaText} ${bodyHead}`)) return true;
+      if (/mvu[-_\s]?zod[-_\s]?(global|cn)|mvu.*加载器|mvu\s*zod\s*脚本/i.test(metaText)) return true;
+      if (/mvu/i.test(metaText) && !/schema|registerMvuSchema/i.test(`${metaText} ${bodyHead}`)) return true;
+      return false;
+    });
     const rawAddedScripts = cloneJson(tpl);
     MODULE_KEYS.forEach((mk) => {
       if (effectiveMods[mk] && modMap[mk] && Array.isArray(modMap[mk].scripts)) {
@@ -1632,6 +1650,9 @@
         return;
       }
       if (id === 'tw-uniphone-mvu-global' && origHasEnabledMvuScript) {
+        sc.enabled = false;
+      }
+      if (id === 'tw-uniphone-zod-schema' && origHasEnabledSchemaScript) {
         sc.enabled = false;
       }
       if (id === 'tw-uniphone-launcher' && sc.button && typeof sc.button === 'object') {
@@ -1712,6 +1733,7 @@
         if (isPlainObj(parsedInit)) Object.keys(parsedInit).forEach((k) => origInitKeys.add(k));
       } catch (_) {}
     }
+    const origHasActiveVarList = keptOrigStEntries.some((e) => !e.disable && isStandardVarListEntry(e));
     const origHasActiveMvuFormat = keptOrigStEntries.some((e) => !e.disable && (isStandardMvuFormatEntry(e) || /<UpdateVariable>[\s\S]{0,200}<JSONPatch>/i.test(String(e.content || '').slice(0, 500))));
     const origMvuRulesEntry = keptOrigStEntries.find((e) => !e.disable && isStandardMvuRulesEntry(e));
 
@@ -1749,6 +1771,10 @@
             const left = JSON.parse(entry.content || '{}');
             if (origInitEntry && isPlainObj(left) && !Object.keys(left).length) return;
           } catch (_) {}
+        } else if (entry.tw_uniphone_group === 'var_list') {
+          if (origHasActiveVarList) {
+            entry.disable = true;
+          }
         } else if (entry.tw_uniphone_group === 'output_format') {
           if (origHasActiveMvuFormat) {
             entry.disable = true;
@@ -1943,6 +1969,8 @@
       mvuRulesTargetComment,
       mvuRulesMergedIntoOrig,
       origHasEnabledMvuScript,
+      origHasEnabledSchemaScript,
+      origHasActiveVarList,
       verifiedScripts: verifyScripts,
       verifiedRegexes: verifyRegexes,
       addedBookCount: verifyUniBookCount,
@@ -2849,7 +2877,14 @@
     }
 
     function getMvuApi() {
-      return (hw && hw.Mvu) || window.Mvu || null;
+      return (hw && hw.Mvu) || window.Mvu || (window.TavernHelper && window.TavernHelper.Mvu) || null;
+    }
+
+    function getThApi() {
+      if (hw && typeof hw.getVariables === 'function') return hw;
+      if (window.TavernHelper && typeof window.TavernHelper.getVariables === 'function') return window.TavernHelper;
+      if (typeof window.getVariables === 'function') return window;
+      return null;
     }
 
     function readRawMvuData() {
@@ -2863,12 +2898,50 @@
       return null;
     }
 
+    function readLatestFloorStatData() {
+      const mvuHit = readRawMvuData();
+      if (mvuHit && mvuHit.data && isPlainObj(mvuHit.data.stat_data) && Object.keys(mvuHit.data.stat_data).length > 0) {
+        return { source: 'mvu', mvu: mvuHit.mvu, data: mvuHit.data, stat: mvuHit.data.stat_data, messageId: 'latest' };
+      }
+      try {
+        const th = getThApi();
+        if (th && typeof th.getVariables === 'function') {
+          const mv = th.getVariables({ type: 'message', message_id: 'latest' });
+          if (mv && isPlainObj(mv.stat_data) && Object.keys(mv.stat_data).length > 0) {
+            return { source: 'th', th, data: mv, stat: mv.stat_data, messageId: 'latest' };
+          }
+        }
+      } catch (_) {}
+      try {
+        const ctx = getCtx();
+        const chat = ctx && Array.isArray(ctx.chat) ? ctx.chat : null;
+        if (chat && chat.length) {
+          for (let i = chat.length - 1; i >= 0; i--) {
+            const msg = chat[i];
+            if (!msg || msg.is_system) continue;
+            const swipeIdx = Number.isFinite(Number(msg.swipe_id)) ? Number(msg.swipe_id) : 0;
+            const v = Array.isArray(msg.variables)
+              ? (msg.variables[swipeIdx] || msg.variables[0])
+              : (isPlainObj(msg.variables) ? msg.variables : null);
+            if (v && isPlainObj(v.stat_data) && Object.keys(v.stat_data).length > 0) {
+              return { source: 'chat-floor', th: getThApi(), data: v, stat: v.stat_data, messageId: i };
+            }
+          }
+        }
+      } catch (_) {}
+      if (mvuHit && mvuHit.data && isPlainObj(mvuHit.data.stat_data)) {
+        return { source: 'mvu', mvu: mvuHit.mvu, data: mvuHit.data, stat: mvuHit.data.stat_data, messageId: 'latest' };
+      }
+      return null;
+    }
+
     // 1. 聊天级变量读写
     setGlobal('__isphChat', {
       getVariables() {
         try {
-          if (hw && typeof hw.getVariables === 'function') {
-            const v = hw.getVariables({ type: 'chat' });
+          const th = getThApi();
+          if (th && typeof th.getVariables === 'function') {
+            const v = th.getVariables({ type: 'chat' });
             if (v && typeof v === 'object') return v;
           }
         } catch (_) {}
@@ -2883,8 +2956,9 @@
       },
       replaceVariables(nextVal) {
         try {
-          if (hw && typeof hw.replaceVariables === 'function') {
-            hw.replaceVariables(nextVal || {}, { type: 'chat' });
+          const th = getThApi();
+          if (th && typeof th.replaceVariables === 'function') {
+            th.replaceVariables(nextVal || {}, { type: 'chat' });
             return true;
           }
         } catch (_) {}
@@ -2898,15 +2972,31 @@
       },
     });
 
-    // 2. 状态变量桥（当 autoAdapt=false 时纯用通用小手机独立状态，绝不解析/投影旧状态栏；支持 24A 双向路径搭桥投影）
+    // 2. 状态变量桥（优先读取最新楼层真实 MVU stat_data；autoAdapt=false 时不解析/投影旧卡文字状态栏；autoAdapt=true 时支持 24A 双向路径搭桥投影）
     setGlobal('__isphStatBridge', function () {
       const suiteMeta = currentCardSuiteMeta();
       const legacyMode = normalizeLegacyMode(suiteMeta);
       const autoAdapt = legacyMode === 'disable-and-adapt' || legacyMode === 'keep-and-bridge';
       const adapterMap = suiteMeta && suiteMeta.adapterMap;
-      const bridgeConfig = suiteMeta && isPlainObj(suiteMeta.bridgeConfig) ? suiteMeta.bridgeConfig : null;
+      const bridgeConfig = autoAdapt && suiteMeta && isPlainObj(suiteMeta.bridgeConfig) ? suiteMeta.bridgeConfig : null;
       const ctx = getCtx();
       const playerName = (ctx && ctx.name1) || '玩家';
+
+      const floorHit = readLatestFloorStatData();
+      if (floorHit && isPlainObj(floorHit.stat) && Object.keys(floorHit.stat).length > 0) {
+        const sd = floorHit.stat;
+        if (!autoAdapt) {
+          return sd;
+        }
+        const rootName = (bridgeConfig && bridgeConfig.root) || (adapterMap && adapterMap.mvuRoot) || '';
+        let baseStat = sd;
+        if (rootName && isPlainObj(sd[rootName])) {
+          baseStat = Object.assign({ __twSource: 'mvu-adapted' }, sd[rootName]);
+        } else if (isPlainObj(sd.island) && !sd.环境 && !sd.角色档案) {
+          baseStat = Object.assign({ __twSource: 'mvu-adapted' }, sd.island);
+        }
+        return bridgeConfig ? applyBridgeReadProjection(baseStat, bridgeConfig, legacyMode) : baseStat;
+      }
 
       if (!autoAdapt) {
         const base = {
@@ -2921,26 +3011,6 @@
         return merged;
       }
 
-      const mvuHit = readRawMvuData();
-      if (mvuHit && mvuHit.data && isPlainObj(mvuHit.data.stat_data)) {
-        const sd = mvuHit.data.stat_data;
-        const rootName = (bridgeConfig && bridgeConfig.root) || (adapterMap && adapterMap.mvuRoot) || '';
-        let baseStat = sd;
-        if (rootName && isPlainObj(sd[rootName])) {
-          baseStat = Object.assign({ __twSource: 'mvu-adapted' }, sd[rootName]);
-        } else if (isPlainObj(sd.island) && !sd.环境 && !sd.角色档案) {
-          baseStat = Object.assign({ __twSource: 'mvu-adapted' }, sd.island);
-        }
-        return bridgeConfig ? applyBridgeReadProjection(baseStat, bridgeConfig, legacyMode) : baseStat;
-      }
-      try {
-        if (hw && typeof hw.getVariables === 'function') {
-          const mv = hw.getVariables({ type: 'message', message_id: -1 });
-          if (mv && isPlainObj(mv.stat_data)) {
-            return bridgeConfig ? applyBridgeReadProjection(mv.stat_data, bridgeConfig, legacyMode) : mv.stat_data;
-          }
-        }
-      } catch (_) {}
       const parsed = parseTextCardStatus(ctx, adapterMap);
       return bridgeConfig ? applyBridgeReadProjection(parsed, bridgeConfig, legacyMode) : parsed;
     });
@@ -3012,12 +3082,17 @@
         const autoAdapt = legacyMode === 'disable-and-adapt' || legacyMode === 'keep-and-bridge';
         const adapterMap = suiteMeta && suiteMeta.adapterMap;
         const bridgeConfig = autoAdapt && suiteMeta && isPlainObj(suiteMeta.bridgeConfig) ? suiteMeta.bridgeConfig : null;
-        const mvuHit = readRawMvuData();
+        const floorHit = readLatestFloorStatData();
 
-        if (mvuHit && mvuHit.mvu && typeof mvuHit.mvu.replaceMvuData === 'function') {
-          const data = cloneJson(mvuHit.data);
+        if (floorHit && floorHit.data && isPlainObj(floorHit.data.stat_data) && (
+          (floorHit.mvu && typeof floorHit.mvu.replaceMvuData === 'function')
+          || (floorHit.th && typeof floorHit.th.replaceVariables === 'function')
+        )) {
+          const data = cloneJson(floorHit.data);
           let target = data.stat_data;
-          const rootName = (bridgeConfig && bridgeConfig.root) || (adapterMap && adapterMap.mvuRoot) || (isPlainObj(target.island) && !target.环境 && !target.角色档案 ? 'island' : '');
+          const rootName = autoAdapt
+            ? ((bridgeConfig && bridgeConfig.root) || (adapterMap && adapterMap.mvuRoot) || (isPlainObj(target.island) && !target.环境 && !target.角色档案 ? 'island' : ''))
+            : '';
           if (rootName && isPlainObj(target[rootName])) target = target[rootName];
 
           let syncPath = '';
@@ -3042,7 +3117,11 @@
             syncPath = realPath.join('/');
           }
 
-          await mvuHit.mvu.replaceMvuData(data, { type: 'message', message_id: 'latest' });
+          if (floorHit.mvu && typeof floorHit.mvu.replaceMvuData === 'function') {
+            await floorHit.mvu.replaceMvuData(data, { type: 'message', message_id: floorHit.messageId || 'latest' });
+          } else {
+            floorHit.th.replaceVariables(data, { type: 'message', message_id: floorHit.messageId ?? 'latest' });
+          }
           window.dispatchEvent(new CustomEvent('tw-var-tree-sync', { detail: { source: 'host-vars', path: syncPath, ts: Date.now() } }));
           refreshMountedPhone();
           return true;
@@ -3088,12 +3167,17 @@
       const autoAdapt = legacyMode === 'disable-and-adapt' || legacyMode === 'keep-and-bridge';
       const adapterMap = suiteMeta && suiteMeta.adapterMap;
       const bridgeConfig = autoAdapt && suiteMeta && isPlainObj(suiteMeta.bridgeConfig) ? suiteMeta.bridgeConfig : null;
-      const mvuHit = readRawMvuData();
+      const floorHit = readLatestFloorStatData();
 
-      if (mvuHit && mvuHit.mvu && typeof mvuHit.mvu.replaceMvuData === 'function') {
-        const data = cloneJson(mvuHit.data);
+      if (floorHit && floorHit.data && isPlainObj(floorHit.data.stat_data) && (
+        (floorHit.mvu && typeof floorHit.mvu.replaceMvuData === 'function')
+        || (floorHit.th && typeof floorHit.th.replaceVariables === 'function')
+      )) {
+        const data = cloneJson(floorHit.data);
         let target = data.stat_data;
-        const rootName = (bridgeConfig && bridgeConfig.root) || (adapterMap && adapterMap.mvuRoot) || (isPlainObj(target.island) && !target.环境 && !target.角色档案 ? 'island' : '');
+        const rootName = autoAdapt
+          ? ((bridgeConfig && bridgeConfig.root) || (adapterMap && adapterMap.mvuRoot) || (isPlainObj(target.island) && !target.环境 && !target.角色档案 ? 'island' : ''))
+          : '';
         if (rootName && isPlainObj(target[rootName])) target = target[rootName];
         const realSegs = bridgeConfig ? translatePhonePathToCardPath(segs, bridgeConfig, target) : segs;
         let node = target;
@@ -3102,7 +3186,11 @@
           node = node[realSegs[i]];
         }
         delete node[realSegs[realSegs.length - 1]];
-        await mvuHit.mvu.replaceMvuData(data, { type: 'message', message_id: 'latest' });
+        if (floorHit.mvu && typeof floorHit.mvu.replaceMvuData === 'function') {
+          await floorHit.mvu.replaceMvuData(data, { type: 'message', message_id: floorHit.messageId || 'latest' });
+        } else {
+          floorHit.th.replaceVariables(data, { type: 'message', message_id: floorHit.messageId ?? 'latest' });
+        }
         refreshMountedPhone();
         return true;
       }
@@ -3287,7 +3375,7 @@
     const sheet = root.__isphSheet;
     if (sheet.setSuspended) sheet.setSuspended(false);
     const next = forceOpen === undefined ? !sheet.isOpen() : !!forceOpen;
-    if (next && phoneDirtyWhileClosed) {
+    if (next) {
       phoneDirtyWhileClosed = false;
       try { if (typeof root.__isphRender === 'function') root.__isphRender(); } catch (_) {}
     }
@@ -3754,14 +3842,32 @@
       remoteErr = e && e.message ? e.message : String(e);
     }
 
+    function compareSemver(a, b) {
+      const pa = String(a || '').replace(/^[^0-9]*/, '').split('.').map((n) => parseInt(n, 10) || 0);
+      const pb = String(b || '').replace(/^[^0-9]*/, '').split('.').map((n) => parseInt(n, 10) || 0);
+      const len = Math.max(pa.length, pb.length, 3);
+      for (let i = 0; i < len; i++) {
+        const diff = (pa[i] || 0) - (pb[i] || 0);
+        if (diff !== 0) return diff > 0 ? 1 : -1;
+      }
+      return 0;
+    }
+
     const hasGit = !!(gitVer && gitVer.currentCommitHash);
     const gitBehind = hasGit && gitVer.isUpToDate === false;
     const remoteMeta = remoteRes && remoteRes.meta ? remoteRes.meta : null;
-    const remoteDiff = !!(remoteMeta && (
+    const verCmp = (remoteMeta && remoteMeta.version && localMeta.version)
+      ? compareSemver(remoteMeta.version, localMeta.version)
+      : 0;
+    const localAheadOfRemote = verCmp < 0;
+    const hashDiff = !!(remoteMeta && (
       (remoteMeta.phoneSha256 && localMeta.phoneSha256 && remoteMeta.phoneSha256 !== localMeta.phoneSha256)
       || (remoteMeta.modulesSha256 && localMeta.modulesSha256 && remoteMeta.modulesSha256 !== localMeta.modulesSha256)
-      || (remoteMeta.version && localMeta.version && remoteMeta.version !== localMeta.version)
     ));
+    const remoteBuiltMs = remoteMeta && remoteMeta.builtAt ? Date.parse(remoteMeta.builtAt) : 0;
+    const localBuiltMs = localMeta && localMeta.builtAt ? Date.parse(localMeta.builtAt) : 0;
+    const remoteNewerSameVer = verCmp === 0 && hashDiff && (!localBuiltMs || (remoteBuiltMs > localBuiltMs + 1000));
+    const remoteDiff = !localAheadOfRemote && (verCmp > 0 || remoteNewerSameVer);
     const hasUpdate = gitBehind || remoteDiff;
     const bothFailed = !hasGit && !remoteMeta;
 
@@ -3775,7 +3881,7 @@
       lines.push(`本地 Git：未检测到 .git 仓库${gitErr ? `（${gitErr}）` : '（可能是手动拷贝目录；用 ST Git 链接重装即可支持一键拉取）'}`);
     }
     if (remoteMeta) {
-      lines.push(`远端最新：${remoteMeta.buildLabel || ('v' + (remoteMeta.version || EXT_VERSION))} · 载荷 ${String(remoteMeta.phoneSha256 || '').slice(0, 12) || '未知'}${remoteMeta.builtAt ? ' · 构建 ' + String(remoteMeta.builtAt).slice(0, 16).replace('T', ' ') : ''}`);
+      lines.push(`远端最新：${remoteMeta.buildLabel || ('v' + (remoteMeta.version || EXT_VERSION))} · 载荷 ${String(remoteMeta.phoneSha256 || '').slice(0, 12) || '未知'}${remoteMeta.builtAt ? ' · 构建 ' + String(remoteMeta.builtAt).slice(0, 16).replace('T', ' ') : ''}${localAheadOfRemote ? '（本地版本领先于远端，无需拉取）' : ''}`);
     } else if (remoteErr) {
       lines.push(`远端比对：暂未连上 GitHub/镜像（${remoteErr}）`);
     }
@@ -5274,7 +5380,9 @@
           `世界书落点：${res.worldbookMode === 'linked' ? `独立世界书「${res.linkedWorldbook}」（原卡旧书零改动）` : '仅角色卡内嵌 character_book'}`,
           `原卡世界书完整保留 ${res.preservedBookEntries} 条 + 新增套件条目 ${res.addedBookCount} 条（共 ${res.totalBookEntries} 条，已回读核验）`,
           res.mvuRulesTargetComment ? `MVU 分区规则目标条目：${res.mvuRulesTargetComment}（严格单条目分区维护）` : '',
-          res.origHasEnabledMvuScript ? 'MVU 引擎：检测到原卡已有启用中的 MVU 脚本，UniPhone MVU 加载器已置为备用禁用（防双开冲突）' : 'MVU 引擎：已启用 UniPhone 国外/国内双源 MVU 加载器（附国内镜像备用）',
+          res.origHasEnabledMvuScript ? 'MVU 引擎：检测到原卡已有启用中的 MVU 加载器，UniPhone MVU 加载器已置为备用禁用（防双开冲突）' : 'MVU 引擎：已启用 UniPhone 国外/国内双源 MVU 加载器（附国内镜像备用）',
+          res.origHasEnabledSchemaScript ? 'Zod Schema：检测到原卡已有启用中的自有 Schema，UniPhone Schema 已置为备用禁用（防覆盖）' : 'Zod Schema：已启用 UniPhone 15 根通用 Zod Schema（注册 MVU + 供万金油校验）',
+          res.origHasActiveVarList ? '变量列表注入：检测到原卡已有当前变量列表条目，UniPhone 变量列表已置为备用禁用（防双份注入）' : '变量列表注入：已启用 [UniPhone·MVU]变量列表（depth 0 注入 <status_current_variables>）',
           `已非破坏性停用旧条目：世界书 ${(res.disabledLegacy.bookIds || []).length} 条 / 正则 ${(res.disabledLegacy.regexIds || []).length} 条 / 脚本 ${(res.disabledLegacy.scriptIds || []).length} 条（可随时一键还原）`,
         ].filter(Boolean).join('\n'));
         notify(`已注入「${res.targetName}」并回读通过`, 'success');
@@ -5748,6 +5856,19 @@
         if (evName) ctx.eventSource.on(evName, () => refreshMountedPhone());
       });
     }
+    window.addEventListener('tw-var-tree-sync', () => refreshMountedPhone());
+    const bindMvuRefreshEvents = () => {
+      try {
+        const eo = (window.TavernHelper && window.TavernHelper.eventOn) || window.eventOn;
+        if (typeof eo !== 'function' || window.__twUniPhoneMvuRefreshBound) return;
+        window.__twUniPhoneMvuRefreshBound = true;
+        ['mag_variable_update_ended', 'mag_variable_update_ended_for_zod', 'mag_variable_initialized'].forEach((evName) => {
+          try { eo(evName, () => refreshMountedPhone()); } catch (_) {}
+        });
+      } catch (_) {}
+    };
+    bindMvuRefreshEvents();
+    setTimeout(bindMvuRefreshEvents, 2000);
 
     // 本地构建号变化提醒（扩展升级后首次打开页面提示同步旧卡）
     try {
