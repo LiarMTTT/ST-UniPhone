@@ -1506,17 +1506,22 @@
     const dicePolicy = opts.dicePolicy === 'use-uniphone' ? 'use-uniphone' : 'prefer-card';
     const skippedUniDiceForOrig = !!(diag.hasOrigDice && selMods.dice && dicePolicy === 'prefer-card');
     const willDisableOrigDice = !!(diag.hasOrigDice && selMods.dice && dicePolicy === 'use-uniphone');
-    const effectiveMods = Object.assign({}, selMods, { dice: selMods.dice && !skippedUniDiceForOrig });
+    const origHasEnabledDiceRegex = (diag.origDiceRegexes || []).some((r) => r && !r.disabled);
+    const wantDiceUi = !!(selMods.dice && (!skippedUniDiceForOrig || !origHasEnabledDiceRegex));
+    const wantDiceWb = !!(selMods.dice && !skippedUniDiceForOrig);
+    const effectiveMods = Object.assign({}, selMods, { dice: wantDiceUi });
 
     const addScripts = tpl.slice();
     const addRegexes = [];
     const addBooks = [];
 
     MODULE_KEYS.forEach((k) => {
-      if (!effectiveMods[k] || !modMap[k]) return;
-      if (Array.isArray(modMap[k].scripts)) addScripts.push(...modMap[k].scripts);
-      if (Array.isArray(modMap[k].regex)) addRegexes.push(...modMap[k].regex);
-      if (Array.isArray(modMap[k].worldbook)) addBooks.push(...modMap[k].worldbook);
+      if (!modMap[k]) return;
+      const allowUi = k === 'dice' ? wantDiceUi : !!effectiveMods[k];
+      const allowWb = k === 'dice' ? wantDiceWb : !!effectiveMods[k];
+      if (allowUi && Array.isArray(modMap[k].scripts)) addScripts.push(...modMap[k].scripts);
+      if (allowUi && Array.isArray(modMap[k].regex)) addRegexes.push(...modMap[k].regex);
+      if (allowWb && Array.isArray(modMap[k].worldbook)) addBooks.push(...modMap[k].worldbook);
     });
     const legacyMode = normalizeLegacyMode(opts);
     const disableLegacy = legacyMode === 'disable-only' || legacyMode === 'disable-and-adapt';
@@ -1596,7 +1601,10 @@
     const dicePolicy = opts.dicePolicy === 'use-uniphone' ? 'use-uniphone' : 'prefer-card';
     const skippedUniDiceForOrig = !!(diag.hasOrigDice && selMods.dice && dicePolicy === 'prefer-card');
     const disableOrigDice = !!(diag.hasOrigDice && selMods.dice && dicePolicy === 'use-uniphone');
-    const effectiveMods = Object.assign({}, selMods, { dice: selMods.dice && !skippedUniDiceForOrig });
+    const origHasEnabledDiceRegex = (diag.origDiceRegexes || []).some((r) => r && !r.disabled);
+    const wantDiceUi = !!(selMods.dice && (!skippedUniDiceForOrig || !origHasEnabledDiceRegex));
+    const wantDiceWb = !!(selMods.dice && !skippedUniDiceForOrig);
+    const effectiveMods = Object.assign({}, selMods, { dice: wantDiceUi });
 
     const legacyMode = normalizeLegacyMode(opts);
     const disableLegacy = legacyMode === 'disable-only' || legacyMode === 'disable-and-adapt';
@@ -1751,7 +1759,8 @@
     let mvuRulesMergedIntoOrig = false;
 
     MODULE_KEYS.forEach((mk) => {
-      if (!effectiveMods[mk] || !modMap[mk] || !Array.isArray(modMap[mk].worldbook)) return;
+      const allowWb = mk === 'dice' ? wantDiceWb : !!effectiveMods[mk];
+      if (!allowWb || !modMap[mk] || !Array.isArray(modMap[mk].worldbook)) return;
       modMap[mk].worldbook.forEach((raw) => {
         const cmt = String(raw.comment || raw.name || '');
         if (selDiff && selDiff.worldbook && !selDiff.worldbook.has(cmt)) {
@@ -2021,10 +2030,13 @@
     const prevMods = isPlainObj(prevMeta.modules) ? prevMeta.modules : {};
     const dicePolicy = prevMeta.dicePolicy === 'use-uniphone' ? 'use-uniphone' : 'prefer-card';
     const skipDice = !!(diag.hasOrigDice && dicePolicy === 'prefer-card');
+    const origHasEnabledDiceRegex = (diag.origDiceRegexes || []).some((r) => r && !r.disabled);
+    const wantDiceUi = (prevMods.dice !== false || prevMeta.skippedUniDiceForOrig === true) && (!skipDice || !origHasEnabledDiceRegex);
+    const wantDiceWb = (prevMods.dice !== false) && !skipDice;
     const mods = {
       bubble: prevMods.bubble !== false,
       options: prevMods.options !== false,
-      dice: (prevMods.dice !== false) && !skipDice,
+      dice: wantDiceUi,
       varbar: prevMods.varbar !== false,
       memory: prevMods.memory !== false,
     };
@@ -2038,10 +2050,12 @@
     const targetRegex = [];
     const targetBooks = [];
     MODULE_KEYS.forEach((mk) => {
-      if (!mods[mk] || !modMap[mk]) return;
-      if (Array.isArray(modMap[mk].scripts)) targetScripts.push(...cloneJson(modMap[mk].scripts));
-      if (Array.isArray(modMap[mk].regex)) targetRegex.push(...cloneJson(modMap[mk].regex));
-      if (Array.isArray(modMap[mk].worldbook)) targetBooks.push(...cloneJson(modMap[mk].worldbook));
+      if (!modMap[mk]) return;
+      const allowUi = mk === 'dice' ? wantDiceUi : !!mods[mk];
+      const allowWb = mk === 'dice' ? wantDiceWb : !!mods[mk];
+      if (allowUi && Array.isArray(modMap[mk].scripts)) targetScripts.push(...cloneJson(modMap[mk].scripts));
+      if (allowUi && Array.isArray(modMap[mk].regex)) targetRegex.push(...cloneJson(modMap[mk].regex));
+      if (allowWb && Array.isArray(modMap[mk].worldbook)) targetBooks.push(...cloneJson(modMap[mk].worldbook));
     });
 
     targetScripts.forEach((s) => {
