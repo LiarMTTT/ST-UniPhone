@@ -1,19 +1,19 @@
 {
   "schema": "tavernweave/uniphone-extension-payload/v3",
   "extensionId": "tw-uniphone-suite",
-  "version": "1.1.1",
-  "buildLabel": "UniPhone v1.1.1",
-  "builtAt": "2026-12-04T12:52:47.182Z",
+  "version": "1.1.2",
+  "buildLabel": "UniPhone v1.1.2",
+  "builtAt": "2026-12-07T02:36:46.214Z",
   "appCount": 29,
-  "phoneBytes": 2251381,
-  "phoneSha256": "cd20d795247db429b4a00f8a94e71219ce18a8a854da8a4d74618368b573d301",
+  "phoneBytes": 2254084,
+  "phoneSha256": "8b7539ce4a4b370c251e46f7a2d5d7ff1d9b8434f41c2d6f5818f8e75809acb5",
   "mediaBytes": 19436,
   "mediaSha256": "f7f615bf3debf587b944c725e4251dad19b3e503bc9329ccbff8db8e3b85b8ba",
   "zodSchemaBytes": 26439,
   "zodSchemaSha256": "9427403c9a919d245d832cedcb6771cb3aded66ae58f2cfd659251a75cad26de",
   "orbBytes": 29292,
   "orbSha256": "41cf3fd1d1ee052058f4541195ecb44578cf22b92701b3790d123edb08e752ca",
-  "modulesSha256": "bde7da9213714667d5f7a101f188073cd2f788ba3d1d80078cee1561c9d07aa7",
+  "modulesSha256": "f756f069baaeb9fee8e40255cc4a1ba8d9880ab93cb75519f150a1e7de119f86",
   "availableModules": [
     "bubble",
     "options",
@@ -40,7 +40,7 @@
     },
     {
       "id": "tw-uniphone-launcher",
-      "name": "[UniPhone] 通用小手机启动器 (UniPhone v1.1.1)"
+      "name": "[UniPhone] 通用小手机启动器 (UniPhone v1.1.2)"
     },
     {
       "id": "tw-uniphone-orb",

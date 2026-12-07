@@ -27,7 +27,7 @@
     const raw = EXT_BASE.split('/').filter(Boolean).pop() || EXT_ID;
     try { return decodeURIComponent(raw); } catch (_) { return raw; }
   })();
-  const EXT_VERSION = '1.1.1';
+  const EXT_VERSION = '1.1.2';
   const AI_CFG_KEY = 'tw_uniphone_ai_cfg_v1';
   const AI_SEC_KEY = 'tw_uniphone_ai_sec_v1';
   const AGENT_NOTICE_KEY = 'tw_agent_notice_v1';
@@ -321,11 +321,41 @@
     return data;
   }
 
+  function clearPayloadTextCache() {
+    Object.keys(payloadTextCache).forEach((k) => { payloadTextCache[k] = ''; });
+  }
+
+  function isCardSuiteUpToDate(m, meta) {
+    if (!m || !meta) return false;
+    if (meta.version && m.version && m.version !== meta.version) return false;
+    if (m.phoneSha256 !== meta.phoneSha256) return false;
+    if (meta.modulesSha256 && m.modulesSha256 !== meta.modulesSha256) return false;
+    if (meta.zodSchemaSha256 && m.zodSchemaSha256 && m.zodSchemaSha256 !== meta.zodSchemaSha256) return false;
+    if (meta.orbSha256 && m.orbSha256 && m.orbSha256 !== meta.orbSha256) return false;
+    return true;
+  }
+
+  function syncLiveTavernHelperScripts(targetAvatar, nextScripts) {
+    try {
+      const ctx = getCtx();
+      const curCh = ctx && ctx.characters && ctx.characters[ctx.characterId];
+      if (!curCh || curCh.avatar !== targetAvatar) return false;
+      const th = window.TavernHelper;
+      if (th && typeof th.replaceScriptTrees === 'function') {
+        th.replaceScriptTrees(cloneJson(nextScripts), { type: 'character' });
+        return true;
+      }
+    } catch (err) {
+      console.warn('[UniPhone] live TavernHelper.replaceScriptTrees sync warn:', err);
+    }
+    return false;
+  }
+
   async function loadSuiteBundle(force) {
     if (suiteBundleCache && !force) return suiteBundleCache;
     const meta = await loadPayloadMeta(force).catch(() => null);
     const vTag = (meta && meta.modulesSha256) ? meta.modulesSha256.slice(0, 12) : Date.now();
-    const res = await fetch(`${EXT_BASE}/payload/suite-modules.json?v=${vTag}`);
+    const res = await fetch(`${EXT_BASE}/payload/suite-modules.json?v=${vTag}&_=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`读取套件模块 suite-modules.json 失败（HTTP ${res.status}）`);
     suiteBundleCache = await res.json();
     suiteModulesCache = (suiteBundleCache && suiteBundleCache.modules) ? suiteBundleCache.modules : {};
@@ -345,7 +375,7 @@
       return payloadTextCache[kind];
     }
     const q = sha ? `v=${sha.slice(0, 12)}` : `_=${Date.now()}`;
-    const res = await fetch(`${EXT_BASE}/${relPath}?${q}`);
+    const res = await fetch(`${EXT_BASE}/${relPath}?${q}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`加载载荷 ${relPath} 失败（HTTP ${res.status}）`);
     const txt = await res.text();
     payloadTextCache[kind] = txt;
@@ -1575,8 +1605,8 @@
     opts = opts || buildModuleOptionsFromUi();
     const [tpl, modMap, meta] = await Promise.all([
       loadThScriptsTemplate(),
-      loadSuiteModules(),
-      loadPayloadMeta(),
+      loadSuiteModules(true),
+      loadPayloadMeta(true),
     ]);
 
     let targetAvatar = avatarUrl;
@@ -1715,10 +1745,11 @@
       : { name: `${nextName} · 绑定世界书`, entries: [] };
     const curUniBookByComment = new Map(wbInfo.uniEntries.map((b) => [String(b.comment || b.name || ''), b]));
     const disabledBookIds = new Set(Array.isArray(prevMeta.disabledLegacy && prevMeta.disabledLegacy.bookIds) ? prevMeta.disabledLegacy.bookIds : []);
+    const shouldPreserveMergedRules = !!(selDiff && selDiff.worldbook && !Array.from(selDiff.worldbook).some((c) => /变量更新规则/.test(c)));
     const keptOrigStEntries = wbInfo.origEntries.map((b, idx) => {
       const copy = charBookEntryToStWorldEntry(b, idx);
-      // 先清除原卡条目内先前合并过的 UniPhone 分区块（避免重复累积）
-      if (copy.content && copy.content.indexOf(RULES_START_MARK) >= 0) {
+      // 先清除原卡条目内先前合并过的 UniPhone 分区块（避免重复累积；差异升级未勾选变量更新规则时保留原区块）
+      if (!shouldPreserveMergedRules && copy.content && copy.content.indexOf(RULES_START_MARK) >= 0) {
         copy.content = stripUniPhoneRuleBlock(copy.content);
       }
       const bid = bookEntryId(copy);
@@ -1860,6 +1891,8 @@
       buildLabel: meta.buildLabel || `UniPhone v${meta.version}`,
       phoneSha256: meta.phoneSha256,
       modulesSha256: meta.modulesSha256 || '',
+      zodSchemaSha256: meta.zodSchemaSha256 || '',
+      orbSha256: meta.orbSha256 || '',
       duplicatedFrom: duplicatedFrom || prevMeta.duplicatedFrom || null,
       injectedAt: new Date().toISOString(),
       cardType: diag.cardType,
@@ -1952,6 +1985,8 @@
       try { await ctx.getCharacters(); } catch (_) {}
     }
 
+    clearPayloadTextCache();
+    const thHotSynced = syncLiveTavernHelperScripts(targetAvatar, nextScripts);
     const curCh = ctx && ctx.characters && ctx.characters[ctx.characterId];
     if (curCh && curCh.avatar === targetAvatar) {
       mountUniPhone({ cardAvatar: targetAvatar, reason: 'post-inject', autoOpen: false }).catch((err) => {
@@ -1987,6 +2022,7 @@
       totalBookEntries: verifyBookTotal,
       disabledLegacy: suiteMeta.disabledLegacy,
       phoneSha256: meta.phoneSha256,
+      thHotSynced,
     };
   }
 
@@ -2018,11 +2054,115 @@
     });
   }
 
+  async function upgradeCharacterScriptsOnly(avatarUrl) {
+    const [card, tpl, modMap, meta] = await Promise.all([
+      stPostJson('/api/characters/get', { avatar_url: avatarUrl }),
+      loadThScriptsTemplate(),
+      loadSuiteModules(true),
+      loadPayloadMeta(true),
+    ]);
+    const wbInfo = await loadEffectiveCardWorldbook(card);
+    const diag = inspectCardObject(card, wbInfo.entries, wbInfo.sourceKind === 'linked' ? `独立书「${wbInfo.sourceName}」` : '内嵌 character_book');
+    const prevMeta = (card.data && card.data.extensions && card.data.extensions.tw_uniphone_suite) || {};
+    const prevMods = isPlainObj(prevMeta.modules) ? prevMeta.modules : {};
+    const dicePolicy = prevMeta.dicePolicy === 'use-uniphone' ? 'use-uniphone' : 'prefer-card';
+    const skippedUniDiceForOrig = !!(diag.hasOrigDice && (prevMods.dice !== false || prevMeta.skippedUniDiceForOrig === true) && dicePolicy === 'prefer-card');
+    const origHasEnabledDiceRegex = (diag.origDiceRegexes || []).some((r) => r && !r.disabled);
+    const wantDiceUi = (prevMods.dice !== false || prevMeta.skippedUniDiceForOrig === true) && (!skippedUniDiceForOrig || !origHasEnabledDiceRegex);
+    const effectiveMods = {
+      bubble: prevMods.bubble !== false,
+      options: prevMods.options !== false,
+      dice: wantDiceUi,
+      varbar: prevMods.varbar !== false,
+      memory: prevMods.memory !== false,
+    };
+
+    const allCardScripts = extractThScripts(card);
+    const existingScripts = allCardScripts.filter((s) => !isUniPhoneScript(s));
+    const origHasEnabledSchemaScript = existingScripts.some((s) => s && s.enabled !== false && /schema|registerMvuSchema|__phMvuSchema|__kaidanMvuSchema/i.test(`${s.id || ''} ${s.name || ''} ${String(s.content || '').slice(0, 800)}`));
+    const origHasEnabledMvuScript = existingScripts.some((s) => {
+      if (!s || s.enabled === false) return false;
+      const metaText = `${s.id || ''} ${s.name || ''}`;
+      const bodyHead = String(s.content || '').slice(0, 800);
+      if (/magvarupdate/i.test(`${metaText} ${bodyHead}`)) return true;
+      if (/mvu[-_\s]?zod[-_\s]?(global|cn)|mvu.*加载器|mvu\s*zod\s*脚本/i.test(metaText)) return true;
+      if (/mvu/i.test(metaText) && !/schema|registerMvuSchema/i.test(`${metaText} ${bodyHead}`)) return true;
+      return false;
+    });
+
+    const addedScripts = cloneJson(tpl);
+    MODULE_KEYS.forEach((mk) => {
+      if (effectiveMods[mk] && modMap[mk] && Array.isArray(modMap[mk].scripts)) {
+        addedScripts.push(...cloneJson(modMap[mk].scripts));
+      }
+    });
+    addedScripts.forEach((sc) => {
+      const id = String(sc.id || '');
+      if (id === 'tw-uniphone-mvu-global' && origHasEnabledMvuScript) sc.enabled = false;
+      if (id === 'tw-uniphone-zod-schema' && origHasEnabledSchemaScript) sc.enabled = false;
+      if (id === 'tw-uniphone-launcher' && sc.button && typeof sc.button === 'object') sc.button.enabled = false;
+    });
+
+    const nextScripts = existingScripts.concat(addedScripts);
+    const oldTh = (card.data && card.data.extensions && card.data.extensions.tavern_helper && !Array.isArray(card.data.extensions.tavern_helper))
+      ? card.data.extensions.tavern_helper
+      : {};
+    const nextSuiteMeta = Object.assign({}, prevMeta, {
+      installed: true,
+      extensionId: EXT_ID,
+      version: meta.version,
+      buildLabel: meta.buildLabel || `UniPhone v${meta.version}`,
+      phoneSha256: meta.phoneSha256,
+      zodSchemaSha256: meta.zodSchemaSha256 || '',
+      orbSha256: meta.orbSha256 || '',
+      scriptIds: addedScripts.map((s) => s.id),
+      scriptsUpdatedAt: new Date().toISOString(),
+    });
+
+    await stPostJson('/api/characters/merge-attributes', {
+      avatar: avatarUrl,
+      data: {
+        extensions: {
+          tavern_helper: Object.assign({}, oldTh, { scripts: nextScripts }),
+          tw_uniphone_suite: nextSuiteMeta,
+        },
+      },
+    });
+
+    const verifyCard = await stPostJson('/api/characters/get', { avatar_url: avatarUrl });
+    const verifyScripts = extractThScripts(verifyCard).filter(isUniPhoneScript).map((s) => s.id);
+    if (verifyScripts.length !== addedScripts.length) {
+      throw new Error(`脚本回读校验不一致：期望 ${addedScripts.length} 条 UniPhone 脚本，实际 ${verifyScripts.length} 条`);
+    }
+
+    const ctx = getCtx();
+    if (ctx && typeof ctx.getCharacters === 'function') {
+      try { await ctx.getCharacters(); } catch (_) {}
+    }
+    clearPayloadTextCache();
+    const thHotSynced = syncLiveTavernHelperScripts(avatarUrl, nextScripts);
+    const curCh = ctx && ctx.characters && ctx.characters[ctx.characterId];
+    if (curCh && curCh.avatar === avatarUrl) {
+      mountUniPhone({ cardAvatar: avatarUrl, reason: 'post-inject', autoOpen: false }).catch((err) => {
+        console.warn('[UniPhone] post-script-upgrade remount warn:', err);
+      });
+    }
+
+    return {
+      ok: true,
+      targetAvatar: avatarUrl,
+      targetName: (card.data && card.data.name) || card.name || avatarUrl,
+      buildLabel: nextSuiteMeta.buildLabel,
+      verifiedScripts: verifyScripts,
+      thHotSynced,
+    };
+  }
+
   async function computeUpgradeDiff(avatarUrl) {
     const [card, tpl, modMap] = await Promise.all([
       stPostJson('/api/characters/get', { avatar_url: avatarUrl }),
       loadThScriptsTemplate(),
-      loadSuiteModules(),
+      loadSuiteModules(true),
     ]);
     const wbInfo = await loadEffectiveCardWorldbook(card);
     const diag = inspectCardObject(card, wbInfo.entries, wbInfo.sourceKind === 'linked' ? `独立书「${wbInfo.sourceName}」` : '内嵌 character_book');
@@ -2061,7 +2201,7 @@
     targetScripts.forEach((s) => {
       const id = String(s.id || '');
       const old = curScripts.get(id);
-      const status = !old ? 'new' : (String(old.content || '') === String(s.content || '') ? 'same' : 'changed');
+      const status = !old ? 'new' : ((String(old.content || '') === String(s.content || '') && String(old.name || '') === String(s.name || '')) ? 'same' : 'changed');
       items.push({ kind: 'script', key: id, label: s.name || id, status });
     });
     targetRegex.forEach((r) => {
@@ -2070,10 +2210,14 @@
       const status = !old ? 'new' : ((String(old.findRegex || '') === String(r.findRegex || '') && String(old.replaceString || '') === String(r.replaceString || '')) ? 'same' : 'changed');
       items.push({ kind: 'regex', key: id, label: r.scriptName || id, status });
     });
+    const mergedOrigRulesEntry = wbInfo.origEntries.find((e) => e && String(e.content || '').indexOf(RULES_START_MARK) >= 0);
     targetBooks.forEach((b) => {
       const cmt = String(b.comment || b.name || '');
       const old = curBooks.get(cmt);
-      const status = !old ? 'new' : (String(old.content || '') === String(b.content || '') ? 'same' : 'changed');
+      let status = !old ? 'new' : (String(old.content || '') === String(b.content || '') ? 'same' : 'changed');
+      if (!old && b.tw_uniphone_group === 'update_rules' && mergedOrigRulesEntry) {
+        status = 'changed';
+      }
       items.push({ kind: 'worldbook', key: cmt, label: cmt, status });
     });
 
@@ -2234,6 +2378,7 @@
     if (ctx && typeof ctx.getCharacters === 'function') {
       try { await ctx.getCharacters(); } catch (_) {}
     }
+    syncLiveTavernHelperScripts(avatarUrl, nextScripts);
     refreshMountedPhone();
     return { ok: true, avatarUrl, restoredBooks, restoredRegex, restoredScripts };
   }
@@ -2413,7 +2558,10 @@
 
     removeInstalledRegistry(avatarUrl);
     cleanupCardLocalState(avatarUrl);
-    if (isCurrentActive || runtime.cardAvatar === avatarUrl) unmountUniPhone();
+    if (isCurrentActive || runtime.cardAvatar === avatarUrl) {
+      syncLiveTavernHelperScripts(avatarUrl, keptScripts);
+      unmountUniPhone();
+    }
 
     if (ctx && typeof ctx.getCharacters === 'function') {
       try { await ctx.getCharacters(); } catch (_) {}
@@ -3398,9 +3546,11 @@
     return next;
   }
 
-  function toggleFullscreen() {
+  function toggleFullscreen(force) {
     const root = document.getElementById('is-phone-root');
     if (!root) return false;
+    const isNow = root.getAttribute('data-ph-fullscreen') === '1';
+    if (typeof force === 'boolean' && isNow === force) return true;
     if (root.__isphSheet && !root.__isphSheet.isOpen()) togglePhone(true);
     const btn = root.querySelector('[data-ph-act="fullscreen"]');
     if (btn) btn.click();
@@ -3877,6 +4027,8 @@
     const hashDiff = !!(remoteMeta && (
       (remoteMeta.phoneSha256 && localMeta.phoneSha256 && remoteMeta.phoneSha256 !== localMeta.phoneSha256)
       || (remoteMeta.modulesSha256 && localMeta.modulesSha256 && remoteMeta.modulesSha256 !== localMeta.modulesSha256)
+      || (remoteMeta.zodSchemaSha256 && localMeta.zodSchemaSha256 && remoteMeta.zodSchemaSha256 !== localMeta.zodSchemaSha256)
+      || (remoteMeta.orbSha256 && localMeta.orbSha256 && remoteMeta.orbSha256 !== localMeta.orbSha256)
     ));
     const remoteBuiltMs = remoteMeta && remoteMeta.builtAt ? Date.parse(remoteMeta.builtAt) : 0;
     const localBuiltMs = localMeta && localMeta.builtAt ? Date.parse(localMeta.builtAt) : 0;
@@ -4599,7 +4751,7 @@
       if (ch && ch.avatar) {
         const hasUp = cardHasUniPhone(ch);
         const sm = (ch.data && ch.data.extensions && ch.data.extensions.tw_uniphone_suite) || {};
-        const upToDate = !!(hasUp && payloadMeta && sm.phoneSha256 === payloadMeta.phoneSha256 && (!payloadMeta.modulesSha256 || sm.modulesSha256 === payloadMeta.modulesSha256));
+        const upToDate = !!(hasUp && isCardSuiteUpToDate(sm, payloadMeta));
         const stText = !hasUp ? '未注入 UniPhone' : (upToDate ? `已装 ${sm.buildLabel || ('v' + (sm.version || EXT_VERSION))}` : `已装旧版（可升级）`);
         line.textContent = `当前角色卡：${ch.name || ch.avatar} · ${stText}（已装总计 ${installedCount} 张）`;
       } else {
@@ -4611,7 +4763,7 @@
       if (ch && ch.avatar) {
         const hasUp = cardHasUniPhone(ch);
         const sm = (ch.data && ch.data.extensions && ch.data.extensions.tw_uniphone_suite) || {};
-        const upToDate = !!(hasUp && payloadMeta && sm.phoneSha256 === payloadMeta.phoneSha256 && (!payloadMeta.modulesSha256 || sm.modulesSha256 === payloadMeta.modulesSha256));
+        const upToDate = !!(hasUp && isCardSuiteUpToDate(sm, payloadMeta));
         if (span) span.textContent = !hasUp ? '一键注入当前卡' : (upToDate ? '管理当前卡' : '升级当前卡');
       } else if (span) {
         span.textContent = '选择角色卡注入';
@@ -4819,7 +4971,7 @@
     let outdatedCount = 0;
     listEl.innerHTML = installed.map((c) => {
       const m = (c.data && c.data.extensions && c.data.extensions.tw_uniphone_suite) || {};
-      const upToDate = !!(meta && m.phoneSha256 === meta.phoneSha256 && (!meta.modulesSha256 || m.modulesSha256 === meta.modulesSha256));
+      const upToDate = isCardSuiteUpToDate(m, meta);
       if (!upToDate) outdatedCount++;
       const mods = isPlainObj(m.modules) ? m.modules : {};
       const modChips = [
@@ -4860,6 +5012,9 @@
         <div class="tw-up-item-acts">
           <button type="button" class="menu_button" data-tw-card-act="upgrade" data-avatar="${escHtml(c.avatar)}">
             <i class="fa-solid fa-arrow-up"></i><span>${upToDate ? '重新同步' : '一键升级'}</span>
+          </button>
+          <button type="button" class="menu_button" data-tw-card-act="upgrade-scripts" data-avatar="${escHtml(c.avatar)}" title="仅更新此卡全部 UniPhone 酒馆助手脚本（不动世界书与正则）并热同步到酒馆助手">
+            <i class="fa-solid fa-code"></i><span>仅更新脚本</span>
           </button>
           <button type="button" class="menu_button" data-tw-card-act="diff" data-avatar="${escHtml(c.avatar)}">
             <i class="fa-solid fa-code-compare"></i><span>差异升级</span>
@@ -5145,7 +5300,7 @@
         const activeCh = nowCtx && nowCtx.characters && nowCtx.characters[nowCtx.characterId];
         const hasUp = !!(activeCh && cardHasUniPhone(activeCh));
         const sm = (activeCh && activeCh.data && activeCh.data.extensions && activeCh.data.extensions.tw_uniphone_suite) || {};
-        const outdated = !!(hasUp && payloadMeta && (sm.phoneSha256 !== payloadMeta.phoneSha256 || (payloadMeta.modulesSha256 && sm.modulesSha256 !== payloadMeta.modulesSha256)));
+        const outdated = !!(hasUp && payloadMeta && !isCardSuiteUpToDate(sm, payloadMeta));
         openManagerModal({ tab: outdated ? 'cards' : 'inject', fullscreen: false });
         if (!outdated && activeCh && activeCh.avatar) {
           const selEl = document.getElementById('tw_up_char_sel');
@@ -5455,8 +5610,13 @@
           if (act === 'upgrade') {
             appendLog(`正在升级 ${avatar} …`);
             const res = await upgradeCharacter(avatar);
-            appendLog(`升级成功：${res.targetName}（脚本 ${res.verifiedScripts.length} · 正则 ${res.verifiedRegexes.length} · 原世界书保留 ${res.preservedBookEntries} 条）`);
+            appendLog(`升级成功：${res.targetName}（脚本 ${res.verifiedScripts.length} · 正则 ${res.verifiedRegexes.length} · 原世界书保留 ${res.preservedBookEntries} 条${res.thHotSynced ? ' · 酒馆助手脚本已热同步' : ''}）`);
             notify(`已升级「${res.targetName}」`, 'success');
+          } else if (act === 'upgrade-scripts') {
+            appendLog(`正在单独升级酒馆助手脚本：${avatar} …`);
+            const res = await upgradeCharacterScriptsOnly(avatar);
+            appendLog(`脚本升级成功：${res.targetName}（已同步 ${res.verifiedScripts.length} 条 UniPhone 酒馆助手脚本至 ${res.buildLabel}${res.thHotSynced ? ' · 酒馆助手运行态已热同步' : ''}，世界书与正则未改动）`);
+            notify(`已更新「${res.targetName}」酒馆助手脚本`, 'success');
           } else if (act === 'diff') {
             const diff = await computeUpgradeDiff(avatar);
             pendingDiffPlan = diff;
@@ -5478,7 +5638,10 @@
                 </label>`;
               }).join('');
             }
-            if (box) box.hidden = false;
+            if (box) {
+              box.hidden = false;
+              try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {}
+            }
             appendLog(`已生成「${diff.cardName}」升级差异清单（共 ${diff.items.length} 项：新增 ${diff.items.filter((x) => x.status === 'new').length} · 变更 ${diff.items.filter((x) => x.status === 'changed').length} · 一致 ${diff.items.filter((x) => x.status === 'same').length}）。`);
           } else if (act === 'backup') {
             const bk = await backupCharacter(avatar);
@@ -5585,6 +5748,14 @@
       const box = document.getElementById('tw_up_diff_box');
       if (box) box.hidden = true;
       pendingDiffPlan = null;
+    });
+
+    bindBtn('tw_up_diff_check_scripts', () => {
+      if (!pendingDiffPlan || !Array.isArray(pendingDiffPlan.items)) return;
+      document.querySelectorAll('#tw_up_diff_list input[data-diff-idx]').forEach((chk) => {
+        const it = pendingDiffPlan.items[Number(chk.getAttribute('data-diff-idx'))];
+        if (it && it.kind === 'script') chk.checked = true;
+      });
     });
 
     bindBtn('tw_up_diff_apply', async () => {
@@ -5815,6 +5986,7 @@
       dryRunInject,
       injectIntoCharacter,
       upgradeCharacter,
+      upgradeCharacterScriptsOnly,
       computeUpgradeDiff,
       backupCharacter,
       restoreCharacterFromBackup,
@@ -5892,7 +6064,7 @@
         const installed = listInstalledCharacters();
         const outdated = installed.filter((c) => {
           const m = (c.data && c.data.extensions && c.data.extensions.tw_uniphone_suite) || {};
-          return bootMeta && (m.phoneSha256 !== bootMeta.phoneSha256 || (bootMeta.modulesSha256 && m.modulesSha256 !== bootMeta.modulesSha256));
+          return bootMeta && !isCardSuiteUpToDate(m, bootMeta);
         });
         const label = (bootMeta && bootMeta.buildLabel) || (`UniPhone v${EXT_VERSION}`);
         if (outdated.length) {

@@ -402,6 +402,22 @@
   gap: 6px;
 }
 
+.tw-up-modal .menu_button,
+.tw-up-stub .menu_button {
+  gap: 5px;
+  height: auto;
+  min-height: 32px;
+  line-height: 1.3;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
 .tw-up-pri-btn {
   border-color: rgba(232, 162, 124, 0.55) !important;
   background: rgba(232, 162, 124, 0.2) !important;
@@ -497,7 +513,7 @@
   display: none;
 }
 
-/* 移动端与窄屏自动铺满、单列排布 */
+/* 移动端与窄屏自动铺满、单列排布（仅 <=760px，平板 >=761px 与桌面端保持原样） */
 @media (max-width: 760px) {
   .tw-up-backdrop {
     padding: 0;
@@ -511,6 +527,30 @@
     border: 0;
     transform: none !important;
   }
+  .tw-up-modal-hd {
+    padding: 10px 12px;
+    gap: 6px;
+  }
+  .tw-up-modal-title-wrap {
+    gap: 4px 6px;
+  }
+  .tw-up-modal-title-wrap b {
+    font-size: 14px;
+  }
+  .tw-up-modal-subbar {
+    padding: 8px 10px 0;
+  }
+  .tw-up-modal-body {
+    padding: 10px 10px 14px;
+  }
+  .tw-up-badge {
+    padding: 2px 6px;
+    font-size: 10.5px;
+    max-width: 100%;
+  }
+  #tw_up_modal_fs {
+    display: none !important;
+  }
   .tw-up-inject-grid {
     grid-template-columns: 1fr;
   }
@@ -518,19 +558,89 @@
     grid-template-columns: 1fr;
   }
   .tw-up-tabs {
-    gap: 3px;
-    padding: 3px;
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 4px;
+    padding: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tw-up-tabs::-webkit-scrollbar {
+    display: none;
   }
   .tw-up-tab {
-    padding: 7px 3px;
-    font-size: 11px;
-    gap: 3px;
+    flex: 0 0 auto;
+    padding: 7px 10px;
+    font-size: 12px;
+    gap: 4px;
+    overflow: visible;
+    text-overflow: clip;
   }
   .tw-up-tab i {
     display: none;
   }
   .tw-up-modal-hash {
     display: none;
+  }
+  .tw-up-acts {
+    gap: 6px;
+  }
+  .tw-up-acts .menu_button {
+    min-width: 0;
+    flex: 1 1 130px;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  .tw-up-sec-btns {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .tw-up-sec-btns .menu_button {
+    flex: 1 1 auto !important;
+    min-width: 0;
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .tw-up-item-acts .menu_button {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  .tw-up-top-banner {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .tw-up-top-banner-acts {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+  .tw-up-bridge-hd-acts,
+  .tw-up-ag-ctxbar-acts {
+    width: 100%;
+  }
+  .tw-up-subpolicy {
+    margin-left: 8px;
+    padding: 7px 8px;
+  }
+  .tw-up-diff-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 5px 6px;
+  }
+  .tw-up-diff-row span {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    line-height: 1.35;
+  }
+  .tw-up-ag-starter {
+    white-space: normal;
+    text-align: left;
+    max-width: 100%;
   }
 }
 
@@ -1261,19 +1371,32 @@
   .tw-up-inject-bar-acts {
     width: 100%;
     display: grid;
-    grid-template-columns: auto auto minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
   }
   .tw-up-sec-btn {
-    height: 38px;
-    padding: 0 10px !important;
+    width: 100% !important;
+    height: auto;
+    min-height: 36px;
+    padding: 6px 8px !important;
     font-size: 12px;
+    white-space: normal;
   }
   .tw-up-inject-cta {
+    grid-column: 1 / -1;
     width: 100%;
-    height: 40px;
-    padding: 0 12px;
+    height: auto;
+    min-height: 40px;
+    padding: 8px 12px;
     font-size: 13px;
+    line-height: 1.25;
+    white-space: normal;
+    text-align: center;
+  }
+  .tw-up-hd-btn {
+    padding: 0 8px;
+    font-size: 11.5px;
+    white-space: nowrap;
   }
   .tw-up-hd-btn span {
     display: none;
