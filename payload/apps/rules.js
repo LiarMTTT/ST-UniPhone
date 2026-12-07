@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: rules (规则变化) · v1.2.0 · hash=26c1ad091489 · minShellApi=1 */
+/* UniPhone Runtime App Module: rules (规则变化) · v1.2.1 · hash=26c1ad091489 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("rules", { id: "rules", name: "规则变化", version: "1.2.0", hash: "26c1ad091489", minShellApi: 1 }, function (__twEnv) {
+  reg("rules", { id: "rules", name: "规则变化", version: "1.2.1", hash: "26c1ad091489", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/rules.js ---- */
 /* 规则变化（契约 APP，替代星月移植的 appRULES）

@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: ep (ero power) · v1.2.0 · hash=f3e8e21bf983 · minShellApi=1 */
+/* UniPhone Runtime App Module: ep (ero power) · v1.2.1 · hash=f3e8e21bf983 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("ep", { id: "ep", name: "ero power", version: "1.2.0", hash: "f3e8e21bf983", minShellApi: 1 }, function (__twEnv) {
+  reg("ep", { id: "ep", name: "ero power", version: "1.2.1", hash: "f3e8e21bf983", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/ep.js ---- */
 /* ero power（契约 APP，新写）

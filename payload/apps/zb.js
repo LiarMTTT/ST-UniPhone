@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: zb (直播) · v1.2.0 · hash=e8bf862ceca1 · minShellApi=1 */
+/* UniPhone Runtime App Module: zb (直播) · v1.2.1 · hash=e8bf862ceca1 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("zb", { id: "zb", name: "直播", version: "1.2.0", hash: "e8bf862ceca1", minShellApi: 1 }, function (__twEnv) {
+  reg("zb", { id: "zb", name: "直播", version: "1.2.1", hash: "e8bf862ceca1", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/zb.js ---- */
 /* 直播（契约 APP，替代神豪移植的 appLive）

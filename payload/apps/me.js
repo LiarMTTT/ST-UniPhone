@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: me (自身) · v1.2.0 · hash=3cb751f4a257 · minShellApi=1 */
+/* UniPhone Runtime App Module: me (自身) · v1.2.1 · hash=3cb751f4a257 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("me", { id: "me", name: "自身", version: "1.2.0", hash: "3cb751f4a257", minShellApi: 1 }, function (__twEnv) {
+  reg("me", { id: "me", name: "自身", version: "1.2.1", hash: "3cb751f4a257", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/me.js ---- */
 /* 自身（独立契约 APP · 由外壳迁出，保留 legacyChrome 顶栏与成长六维雷达） */

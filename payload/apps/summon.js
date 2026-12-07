@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: summon (抽卡与召唤) · v1.2.0 · hash=689b06c554ef · minShellApi=1 */
+/* UniPhone Runtime App Module: summon (抽卡与召唤) · v1.2.1 · hash=689b06c554ef · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("summon", { id: "summon", name: "抽卡与召唤", version: "1.2.0", hash: "689b06c554ef", minShellApi: 1 }, function (__twEnv) {
+  reg("summon", { id: "summon", name: "抽卡与召唤", version: "1.2.1", hash: "689b06c554ef", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/summon.js ---- */
 /* 抽卡与召唤（独立契约 APP · 桥接 IslandUI 抽卡终端，保留 legacyChrome） */

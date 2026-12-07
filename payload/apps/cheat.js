@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: cheat (金手指) · v1.2.0 · hash=7137b0ba7a1c · minShellApi=1 */
+/* UniPhone Runtime App Module: cheat (金手指) · v1.2.1 · hash=7137b0ba7a1c · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("cheat", { id: "cheat", name: "金手指", version: "1.2.0", hash: "7137b0ba7a1c", minShellApi: 1 }, function (__twEnv) {
+  reg("cheat", { id: "cheat", name: "金手指", version: "1.2.1", hash: "7137b0ba7a1c", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/cheat.js ---- */
 /* 金手指 / 世界调试（契约 APP · 第 29 APP）

@@ -27,7 +27,7 @@
     const raw = EXT_BASE.split('/').filter(Boolean).pop() || EXT_ID;
     try { return decodeURIComponent(raw); } catch (_) { return raw; }
   })();
-  const EXT_VERSION = '1.2.0';
+  const EXT_VERSION = '1.2.1';
   const APP_MOD_DB_NAME = 'tw_uniphone_app_store_v1';
   const APP_MOD_STORE = 'apps';
   const AI_CFG_KEY = 'tw_uniphone_ai_cfg_v1';
@@ -1273,6 +1273,11 @@
     return /\[mvu_update\].*(?:变量更新规则|更新规则)/i.test(c);
   }
 
+  function extractUniPhoneRuleBlock(content) {
+    const m = /<!-- @uniphone-rules:start -->[\s\S]*?<!-- @uniphone-rules:end -->/.exec(String(content || ''));
+    return m ? m[0].trim() : '';
+  }
+
   function stripUniPhoneRuleBlock(content) {
     const s = String(content || '');
     const re = /\n*<!-- @uniphone-rules:start -->[\s\S]*?<!-- @uniphone-rules:end -->\n*/g;
@@ -1297,6 +1302,7 @@
     const bridgeByApp = opts.bridgeStrategyByApp instanceof Map ? opts.bridgeStrategyByApp : new Map();
     const applyBridge = opts.legacyMode === 'keep-and-bridge' || opts.legacyMode === 'disable-and-adapt';
     const secRe = /<!-- @uniphone-section:([a-z0-9_]+) -->\n### \[([^\]]+)\]\n([\s\S]*?)\n<!-- \/@uniphone-section:\1 -->/g;
+    let bootstrapBlock = '';
     const keptBlocks = [];
     const bridgedNotes = [];
     const seenBridge = new Set();
@@ -1305,6 +1311,10 @@
       const id = m[1];
       const title = m[2];
       const body = m[3];
+      if (id === '_bootstrap') {
+        bootstrapBlock = `<!-- @uniphone-section:${id} -->\n### [${title}]\n${body}\n<!-- /@uniphone-section:${id} -->`;
+        continue;
+      }
       if (id === 'memory' && !includeMemory) continue;
       const bd = applyBridge ? bridgeByApp.get(id) : null;
       if (bd && bd.strategy === 'bridge') {
@@ -1329,6 +1339,9 @@
     const parts = [RULES_START_MARK];
     if (bridgedNotes.length) {
       parts.push(`以下变量域已与原卡双向搭桥，沿用原卡既有规则更新（勿另建小手机重复键）：${bridgedNotes.join('、')}。`);
+    }
+    if (bootstrapBlock && keptBlocks.length) {
+      parts.push(bootstrapBlock);
     }
     keptBlocks.forEach((b) => parts.push(b));
     parts.push(RULES_END_MARK);
@@ -3144,12 +3157,55 @@
       items.push({ kind: 'regex', key: id, label: r.scriptName || id, status });
     });
     const mergedOrigRulesEntry = wbInfo.origEntries.find((e) => e && String(e.content || '').indexOf(RULES_START_MARK) >= 0);
+    const legacyMode = normalizeLegacyMode(prevMeta);
+    const autoAdapt = legacyMode === 'disable-and-adapt' || legacyMode === 'keep-and-bridge';
+    const bridgeConfig = autoAdapt ? normalizeBridgeConfig(prevMeta.bridgeConfig, diag, legacyMode) : null;
+    const bridgeStrategyByApp = new Map();
+    if (autoAdapt && bridgeConfig && Array.isArray(bridgeConfig.domains)) {
+      bridgeConfig.domains.forEach((d) => {
+        if (!d) return;
+        if (d.id === 'env') bridgeStrategyByApp.set('env', d);
+        (Array.isArray(d.appIds) ? d.appIds : []).forEach((aid) => bridgeStrategyByApp.set(aid, d));
+      });
+    }
+    const origInitEntry = wbInfo.origEntries.find((e) => isStandardInitVarEntry(e));
+    const origInitKeys = new Set();
+    if (origInitEntry) {
+      try {
+        const parsedInit = JSON.parse(String(origInitEntry.content || '{}'));
+        if (isPlainObj(parsedInit)) Object.keys(parsedInit).forEach((k) => origInitKeys.add(k));
+      } catch (_) {}
+    }
     targetBooks.forEach((b) => {
       const cmt = String(b.comment || b.name || '');
       const old = curBooks.get(cmt);
-      let status = !old ? 'new' : (String(old.content || '') === String(b.content || '') ? 'same' : 'changed');
-      if (!old && b.tw_uniphone_group === 'update_rules' && mergedOrigRulesEntry) {
-        status = 'changed';
+      let expectedContent = String(b.content || '');
+      if (b.tw_uniphone_group === 'initvar') {
+        expectedContent = filterInitVarJson(expectedContent, {
+          includeMemory: mods.memory !== false,
+          skipExistingKeys: origInitKeys.size ? origInitKeys : null,
+        });
+        try {
+          const left = JSON.parse(expectedContent || '{}');
+          if (origInitEntry && isPlainObj(left) && !Object.keys(left).length) return;
+        } catch (_) {}
+      } else if (b.tw_uniphone_group === 'update_rules') {
+        expectedContent = filterUniPhoneRuleSections(expectedContent, {
+          includeMemory: mods.memory !== false,
+          bridgeStrategyByApp,
+          legacyMode,
+        });
+        if (!expectedContent) return;
+      }
+      let status;
+      if (b.tw_uniphone_group === 'update_rules' && !old && mergedOrigRulesEntry) {
+        const curBlock = extractUniPhoneRuleBlock(mergedOrigRulesEntry.content);
+        status = curBlock === expectedContent.trim() ? 'same' : 'changed';
+      } else if (b.tw_uniphone_group === 'update_rules' && old) {
+        const curBlock = extractUniPhoneRuleBlock(old.content) || String(old.content || '').trim();
+        status = curBlock === expectedContent.trim() ? 'same' : 'changed';
+      } else {
+        status = !old ? 'new' : (String(old.content || '').trim() === expectedContent.trim() ? 'same' : 'changed');
       }
       items.push({ kind: 'worldbook', key: cmt, label: cmt, status });
     });
@@ -4320,7 +4376,7 @@
       return String(text || '');
     });
 
-    // 5. 动态 APP 变量规则同步桥：严格保持标准三条目结构，仅原地识别并同步单个 [mvu_update]变量更新规则 条目内的分区提示词组
+    // 5. 动态 APP 变量规则同步桥：严格保持标准三条目结构，原地识别并同步单个 [mvu_update]变量更新规则 条目内的分区提示词组（同时兼容独立世界书与内嵌 character_book）
     let wbRuleSyncTimer = 0;
     setGlobal('__isphWorldbookRuleSync', function (compiled) {
       if (!compiled || typeof compiled !== 'object' || (typeof compiled.rulesBlock !== 'string' && !Array.isArray(compiled.sectionStates))) {
@@ -4335,54 +4391,95 @@
           if (!ch) return;
           const sm = (ch.data && ch.data.extensions && ch.data.extensions.tw_uniphone_suite) || {};
           const worldName = String(sm.linkedWorldbook || (ch.data && ch.data.extensions && ch.data.extensions.world) || '').trim();
-          if (!worldName) return;
-          const list = await fetchStWorldbookEntries(worldName);
-          if (!Array.isArray(list) || !list.length) return;
-
           const targetComment = String(sm.mvuRulesTargetComment || compiled.targetEntryComment || '').trim();
-          let targetIdx = list.findIndex((e) => e && (e.tw_uniphone_group === 'update_rules' || (e.extensions && e.extensions.tw_uniphone_group === 'update_rules')));
-          if (targetIdx < 0 && targetComment) {
-            targetIdx = list.findIndex((e) => e && String(e.comment || '').trim() === targetComment);
-          }
-          if (targetIdx < 0) {
-            targetIdx = list.findIndex((e) => e && !e.disable && isStandardMvuRulesEntry(e));
-          }
-          if (targetIdx < 0) {
-            targetIdx = list.findIndex((e) => e && isStandardMvuRulesEntry(e));
-          }
-          if (targetIdx < 0) {
-            targetIdx = list.findIndex((e) => e && String(e.content || '').indexOf(RULES_START_MARK) >= 0);
-          }
-          if (targetIdx < 0) return;
-
           const nextBlock = compiled.enabled ? String(compiled.rulesBlock || '').trim() : '';
-          let changed = false;
-          const outMap = {};
-          list.forEach((entry, idx) => {
-            const cp = cloneJson(entry);
-            if (idx === targetIdx) {
-              const nextContent = upsertUniPhoneRuleBlock(cp.content, nextBlock);
-              if (cp.content !== nextContent) {
-                cp.content = nextContent;
-                changed = true;
-              }
-              if (isUniPhoneBookEntry(cp)) {
-                const nextDisable = !compiled.enabled || !nextContent.trim();
-                if (cp.disable !== nextDisable) {
-                  cp.disable = nextDisable;
+
+          const applyToEntryList = (list) => {
+            if (!Array.isArray(list) || !list.length) return { found: false, changed: false, list: [], comment: '' };
+            let targetIdx = list.findIndex((e) => e && (e.tw_uniphone_group === 'update_rules' || (e.extensions && e.extensions.tw_uniphone_group === 'update_rules')));
+            if (targetIdx < 0 && targetComment) {
+              targetIdx = list.findIndex((e) => e && String(e.comment || e.name || '').trim() === targetComment);
+            }
+            if (targetIdx < 0) {
+              targetIdx = list.findIndex((e) => e && !e.disable && isStandardMvuRulesEntry(e));
+            }
+            if (targetIdx < 0) {
+              targetIdx = list.findIndex((e) => e && isStandardMvuRulesEntry(e));
+            }
+            if (targetIdx < 0) {
+              targetIdx = list.findIndex((e) => e && String(e.content || '').indexOf(RULES_START_MARK) >= 0);
+            }
+            if (targetIdx < 0) return { found: false, changed: false, list: [], comment: '' };
+            let changed = false;
+            const nextList = list.map((entry, idx) => {
+              const cp = cloneJson(entry);
+              if (idx === targetIdx) {
+                const nextContent = upsertUniPhoneRuleBlock(cp.content, nextBlock);
+                if (cp.content !== nextContent) {
+                  cp.content = nextContent;
                   changed = true;
+                }
+                if (isUniPhoneBookEntry(cp)) {
+                  const nextDisable = !compiled.enabled || !nextContent.trim();
+                  if (cp.disable !== nextDisable) {
+                    cp.disable = nextDisable;
+                    changed = true;
+                  }
+                }
+              }
+              cp.uid = idx;
+              cp.displayIndex = idx;
+              return cp;
+            });
+            return {
+              found: true,
+              changed,
+              list: nextList,
+              comment: list[targetIdx].comment || list[targetIdx].name || '[mvu_update]变量更新规则',
+            };
+          };
+
+          let syncedComment = '';
+          if (worldName) {
+            const list = await fetchStWorldbookEntries(worldName);
+            const applied = applyToEntryList(list);
+            if (applied.found) {
+              syncedComment = applied.comment;
+              if (applied.changed) {
+                const outMap = {};
+                applied.list.forEach((cp, idx) => { outMap[String(idx)] = cp; });
+                await stPostJson('/api/worldinfo/edit', { name: worldName, data: { entries: outMap } });
+              }
+            }
+          }
+
+          // 同步更新卡内 character_book（内嵌世界书模式为主通道；独立世界书模式顺带保持导卡自包含一致）
+          if (ch.avatar) {
+            const freshCard = await stPostJson('/api/characters/get', { avatar_url: ch.avatar }).catch(() => null);
+            const rawBook = freshCard && freshCard.data && freshCard.data.character_book;
+            if (rawBook && Array.isArray(rawBook.entries) && rawBook.entries.length) {
+              const stEntries = rawBook.entries.map((e, i) => charBookEntryToStWorldEntry(e, i));
+              const appliedEmb = applyToEntryList(stEntries);
+              if (appliedEmb.found) {
+                if (!syncedComment) syncedComment = appliedEmb.comment;
+                if (appliedEmb.changed) {
+                  const nextBook = cloneJson(rawBook);
+                  nextBook.entries = appliedEmb.list.map((e, i) => stWorldEntryToCharBookEntry(e, i));
+                  await stPostJson('/api/characters/merge-attributes', {
+                    avatar: ch.avatar,
+                    data: { character_book: nextBook },
+                  });
+                  if (typeof ctx.getCharacters === 'function') {
+                    try { await ctx.getCharacters(); } catch (_) {}
+                  }
                 }
               }
             }
-            cp.uid = idx;
-            cp.displayIndex = idx;
-            outMap[String(idx)] = cp;
-          });
-          if (changed) {
-            await stPostJson('/api/worldinfo/edit', { name: worldName, data: { entries: outMap } });
           }
+
+          if (!syncedComment) return;
           runtime.promptSync = {
-            id: 'worldbook:' + (list[targetIdx].comment || '[mvu_update]变量更新规则'),
+            id: 'worldbook:' + syncedComment,
             enabled: !!compiled.enabled,
             activeIds: Array.isArray(compiled.activeApps) ? compiled.activeApps.map((x) => x.id) : [],
             charCount: nextBlock.length,

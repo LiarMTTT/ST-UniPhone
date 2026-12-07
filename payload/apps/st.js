@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: st (设置) · v1.2.0 · hash=3148f538ec2d · minShellApi=1 */
+/* UniPhone Runtime App Module: st (设置) · v1.2.1 · hash=2e96726f547b · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("st", { id: "st", name: "设置", version: "1.2.0", hash: "3148f538ec2d", minShellApi: 1 }, function (__twEnv) {
+  reg("st", { id: "st", name: "设置", version: "1.2.1", hash: "2e96726f547b", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/st.js ---- */
 /* 设置（契约 APP，替代外壳旧 appST / settingsPanel / 沙盒临时注入的 mountPanel）
@@ -161,7 +161,7 @@
       }
     } catch (e) {}
     h += '<section class="st-card st-about"><div class="st-card-h"><b>关于</b></div>' +
-      '<div class="st-kv"><span>小手机版本</span><b>' + esc((typeof PHONE_BUILD === 'string' && PHONE_BUILD) || 'UniPhone v1.2.0') + '</b></div>' +
+      '<div class="st-kv"><span>小手机版本</span><b>' + esc((typeof PHONE_BUILD === 'string' && PHONE_BUILD) || 'UniPhone v1.2.1') + '</b></div>' +
       '<div class="st-kv"><span>当前角色卡</span><b>' + esc(charCardName()) + '</b></div>' +
       '<div class="st-kv"><span>桌面应用</span><b>已启用 ' + enabledCnt + ' / ' + APPS.length + '</b></div>' +
       (hasHostMgr ? '<div class="st-chips-wrap" style="margin-top:8px">' +
