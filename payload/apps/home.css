@@ -1,0 +1,63 @@
+/* 居所：居住概况 + 每处居所一张默认展开的容器卡（自适应分栏）：房间卡、床位气泡、指标气泡、公共设施气泡 */
+#is-phone-root .ho-over{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px;padding:14px;border-radius:var(--tw-radius);background:radial-gradient(120% 100% at 0% 0%,color-mix(in oklab,var(--tw-primary-container) 70%,transparent),transparent 72%),var(--tw-surface-low)}
+#is-phone-root .ho-stat{display:flex;flex-direction:column;gap:2px;min-width:0}
+#is-phone-root .ho-stat b{font-size:24px;font-size:calc(24px * var(--ph-font-scale));font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+#is-phone-root .ho-stat span{font-size:11px;color:var(--tw-on-surface-variant);white-space:nowrap}
+#is-phone-root .ho-beds-bar{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:4px;font-size:12px;color:var(--tw-on-surface-variant)}
+#is-phone-root .ho-beds-bar span{flex:none}
+#is-phone-root .ho-beds-bar i{flex:1;height:6px;border-radius:3px;background:var(--tw-surface-top);overflow:hidden}
+#is-phone-root .ho-beds-bar em{display:block;height:100%;border-radius:3px;background:var(--tw-primary)}
+
+#is-phone-root .ho-cols{--tw-col-min:300px}
+#is-phone-root .ho-res{padding:14px;border-radius:var(--tw-radius);background:var(--tw-surface-low);box-shadow:inset 0 3px 0 color-mix(in oklab,var(--tw-primary) 70%,transparent)}
+#is-phone-root .ho-res-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+#is-phone-root .ho-res-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 8px;min-width:0}
+#is-phone-root .ho-res-title b{font-size:18px;font-size:calc(18px * var(--ph-font-scale));font-weight:700}
+#is-phone-root .ho-type,#is-phone-root .ho-tag{padding:2px 8px;border-radius:999px;background:var(--tw-secondary-container);color:var(--tw-on-secondary-container);font-size:11px;font-weight:600;white-space:nowrap}
+#is-phone-root .ho-safe{flex:none;max-width:48%;display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:color-mix(in oklab,var(--c) 16%,transparent);color:color-mix(in oklab,var(--c) 80%,#fff);font-size:11px;font-weight:600}
+#is-phone-root .ho-safe .tw-g{width:14px;height:14px}
+#is-phone-root .ho-where{display:flex;align-items:center;gap:4px;margin:6px 0 0;font-size:12px;color:var(--tw-on-surface-variant)}
+#is-phone-root .ho-where .tw-g{width:14px;height:14px;flex:none}
+#is-phone-root .ho-entries{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0;color:var(--tw-on-surface-variant)}
+#is-phone-root .ho-entries .tw-g{width:15px;height:15px}
+#is-phone-root .ho-entries span{padding:2px 9px;border-radius:999px;border:1px dashed var(--tw-outline-variant);font-size:11px}
+
+#is-phone-root .ho-room{margin:12px 0 0;padding:12px;border-radius:14px;background:var(--tw-surface-mid)}
+#is-phone-root .ho-room-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#is-phone-root .ho-room-head b{font-size:15px;font-size:calc(15px * var(--ph-font-scale));font-weight:600;margin-right:2px}
+#is-phone-root .ho-state{padding:2px 8px;border-radius:999px;border:1px solid var(--tw-outline-variant);color:var(--tw-on-surface-variant);font-size:11px}
+#is-phone-root .ho-state.ho-warn{border-color:color-mix(in oklab,#f76b15 50%,transparent);color:#ffb38a}
+#is-phone-root .ho-layout{margin:6px 0 0;font-size:12px;line-height:1.55;color:var(--tw-on-surface-variant)}
+#is-phone-root .ho-bedflow{margin-top:10px;gap:6px}
+#is-phone-root .ho-bed{display:inline-flex;flex-direction:column;gap:2px;padding:7px 10px;border-radius:12px;background:var(--tw-surface-high);border:1px solid transparent}
+#is-phone-root .ho-bed.ho-busy{background:color-mix(in oklab,var(--tw-primary) 14%,var(--tw-surface-high));border-color:color-mix(in oklab,var(--tw-primary) 40%,transparent)}
+#is-phone-root .ho-bed-top{display:flex;align-items:center;gap:5px}
+#is-phone-root .ho-bed-top .tw-g{width:15px;height:15px;color:var(--tw-primary);flex:none}
+#is-phone-root .ho-bed-top b{font-size:13px;font-weight:600}
+#is-phone-root .ho-bed-top em{margin-left:auto;padding-left:8px;font-style:normal;font-size:11px;color:var(--tw-on-surface-variant)}
+#is-phone-root .ho-bed small,#is-phone-root .ho-fac small{display:flex;align-items:center;gap:4px;font-size:11px;line-height:1.45;color:var(--tw-on-surface-variant)}
+#is-phone-root .ho-fac small .tw-g{width:13px;height:13px;flex:none}
+#is-phone-root .ho-faint{opacity:.75}
+/* 小指标用等宽格子：最后一行剩一个也不会被拉满 */
+#is-phone-root .ho-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:5px;margin-top:8px}
+#is-phone-root .ho-kv{display:inline-flex;align-items:baseline;justify-content:space-between;gap:6px;padding:3px 9px;border-radius:9px;background:color-mix(in oklab,var(--tw-surface-top) 60%,transparent);font-size:11px}
+#is-phone-root .ho-kv i{font-style:normal;color:var(--tw-on-surface-variant)}
+#is-phone-root .ho-kv b{font-weight:600;color:var(--tw-on-surface)}
+#is-phone-root .ho-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin:8px 0 0}
+#is-phone-root .ho-dl dt{font-size:11px;color:var(--tw-on-surface-variant)}
+#is-phone-root .ho-dl dd{margin:0;font-size:12px;line-height:1.5}
+#is-phone-root .ho-todo{display:flex;align-items:flex-start;gap:6px;margin:8px 0 0;padding:7px 10px;border-radius:10px;background:color-mix(in oklab,#ffc53d 14%,transparent);color:#ffd97a;font-size:12px;line-height:1.5}
+#is-phone-root .ho-todo .tw-g{width:15px;height:15px;flex:none;margin-top:1px}
+#is-phone-root .ho-note,#is-phone-root .ho-res-note{margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--tw-on-surface-variant)}
+#is-phone-root .ho-res-note{padding-top:10px;border-top:1px solid var(--tw-outline-variant)}
+
+#is-phone-root .ho-sub{margin:14px 0 8px;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--tw-on-surface-variant)}
+#is-phone-root .ho-fac{display:inline-flex;flex-direction:column;gap:3px;padding:9px 11px;border-radius:12px;background:var(--tw-surface-mid);border:1px solid color-mix(in oklab,var(--tw-primary) 22%,transparent)}
+#is-phone-root .ho-fac.ho-closed{opacity:.6}
+#is-phone-root .ho-fac-top{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px}
+#is-phone-root .ho-fac-top b{font-size:13px;font-weight:600}
+#is-phone-root .ho-fac-top em{font-style:normal;font-size:10.5px;padding:1px 7px;border-radius:999px;background:var(--tw-surface-high);color:var(--tw-on-surface-variant)}
+#is-phone-root .ho-fac-kv{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+#is-phone-root .ho-foot{display:flex;justify-content:flex-end;margin-top:12px}
+#is-phone-root .ho-del{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:4px 2px;color:#ff9592;font-size:12px;cursor:pointer;opacity:.85}
+#is-phone-root .ho-del .tw-g{width:14px;height:14px}

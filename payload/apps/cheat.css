@@ -1,0 +1,62 @@
+/* 金手指 / 世界调试（第 29 APP） */
+#is-phone-root .ch-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:11px 12px;margin-bottom:10px;border-radius:14px;background:linear-gradient(155deg,color-mix(in oklab,var(--tw-primary-container) 52%,var(--tw-surface-low)),var(--tw-surface-low) 72%);border:1px solid var(--tw-outline-variant)}
+#is-phone-root .ch-banner b{display:block;font-size:13px;color:var(--tw-on-surface)}
+#is-phone-root .ch-banner small{display:block;margin-top:2px;font-size:11px;color:var(--tw-on-surface-variant)}
+#is-phone-root .ch-banner-acts{display:flex;gap:6px;flex-shrink:0}
+
+#is-phone-root .ch-search{display:flex;align-items:center;gap:6px;padding:7px 10px;margin-bottom:8px;border-radius:12px;background:var(--tw-surface-low);border:1px solid var(--tw-outline-variant)}
+#is-phone-root .ch-search .tw-g{width:15px;height:15px;color:var(--tw-on-surface-variant);flex-shrink:0}
+#is-phone-root .ch-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--tw-on-surface);font-size:13px;outline:none}
+#is-phone-root .ch-qclr{border:0;background:none;color:var(--tw-on-surface-variant);font-size:16px;cursor:pointer;padding:0 4px}
+
+#is-phone-root .ch-focus-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;margin-bottom:8px;border-radius:10px;background:color-mix(in oklab,var(--tw-primary) 16%,transparent);border:1px solid color-mix(in oklab,var(--tw-primary) 42%,transparent);font-size:12px;color:var(--tw-on-surface)}
+#is-phone-root .ch-focus-bar code{font-family:ui-monospace,monospace;font-size:11px;color:var(--tw-primary)}
+
+#is-phone-root .ch-tree{display:flex;flex-direction:column;gap:4px;padding-bottom:16px}
+#is-phone-root .ch-node{border-radius:10px}
+#is-phone-root .ch-node.is-focus>.ch-row{background:color-mix(in oklab,var(--tw-primary) 18%,var(--tw-surface-low));box-shadow:inset 3px 0 0 var(--tw-primary)}
+#is-phone-root .ch-row{display:flex;align-items:center;gap:6px;padding:7px 8px;padding-left:calc(8px + var(--d,0) * 14px);border-radius:10px;background:var(--tw-surface-low);border:1px solid color-mix(in oklab,var(--tw-outline-variant) 70%,transparent)}
+#is-phone-root .ch-twisty{width:20px;height:20px;border:0;border-radius:6px;background:transparent;color:var(--tw-on-surface-variant);font-size:12px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;padding:0}
+#is-phone-root .ch-twisty.is-leaf{cursor:default;opacity:.55}
+#is-phone-root .ch-main{flex:1;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px}
+#is-phone-root .ch-k{font-size:13px;font-weight:600;color:var(--tw-on-surface);word-break:break-all}
+#is-phone-root .ch-type{padding:1px 6px;border-radius:999px;font-size:10px;font-weight:600;background:var(--tw-surface-mid);color:var(--tw-on-surface-variant)}
+#is-phone-root .ch-type.is-num{background:rgba(0,144,255,.16);color:#7cc4ff}
+#is-phone-root .ch-type.is-bool{background:rgba(142,78,198,.2);color:#cfa6ff}
+#is-phone-root .ch-type.is-obj{background:rgba(245,165,36,.16);color:#f5c56b}
+#is-phone-root .ch-type.is-arr{background:rgba(48,164,108,.18);color:#75dba8}
+#is-phone-root .ch-v{font-size:12px;color:var(--tw-on-surface-variant);word-break:break-word}
+#is-phone-root .ch-ops{display:flex;gap:4px;flex-shrink:0}
+#is-phone-root .ch-op{padding:3px 7px;border-radius:7px;border:1px solid var(--tw-outline-variant);background:var(--tw-surface-mid);color:var(--tw-on-surface);font-size:11px;cursor:pointer}
+#is-phone-root .ch-op.is-edit{border-color:color-mix(in oklab,var(--tw-primary) 45%,transparent);color:var(--tw-primary)}
+#is-phone-root .ch-op.is-del{border-color:rgba(229,72,77,.35);color:#f28b8d}
+#is-phone-root .ch-children{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+#is-phone-root .ch-empty-branch{padding:4px 10px 4px 28px;font-size:11px;color:var(--tw-on-surface-variant);opacity:.7}
+
+#is-phone-root .ch-quick,#is-phone-root .ch-snaps,#is-phone-root .ch-snap-list{display:flex;flex-direction:column;gap:10px;padding-bottom:14px}
+#is-phone-root .ch-card{padding:12px;border-radius:14px;background:var(--tw-surface-low);border:1px solid var(--tw-outline-variant)}
+#is-phone-root .ch-card-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#is-phone-root .ch-card-hd b{font-size:14px;color:var(--tw-on-surface)}
+#is-phone-root .ch-card-hd small,#is-phone-root .ch-card-hd span{font-size:11px;color:var(--tw-on-surface-variant)}
+#is-phone-root .ch-wal-val{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--tw-primary);margin-bottom:8px}
+#is-phone-root .ch-kv-list{display:flex;flex-direction:column;gap:6px}
+#is-phone-root .ch-kv-row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:9px;background:var(--tw-surface-mid)}
+#is-phone-root .ch-kv-row span{font-size:12px;color:var(--tw-on-surface-variant);min-width:56px}
+#is-phone-root .ch-kv-row b{flex:1;min-width:0;font-size:12px;font-weight:600;color:var(--tw-on-surface);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#is-phone-root .ch-note{margin:0 0 8px;font-size:12px;line-height:1.5;color:var(--tw-on-surface-variant)}
+#is-phone-root .ch-link{border:0;background:none;color:var(--tw-primary);font-size:12px;cursor:pointer;padding:0}
+#is-phone-root .ch-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+#is-phone-root .ch-chip{padding:4px 10px;border-radius:999px;border:1px solid var(--tw-outline-variant);background:var(--tw-surface-mid);color:var(--tw-on-surface-variant);font-size:12px;cursor:pointer}
+#is-phone-root .ch-chip[aria-pressed="true"]{background:var(--tw-primary);border-color:var(--tw-primary);color:var(--tw-on-primary);font-weight:600}
+#is-phone-root .ch-btn-row{display:flex;flex-wrap:wrap;gap:8px}
+#is-phone-root .ch-inline{display:flex;gap:8px;align-items:center}
+#is-phone-root .ch-btn{padding:7px 12px;border-radius:10px;border:1px solid var(--tw-outline-variant);background:var(--tw-surface-mid);color:var(--tw-on-surface);font-size:12px;font-weight:600;cursor:pointer}
+#is-phone-root .ch-btn.is-pri{background:var(--tw-primary);border-color:var(--tw-primary);color:var(--tw-on-primary)}
+#is-phone-root .ch-btn.is-danger{border-color:rgba(229,72,77,.45);background:rgba(229,72,77,.14);color:#ff9497}
+
+#is-phone-root .ch-form{display:flex;flex-direction:column;gap:8px;padding:4px 2px}
+#is-phone-root .ch-path-pill{padding:6px 10px;border-radius:9px;background:var(--tw-surface-low);border:1px solid var(--tw-outline-variant);font-family:ui-monospace,monospace;font-size:11px;color:var(--tw-primary);word-break:break-all}
+#is-phone-root .ch-lbl{font-size:12px;font-weight:600;color:var(--tw-on-surface-variant)}
+#is-phone-root .ch-in,#is-phone-root .ch-ta{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:1px solid var(--tw-outline-variant);background:var(--tw-surface-low);color:var(--tw-on-surface);font-size:13px;font-family:inherit}
+#is-phone-root .ch-ta.code{font-family:ui-monospace,monospace;font-size:11.5px;line-height:1.45}
+#is-phone-root .ch-warn{margin:0;font-size:13px;line-height:1.55;color:#ff9c9f}

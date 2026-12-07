@@ -8,7 +8,7 @@
     <div class="inline-drawer-content">
       <div class="tw-up-stub">
         <div class="tw-up-meta">
-          <span class="tw-up-badge" data-tw-up-ver>UniPhone v1.1.3</span>
+          <span class="tw-up-badge" data-tw-up-ver>UniPhone v1.2.0</span>
           <span class="tw-up-badge is-info" data-tw-up-upd-badge>版本检测中…</span>
           <span class="tw-up-badge is-ok" data-tw-up-th>检测酒馆助手…</span>
           <span data-tw-up-hash style="opacity:.75"></span>
@@ -41,7 +41,7 @@
       <div class="tw-up-modal-title-wrap">
         <i class="fa-solid fa-mobile-screen-button tw-up-modal-ic"></i>
         <b id="tw_up_modal_title">UniPhone 通用套件管理</b>
-        <span class="tw-up-badge" id="tw_up_ver" data-tw-up-ver>UniPhone v1.1.3</span>
+        <span class="tw-up-badge" id="tw_up_ver" data-tw-up-ver>UniPhone v1.2.0</span>
         <span class="tw-up-badge is-ok" id="tw_up_th_stat" data-tw-up-th>检测酒馆助手…</span>
         <span class="tw-up-modal-hash" id="tw_up_hash" data-tw-up-hash></span>
       </div>
@@ -372,6 +372,26 @@
             </button>
           </div>
           <div id="tw_up_auto_report" class="tw-up-auto-report" hidden></div>
+
+          <div class="tw-up-auto-sub tw-up-mod-panel" id="tw_up_app_mod_panel">
+            <div class="tw-up-auto-sub-hd">
+              <b>单 APP 模块运行态与独立热升级</b>
+              <span id="tw_up_mod_summary_badge" class="tw-up-badge is-info">模块化就绪</span>
+            </div>
+            <div id="tw_up_mod_summary" class="tw-up-upd-info">轻外壳 + 29 个独立运行时 APP 模块；未开自动更新或已适配修改的 APP 会继续锁定本地旧版快照，可在此逐个热升级（无需刷新页面）。</div>
+            <div class="tw-up-acts">
+              <button type="button" id="tw_up_mod_upgrade_safe" class="menu_button">
+                <i class="fa-solid fa-arrow-up"></i><span>热升级未适配旧版 APP</span>
+              </button>
+              <button type="button" id="tw_up_mod_upgrade_all" class="menu_button">
+                <i class="fa-solid fa-angles-up"></i><span>全部热升至新版</span>
+              </button>
+              <button type="button" id="tw_up_mod_refresh" class="menu_button" style="flex:none;width:auto" title="刷新单 APP 模块运行态">
+                <i class="fa-solid fa-rotate"></i>
+              </button>
+            </div>
+            <div id="tw_up_mod_list" class="tw-up-mod-list"></div>
+          </div>
         </div>
 
         <div class="tw-up-card">

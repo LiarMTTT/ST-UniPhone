@@ -1,0 +1,46 @@
+/* 新闻：舆论风向（民意值正负量表 + 传闻气泡）+ 新闻卡（自适应分栏） */
+#is-phone-root .nw-mood{margin:0 0 12px;padding:14px;border-radius:var(--tw-radius);background:radial-gradient(120% 110% at 0% 0%,color-mix(in oklab,var(--tw-primary-container) 70%,transparent),transparent 72%),var(--tw-surface-low)}
+#is-phone-root .nw-mood-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
+#is-phone-root .nw-kicker{font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--tw-primary)}
+#is-phone-root .nw-mood-top b{font-size:20px;font-size:calc(20px * var(--ph-font-scale));font-weight:700}
+#is-phone-root .nw-mood-top em{font-style:normal;font-size:14px;font-variant-numeric:tabular-nums;opacity:.8}
+#is-phone-root .nw-pos{color:#7ee2a8}
+#is-phone-root .nw-neg{color:#ff9592}
+#is-phone-root .nw-scale{position:relative;height:10px;border-radius:5px;background:linear-gradient(90deg,color-mix(in oklab,#e5484d 22%,var(--tw-surface-top)),var(--tw-surface-top) 50%,color-mix(in oklab,#30a46c 22%,var(--tw-surface-top)))}
+#is-phone-root .nw-scale em{position:absolute;top:0;bottom:0;border-radius:5px}
+#is-phone-root .nw-scale em.nw-pos{background:#30a46c}
+#is-phone-root .nw-scale em.nw-neg{background:#e5484d}
+#is-phone-root .nw-zero{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:1px;background:var(--tw-on-surface);opacity:.6;z-index:1}
+#is-phone-root .nw-scale-lbl{display:flex;justify-content:space-between;margin-top:4px;font-size:10px;color:var(--tw-outline);font-variant-numeric:tabular-nums}
+#is-phone-root .nw-sub{margin:12px 0 6px;font-size:11px;color:var(--tw-on-surface-variant)}
+#is-phone-root .nw-rumor{display:inline-flex;flex-direction:column;gap:3px;padding:7px 10px;border-radius:12px;background:var(--tw-surface-mid)}
+#is-phone-root .nw-rumor b{font-size:13px}
+#is-phone-root .nw-rumor small{font-size:11px;color:var(--tw-on-surface-variant)}
+#is-phone-root .nw-pop{display:flex;align-items:center;gap:6px}
+#is-phone-root .nw-pop i{display:block;height:4px;border-radius:2px;background:var(--tw-primary);max-width:100%}
+#is-phone-root .nw-pop em{font-style:normal;font-size:10px;color:var(--tw-on-surface-variant)}
+#is-phone-root .nw-rumor-line{margin:0;font-size:12px;line-height:1.6;color:var(--tw-on-surface-variant)}
+
+#is-phone-root .nw-cols{--tw-col-min:280px}
+#is-phone-root .nw-card{border-radius:14px;background:var(--tw-surface-low);box-shadow:inset 3px 0 0 var(--c)}
+#is-phone-root .nw-card.nw-cold{opacity:.72}
+#is-phone-root .nw-card-main{display:block;width:100%;padding:12px 13px;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+#is-phone-root .nw-top{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+#is-phone-root .nw-level{padding:2px 8px;border-radius:999px;background:color-mix(in oklab,var(--c) 20%,transparent);color:color-mix(in oklab,var(--c) 75%,#fff);font-size:11px;font-weight:700}
+#is-phone-root .nw-status{padding:2px 7px;border-radius:999px;border:1px solid var(--tw-outline-variant);color:var(--tw-on-surface-variant);font-size:10.5px}
+#is-phone-root .nw-hot .nw-status{border-color:color-mix(in oklab,#f76b15 55%,transparent);color:#ffb38a}
+#is-phone-root .nw-top time{margin-left:auto;font-size:11px;color:var(--tw-on-surface-variant);white-space:nowrap}
+#is-phone-root .nw-title{display:block;font-size:15px;font-size:calc(15px * var(--ph-font-scale));font-weight:700;line-height:1.4}
+#is-phone-root .nw-body{margin:5px 0 0;font-size:13px;font-size:calc(13px * var(--ph-font-scale));line-height:1.65;color:var(--tw-on-surface-variant)}
+#is-phone-root .nw-card-main[aria-expanded="false"] .nw-body{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#is-phone-root .nw-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:9px}
+#is-phone-root .nw-tone{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600}
+#is-phone-root .nw-tone.nw-pos{background:color-mix(in oklab,#30a46c 22%,transparent)}
+#is-phone-root .nw-tone.nw-neg{background:color-mix(in oklab,#e5484d 22%,transparent)}
+#is-phone-root .nw-tone.nw-mid{background:var(--tw-surface-high);color:var(--tw-on-surface-variant)}
+#is-phone-root .nw-heat{display:inline-flex;align-items:center;gap:6px;font-size:11px}
+#is-phone-root .nw-heat i{font-style:normal;color:var(--tw-on-surface-variant)}
+#is-phone-root .nw-heat>span{width:64px;height:5px;border-radius:3px;background:var(--tw-surface-top);overflow:hidden}
+#is-phone-root .nw-heat em{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--tw-primary),#ff8a5b)}
+#is-phone-root .nw-heat b{font-variant-numeric:tabular-nums}
+#is-phone-root .nw-chip{padding:2px 8px;border-radius:999px;background:var(--tw-surface-high);color:var(--tw-on-surface-variant);font-size:11px}

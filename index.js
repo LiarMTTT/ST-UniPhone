@@ -27,7 +27,9 @@
     const raw = EXT_BASE.split('/').filter(Boolean).pop() || EXT_ID;
     try { return decodeURIComponent(raw); } catch (_) { return raw; }
   })();
-  const EXT_VERSION = '1.1.3';
+  const EXT_VERSION = '1.2.0';
+  const APP_MOD_DB_NAME = 'tw_uniphone_app_store_v1';
+  const APP_MOD_STORE = 'apps';
   const AI_CFG_KEY = 'tw_uniphone_ai_cfg_v1';
   const AI_SEC_KEY = 'tw_uniphone_ai_sec_v1';
   const AGENT_NOTICE_KEY = 'tw_agent_notice_v1';
@@ -185,7 +187,9 @@
   let payloadMeta = null;
   let suiteBundleCache = null;
   let suiteModulesCache = null;
-  const payloadTextCache = { phoneHtml: '', phoneSha: '', orbJs: '', orbSha: '', mediaJs: '', mediaSha: '' };
+  const payloadTextCache = { phoneHtml: '', phoneSha: '', shellHtml: '', shellSha256: '', orbJs: '', orbSha: '', mediaJs: '', mediaSha: '' };
+  const appModuleFetchCache = new Map();
+  let appModDbPromise = null;
   let mountSeq = 0;
   let mountInFlight = false;
   let fallbackTimer = 0;
@@ -204,6 +208,8 @@
 
   let runtime = {
     mounted: false,
+    modular: false,
+    appModules: {},
     helperWindow: null,
     cardAvatar: '',
     tickTimer: 0,
@@ -569,6 +575,396 @@
 
   function clearPayloadTextCache() {
     Object.keys(payloadTextCache).forEach((k) => { payloadTextCache[k] = ''; });
+    appModuleFetchCache.clear();
+  }
+
+  /* ---- v1.2.0：单 APP 运行时模块 IndexedDB 快照库 + 零 eval() 加载与热替换 ---- */
+  function openAppModDb() {
+    if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+    if (appModDbPromise) return appModDbPromise;
+    appModDbPromise = new Promise((resolve) => {
+      try {
+        const req = indexedDB.open(APP_MOD_DB_NAME, 1);
+        req.onupgradeneeded = (ev) => {
+          try {
+            const db = ev.target.result;
+            if (!db.objectStoreNames.contains(APP_MOD_STORE)) {
+              db.createObjectStore(APP_MOD_STORE, { keyPath: 'id' });
+            }
+          } catch (_) {}
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => { appModDbPromise = null; resolve(null); };
+        req.onblocked = () => resolve(null);
+      } catch (_) {
+        appModDbPromise = null;
+        resolve(null);
+      }
+    });
+    return appModDbPromise;
+  }
+
+  async function idbGetAllAppSnapshots() {
+    const map = new Map();
+    const db = await openAppModDb();
+    if (!db) return map;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(APP_MOD_STORE, 'readonly');
+        const req = tx.objectStore(APP_MOD_STORE).getAll();
+        req.onsuccess = () => {
+          (Array.isArray(req.result) ? req.result : []).forEach((rec) => {
+            if (rec && rec.id) map.set(String(rec.id), rec);
+          });
+          resolve(map);
+        };
+        req.onerror = () => resolve(map);
+      } catch (_) {
+        resolve(map);
+      }
+    });
+  }
+
+  async function idbPutAppSnapshot(rec) {
+    if (!rec || !rec.id) return false;
+    const db = await openAppModDb();
+    if (!db) return false;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(APP_MOD_STORE, 'readwrite');
+        tx.objectStore(APP_MOD_STORE).put(Object.assign({}, rec, {
+          id: String(rec.id),
+          savedAt: rec.savedAt || Date.now(),
+        }));
+        tx.oncomplete = () => resolve(true);
+        tx.onerror = () => resolve(false);
+      } catch (_) {
+        resolve(false);
+      }
+    });
+  }
+
+  async function fetchLatestAppModuleFiles(appInfo, force) {
+    const id = String(appInfo.id || '');
+    const hash = String(appInfo.hash || '');
+    const cacheKey = `${id}:${hash}`;
+    if (!force && appModuleFetchCache.has(cacheKey)) {
+      return appModuleFetchCache.get(cacheKey);
+    }
+    const q = hash ? `v=${encodeURIComponent(hash)}` : `_=${Date.now()}`;
+    const jsRes = await fetch(`${EXT_BASE}/payload/apps/${encodeURIComponent(id)}.js?${q}`, { cache: 'no-store' });
+    if (!jsRes.ok) throw new Error(`加载 APP 模块 ${id}.js 失败（HTTP ${jsRes.status}）`);
+    const jsText = await jsRes.text();
+    let cssText = '';
+    if (appInfo.hasCss) {
+      const cssRes = await fetch(`${EXT_BASE}/payload/apps/${encodeURIComponent(id)}.css?${q}`, { cache: 'no-store' });
+      if (cssRes.ok) cssText = await cssRes.text();
+    }
+    const bundle = { js: jsText, css: cssText };
+    appModuleFetchCache.set(cacheKey, bundle);
+    return bundle;
+  }
+
+  function execAppModuleIntoRoot(rootEl, id, jsText, cssText, modMeta) {
+    if (!rootEl || !rootEl.__twRuntime || typeof rootEl.__twRuntime.applyAppModule !== 'function') {
+      throw new Error('轻外壳运行时 __twRuntime 未就绪');
+    }
+    let captured = null;
+    const prevReg = window.__twUniPhoneAppRegister;
+    window.__twUniPhoneAppRegister = function (modId, regMeta, modFn) {
+      captured = { modId: String(modId || id), regMeta: regMeta || {}, modFn };
+    };
+    const sc = document.createElement('script');
+    sc.setAttribute('data-tw-app-mod', String(id));
+    sc.textContent = String(jsText || '');
+    try {
+      (document.head || document.body || document.documentElement).appendChild(sc);
+    } finally {
+      sc.remove();
+      if (prevReg === undefined) {
+        try { delete window.__twUniPhoneAppRegister; } catch (_) { window.__twUniPhoneAppRegister = undefined; }
+      } else {
+        window.__twUniPhoneAppRegister = prevReg;
+      }
+    }
+    if (!captured || typeof captured.modFn !== 'function') {
+      throw new Error(`APP 模块 ${id} 未调用注册函数`);
+    }
+    const mergedMeta = Object.assign({}, captured.regMeta, modMeta || {});
+    return rootEl.__twRuntime.applyAppModule(id, captured.modFn, cssText || '', mergedMeta);
+  }
+
+  function resolveAppModulePlan(appInfo, cached, policy, adaptedMap, shellApiVersion) {
+    const id = String(appInfo.id || '');
+    const latestHash = String(appInfo.hash || '');
+    const hasCache = !!(cached && typeof cached.js === 'string' && cached.js.length > 0 && cached.hash);
+    if (!hasCache || cached.hash === latestHash) {
+      return { id, useCached: false, status: 'latest', reasons: [] };
+    }
+    const cachedMinApi = Number(cached.minShellApi || 1);
+    const curApi = Number(shellApiVersion || 1);
+    if (cachedMinApi > curApi) {
+      return { id, useCached: false, status: 'forced-compat', reasons: [`旧快照需要 shellApi v${cachedMinApi}，已自动同步至新版`] };
+    }
+    const adaptReasons = Array.isArray(adaptedMap && adaptedMap[id]) ? adaptedMap[id] : [];
+    if (adaptReasons.length) {
+      return { id, useCached: true, status: 'locked-adapted', reasons: adaptReasons.slice() };
+    }
+    const allowAuto = !!(policy && policy.enabled && (policy.appsMode !== 'selected' || (Array.isArray(policy.appIds) && policy.appIds.includes(id))));
+    if (!allowAuto) {
+      return {
+        id,
+        useCached: true,
+        status: 'locked-manual',
+        reasons: [policy && policy.enabled ? '该 APP 未勾选自动更新，保持运行旧版快照' : '自动更新开关未开启，保持运行旧版快照'],
+      };
+    }
+    return { id, useCached: false, status: 'auto-updated', reasons: ['未适配修改且允许自动更新，已自动升级至新版'] };
+  }
+
+  async function mountModularApps(rootEl, meta, seq) {
+    const catalog = Array.isArray(meta && meta.appCatalog) ? meta.appCatalog : [];
+    if (!catalog.length) throw new Error('meta.json 缺少 appCatalog');
+    const shellApiVersion = (rootEl && rootEl.__twRuntime && rootEl.__twRuntime.shellApiVersion) || meta.shellApiVersion || 1;
+    const policy = getAutoUpdatePolicy();
+    const ctx = getCtx();
+    const activeCard = ctx && ctx.characters && ctx.characters[ctx.characterId];
+    const diyStore = readDiyStorage();
+    const adapted = activeCard ? detectAdaptedAppsForCard(activeCard, diyStore.mods) : { map: {}, ids: [] };
+    const cachedMap = await idbGetAllAppSnapshots();
+    if (seq !== mountSeq) return { loaded: 0, superseded: true };
+
+    const nextModules = {};
+    let lockedAdaptedList = [];
+    let autoUpdatedList = [];
+
+    const tasks = catalog.map(async (appInfo) => {
+      const id = String(appInfo.id || '');
+      const cached = cachedMap.get(id) || null;
+      const plan = resolveAppModulePlan(appInfo, cached, policy, adapted.map, shellApiVersion);
+
+      if (plan.useCached && cached) {
+        try {
+          execAppModuleIntoRoot(rootEl, id, cached.js, cached.css || '', {
+            version: cached.version || '旧版',
+            hash: cached.hash,
+            source: plan.status,
+          });
+          nextModules[id] = {
+            id,
+            name: appInfo.name || id,
+            runningVersion: cached.version || '旧版',
+            runningHash: cached.hash,
+            latestVersion: meta.version || EXT_VERSION,
+            latestHash: appInfo.hash,
+            status: plan.status,
+            reasons: plan.reasons,
+          };
+          if (plan.status === 'locked-adapted') lockedAdaptedList.push(nextModules[id]);
+          return;
+        } catch (cacheErr) {
+          console.warn(`[UniPhone] APP ${id} 旧版快照执行失败，自动回退新版:`, cacheErr);
+        }
+      }
+
+      const bundle = await fetchLatestAppModuleFiles(appInfo, false);
+      if (seq !== mountSeq) return;
+      execAppModuleIntoRoot(rootEl, id, bundle.js, bundle.css, {
+        version: meta.version || EXT_VERSION,
+        hash: appInfo.hash,
+        source: plan.status,
+      });
+      await idbPutAppSnapshot({
+        id,
+        name: appInfo.name || id,
+        version: meta.version || EXT_VERSION,
+        hash: appInfo.hash,
+        minShellApi: appInfo.minShellApi || shellApiVersion,
+        js: bundle.js,
+        css: bundle.css,
+      });
+      nextModules[id] = {
+        id,
+        name: appInfo.name || id,
+        runningVersion: meta.version || EXT_VERSION,
+        runningHash: appInfo.hash,
+        latestVersion: meta.version || EXT_VERSION,
+        latestHash: appInfo.hash,
+        status: plan.status === 'auto-updated' ? 'auto-updated' : 'latest',
+        reasons: plan.reasons,
+      };
+      if (plan.status === 'auto-updated') autoUpdatedList.push(nextModules[id]);
+    });
+
+    await Promise.all(tasks);
+    if (seq !== mountSeq) return { loaded: 0, superseded: true };
+    runtime.appModules = nextModules;
+    renderAppModuleStatusUi();
+
+    if (lockedAdaptedList.length) {
+      const names = lockedAdaptedList.slice(0, 4).map((x) => x.name).join('、');
+      setTopBanner(
+        `已为当前卡锁定 ${lockedAdaptedList.length} 个被适配修改的 APP 旧版（${names}${lockedAdaptedList.length > 4 ? ' 等' : ''}），避免覆盖适配；复核后可单 APP 热升级。`,
+        '管理单 APP 升级',
+        () => { switchPanelTab('tools'); }
+      );
+      updateWandUpdateDot(true);
+    } else if (autoUpdatedList.length) {
+      notify(`已自动热更新 ${autoUpdatedList.length} 个未适配修改的内置 APP 模块`, 'success');
+    }
+    return { loaded: Object.keys(nextModules).length, lockedAdapted: lockedAdaptedList.length, autoUpdated: autoUpdatedList.length };
+  }
+
+  async function hotUpgradeAppModule(appId, opts) {
+    opts = opts || {};
+    const id = String(appId || '').trim();
+    if (!id) throw new Error('缺少 APP ID');
+    const meta = await loadPayloadMeta(true);
+    const appInfo = (meta && Array.isArray(meta.appCatalog)) ? meta.appCatalog.find((a) => a && a.id === id) : null;
+    if (!appInfo) throw new Error(`未在模块清单中找到 APP：${id}`);
+    const bundle = await fetchLatestAppModuleFiles(appInfo, true);
+    const shellApiVersion = meta.shellApiVersion || 1;
+    await idbPutAppSnapshot({
+      id,
+      name: appInfo.name || id,
+      version: meta.version || EXT_VERSION,
+      hash: appInfo.hash,
+      minShellApi: appInfo.minShellApi || shellApiVersion,
+      js: bundle.js,
+      css: bundle.css,
+    });
+    const rootEl = document.getElementById('is-phone-root');
+    let liveSwapped = false;
+    if (rootEl && rootEl.__twRuntime && typeof rootEl.__twRuntime.applyAppModule === 'function') {
+      execAppModuleIntoRoot(rootEl, id, bundle.js, bundle.css, {
+        version: meta.version || EXT_VERSION,
+        hash: appInfo.hash,
+        source: 'hot-upgraded',
+      });
+      liveSwapped = true;
+    }
+    runtime.appModules[id] = {
+      id,
+      name: appInfo.name || id,
+      runningVersion: meta.version || EXT_VERSION,
+      runningHash: appInfo.hash,
+      latestVersion: meta.version || EXT_VERSION,
+      latestHash: appInfo.hash,
+      status: 'latest',
+      reasons: ['已手动热升级至最新版'],
+    };
+    await renderAppModuleStatusUi();
+    return {
+      ok: true,
+      id,
+      name: appInfo.name || id,
+      version: meta.version || EXT_VERSION,
+      hash: appInfo.hash,
+      liveSwapped,
+    };
+  }
+
+  async function hotUpgradeAllAppModules(opts) {
+    opts = opts || {};
+    const includeAdapted = !!opts.includeAdapted;
+    const status = await getAppModuleStatus();
+    const targets = status.apps.filter((a) => {
+      if (a.status === 'locked-manual') return true;
+      if (includeAdapted && a.status === 'locked-adapted') return true;
+      return false;
+    });
+    const upgraded = [];
+    for (const t of targets) {
+      const r = await hotUpgradeAppModule(t.id, opts);
+      upgraded.push(r);
+    }
+    return { ok: true, count: upgraded.length, upgraded };
+  }
+
+  async function getAppModuleStatus() {
+    const meta = await loadPayloadMeta(false).catch(() => payloadMeta || null);
+    const catalog = (meta && Array.isArray(meta.appCatalog)) ? meta.appCatalog : [];
+    const cachedMap = await idbGetAllAppSnapshots();
+    const policy = getAutoUpdatePolicy();
+    const ctx = getCtx();
+    const activeCard = ctx && ctx.characters && ctx.characters[ctx.characterId];
+    const adapted = activeCard ? detectAdaptedAppsForCard(activeCard, readDiyStorage().mods) : { map: {}, ids: [] };
+    const shellApiVersion = (meta && meta.shellApiVersion) || 1;
+
+    const apps = catalog.map((appInfo) => {
+      const id = String(appInfo.id || '');
+      const live = runtime.appModules && runtime.appModules[id];
+      const cached = cachedMap.get(id) || null;
+      if (live) {
+        return Object.assign({}, live, { latestHash: appInfo.hash, latestVersion: (meta && meta.version) || EXT_VERSION });
+      }
+      const plan = resolveAppModulePlan(appInfo, cached, policy, adapted.map, shellApiVersion);
+      return {
+        id,
+        name: appInfo.name || id,
+        runningVersion: (plan.useCached && cached) ? (cached.version || '旧版') : ((meta && meta.version) || EXT_VERSION),
+        runningHash: (plan.useCached && cached) ? cached.hash : appInfo.hash,
+        latestVersion: (meta && meta.version) || EXT_VERSION,
+        latestHash: appInfo.hash,
+        status: plan.status,
+        reasons: plan.reasons,
+      };
+    });
+    const lockedManual = apps.filter((a) => a.status === 'locked-manual').length;
+    const lockedAdapted = apps.filter((a) => a.status === 'locked-adapted').length;
+    return {
+      modular: !!(runtime.modular || (meta && meta.modular)),
+      shellApiVersion,
+      total: apps.length,
+      lockedManual,
+      lockedAdapted,
+      latestCount: apps.length - lockedManual - lockedAdapted,
+      apps,
+    };
+  }
+
+  async function renderAppModuleStatusUi() {
+    const badge = document.getElementById('tw_up_mod_summary_badge');
+    const sumEl = document.getElementById('tw_up_mod_summary');
+    const listEl = document.getElementById('tw_up_mod_list');
+    if (!badge && !sumEl && !listEl) return null;
+    const st = await getAppModuleStatus().catch(() => null);
+    if (!st) return null;
+
+    const lockedTotal = st.lockedManual + st.lockedAdapted;
+    if (badge) {
+      badge.textContent = lockedTotal > 0
+        ? `已锁旧版 ${lockedTotal}（需重适配 ${st.lockedAdapted}）`
+        : `全部 ${st.total} APP 最新`;
+      badge.className = 'tw-up-badge ' + (st.lockedAdapted > 0 ? 'is-warn' : (lockedTotal > 0 ? 'is-info' : 'is-ok'));
+    }
+    if (sumEl) {
+      sumEl.textContent = `运行模式：${st.modular ? '轻外壳 + 29 个独立运行时模块' : '单文件回退模式'} · 壳接口 v${st.shellApiVersion} · 最新 ${st.latestCount} / 待手动升 ${st.lockedManual} / 已适配锁版 ${st.lockedAdapted}`;
+    }
+    if (listEl) {
+      const pending = st.apps.filter((a) => a.status === 'locked-manual' || a.status === 'locked-adapted');
+      if (!pending.length) {
+        listEl.innerHTML = `<div class="tw-up-mod-ok"><i class="fa-solid fa-circle-check"></i> 全部 ${st.total} 个内置 APP 模块均运行最新版本，本地 IndexedDB 快照已同步。</div>`;
+      } else {
+        listEl.innerHTML = pending.map((a) => {
+          const isAd = a.status === 'locked-adapted';
+          return `<div class="tw-up-mod-row${isAd ? ' is-adapted' : ''}">
+            <div class="tw-up-mod-row-info">
+              <div class="tw-up-mod-row-top">
+                <b>${escHtml(a.name)}</b>
+                <span class="tw-up-badge ${isAd ? 'is-warn' : 'is-info'}">${isAd ? '已锁旧版 · 需重适配' : '已锁旧版 · 待升级'}</span>
+              </div>
+              <div class="tw-up-mod-row-sub">运行 v${escHtml(a.runningVersion)} (${escHtml(String(a.runningHash || '').slice(0, 8))}) → 新版 v${escHtml(a.latestVersion)} (${escHtml(String(a.latestHash || '').slice(0, 8))})${a.reasons && a.reasons.length ? ' · ' + escHtml(a.reasons.join(' / ')) : ''}</div>
+            </div>
+            <div class="tw-up-mod-row-acts">
+              ${isAd ? `<button type="button" class="menu_button tw-up-mini-btn" data-mod-goto-adapt="1">去适配设置</button>` : ''}
+              <button type="button" class="menu_button tw-up-mini-btn tw-up-pri-btn" data-mod-hot-upgrade="${escHtml(a.id)}">热升级此 APP</button>
+            </div>
+          </div>`;
+        }).join('');
+      }
+    }
+    return st;
   }
 
   function isCardSuiteUpToDate(m, meta) {
@@ -4696,25 +5092,63 @@
         }
       }
 
-      const phHtml = await loadCachedPayload('phoneHtml', 'payload/phone.html', 'phoneSha256');
-      if (seq !== mountSeq) return { mounted: false, superseded: true };
+      const meta = await loadPayloadMeta(false).catch(() => null);
+      let rootEl = null;
+      let usedModular = false;
 
-      const tpl = document.createElement('template');
-      tpl.innerHTML = phHtml.trim();
-      const rootEl = tpl.content.querySelector('#is-phone-root');
-      if (!rootEl) throw new Error('phone.html 缺少 #is-phone-root');
+      if (meta && meta.modular && meta.shellSha256 && Array.isArray(meta.appCatalog) && meta.appCatalog.length > 0) {
+        try {
+          const shellHtml = await loadCachedPayload('shellHtml', 'payload/phone-shell.html', 'shellSha256');
+          if (seq !== mountSeq) return { mounted: false, superseded: true };
+          const tplMod = document.createElement('template');
+          tplMod.innerHTML = shellHtml.trim();
+          const modRoot = tplMod.content.querySelector('#is-phone-root');
+          if (!modRoot) throw new Error('phone-shell.html 缺少 #is-phone-root');
 
-      purgeAllPhoneRoots();
+          purgeAllPhoneRoots();
+          const modScripts = Array.from(modRoot.querySelectorAll('script'));
+          const modScriptTexts = modScripts.map((s) => { const txt = s.textContent; s.remove(); return txt; });
+          document.body.appendChild(modRoot);
+          for (const code of modScriptTexts) {
+            const sc = document.createElement('script');
+            sc.setAttribute('data-tw-uniphone-boot', '1');
+            sc.textContent = code;
+            modRoot.appendChild(sc);
+          }
+          if (!modRoot.__twRuntime || typeof modRoot.__twRuntime.applyAppModule !== 'function') {
+            throw new Error('轻外壳启动后未导出 __twRuntime');
+          }
+          await mountModularApps(modRoot, meta, seq);
+          if (seq !== mountSeq) return { mounted: false, superseded: true };
+          rootEl = modRoot;
+          usedModular = true;
+        } catch (modErr) {
+          console.warn('[UniPhone] 模块化加载失败，自动回退单文件 phone.html:', modErr);
+          purgeAllPhoneRoots();
+        }
+      }
 
-      const scripts = Array.from(rootEl.querySelectorAll('script'));
-      const scriptTexts = scripts.map((s) => { const txt = s.textContent; s.remove(); return txt; });
-      document.body.appendChild(rootEl);
+      if (!rootEl) {
+        const phHtml = await loadCachedPayload('phoneHtml', 'payload/phone.html', 'phoneSha256');
+        if (seq !== mountSeq) return { mounted: false, superseded: true };
 
-      for (const code of scriptTexts) {
-        const sc = document.createElement('script');
-        sc.setAttribute('data-tw-uniphone-boot', '1');
-        sc.textContent = code;
-        rootEl.appendChild(sc);
+        const tpl = document.createElement('template');
+        tpl.innerHTML = phHtml.trim();
+        rootEl = tpl.content.querySelector('#is-phone-root');
+        if (!rootEl) throw new Error('phone.html 缺少 #is-phone-root');
+
+        purgeAllPhoneRoots();
+
+        const scripts = Array.from(rootEl.querySelectorAll('script'));
+        const scriptTexts = scripts.map((s) => { const txt = s.textContent; s.remove(); return txt; });
+        document.body.appendChild(rootEl);
+
+        for (const code of scriptTexts) {
+          const sc = document.createElement('script');
+          sc.setAttribute('data-tw-uniphone-boot', '1');
+          sc.textContent = code;
+          rootEl.appendChild(sc);
+        }
       }
 
       const charm = rootEl.querySelector('[data-ph="charm"]');
@@ -4728,6 +5162,7 @@
       }
 
       runtime.mounted = true;
+      runtime.modular = usedModular;
       runtime.helperWindow = opts.helperWindow || null;
       runtime.cardAvatar = opts.cardAvatar || '';
 
@@ -4781,6 +5216,8 @@
     textStatusMemo = { key: '', value: null };
     restoreHostBridges();
     runtime.mounted = false;
+    runtime.modular = false;
+    runtime.appModules = {};
     runtime.helperWindow = null;
     runtime.cardAvatar = '';
   }
@@ -4858,6 +5295,7 @@
     syncAgentNoticeSwitch();
     syncQrButtons();
     syncAutoUpdateUi();
+    renderAppModuleStatusUi();
     syncAgentCountBadge();
     updateInjectButtonLabel();
     return true;
@@ -4966,6 +5404,7 @@
       syncAgentNoticeSwitch();
       syncQrButtons();
       syncAutoUpdateUi();
+      renderAppModuleStatusUi();
     }
   }
 
@@ -6736,6 +7175,64 @@
       });
     }
     syncAutoUpdateUi();
+    renderAppModuleStatusUi();
+
+    // v1.2.0：单 APP 运行时模块热升级按钮与列表委托
+    bindBtn('tw_up_mod_upgrade_safe', async () => {
+      try {
+        const res = await hotUpgradeAllAppModules({ includeAdapted: false });
+        if (res.count > 0) {
+          appendLog(`单 APP 热升级完成：已将 ${res.count} 个未适配旧版 APP 原地切至最新版（无需刷新页面）。`);
+          notify(`已热升级 ${res.count} 个 APP 模块`, 'success');
+        } else {
+          notify('当前没有待升级的未适配旧版 APP（已适配 APP 仍受保护）', 'info');
+        }
+      } catch (e) {
+        appendLog(`批量热升级 APP 失败：${e.message}`);
+        notify(e.message, 'error');
+      }
+    });
+    bindBtn('tw_up_mod_upgrade_all', async () => {
+      try {
+        const res = await hotUpgradeAllAppModules({ includeAdapted: true });
+        if (res.count > 0) {
+          appendLog(`全量 APP 热升级完成：已将全部 ${res.count} 个旧版 APP 原地切至最新版（含已适配 APP，建议随后复核搭桥设置）。`);
+          notify(`已热升级全部 ${res.count} 个 APP 模块`, 'success');
+        } else {
+          notify('全部 29 个 APP 模块均已是最新版', 'success');
+        }
+      } catch (e) {
+        appendLog(`全量热升级 APP 失败：${e.message}`);
+        notify(e.message, 'error');
+      }
+    });
+    bindBtn('tw_up_mod_refresh', () => {
+      renderAppModuleStatusUi().catch(() => {});
+    });
+    const modListEl = document.getElementById('tw_up_mod_list');
+    if (modListEl) {
+      modListEl.addEventListener('click', async (ev) => {
+        const adBtn = ev.target && ev.target.closest && ev.target.closest('[data-mod-goto-adapt]');
+        if (adBtn) {
+          switchPanelTab('inject');
+          return;
+        }
+        const upBtn = ev.target && ev.target.closest && ev.target.closest('[data-mod-hot-upgrade]');
+        if (!upBtn) return;
+        const appId = upBtn.getAttribute('data-mod-hot-upgrade');
+        upBtn.disabled = true;
+        try {
+          const r = await hotUpgradeAppModule(appId);
+          appendLog(`单 APP 热升级成功：「${r.name}」已切换至 v${r.version} (${String(r.hash || '').slice(0, 8)})${r.liveSwapped ? '，已实时热生效' : ''}。`);
+          notify(`「${r.name}」已热升级至 v${r.version}`, 'success');
+        } catch (e) {
+          appendLog(`热升级 APP ${appId} 失败：${e.message}`);
+          notify(e.message, 'error');
+        } finally {
+          upBtn.disabled = false;
+        }
+      });
+    }
 
     bindBtn('tw_up_open_cheat', () => {
       closeManagerModal();
@@ -6787,6 +7284,10 @@
       setAutoUpdatePolicy: saveAutoUpdatePolicy,
       runAutoUpdatePolicy,
       inspectCardAdaptationStatus,
+      getAppModuleStatus,
+      hotUpgradeAppModule,
+      hotUpgradeAllAppModules,
+      saveAppModuleSnapshot: idbPutAppSnapshot,
       sha256HexSync,
       refreshCharacters: populateCharacterSelect,
       refreshDrawerStubStatus,
@@ -6796,6 +7297,8 @@
         const sm = currentCardSuiteMeta();
         return {
           mounted: runtime.mounted,
+          modular: !!runtime.modular,
+          loadedAppCount: Object.keys(runtime.appModules || {}).length,
           hasRoot: !!root,
           cardAvatar: runtime.cardAvatar,
           extBase: EXT_BASE,

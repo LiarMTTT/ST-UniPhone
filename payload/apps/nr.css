@@ -1,0 +1,128 @@
+/* 星探：招牌（档案几人、写进世界书几人、成长还没提炼几楼）、捏人（提示、对话、档案卡、输入）、档案（卷宗网格、垃圾桶入口）、详情（世界书、成长记录、档案正文）、垃圾桶、面板 */
+#is-phone-root .tw-app[data-tw-app="nr"]{display:flex;flex-direction:column;min-height:100%;box-sizing:border-box;padding-bottom:2px}
+#is-phone-root .tw-app[data-tw-app="nr"]>.tw-empty{flex:1;justify-content:center}
+#is-phone-root .nr-hero{margin:2px 0 10px;padding:12px 14px;border-radius:var(--tw-radius);background:radial-gradient(120% 130% at 0% 0%,color-mix(in oklab,var(--tw-primary-container) 70%,transparent),transparent 70%),var(--tw-surface-low)}
+#is-phone-root .nr-hero-head{display:flex;align-items:center;gap:8px}
+#is-phone-root .nr-hero-head b{font-size:15px;font-size:calc(15px * var(--ph-font-scale));font-weight:600;white-space:nowrap}
+#is-phone-root .nr-hero-head small{flex:1;min-width:0;font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--tw-on-surface-variant);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#is-phone-root .nr-hero-head .tw-btn{flex:none;min-height:34px;padding:0 12px;font-size:13px;font-size:calc(13px * var(--ph-font-scale))}
+#is-phone-root .nr-lens{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tw-primary);color:var(--tw-on-primary)}
+#is-phone-root .nr-lens .tw-g{width:15px;height:15px}
+#is-phone-root .nr-hero-tip{margin:10px 0 0;font-size:12px;font-size:calc(12px * var(--ph-font-scale));line-height:1.5;color:var(--tw-on-surface-variant)}
+#is-phone-root .nr-halt{display:flex;flex-direction:column;gap:6px;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:color-mix(in oklab,#ffc53d 14%,transparent);color:#ffd36b;font-size:12px;font-size:calc(12px * var(--ph-font-scale));line-height:1.5}
+#is-phone-root .nr-halt p{margin:0}
+#is-phone-root .nr-halt div{display:flex;flex-wrap:wrap;gap:6px}
+#is-phone-root .nr-halt .tw-btn{min-height:32px;font-size:12px;font-size:calc(12px * var(--ph-font-scale))}
+#is-phone-root .nr-warn{margin:6px 0 0;font-size:12px;font-size:calc(12px * var(--ph-font-scale));line-height:1.5;color:#ffb4ab}
+#is-phone-root .nr-attn{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 10px;border-radius:12px;background:color-mix(in oklab,#ffc53d 14%,transparent);color:#ffd36b;font-size:12px;font-size:calc(12px * var(--ph-font-scale));line-height:1.5}
+#is-phone-root .nr-attn .tw-btn{flex:none;margin-left:auto;min-height:32px}
+
+/* 捏人：正文里还没建档的人、调整中的提示、对话、档案卡、输入 */
+#is-phone-root .nr-hint{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px;font-size:12px;font-size:calc(12px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .nr-hint button{padding:3px 10px;border:1px solid color-mix(in oklab,var(--tw-primary) 45%,transparent);border-radius:999px;background:none;color:var(--tw-on-surface);font:inherit;cursor:pointer}
+#is-phone-root .nr-base{margin:0 0 10px;padding:8px 12px;border-radius:12px;background:var(--tw-primary-container);color:var(--tw-on-primary-container);font-size:12px;font-size:calc(12px * var(--ph-font-scale));line-height:1.5}
+#is-phone-root .nr-talk{display:flex;flex-direction:column;gap:10px;margin:0 0 12px;padding:0;list-style:none}
+#is-phone-root .nr-msg{display:flex;flex-direction:column;gap:8px;max-width:92%;scroll-margin-bottom:190px}
+#is-phone-root .nr-msg:has(.nr-card){max-width:100%}
+#is-phone-root .nr-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#is-phone-root .nr-msg>p{margin:0;padding:10px 12px;border-radius:14px;font-size:13px;font-size:calc(13px * var(--ph-font-scale));line-height:1.6;overflow-wrap:anywhere}
+#is-phone-root .nr-msg[data-role="user"]{align-self:flex-end}
+#is-phone-root .nr-msg[data-role="user"]>p{border-radius:14px 14px 4px 14px;background:var(--tw-primary-container);color:var(--tw-on-primary-container)}
+#is-phone-root .nr-msg[data-role="assistant"]>p{border-radius:14px 14px 14px 4px;background:var(--tw-surface-low);color:var(--tw-on-surface)}
+#is-phone-root .nr-card{padding:11px 12px;border-left:3px solid var(--tw-primary);border-radius:6px 14px 14px 6px;background:var(--tw-surface-high)}
+#is-phone-root .nr-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+#is-phone-root .nr-card-title{display:flex;align-items:baseline;gap:6px;flex:1;min-width:0}
+#is-phone-root .nr-card-title b{flex:none;font-size:15px;font-size:calc(15px * var(--ph-font-scale));font-weight:700}
+#is-phone-root .nr-card-title small{min-width:0;font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--tw-on-surface-variant);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#is-phone-root .nr-peek-btn{flex:none;padding:2px 9px;border:1px solid var(--tw-outline-variant);border-radius:999px;background:var(--tw-surface-low);color:var(--tw-primary);font:inherit;font-size:11px;font-size:calc(11px * var(--ph-font-scale));line-height:1.4;cursor:pointer}
+#is-phone-root .nr-peek-btn:hover{background:var(--tw-primary-container);color:var(--tw-on-primary-container)}
+#is-phone-root .nr-card-peek{margin:8px 0 0;font-size:12px;font-size:calc(12px * var(--ph-font-scale));line-height:1.6;color:var(--tw-on-surface-variant);overflow-wrap:anywhere}
+#is-phone-root .nr-card-acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:5px;margin-top:10px}
+#is-phone-root .nr-card-acts .tw-btn{min-height:31px;padding:0 9px;font-size:12px;font-size:calc(12px * var(--ph-font-scale));gap:4px}
+#is-phone-root .nr-card-acts .tw-btn .tw-g{width:14px;height:14px}
+#is-phone-root .nr-compose{position:sticky;bottom:0;margin-top:auto;display:flex;flex-direction:column;gap:7px;padding:8px 0 2px;background:linear-gradient(transparent,var(--tw-surface) 16px)}
+#is-phone-root .nr-compose textarea{width:100%;box-sizing:border-box;min-height:60px;padding:9px 12px;border:1px solid transparent;border-radius:12px;background:var(--tw-surface-high);color:var(--tw-on-surface);font:inherit;font-size:13.5px;font-size:calc(13.5px * var(--ph-font-scale));line-height:1.5;resize:vertical;outline:none}
+#is-phone-root .nr-compose textarea:focus{border-color:var(--tw-primary)}
+#is-phone-root .nr-compose-acts{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+#is-phone-root .nr-compose-acts .tw-btn{min-height:36px;border-radius:11px}
+#is-phone-root .nr-compose-acts .tw-iconbtn{margin-right:auto}
+
+/* 档案：卷宗网格（左边一道强调色）、徽标、垃圾桶入口 */
+#is-phone-root .nr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:10px}
+#is-phone-root .nr-item{display:flex;flex-direction:column;gap:6px;min-width:0;padding:12px 14px;border:0;border-left:3px solid var(--tw-primary);border-radius:6px var(--tw-radius) var(--tw-radius) 6px;background:var(--tw-surface-low);color:var(--tw-on-surface);font:inherit;text-align:left;cursor:pointer}
+#is-phone-root .nr-item-head{display:flex;align-items:baseline;gap:6px}
+#is-phone-root .nr-item-head b{font-size:15px;font-size:calc(15px * var(--ph-font-scale));font-weight:700}
+#is-phone-root .nr-item-head small{font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .nr-badges{display:flex;flex-wrap:wrap;gap:4px}
+#is-phone-root .nr-badges em{padding:1px 7px;border-radius:999px;background:var(--tw-primary-container);color:var(--tw-on-primary-container);font-style:normal;font-size:10px;font-size:calc(10px * var(--ph-font-scale))}
+#is-phone-root .nr-badges em[data-warn]{background:color-mix(in oklab,#ffc53d 18%,transparent);color:#ffd36b}
+#is-phone-root .nr-badges em[data-off]{background:var(--tw-surface-high);color:var(--tw-on-surface-variant)}
+#is-phone-root .nr-item-peek{font-size:12px;font-size:calc(12px * var(--ph-font-scale));line-height:1.55;color:var(--tw-on-surface-variant);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#is-phone-root .nr-item-foot{font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .nr-trashlink{display:flex;align-items:center;gap:6px;margin:auto auto 2px;padding:10px 12px 4px;border:0;border-radius:999px;background:none;color:var(--tw-on-surface-variant);font:inherit;font-size:12px;font-size:calc(12px * var(--ph-font-scale));cursor:pointer}
+#is-phone-root .nr-trashlink .tw-g{width:15px;height:15px}
+#is-phone-root .nr-item:focus-visible,#is-phone-root .nr-trashlink:focus-visible,#is-phone-root .nr-hint button:focus-visible{outline:2px solid var(--tw-primary);outline-offset:2px}
+
+/* 详情：左边世界书与成长，右边档案正文（窄屏上下排） */
+#is-phone-root .nr-detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px;align-items:start}
+#is-phone-root .nr-main,#is-phone-root .nr-side{display:flex;flex-direction:column;gap:12px;min-width:0}
+#is-phone-root .nr-box{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:var(--tw-radius);background:var(--tw-surface-low)}
+#is-phone-root .nr-box h2{margin:0;font-size:13px;font-size:calc(13px * var(--ph-font-scale));font-weight:600;color:var(--tw-primary);letter-spacing:.5px}
+#is-phone-root .nr-box>.tw-btn{align-self:flex-start;min-height:34px;font-size:13px;font-size:calc(13px * var(--ph-font-scale))}
+#is-phone-root .nr-row{display:flex;align-items:center;gap:10px}
+#is-phone-root .nr-row>span{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+#is-phone-root .nr-row b{font-size:14px;font-size:calc(14px * var(--ph-font-scale));font-weight:500}
+#is-phone-root .nr-row small{font-size:12px;font-size:calc(12px * var(--ph-font-scale));line-height:1.5;color:var(--tw-on-surface-variant)}
+#is-phone-root .nr-row .tw-switch{flex:none}
+#is-phone-root .nr-row-work{padding-top:8px;border-top:1px solid var(--tw-outline-variant)}
+#is-phone-root .nr-row-work .tw-btn{flex:none;min-height:32px;padding:0 10px;font-size:12px;font-size:calc(12px * var(--ph-font-scale))}
+#is-phone-root .nr-acts{display:flex;flex-wrap:wrap;gap:6px}
+#is-phone-root .nr-acts .tw-btn{min-height:34px;font-size:13px;font-size:calc(13px * var(--ph-font-scale))}
+#is-phone-root .nr-quiet{margin:0;font-size:12px;font-size:calc(12px * var(--ph-font-scale));line-height:1.55;color:var(--tw-on-surface-variant)}
+#is-phone-root .nr-ledger{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+#is-phone-root .nr-ledger li{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border-radius:12px;background:var(--tw-surface-high)}
+#is-phone-root .nr-ledger li[data-off]{opacity:.62}
+#is-phone-root .nr-entry-head{display:flex;align-items:baseline;gap:8px;margin:0}
+#is-phone-root .nr-entry-head b{font-size:13px;font-size:calc(13px * var(--ph-font-scale));font-weight:600}
+#is-phone-root .nr-entry-head small{font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .nr-entry-diff{display:flex;flex-direction:column;gap:2px;margin:0;font-size:12px;font-size:calc(12px * var(--ph-font-scale));line-height:1.55;overflow-wrap:anywhere}
+#is-phone-root .nr-entry-diff s{color:var(--tw-on-surface-variant)}
+#is-phone-root .nr-entry-diff ins{text-decoration:none;color:var(--tw-on-surface)}
+#is-phone-root .nr-entry-diff ins::before{content:"→ ";color:var(--tw-primary)}
+#is-phone-root .nr-entry-why{margin:0;font-size:11px;font-size:calc(11px * var(--ph-font-scale));line-height:1.5;color:var(--tw-on-surface-variant)}
+#is-phone-root .nr-entry-acts{display:flex;align-items:center;justify-content:flex-end;gap:4px}
+#is-phone-root .nr-entry-acts .tw-btn{min-height:30px;font-size:12px;font-size:calc(12px * var(--ph-font-scale))}
+#is-phone-root .nr-entry-acts .tw-iconbtn{width:30px;height:30px}
+#is-phone-root .nr-kw{display:flex;flex-wrap:wrap;gap:4px;margin:0}
+#is-phone-root .nr-kw em{padding:2px 8px;border-radius:999px;background:var(--tw-surface-high);font-style:normal;font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+
+/* 档案正文：分组标题按缩进分层，「字段 内容」一行一条 */
+#is-phone-root .nr-sheet{display:flex;flex-direction:column;gap:4px;font-size:13px;font-size:calc(13px * var(--ph-font-scale));line-height:1.6}
+#is-phone-root .nr-sheet h3{margin:8px 0 0;font-size:13px;font-size:calc(13px * var(--ph-font-scale));font-weight:700;color:var(--tw-on-surface)}
+#is-phone-root .nr-sheet h3[data-lv="0"]{margin-top:12px;padding-bottom:4px;border-bottom:1px solid var(--tw-outline-variant);color:var(--tw-primary)}
+#is-phone-root .nr-sheet h3[data-lv="2"],#is-phone-root .nr-sheet h3[data-lv="3"]{font-weight:600;color:var(--tw-on-surface-variant)}
+#is-phone-root .nr-sheet p{margin:0;overflow-wrap:anywhere}
+#is-phone-root .nr-sheet p b{margin-right:6px;font-weight:600;color:var(--tw-on-surface-variant)}
+#is-phone-root .nr-sheet p[data-lv="2"],#is-phone-root .nr-sheet p[data-lv="3"]{padding-left:8px}
+#is-phone-root .nr-peek{padding:0 4px 12px}
+
+/* 垃圾桶、确认与表单面板 */
+#is-phone-root .nr-trash{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+#is-phone-root .nr-trash li{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:var(--tw-surface-low)}
+#is-phone-root .nr-trash li>span{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+#is-phone-root .nr-trash li b{font-size:14px;font-size:calc(14px * var(--ph-font-scale));font-weight:600}
+#is-phone-root .nr-trash li small{font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .nr-trash .tw-btn{min-height:34px;font-size:13px;font-size:calc(13px * var(--ph-font-scale))}
+#is-phone-root .nr-confirm{margin:0 0 6px;padding:12px 14px;border-radius:14px;background:var(--tw-surface-high)}
+#is-phone-root .nr-confirm p{margin:0;font-size:13px;font-size:calc(13px * var(--ph-font-scale));line-height:1.6;color:var(--tw-on-surface-variant)}
+#is-phone-root .nr-form{display:flex;flex-direction:column;gap:10px;padding:0 4px 12px}
+#is-phone-root .nr-form label{display:flex;flex-direction:column;gap:6px;font-size:12px;font-size:calc(12px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .nr-form input,#is-phone-root .nr-form textarea{width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid var(--tw-outline-variant);border-radius:12px;background:var(--tw-surface-low);color:var(--tw-on-surface);font:inherit;font-size:14px;font-size:calc(14px * var(--ph-font-scale));line-height:1.5}
+#is-phone-root .nr-form textarea{resize:vertical}
+#is-phone-root .nr-form input:focus,#is-phone-root .nr-form textarea:focus{outline:none;border-color:var(--tw-primary)}
+#is-phone-root .nr-form-h{margin:0;font-size:12px;font-size:calc(12px * var(--ph-font-scale));font-weight:600;color:var(--tw-on-surface)}
+#is-phone-root .nr-form-acts{display:flex;justify-content:flex-end;margin-top:-4px}
+/* 设置里的分段：标签在上、分段占满一行（6 档在手机宽度下排得开） */
+#is-phone-root .nr-seg .tw-sheet-row{flex-direction:column;align-items:stretch;gap:8px}
+#is-phone-root .nr-seg .tw-seg{display:flex}
+#is-phone-root .nr-seg .tw-seg button{flex:1;min-width:0;padding:0}

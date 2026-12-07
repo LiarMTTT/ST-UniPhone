@@ -1,0 +1,73 @@
+/* 载具：车队概况 + 每辆一张默认展开的卡（自适应分栏）：油量 / 电量读数条、能源互联、性能、车内人员、档案 */
+#is-phone-root .vh-over{display:flex;align-items:center;gap:18px;margin:0 0 12px;padding:14px 16px;border-radius:var(--tw-radius);background:radial-gradient(120% 110% at 0% 0%,color-mix(in oklab,var(--tw-primary-container) 75%,transparent),transparent 72%),var(--tw-surface-low)}
+#is-phone-root .vh-big{display:flex;flex-direction:column;flex:none}
+#is-phone-root .vh-big b{font-size:34px;font-size:calc(34px * var(--ph-font-scale));font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+#is-phone-root .vh-big span{margin-top:4px;font-size:11px;letter-spacing:.1em;color:var(--tw-primary);font-weight:600}
+#is-phone-root .vh-mini{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+#is-phone-root .vh-mini>span{display:grid;grid-template-columns:minmax(0,72px) minmax(0,1fr) 38px;align-items:center;gap:8px;font-size:12px}
+#is-phone-root .vh-mini i{font-style:normal;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--tw-on-surface-variant)}
+#is-phone-root .vh-mini b{text-align:right;font-variant-numeric:tabular-nums}
+#is-phone-root .vh-mini small{font-size:10.5px;color:var(--tw-outline)}
+#is-phone-root .vh-mbar{height:6px;border-radius:3px;background:var(--tw-surface-top);overflow:hidden}
+#is-phone-root .vh-mbar em{display:block;height:100%;border-radius:3px;background:var(--tw-primary)}
+#is-phone-root .vh-mbar.vh-low em{background:#e5484d}
+
+#is-phone-root .vh-cols{--tw-col-min:300px}
+#is-phone-root .vh-card{padding:14px;border-radius:var(--tw-radius);background:linear-gradient(170deg,color-mix(in oklab,var(--tw-primary) 9%,var(--tw-surface-low)),var(--tw-surface-low) 45%)}
+#is-phone-root .vh-card.vh-moving{box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--tw-primary) 50%,transparent)}
+#is-phone-root .vh-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+#is-phone-root .vh-kind{display:block;font-size:11px;color:var(--tw-on-surface-variant)}
+#is-phone-root .vh-head b{display:block;margin-top:2px;font-size:20px;font-size:calc(20px * var(--ph-font-scale));font-weight:700;letter-spacing:.3px}
+#is-phone-root .vh-state{flex:none;max-width:48%;white-space:normal;text-align:center;padding:3px 10px;border-radius:999px;border:1px solid color-mix(in oklab,var(--tw-primary) 55%,transparent);color:var(--tw-primary);font-size:12px;font-weight:600}
+#is-phone-root .vh-where{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;margin:8px 0 0;font-size:12px;color:var(--tw-on-surface-variant)}
+#is-phone-root .vh-where .tw-g{width:14px;height:14px}
+#is-phone-root .vh-where small{font-size:10.5px;opacity:.75;font-variant-numeric:tabular-nums}
+
+#is-phone-root .vh-gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:12px}
+#is-phone-root .vh-gauge{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:12px;background:var(--tw-surface-mid)}
+#is-phone-root .vh-g-top{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+#is-phone-root .vh-g-top i{font-style:normal;font-size:11px;color:var(--tw-on-surface-variant);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#is-phone-root .vh-g-top b{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+#is-phone-root .vh-g-bar{height:7px;border-radius:4px;background:var(--tw-surface-top);overflow:hidden}
+#is-phone-root .vh-g-bar em{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--tw-primary),color-mix(in oklab,var(--tw-primary) 60%,#fff))}
+#is-phone-root .vh-gauge.vh-mid .vh-g-bar em{background:#ffc53d}
+#is-phone-root .vh-gauge.vh-low .vh-g-bar em{background:#e5484d}
+#is-phone-root .vh-gauge.vh-low .vh-g-top b{color:#ff9592}
+#is-phone-root .vh-gauge small{font-size:11px;color:var(--tw-on-surface-variant);font-variant-numeric:tabular-nums}
+#is-phone-root .vh-gauge.vh-na{opacity:.55}
+
+#is-phone-root .vh-energy{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--tw-surface-mid)}
+#is-phone-root .vh-e-head{display:flex;align-items:center;gap:6px;margin-bottom:8px;font-size:12px}
+#is-phone-root .vh-e-head .tw-g{width:15px;height:15px;color:var(--tw-primary)}
+#is-phone-root .vh-e-head span{margin-left:auto;padding:1px 8px;border-radius:999px;background:var(--tw-secondary-container);color:var(--tw-on-secondary-container);font-size:11px}
+#is-phone-root .vh-e{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border-radius:10px;background:var(--tw-surface-high);opacity:.7}
+#is-phone-root .vh-e.vh-on{opacity:1;box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--tw-primary) 55%,transparent)}
+#is-phone-root .vh-e>.tw-g{width:16px;height:16px;flex:none;color:var(--tw-primary)}
+#is-phone-root .vh-e>span{display:flex;flex-direction:column;gap:1px}
+#is-phone-root .vh-e b{font-size:12px;font-weight:600}
+#is-phone-root .vh-e small{font-size:10.5px;color:var(--tw-on-surface-variant)}
+
+#is-phone-root .vh-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(60px,1fr));gap:6px;margin-top:10px}
+#is-phone-root .vh-stats span{display:flex;flex-direction:column;gap:2px;padding:7px 9px;border-radius:10px;background:var(--tw-surface-mid)}
+#is-phone-root .vh-stats i{font-style:normal;font-size:10.5px;color:var(--tw-on-surface-variant)}
+#is-phone-root .vh-stats b{font-size:13px;font-weight:600;overflow-wrap:anywhere}
+
+#is-phone-root .vh-crew{margin-top:12px}
+#is-phone-root .vh-sub{display:flex;align-items:center;gap:6px;margin-bottom:8px;font-size:12px}
+#is-phone-root .vh-sub .tw-g{width:15px;height:15px;color:var(--tw-primary)}
+#is-phone-root .vh-sub span{margin-left:auto;font-size:11px;color:var(--tw-on-surface-variant)}
+#is-phone-root .vh-p{display:inline-flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:999px;background:var(--tw-surface-mid)}
+#is-phone-root .vh-p>i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--tw-secondary-container);color:var(--tw-on-secondary-container);font-style:normal;font-size:12px;font-weight:700;flex:none}
+#is-phone-root .vh-p.vh-driver>i{background:var(--tw-primary);color:var(--tw-on-primary)}
+#is-phone-root .vh-p>span{display:flex;flex-direction:column}
+#is-phone-root .vh-p b{font-size:12px;font-weight:600}
+#is-phone-root .vh-p small{font-size:10.5px;color:var(--tw-on-surface-variant)}
+#is-phone-root .vh-empty{margin:0;font-size:12px;color:var(--tw-outline)}
+#is-phone-root .vh-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--tw-outline-variant)}
+#is-phone-root .vh-dl dt{font-size:11px;color:var(--tw-on-surface-variant)}
+#is-phone-root .vh-dl dd{margin:0;font-size:12px}
+#is-phone-root .vh-note{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:color-mix(in oklab,#ffc53d 12%,transparent);color:#ffd97a;font-size:12px;line-height:1.55}
+#is-phone-root .vh-foot{display:flex;justify-content:flex-end;margin-top:10px}
+#is-phone-root .vh-del{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:4px 2px;color:#ff9592;font-size:12px;cursor:pointer;opacity:.85}
+#is-phone-root .vh-del .tw-g{width:14px;height:14px}
+#is-phone-root .vh-keep{font-size:11px;color:var(--tw-on-surface-variant)}

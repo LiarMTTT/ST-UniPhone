@@ -1,0 +1,78 @@
+/* 任务：积分 + 任务位（招牌）、任务卡（难度色条、阶段清单、截止）、待领卡（依据核对）、已领记录 */
+#is-phone-root .qs-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;margin:0 0 12px;padding:16px;border-radius:var(--tw-radius);background:radial-gradient(120% 100% at 0% 0%,color-mix(in oklab,var(--tw-primary-container) 75%,transparent),transparent 70%),var(--tw-surface-low)}
+#is-phone-root .qs-wallet{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:80px;padding-right:16px;border-right:1px solid var(--tw-outline-variant)}
+#is-phone-root .qs-wallet span{font-size:12px;font-size:calc(12px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .qs-wallet b{font-size:30px;font-size:calc(30px * var(--ph-font-scale));font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tw-primary)}
+#is-phone-root .qs-wallet em{margin-top:2px;font-style:normal;font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--tw-on-surface);text-decoration:underline dotted;cursor:pointer}
+#is-phone-root .qs-slots{display:flex;flex-direction:column;gap:10px;min-width:0}
+#is-phone-root .qs-slot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 8px;font-size:12px;font-size:calc(12px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .qs-slot-top b{font-size:15px;font-size:calc(15px * var(--ph-font-scale));color:var(--tw-on-surface)}
+#is-phone-root .qs-cap{display:inline-flex;align-items:center}
+#is-phone-root .qs-cap em{min-width:3.6em;font-style:normal;text-align:center}
+#is-phone-root .qs-cap .tw-iconbtn{width:30px;height:30px}
+#is-phone-root .qs-cap .tw-iconbtn .tw-g{width:16px;height:16px}
+#is-phone-root .qs-cells{display:flex;gap:4px}
+#is-phone-root .qs-cells i{flex:1;height:8px;border-radius:4px;background:var(--tw-surface-top)}
+#is-phone-root .qs-cells i.qs-on{background:var(--tw-primary)}
+#is-phone-root .qs-cells i.qs-overcap{background:color-mix(in oklab,#e5484d 70%,transparent)}
+#is-phone-root .qs-slots>.tw-btn{align-self:flex-start;min-height:38px}
+
+#is-phone-root .qs-cols{--tw-col-min:300px}
+#is-phone-root .qs-card{--d:#0090ff;padding:12px 14px;border-radius:var(--tw-radius);background:var(--tw-surface-low);box-shadow:inset 3px 0 0 var(--d)}
+#is-phone-root .qs-card[data-d="easy"]{--d:#30a46c}
+#is-phone-root .qs-card[data-d="hard"]{--d:#f76b15}
+#is-phone-root .qs-card[data-d="epic"]{--d:#e5484d}
+#is-phone-root .qs-late{opacity:.7}
+#is-phone-root .qs-head{display:flex;align-items:center;gap:6px}
+#is-phone-root .qs-diff,#is-phone-root .qs-time{padding:2px 8px;border-radius:var(--tw-radius-chip);font-size:11px;font-size:calc(11px * var(--ph-font-scale));line-height:1.5}
+#is-phone-root .qs-diff{background:color-mix(in oklab,var(--d) 22%,transparent);color:color-mix(in oklab,var(--d) 70%,white);font-weight:600}
+#is-phone-root .qs-time{background:var(--tw-surface-high);color:var(--tw-on-surface-variant)}
+#is-phone-root .qs-reward{margin-left:auto;font-size:16px;font-size:calc(16px * var(--ph-font-scale));font-weight:700;font-variant-numeric:tabular-nums;color:var(--tw-primary)}
+#is-phone-root .qs-title{margin:8px 0 4px;font-size:15px;font-size:calc(15px * var(--ph-font-scale));font-weight:600;line-height:1.4}
+#is-phone-root .qs-goal{margin:0;font-size:13px;font-size:calc(13px * var(--ph-font-scale));line-height:1.55;color:var(--tw-on-surface-variant)}
+#is-phone-root .qs-due{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:8px 0 0;font-size:12px;font-size:calc(12px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .qs-due .tw-g{width:14px;height:14px}
+#is-phone-root .qs-due span{margin-left:4px;padding:1px 6px;border-radius:6px;background:color-mix(in oklab,#e5484d 22%,transparent);color:#ff9592}
+#is-phone-root .qs-progress{display:flex;align-items:center;gap:8px;margin:10px 0 2px;font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .qs-progress i{flex:1;height:4px;border-radius:2px;background:var(--tw-surface-top);overflow:hidden}
+#is-phone-root .qs-progress em{display:block;height:100%;border-radius:2px;background:var(--d)}
+#is-phone-root .qs-steps{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+#is-phone-root .qs-steps li{display:flex;align-items:flex-start;gap:6px;padding:6px 0;border-top:1px solid var(--tw-outline-variant)}
+#is-phone-root .qs-tick,#is-phone-root .qs-x{flex:none;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;border-radius:8px;background:transparent;cursor:pointer}
+#is-phone-root .qs-tick{color:var(--tw-on-surface-variant)}
+#is-phone-root .qs-tick .tw-g{width:18px;height:18px}
+#is-phone-root .qs-done .qs-tick{color:var(--d)}
+#is-phone-root .qs-tick:disabled{cursor:default}
+#is-phone-root .qs-x{color:var(--tw-outline)}
+#is-phone-root .qs-x .tw-g{width:15px;height:15px}
+#is-phone-root .qs-step{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;padding-top:4px}
+#is-phone-root .qs-step b{font-weight:500;font-size:13px;font-size:calc(13px * var(--ph-font-scale))}
+#is-phone-root .qs-done .qs-step b{color:var(--tw-on-surface-variant);text-decoration:line-through;text-decoration-color:color-mix(in oklab,var(--tw-on-surface) 40%,transparent)}
+#is-phone-root .qs-step small{font-size:11px;font-size:calc(11px * var(--ph-font-scale));line-height:1.45;color:var(--tw-on-surface-variant)}
+#is-phone-root .qs-steps em{flex:none;padding-top:5px;font-style:normal;font-size:12px;font-size:calc(12px * var(--ph-font-scale));font-variant-numeric:tabular-nums;color:var(--tw-on-surface-variant)}
+#is-phone-root .qs-proof{display:block;margin-top:3px;font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--tw-on-surface-variant);quotes:"「" "」"}
+#is-phone-root .qs-proof[data-v="miss"]{color:#ffb4ab}
+#is-phone-root .qs-need{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:var(--tw-surface-mid);font-size:12px;font-size:calc(12px * var(--ph-font-scale));line-height:1.5;color:var(--tw-on-surface-variant)}
+#is-phone-root .qs-acts{display:flex;align-items:center;gap:6px;margin-top:12px}
+#is-phone-root .qs-acts .tw-btn{min-height:36px;padding:0 14px;font-size:13px;font-size:calc(13px * var(--ph-font-scale))}
+#is-phone-root .qs-gap{flex:1}
+
+#is-phone-root .qs-evidence{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:var(--tw-surface-mid)}
+#is-phone-root .qs-verdict{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:12px;font-size:calc(12px * var(--ph-font-scale));font-weight:600;color:#3dd68c}
+#is-phone-root .qs-evidence[data-v="manual"] .qs-verdict{color:var(--tw-on-surface-variant)}
+#is-phone-root .qs-evidence[data-v="miss"] .qs-verdict{color:#ffb4ab}
+#is-phone-root .qs-verdict .tw-g{width:15px;height:15px}
+#is-phone-root .qs-evidence q{display:block;font-size:13px;font-size:calc(13px * var(--ph-font-scale));line-height:1.55;quotes:"「" "」"}
+#is-phone-root .qs-evidence q+q{margin-top:4px}
+#is-phone-root .qs-evidence .qs-verdict:last-child{margin:0}
+#is-phone-root .qs-formula{margin:8px 0 0;font-size:11px;font-size:calc(11px * var(--ph-font-scale));font-variant-numeric:tabular-nums;color:var(--tw-on-surface-variant)}
+
+#is-phone-root .qs-sum{margin:0 0 8px;font-size:12px;font-size:calc(12px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .qs-log{padding:2px 14px;border-radius:var(--tw-radius);background:var(--tw-surface-low)}
+#is-phone-root .qs-row{display:flex;align-items:center;gap:10px;padding:10px 0}
+#is-phone-root .qs-row+.qs-row{border-top:1px solid var(--tw-outline-variant)}
+#is-phone-root .qs-row span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#is-phone-root .qs-row b{font-weight:500;font-size:13px;font-size:calc(13px * var(--ph-font-scale))}
+#is-phone-root .qs-row small{font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .qs-row em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;color:var(--tw-primary)}
+#is-phone-root .qs-tick:focus-visible,#is-phone-root .qs-x:focus-visible,#is-phone-root .qs-wallet em:focus-visible{outline:2px solid var(--tw-primary);outline-offset:2px}

@@ -1,0 +1,26 @@
+/* 规则变化：两组计数（也是筛选）+ 每条一张卡（自适应分栏），强度着色 */
+#is-phone-root .rl-over{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:0 0 12px;padding:12px;border-radius:var(--tw-radius);background:radial-gradient(120% 110% at 0% 0%,color-mix(in oklab,var(--tw-primary-container) 70%,transparent),transparent 72%),var(--tw-surface-low)}
+#is-phone-root .rl-stat{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 10px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#is-phone-root .rl-stat.rl-static{cursor:default}
+#is-phone-root .rl-stat.rl-on{background:var(--tw-surface-top)}
+#is-phone-root .rl-stat b{font-size:24px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+#is-phone-root .rl-stat span{font-size:11px;color:var(--tw-on-surface-variant)}
+#is-phone-root .rl-group{display:flex;align-items:baseline;gap:6px;margin:14px 0 8px;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--tw-on-surface-variant)}
+#is-phone-root .rl-group small{font-weight:400}
+#is-phone-root .rl-empty{margin:0;padding:12px;border-radius:12px;border:1px dashed var(--tw-outline-variant);font-size:12px;color:var(--tw-outline)}
+#is-phone-root .rl-cols{--tw-col-min:280px}
+#is-phone-root .rl-card{padding:12px 13px;border-radius:14px;background:var(--tw-surface-low);border:1px solid transparent}
+#is-phone-root .rl-card.rl-strong{border-color:color-mix(in oklab,#e5484d 45%,transparent)}
+#is-phone-root .rl-card.rl-fade{opacity:.72}
+#is-phone-root .rl-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#is-phone-root .rl-head b{font-size:15px;font-size:calc(15px * var(--ph-font-scale));font-weight:700;margin-right:2px}
+#is-phone-root .rl-power{padding:2px 8px;border-radius:999px;background:var(--tw-primary-container);color:var(--tw-on-primary-container);font-size:11px;font-weight:700}
+#is-phone-root .rl-strong .rl-power{background:color-mix(in oklab,#e5484d 22%,transparent);color:#ff9592}
+#is-phone-root .rl-term{display:inline-flex;align-items:center;gap:3px;margin-left:auto;font-size:11px;color:var(--tw-on-surface-variant)}
+#is-phone-root .rl-term .tw-g{width:13px;height:13px}
+#is-phone-root .rl-body{margin:7px 0 0;font-size:13px;font-size:calc(13px * var(--ph-font-scale));line-height:1.65}
+#is-phone-root .rl-faint{color:var(--tw-outline)}
+#is-phone-root .rl-tags{margin-top:9px;gap:5px}
+#is-phone-root .rl-tags span{display:inline-flex;align-items:baseline;gap:6px;padding:4px 9px;border-radius:9px;background:var(--tw-surface-mid);font-size:11.5px}
+#is-phone-root .rl-tags i{font-style:normal;color:var(--tw-on-surface-variant)}
+#is-phone-root .rl-extra{margin:7px 0 0;font-size:12px;line-height:1.55;color:var(--tw-on-surface-variant)}

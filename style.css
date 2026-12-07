@@ -1723,4 +1723,68 @@
   line-height: 1.45;
 }
 
+/* ==== v1.2.0：单 APP 运行时模块锁版与热升级列表 ==== */
+.tw-up-mod-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tw-up-mod-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.tw-up-mod-row.is-adapted {
+  border-color: rgba(240, 184, 91, 0.48);
+  background: rgba(240, 184, 91, 0.1);
+}
+
+.tw-up-mod-row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.tw-up-mod-row-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tw-up-mod-row-sub {
+  font-size: 11px;
+  opacity: 0.8;
+  overflow-wrap: anywhere;
+}
+
+.tw-up-mod-row-acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tw-up-mod-ok {
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(71, 199, 142, 0.09);
+  border: 1px solid rgba(71, 199, 142, 0.28);
+  color: #baf5d8;
+  font-size: 12px;
+}
+
+
 

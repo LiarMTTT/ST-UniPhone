@@ -1,0 +1,58 @@
+/* 制造：工坊概况 + 每条配方一张默认展开的卡（自适应分栏）：材料 / 工具气泡 → 产物气泡，成功率条，次数步进 */
+#is-phone-root .dz-over{display:flex;align-items:center;gap:18px;margin:0 0 12px;padding:14px 16px;border-radius:var(--tw-radius);background:radial-gradient(120% 110% at 0% 0%,color-mix(in oklab,var(--tw-primary-container) 75%,transparent),transparent 72%),var(--tw-surface-low)}
+#is-phone-root .dz-big{display:flex;flex-direction:column}
+#is-phone-root .dz-big b{font-size:34px;font-size:calc(34px * var(--ph-font-scale));font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+#is-phone-root .dz-big span{margin-top:4px;font-size:11px;letter-spacing:.1em;color:var(--tw-primary);font-weight:600}
+#is-phone-root .dz-mini{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--tw-on-surface-variant)}
+#is-phone-root .dz-mini span{display:inline-flex;align-items:center;gap:5px}
+#is-phone-root .dz-mini i{width:8px;height:8px;border-radius:2px;background:var(--c)}
+
+#is-phone-root .dz-cols{--tw-col-min:300px}
+#is-phone-root .dz-card{padding:13px;border-radius:var(--tw-radius);background:var(--tw-surface-low);border:1px solid transparent}
+#is-phone-root .dz-card.dz-ready{border-color:color-mix(in oklab,var(--tw-primary) 45%,transparent)}
+#is-phone-root .dz-card.dz-locked{opacity:.6}
+#is-phone-root .dz-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+#is-phone-root .dz-head b{font-size:16px;font-size:calc(16px * var(--ph-font-scale));font-weight:700;margin-right:2px}
+#is-phone-root .dz-type{padding:2px 8px;border-radius:999px;background:var(--tw-secondary-container);color:var(--tw-on-secondary-container);font-size:11px;font-weight:600}
+#is-phone-root .dz-ok,#is-phone-root .dz-short,#is-phone-root .dz-lock{margin-left:auto;display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+#is-phone-root .dz-ok{background:color-mix(in oklab,#30a46c 22%,transparent);color:#7ee2a8}
+#is-phone-root .dz-short{background:color-mix(in oklab,#e5484d 20%,transparent);color:#ff9592}
+#is-phone-root .dz-lock{background:var(--tw-surface-high);color:var(--tw-on-surface-variant)}
+#is-phone-root .dz-lock .tw-g{width:12px;height:12px}
+#is-phone-root .dz-desc{margin:6px 0 0;font-size:12px;line-height:1.6;color:var(--tw-on-surface-variant)}
+
+#is-phone-root .dz-formula{display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr);align-items:center;gap:8px;margin-top:10px}
+#is-phone-root .dz-ins,#is-phone-root .dz-outs{gap:6px}
+#is-phone-root .dz-arrow{color:var(--tw-primary)}
+#is-phone-root .dz-arrow .tw-g{width:20px;height:20px}
+#is-phone-root .dz-b{display:inline-flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 10px;border-radius:11px;background:var(--tw-surface-mid);border:1px solid transparent}
+#is-phone-root .dz-b-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#is-phone-root .dz-b b{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#is-phone-root .dz-b em{flex:none;font-style:normal;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
+#is-phone-root .dz-b small{font-size:10.5px;color:var(--tw-on-surface-variant)}
+#is-phone-root .dz-mat em{color:#7ee2a8}
+#is-phone-root .dz-miss{border-color:color-mix(in oklab,#e5484d 50%,transparent);background:color-mix(in oklab,#e5484d 10%,var(--tw-surface-mid))}
+#is-phone-root .dz-miss em,#is-phone-root .dz-miss small{color:#ff9592}
+#is-phone-root .dz-tool{background:transparent;border:1px dashed var(--tw-outline-variant)}
+#is-phone-root .dz-tool em{color:var(--tw-on-surface-variant)}
+#is-phone-root .dz-prod{background:color-mix(in oklab,var(--tw-primary) 16%,var(--tw-surface-mid));border-color:color-mix(in oklab,var(--tw-primary) 40%,transparent)}
+#is-phone-root .dz-prod em{color:var(--tw-primary)}
+#is-phone-root .dz-none{font-size:12px;color:var(--tw-outline)}
+#is-phone-root .dz-extra{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0 0;font-size:11px;color:var(--tw-on-surface-variant)}
+#is-phone-root .dz-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:10px}
+#is-phone-root .dz-rate{display:inline-flex;align-items:center;gap:6px;font-size:11px}
+#is-phone-root .dz-rate i{font-style:normal;color:var(--tw-on-surface-variant)}
+#is-phone-root .dz-bar{width:64px;height:5px;border-radius:3px;background:var(--tw-surface-top);overflow:hidden}
+#is-phone-root .dz-bar em{display:block;height:100%;border-radius:3px;background:var(--tw-primary)}
+#is-phone-root .dz-rate b{font-variant-numeric:tabular-nums}
+#is-phone-root .dz-fail,#is-phone-root .dz-cond{padding:2px 8px;border-radius:999px;background:var(--tw-surface-high);color:var(--tw-on-surface-variant);font-size:11px}
+#is-phone-root .dz-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+#is-phone-root .dz-step{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:999px;background:var(--tw-surface-high)}
+#is-phone-root .dz-step button{width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--tw-on-surface);font-size:16px;cursor:pointer}
+#is-phone-root .dz-step button:hover{background:var(--tw-surface-top)}
+#is-phone-root .dz-step b{min-width:26px;text-align:center;font-size:14px;font-variant-numeric:tabular-nums}
+#is-phone-root .dz-foot .tw-btn{flex:1;min-height:36px}
+#is-phone-root .dz-filters{display:flex;align-items:flex-start;gap:8px}
+#is-phone-root .dz-filters .tw-chips{flex:1;min-width:0;margin-right:0;padding-right:0}
+#is-phone-root .dz-readybtn{flex:none;height:32px;padding:0 12px;border:1px solid var(--tw-outline-variant);border-radius:999px;background:transparent;color:var(--tw-on-surface-variant);font-size:13px;white-space:nowrap;cursor:pointer}
+#is-phone-root .dz-readybtn[aria-pressed="true"]{border-color:transparent;background:var(--tw-primary);color:var(--tw-on-primary);font-weight:600}

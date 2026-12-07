@@ -1,0 +1,74 @@
+/* 网购：钱包 + 配送进度（招牌）、商品卡（价格就是下单键）、订单卡（四段进度）、下单 / 取消确认、设置。搜索条用公共的 tc-compose */
+#is-phone-root .mk-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;margin:0 0 12px;padding:16px;border-radius:var(--tw-radius);background:radial-gradient(120% 100% at 0% 0%,color-mix(in oklab,var(--tw-primary-container) 75%,transparent),transparent 70%),var(--tw-surface-low)}
+#is-phone-root .mk-wallet{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:84px;max-width:140px;padding-right:16px;border-right:1px solid var(--tw-outline-variant)}
+#is-phone-root .mk-wallet span{font-size:12px;font-size:calc(12px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .mk-wallet b{font-size:26px;font-size:calc(26px * var(--ph-font-scale));font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;color:var(--tw-primary);overflow-wrap:anywhere}
+#is-phone-root .mk-wallet small{font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--tw-on-surface-variant);overflow-wrap:anywhere}
+#is-phone-root .mk-track{display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
+#is-phone-root .mk-track-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0}
+#is-phone-root .mk-track-top b{min-width:0;font-size:14px;font-size:calc(14px * var(--ph-font-scale));font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#is-phone-root .mk-track-top span{flex:none;font-size:12px;font-size:calc(12px * var(--ph-font-scale));color:var(--tw-primary)}
+#is-phone-root .mk-track small{font-size:12px;font-size:calc(12px * var(--ph-font-scale));line-height:1.45;color:var(--tw-on-surface-variant)}
+#is-phone-root .mk-idle{gap:4px}
+#is-phone-root .mk-idle b{font-size:14px;font-size:calc(14px * var(--ph-font-scale));font-weight:600}
+
+#is-phone-root .mk-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0;padding:0;list-style:none}
+#is-phone-root .mk-steps li{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:10px;font-size:calc(10px * var(--ph-font-scale));color:var(--tw-on-surface-variant);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#is-phone-root .mk-steps li::before{content:"";display:block;height:4px;border-radius:2px;background:var(--tw-surface-high)}
+#is-phone-root .mk-steps li[data-done]::before{background:color-mix(in oklab,var(--tw-primary) 50%,transparent)}
+#is-phone-root .mk-steps li[data-now]::before{background:var(--tw-primary)}
+#is-phone-root .mk-steps li[data-now]{color:var(--tw-on-surface);font-weight:600}
+
+#is-phone-root .mk-note{margin:0 0 8px;font-size:12px;font-size:calc(12px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .mk-cols{--tw-col-min:260px}
+#is-phone-root .mk-item{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:var(--tw-radius);background:var(--tw-surface-low)}
+#is-phone-root .mk-item-head{display:flex;align-items:flex-start;gap:10px}
+#is-phone-root .mk-name{flex:1;min-width:0;font-size:15px;font-size:calc(15px * var(--ph-font-scale));font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+#is-phone-root .mk-buy{flex:none;padding:6px 12px;border:0;border-radius:var(--tw-radius-chip);background:var(--tw-primary);color:var(--tw-on-primary);font:inherit;font-size:14px;font-size:calc(14px * var(--ph-font-scale));font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}
+#is-phone-root .mk-buy[data-lack]{background:var(--tw-surface-high);color:var(--tw-on-surface-variant)}
+#is-phone-root .mk-meta{margin:0;font-size:12px;font-size:calc(12px * var(--ph-font-scale));line-height:1.45;color:var(--tw-on-surface-variant);overflow-wrap:anywhere}
+#is-phone-root .mk-desc{margin:0;font-size:13px;font-size:calc(13px * var(--ph-font-scale));line-height:1.55;color:var(--tw-on-surface-variant)}
+#is-phone-root .mk-ship{margin:0;font-size:12px;font-size:calc(12px * var(--ph-font-scale));line-height:1.45}
+#is-phone-root .mk-tags{display:flex;flex-wrap:wrap;gap:6px}
+#is-phone-root .mk-tags span{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:var(--tw-radius-chip);background:var(--tw-surface-high);color:var(--tw-on-surface-variant);font-size:11px;font-size:calc(11px * var(--ph-font-scale))}
+#is-phone-root .mk-tags .mk-lead{color:var(--tw-primary)}
+#is-phone-root .mk-tags .tw-g{width:12px;height:12px}
+
+#is-phone-root .mk-sub{display:flex;align-items:center;gap:8px;margin:4px 0 10px;font-size:13px;font-size:calc(13px * var(--ph-font-scale));font-weight:600}
+#is-phone-root .mk-sub small{font-weight:400;font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .mk-sub .tw-btn{margin-left:auto;min-height:28px;padding:0 8px;font-size:12px;font-size:calc(12px * var(--ph-font-scale))}
+#is-phone-root .mk-order{display:flex;flex-direction:column;gap:8px;margin:0 0 10px;padding:12px 14px;border-radius:var(--tw-radius);background:var(--tw-surface-low)}
+#is-phone-root .mk-order[data-k="arrived"]{box-shadow:inset 3px 0 0 var(--tw-primary)}
+#is-phone-root .mk-order[data-k="pending"]{box-shadow:inset 3px 0 0 #ffc53d}
+#is-phone-root .mk-order[data-k="done"]{background:transparent;border:1px solid var(--tw-outline-variant)}
+#is-phone-root .mk-order-head{display:flex;align-items:baseline;gap:6px}
+#is-phone-root .mk-order-head b{flex:1;min-width:0;font-size:14px;font-size:calc(14px * var(--ph-font-scale));font-weight:600;overflow-wrap:anywhere}
+#is-phone-root .mk-order-head span{font-size:12px;font-size:calc(12px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .mk-order-head em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+#is-phone-root .mk-eta,#is-phone-root .mk-state{margin:0;font-size:12px;font-size:calc(12px * var(--ph-font-scale));line-height:1.45;color:var(--tw-on-surface-variant)}
+#is-phone-root .mk-order[data-k="arrived"] .mk-eta{color:var(--tw-primary)}
+#is-phone-root .mk-order[data-k="pending"] .mk-state{color:#ffc53d}
+#is-phone-root .mk-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#is-phone-root .mk-acts .tw-btn{min-height:34px;font-size:13px;font-size:calc(13px * var(--ph-font-scale))}
+#is-phone-root .mk-acts .tw-iconbtn{margin-left:auto}
+#is-phone-root .mk-redo{display:inline-flex;align-items:center;gap:4px;padding:0;border:0;background:none;color:#ffb4ab;font:inherit;font-size:11px;font-size:calc(11px * var(--ph-font-scale));cursor:pointer}
+#is-phone-root .mk-redo .tw-g{width:13px;height:13px}
+
+#is-phone-root .mk-confirm{margin:0 0 10px;padding:12px 14px;border-radius:14px;background:var(--tw-surface-high)}
+#is-phone-root .mk-confirm p{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0}
+#is-phone-root .mk-confirm p b{min-width:0;font-size:16px;font-size:calc(16px * var(--ph-font-scale));font-weight:600;overflow-wrap:anywhere}
+#is-phone-root .mk-confirm small{display:block;margin-top:6px;font-size:12px;font-size:calc(12px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .mk-qty{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;font-size:calc(13px * var(--ph-font-scale))}
+#is-phone-root .mk-qty span{flex:1;color:var(--tw-on-surface-variant)}
+#is-phone-root .mk-qty b{min-width:28px;text-align:center;font-size:16px;font-size:calc(16px * var(--ph-font-scale));font-variant-numeric:tabular-nums}
+#is-phone-root .mk-confirm .mk-sum{display:block;margin-top:10px;font-size:13px;font-size:calc(13px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .mk-confirm .mk-sum b{font-size:15px;font-size:calc(15px * var(--ph-font-scale));color:var(--tw-on-surface)}
+#is-phone-root .mk-presets{display:flex;align-items:center;gap:8px;padding:0 4px 12px}
+#is-phone-root .mk-presets span{flex:1;font-size:13px;font-size:calc(13px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .mk-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:0 4px 12px}
+#is-phone-root .mk-form label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:12px;font-size:calc(12px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .mk-form .mk-wide{grid-column:1/-1}
+#is-phone-root .mk-form input,#is-phone-root .mk-form textarea{width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid var(--tw-outline-variant);border-radius:12px;background:var(--tw-surface-low);color:var(--tw-on-surface);font:inherit;font-size:14px;font-size:calc(14px * var(--ph-font-scale))}
+#is-phone-root .mk-form textarea{resize:vertical}
+#is-phone-root .mk-form input:focus,#is-phone-root .mk-form textarea:focus{outline:none;border-color:var(--tw-primary)}
+#is-phone-root .mk-buy:focus-visible,#is-phone-root .mk-redo:focus-visible{outline:2px solid var(--tw-primary);outline-offset:2px}

@@ -1,0 +1,71 @@
+/* 资产：钱包与构成 + 紧凑流式气泡（按存放位置着色，自然宽度不强行拉伸）/ 存放分组 / 物品详情 */
+#is-phone-root .zc-hero{margin:0 0 8px;padding:10px 11px;border-radius:var(--tw-radius);background:radial-gradient(120% 90% at 0% 0%,color-mix(in oklab,var(--tw-primary-container) 75%,transparent),transparent 70%),var(--tw-surface-low)}
+#is-phone-root .zc-kicker{display:block;font-size:10.5px;font-weight:600;letter-spacing:.1em;color:var(--tw-primary)}
+#is-phone-root .zc-wallet{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:8px}
+#is-phone-root .zc-wallet b{display:block;margin-top:1px;font-size:24px;font-size:calc(24px * var(--ph-font-scale));font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+#is-phone-root .zc-dep{text-align:right}
+#is-phone-root .zc-dep b{font-size:15px;font-size:calc(15px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .zc-comp-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px}
+#is-phone-root .zc-comp-head small{font-size:10.5px;color:var(--tw-on-surface-variant)}
+#is-phone-root .zc-comp{display:flex;gap:2px;height:7px;border-radius:4px;overflow:hidden}
+#is-phone-root .zc-comp i{display:block;min-width:4px;background:var(--c);transition:opacity .15s ease}
+#is-phone-root .zc-comp i.zc-dim{opacity:.25}
+#is-phone-root .zc-legend{display:flex;flex-wrap:wrap;gap:3px 4px;margin-top:6px}
+#is-phone-root .zc-leg{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 7px;border:0;border-radius:999px;background:transparent;color:var(--tw-on-surface-variant);font-size:11px;cursor:pointer}
+#is-phone-root .zc-leg i{width:7px;height:7px;border-radius:2px;background:var(--c)}
+#is-phone-root .zc-leg small{font-size:10px;opacity:.75;font-variant-numeric:tabular-nums}
+#is-phone-root .zc-leg.zc-on{background:var(--tw-surface-top);color:var(--tw-on-surface);font-weight:600}
+
+/* 页头里的多选按钮 */
+#is-phone-root .zc-mode{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 9px;border:1px solid var(--tw-outline-variant);border-radius:999px;background:transparent;color:var(--tw-on-surface);font-size:11.5px;white-space:nowrap;cursor:pointer}
+#is-phone-root .zc-mode .tw-g{width:14px;height:14px}
+#is-phone-root .zc-mode.zc-on{border-color:transparent;background:var(--tw-primary);color:var(--tw-on-primary)}
+#is-phone-root .zc-link{border:0;background:none;padding:0 4px;color:var(--tw-primary);font-size:11.5px;cursor:pointer}
+
+/* 位置图例（也是筛选） */
+#is-phone-root .zc-locs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 7px}
+#is-phone-root .zc-locf{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--tw-on-surface-variant);font-size:11px;cursor:pointer}
+#is-phone-root .zc-locf i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+#is-phone-root .zc-locf small{font-size:10px;opacity:.75}
+#is-phone-root .zc-locf.zc-on{border-color:color-mix(in oklab,var(--c) 55%,transparent);background:color-mix(in oklab,var(--c) 14%,transparent);color:var(--tw-on-surface);font-weight:600}
+
+/* 紧凑气泡：按内容自然宽度排布，不强行拉满整行；同行放名称、数量与罕见品质/状态，单屏可排更多物品 */
+#is-phone-root .zc-flow{gap:5px;align-items:center}
+#is-phone-root .zc-flow>.zc-bub{flex:0 1 auto;min-width:0;max-width:100%}
+#is-phone-root .zc-bub{display:inline-flex;flex-direction:row;align-items:center;gap:5px;max-width:100%;padding:4px 8px;border:1px solid color-mix(in oklab,var(--c) 40%,transparent);border-radius:8px;background:color-mix(in oklab,var(--c) 12%,var(--tw-surface-low));color:var(--tw-on-surface);text-align:left;font:inherit;line-height:1.25;cursor:pointer;position:relative;transition:background .15s ease,border-color .15s ease}
+#is-phone-root .zc-bub:hover{background:color-mix(in oklab,var(--c) 20%,var(--tw-surface-low))}
+#is-phone-root .zc-bub-main{display:inline-flex;align-items:baseline;gap:4px;min-width:0;max-width:100%}
+#is-phone-root .zc-bub b{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;font-size:calc(12px * var(--ph-font-scale));font-weight:600}
+#is-phone-root .zc-bub em{flex:none;font-style:normal;font-size:11px;font-size:calc(11px * var(--ph-font-scale));font-weight:700;color:color-mix(in oklab,var(--c) 85%,#fff);font-variant-numeric:tabular-nums}
+#is-phone-root .zc-bub small{flex:none;font-size:10px;font-size:calc(10px * var(--ph-font-scale));color:var(--tw-on-surface-variant);white-space:nowrap;opacity:.9}
+#is-phone-root .zc-bub .zc-tick{flex:none;display:grid;place-items:center;width:15px;height:15px;margin-left:-2px;color:var(--tw-outline)}
+#is-phone-root .zc-bub .zc-tick .tw-g{width:14px;height:14px}
+#is-phone-root .zc-bub.zc-picked{background:color-mix(in oklab,var(--c) 28%,var(--tw-surface-low));border-color:var(--c)}
+#is-phone-root .zc-bub.zc-picked .zc-tick{color:var(--c)}
+#is-phone-root .zc-multi{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;gap:6px;margin:8px calc(-1 * var(--tw-pad)) 0;padding:7px var(--tw-pad);background:color-mix(in oklab,var(--tw-surface-mid) 94%,transparent);box-shadow:0 -6px 18px rgba(0,0,0,.28);font-size:11.5px}
+#is-phone-root .zc-multi>span{margin-right:auto;color:var(--tw-on-surface-variant)}
+#is-phone-root .zc-multi b{color:var(--tw-on-surface);font-size:13px}
+#is-phone-root .zc-multi .tw-btn{min-height:30px;padding:0 10px;font-size:12px}
+
+/* 存放 */
+#is-phone-root .zc-group{margin:10px 0 5px;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--tw-on-surface-variant)}
+#is-phone-root .zc-box{margin:0 0 6px;padding:9px 10px;border-radius:10px;background:var(--tw-surface-low);box-shadow:inset 3px 0 0 var(--c)}
+#is-phone-root .zc-box-head{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+#is-phone-root .zc-box-head .tw-g{width:15px;height:15px;color:var(--c)}
+#is-phone-root .zc-box-head b{flex:1;font-size:13px}
+#is-phone-root .zc-box-head small{font-size:10.5px;color:var(--tw-on-surface-variant)}
+#is-phone-root .zc-empty{font-size:11.5px;color:var(--tw-outline);margin:0 0 6px}
+
+/* 详情 */
+#is-phone-root .zc-detail{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:center;margin:0 0 8px;padding:10px;border-radius:var(--tw-radius);background:radial-gradient(120% 100% at 0% 0%,color-mix(in oklab,var(--c) 22%,transparent),transparent 70%),var(--tw-surface-low)}
+#is-phone-root .zc-tile{display:grid;place-items:center;width:56px;height:56px;border-radius:14px;background:color-mix(in oklab,var(--c) 24%,var(--tw-surface-high));color:color-mix(in oklab,var(--c) 70%,#fff);font-size:24px;font-weight:700}
+#is-phone-root .zc-qty{display:block;font-size:22px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;margin-bottom:4px}
+#is-phone-root .zc-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+#is-phone-root .zc-tag{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:var(--tw-surface-high);color:var(--c,var(--tw-on-surface-variant));font-size:10.5px;font-weight:600}
+#is-phone-root .zc-loc{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;background:color-mix(in oklab,var(--c) 16%,transparent);color:color-mix(in oklab,var(--c) 80%,#fff);font-size:10.5px}
+#is-phone-root .zc-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;margin:0 0 8px;padding:9px 10px;border-radius:10px;background:var(--tw-surface-low)}
+#is-phone-root .zc-dl dt{font-size:11.5px;color:var(--tw-on-surface-variant)}
+#is-phone-root .zc-dl dd{margin:0;font-size:12px}
+#is-phone-root .zc-desc{margin:0 0 9px;font-size:12px;line-height:1.6;color:var(--tw-on-surface-variant)}
+#is-phone-root .zc-acts{display:flex;gap:6px;margin:0 0 4px}
+#is-phone-root .zc-acts .tw-btn{flex:1}

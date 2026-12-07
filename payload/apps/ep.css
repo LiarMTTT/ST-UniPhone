@@ -1,0 +1,32 @@
+/* ero power：法则盘——顶部生效计数与亮起的法则图标（招牌），下面每条法则一块（开着的发亮），右上角直接开关，点块看完整效果 */
+#is-phone-root .ep-hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin:2px 0 12px;padding:16px;border-radius:var(--tw-radius);background:var(--tw-surface-low)}
+#is-phone-root .ep-hero[data-on]{background:radial-gradient(120% 130% at 0% 0%,color-mix(in oklab,var(--tw-primary-container) 85%,transparent),transparent 72%),var(--tw-surface-low)}
+#is-phone-root .ep-count{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:64px;padding-right:16px;border-right:1px solid var(--tw-outline-variant)}
+#is-phone-root .ep-count b{font-size:40px;font-size:calc(40px * var(--ph-font-scale));font-weight:700;line-height:1;font-variant-numeric:tabular-nums;color:var(--tw-on-surface-variant)}
+#is-phone-root .ep-hero[data-on] .ep-count b{color:var(--tw-primary)}
+#is-phone-root .ep-count span{font-size:12px;font-size:calc(12px * var(--ph-font-scale));color:var(--tw-on-surface-variant);white-space:nowrap}
+#is-phone-root .ep-hero-main{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+#is-phone-root .ep-hero-main p{margin:0;font-size:12px;font-size:calc(12px * var(--ph-font-scale));line-height:1.55;color:var(--tw-on-surface-variant)}
+#is-phone-root .ep-hero-main .tw-btn{min-height:32px;padding:0 12px;font-size:12px;font-size:calc(12px * var(--ph-font-scale))}
+#is-phone-root .ep-lit{display:flex;flex-wrap:wrap;gap:6px}
+#is-phone-root .ep-lit .ep-ic{width:30px;height:30px;box-shadow:0 0 12px -2px color-mix(in oklab,var(--tw-primary) 70%,transparent)}
+#is-phone-root .ep-lit .ep-ic svg{width:17px;height:17px}
+
+#is-phone-root .ep-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+#is-phone-root .ep-tile{position:relative;border-radius:var(--tw-radius);background:var(--tw-surface-low);border:1px solid transparent;transition:background .18s ease,border-color .18s ease,box-shadow .18s ease}
+#is-phone-root .ep-tile[data-on]{background:linear-gradient(160deg,color-mix(in oklab,var(--tw-primary-container) 75%,transparent),color-mix(in oklab,var(--tw-primary-container) 20%,var(--tw-surface-low)) 70%);border-color:color-mix(in oklab,var(--tw-primary) 45%,transparent);box-shadow:0 0 20px -8px color-mix(in oklab,var(--tw-primary) 70%,transparent)}
+#is-phone-root .ep-tile-main{display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:100%;height:100%;padding:12px 12px 14px;border:0;border-radius:inherit;background:none;color:var(--tw-on-surface);font:inherit;text-align:left;cursor:pointer}
+#is-phone-root .ep-tile-main b{font-size:14px;font-size:calc(14px * var(--ph-font-scale));font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+#is-phone-root .ep-tile-main p{margin:0;font-size:12px;font-size:calc(12px * var(--ph-font-scale));line-height:1.5;color:var(--tw-on-surface-variant);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#is-phone-root .ep-tile>.tw-switch{position:absolute;top:12px;right:12px}
+#is-phone-root .ep-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--tw-secondary-container);color:var(--tw-on-secondary-container);transition:background .18s ease,color .18s ease}
+#is-phone-root .ep-tile[data-on] .ep-ic,#is-phone-root .ep-lit .ep-ic,#is-phone-root .ep-detail[data-on] .ep-ic{background:var(--tw-primary);color:var(--tw-on-primary)}
+#is-phone-root .ep-ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#is-phone-root .ep-tile-main:focus-visible{outline:2px solid var(--tw-primary);outline-offset:2px}
+
+#is-phone-root .ep-detail{display:flex;gap:14px;margin:0 0 10px;padding:14px;border-radius:14px;background:var(--tw-surface-high)}
+#is-phone-root .ep-detail .ep-ic{width:44px;height:44px}
+#is-phone-root .ep-detail .ep-ic svg{width:24px;height:24px}
+#is-phone-root .ep-detail b{font-size:12px;font-size:calc(12px * var(--ph-font-scale));font-weight:600;color:var(--tw-on-surface-variant)}
+#is-phone-root .ep-detail[data-on] b{color:var(--tw-primary)}
+#is-phone-root .ep-detail p{margin:6px 0 0;font-size:14px;font-size:calc(14px * var(--ph-font-scale));line-height:1.65}

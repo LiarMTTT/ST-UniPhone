@@ -1,0 +1,236 @@
+/* 电台（music）紧凑样式 — 横排迷你播放卡 + 单行紧凑曲库 + 页头下吸顶迷你条 */
+#is-phone-root .mu-app { display: flex; flex-direction: column; gap: 7px; }
+#is-phone-root .mu-app * { box-sizing: border-box; }
+#is-phone-root .mu-svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* 滚动吸顶迷你条（紧贴 38px 吸顶页头下方，不遮挡返回与搜索键） */
+#is-phone-root .mu-sticky { position: sticky; top: 38px; z-index: 5; height: 0; margin-top: -7px; pointer-events: none; }
+#is-phone-root .mu-mini {
+  --mu-prog: 0%;
+  position: absolute; top: 2px; left: 0; right: 0;
+  display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 5px 0 6px;
+  border: 1px solid var(--tw-outline-variant); border-radius: 10px;
+  background: color-mix(in oklab, var(--tw-surface) 88%, var(--tw-surface-high));
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .38);
+  overflow: hidden; opacity: 0; visibility: hidden; transform: translateY(-6px);
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+}
+#is-phone-root .mu-mini::after { content: ""; position: absolute; left: 0; bottom: 0; width: var(--mu-prog); height: 2px; background: var(--tw-primary); }
+#is-phone-root .mu-app[data-collapsed="1"] .mu-mini { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition-delay: 0s; }
+#is-phone-root .mu-mini-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.22; }
+#is-phone-root .mu-mini-txt b { font-size: 11.5px; font-weight: 600; color: var(--tw-on-surface); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#is-phone-root .mu-mini-txt small { font-size: 9.5px; color: var(--tw-on-surface-variant); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#is-phone-root .mu-mini-btn { width: 28px; height: 28px; }
+
+/* 放大镜按需展开搜索栏 */
+#is-phone-root .mu-searchbar {
+  display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 6px 0 9px;
+  border: 1px solid var(--tw-outline-variant); border-radius: 9px; background: var(--tw-surface-mid);
+}
+#is-phone-root .mu-searchbar > .tw-g { width: 14px; height: 14px; color: var(--tw-on-surface-variant); flex: none; }
+#is-phone-root .mu-searchbar input {
+  flex: 1; min-width: 0; height: 100%; border: 0; outline: none; background: transparent;
+  color: var(--tw-on-surface); font: inherit; font-size: 12px;
+}
+#is-phone-root .mu-searchbar input::placeholder { color: var(--tw-on-surface-variant); opacity: .75; }
+#is-phone-root .mu-q-clear {
+  display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0;
+  border-radius: 6px; background: transparent; color: var(--tw-on-surface-variant); cursor: pointer;
+}
+#is-phone-root .mu-q-clear:hover { background: var(--tw-surface-high); color: var(--tw-on-surface); }
+#is-phone-root .mu-q-clear .tw-g { width: 13px; height: 13px; }
+
+/* 紧凑横排播放器主卡 */
+#is-phone-root .mu-player {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 9px 10px 8px; border: 1px solid var(--tw-outline-variant); border-radius: 12px;
+  background: linear-gradient(155deg, color-mix(in oklab, var(--tw-primary) 13%, var(--tw-surface-mid)), var(--tw-surface-mid));
+}
+#is-phone-root .mu-hero { display: flex; align-items: center; gap: 9px; min-width: 0; }
+#is-phone-root .mu-cover-slot { flex: none; }
+
+/* 封面与唱片回退图标 */
+#is-phone-root .mu-art {
+  position: relative; display: grid; place-items: center; flex: none; overflow: hidden;
+  border: 1px solid var(--tw-outline-variant); background: var(--tw-surface-high); color: var(--tw-primary);
+}
+#is-phone-root .mu-art[data-mu-size="main"] { width: 50px; height: 50px; border-radius: 9px; box-shadow: 0 4px 12px rgba(0, 0, 0, .28); }
+#is-phone-root .mu-art[data-mu-size="thumb"] { width: 28px; height: 28px; border-radius: 6px; color: var(--tw-on-surface-variant); }
+#is-phone-root .mu-art[data-mu-size="mini"] { width: 26px; height: 26px; border-radius: 6px; }
+#is-phone-root .mu-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#is-phone-root .mu-art:not([data-cover-state="ready"]) img { display: none; }
+#is-phone-root .mu-art-fb { display: grid; place-items: center; inset: 0; }
+#is-phone-root .mu-art[data-cover-state="ready"] .mu-art-fb { display: none; }
+#is-phone-root .mu-art[data-mu-size="main"] .mu-svg { width: 22px; height: 22px; }
+#is-phone-root .mu-art[data-mu-size="thumb"] .mu-svg,
+#is-phone-root .mu-art[data-mu-size="mini"] .mu-svg { width: 14px; height: 14px; }
+#is-phone-root .mu-app[data-mu-playing="1"] .mu-art[data-mu-size="main"] { border-color: color-mix(in oklab, var(--tw-primary) 65%, var(--tw-outline-variant)); }
+
+#is-phone-root .mu-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+#is-phone-root .mu-title-line { display: flex; align-items: center; gap: 5px; min-width: 0; }
+#is-phone-root .mu-title-line strong {
+  font-size: 13.5px; font-weight: 650; line-height: 1.28; color: var(--tw-on-surface);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#is-phone-root .mu-artist {
+  font-size: 11px; line-height: 1.24; color: var(--tw-on-surface-variant);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#is-phone-root .mu-status {
+  margin: 1px 0 0; font-size: 10px; line-height: 1.24; color: var(--tw-on-surface-variant); opacity: .82;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#is-phone-root .mu-status[data-bad="1"] { color: #ffb4ab; opacity: 1; }
+#is-phone-root .mu-badge {
+  flex: none; padding: 1px 5px; border-radius: 5px; font-size: 9.5px; line-height: 1.35;
+  color: var(--tw-primary); background: color-mix(in oklab, var(--tw-primary) 16%, transparent);
+  border: .5px solid color-mix(in oklab, var(--tw-primary) 40%, transparent);
+}
+#is-phone-root .mu-hero-acts { display: flex; align-items: center; gap: 2px; flex: none; }
+#is-phone-root .mu-icon-act {
+  display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0;
+  border-radius: 8px; background: transparent; color: var(--tw-on-surface-variant); cursor: pointer;
+}
+#is-phone-root .mu-icon-act:hover:not(:disabled) { background: var(--tw-surface-high); color: var(--tw-on-surface); }
+#is-phone-root .mu-icon-act:disabled { opacity: .4; cursor: default; }
+#is-phone-root .mu-icon-act .tw-g { width: 15px; height: 15px; }
+#is-phone-root .mu-fav-btn[aria-pressed="true"] { color: var(--tw-primary); }
+#is-phone-root .mu-icon-act[hidden], #is-phone-root .mu-badge[hidden] { display: none !important; }
+
+/* 单行进度条与时间 */
+#is-phone-root .mu-time-row {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 10px; line-height: 1; color: var(--tw-on-surface-variant); font-variant-numeric: tabular-nums;
+}
+#is-phone-root .mu-time-row > span { min-width: 26px; text-align: center; flex: none; }
+#is-phone-root .mu-range {
+  -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 16px;
+  margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer;
+}
+#is-phone-root .mu-range:disabled { opacity: .5; cursor: default; }
+#is-phone-root .mu-seek::-webkit-slider-runnable-track {
+  height: 3.5px; border-radius: 99px;
+  background: linear-gradient(to right, var(--tw-primary) var(--mu-prog, 0%), rgba(255, 255, 255, .18) var(--mu-prog, 0%));
+}
+#is-phone-root .mu-vol::-webkit-slider-runnable-track {
+  height: 3.5px; border-radius: 99px;
+  background: linear-gradient(to right, var(--tw-on-surface-variant) var(--mu-vol, 45%), rgba(255, 255, 255, .18) var(--mu-vol, 45%));
+}
+#is-phone-root .mu-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 11px; height: 11px; margin-top: -3.75px;
+  border: 0; border-radius: 50%; background: var(--tw-on-surface); box-shadow: 0 1px 3px rgba(0, 0, 0, .45);
+}
+#is-phone-root .mu-seek::-moz-range-track,
+#is-phone-root .mu-vol::-moz-range-track { height: 3.5px; border-radius: 99px; background: rgba(255, 255, 255, .18); }
+#is-phone-root .mu-seek::-moz-range-progress { height: 3.5px; border-radius: 99px; background: var(--tw-primary); }
+#is-phone-root .mu-vol::-moz-range-progress { height: 3.5px; border-radius: 99px; background: var(--tw-on-surface-variant); }
+#is-phone-root .mu-range::-moz-range-thumb { width: 11px; height: 11px; border: 0; border-radius: 50%; background: var(--tw-on-surface); }
+
+/* 操控行：播放模式胶囊 + 播放控制 + 音量 */
+#is-phone-root .mu-ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+#is-phone-root .mu-mode-pill {
+  display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 8px;
+  border: 1px solid var(--tw-outline-variant); border-radius: 99px; background: var(--tw-surface-high);
+  color: var(--tw-on-surface-variant); font: inherit; font-size: 11px; white-space: nowrap; cursor: pointer; flex: none;
+}
+#is-phone-root .mu-mode-pill:hover { color: var(--tw-on-surface); background: var(--tw-surface-top); }
+#is-phone-root .mu-mode-pill .mu-svg { width: 13.5px; height: 13.5px; }
+#is-phone-root .mu-mode-pill[data-mode="favorites"],
+#is-phone-root .mu-mode-pill[data-mode="single"],
+#is-phone-root .mu-mode-pill[data-mode="shuffle"] { color: var(--tw-primary); }
+
+#is-phone-root .mu-transport { display: inline-flex; align-items: center; gap: 4px; flex: none; }
+#is-phone-root .mu-ctl {
+  display: inline-grid; place-items: center; width: 29px; height: 29px; padding: 0;
+  border: 0; border-radius: 50%; background: transparent; color: var(--tw-on-surface); cursor: pointer;
+}
+#is-phone-root .mu-ctl:hover { background: var(--tw-surface-high); }
+#is-phone-root .mu-play-main {
+  width: 34px; height: 34px;
+  background: var(--tw-primary); color: var(--tw-on-primary);
+  box-shadow: 0 3px 10px color-mix(in oklab, var(--tw-primary) 35%, transparent);
+}
+#is-phone-root .mu-play-main:hover { filter: brightness(1.08); background: var(--tw-primary); }
+#is-phone-root .mu-play-main .mu-svg { width: 16px; height: 16px; }
+
+#is-phone-root .mu-vol-box { display: inline-flex; align-items: center; gap: 3px; min-width: 0; flex: 0 1 82px; }
+#is-phone-root .mu-vol-btn { width: 25px; height: 25px; color: var(--tw-on-surface-variant); flex: none; }
+#is-phone-root .mu-vol-btn .mu-svg { width: 14.5px; height: 14.5px; }
+#is-phone-root .mu-vol { width: 52px; flex: 1; }
+
+/* 筛选条 + 可选随场景胶囊 */
+#is-phone-root .mu-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; }
+#is-phone-root .mu-bar > .tw-chips { flex: 1; min-width: 0; padding-bottom: 2px; }
+#is-phone-root .mu-scene-chip {
+  flex: none; height: 25px; padding: 0 8px; border-radius: 99px;
+  border: 1px solid var(--tw-outline-variant); background: var(--tw-surface-mid); color: var(--tw-on-surface-variant);
+  font: inherit; font-size: 10.5px; white-space: nowrap; cursor: pointer;
+}
+#is-phone-root .mu-scene-chip[aria-pressed="true"] {
+  color: var(--tw-primary); border-color: color-mix(in oklab, var(--tw-primary) 45%, var(--tw-outline-variant));
+  background: color-mix(in oklab, var(--tw-primary) 14%, var(--tw-surface-mid));
+}
+#is-phone-root .mu-scene-chip:disabled { opacity: .45; cursor: default; }
+
+/* 紧凑单行曲目列表 */
+#is-phone-root .mu-list {
+  display: flex; flex-direction: column;
+  border: 1px solid var(--tw-outline-variant); border-radius: 11px; background: var(--tw-surface-mid); overflow: hidden;
+}
+#is-phone-root .mu-row {
+  display: flex; align-items: center; gap: 2px; padding-right: 4px;
+  border-bottom: .5px solid var(--tw-outline-variant); min-width: 0;
+}
+#is-phone-root .mu-row:last-child { border-bottom: 0; }
+#is-phone-root .mu-row[data-active="1"] {
+  background: linear-gradient(90deg, color-mix(in oklab, var(--tw-primary) 16%, transparent), transparent 82%);
+}
+#is-phone-root .mu-row-hit {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px;
+  min-height: 38px; padding: 4px 4px 4px 8px; border: 0; background: transparent;
+  color: var(--tw-on-surface); font: inherit; text-align: left; cursor: pointer;
+}
+#is-phone-root .mu-row:hover { background: color-mix(in oklab, var(--tw-surface-high) 65%, transparent); }
+#is-phone-root .mu-row[data-active="1"] .mu-row-hit { padding-left: 6px; border-left: 2px solid var(--tw-primary); }
+#is-phone-root .mu-idx { flex: none; width: 18px; font: 10px/1 Consolas, monospace; color: var(--tw-on-surface-variant); }
+#is-phone-root .mu-row[data-active="1"] .mu-idx { color: var(--tw-primary); font-weight: 700; }
+#is-phone-root .mu-row-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+#is-phone-root .mu-row-txt b,
+#is-phone-root .mu-row-txt small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#is-phone-root .mu-row-txt b { font-size: 12px; font-weight: 550; line-height: 1.25; }
+#is-phone-root .mu-row-txt small { font-size: 10px; line-height: 1.2; color: var(--tw-on-surface-variant); }
+#is-phone-root .mu-row-state { flex: none; font-size: 9.5px; color: var(--tw-primary); white-space: nowrap; }
+#is-phone-root .mu-row-act {
+  flex: none; display: grid; place-items: center; width: 26px; height: 26px; padding: 0;
+  border: 0; border-radius: 7px; background: transparent; color: var(--tw-on-surface-variant); cursor: pointer;
+}
+#is-phone-root .mu-row-act:hover { background: var(--tw-surface-high); color: var(--tw-on-surface); }
+#is-phone-root .mu-row-act .tw-g,
+#is-phone-root .mu-row-act .mu-svg { width: 14px; height: 14px; }
+#is-phone-root .mu-row-fav[aria-pressed="true"] { color: var(--tw-primary); }
+
+/* 底部面板表单（添加/编辑自建曲目） */
+#is-phone-root .mu-form { display: flex; flex-direction: column; gap: 8px; padding: 2px 4px 4px; }
+#is-phone-root .mu-form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+#is-phone-root .mu-field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+#is-phone-root .mu-field > span { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; font-size: 11px; color: var(--tw-on-surface-variant); }
+#is-phone-root .mu-field > span i { font-style: normal; font-size: 9.5px; opacity: .75; }
+#is-phone-root .mu-field input {
+  width: 100%; height: 32px; padding: 0 9px; border: 1px solid var(--tw-outline-variant); border-radius: 8px;
+  background: var(--tw-surface-high); color: var(--tw-on-surface); font: inherit; font-size: 12px; outline: none;
+}
+#is-phone-root .mu-field input::placeholder { color: var(--tw-on-surface-variant); opacity: .65; }
+#is-phone-root .mu-field input:focus { border-color: var(--tw-primary); }
+#is-phone-root .mu-form-err { margin: 0; font-size: 11px; color: #ffb4ab; }
+#is-phone-root .mu-form-acts { display: flex; gap: 7px; margin-top: 2px; }
+#is-phone-root .mu-form-acts > .tw-btn { flex: 1; }
+
+/* 超窄屏 320px 自适应：收紧音量条宽度，保证操控行零横向溢出 */
+@container (max-width: 310px) {
+  #is-phone-root .mu-vol-box { flex-basis: 62px; }
+  #is-phone-root .mu-vol { width: 34px; }
+  #is-phone-root .mu-mode-pill { padding: 0 6px; font-size: 10.5px; }
+  #is-phone-root .mu-form-2col { grid-template-columns: 1fr; }
+}
+#is-phone-root[data-ph-motion="off"] .mu-mini { transition: none !important; }

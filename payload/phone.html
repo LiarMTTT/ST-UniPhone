@@ -1,4 +1,4 @@
-<div id="is-phone-root" data-ph-hud-root data-ph-build="UniPhone v1.1.3">
+<div id="is-phone-root" data-ph-hud-root data-ph-build="UniPhone v1.2.0">
 <style>
 /*!
  * Tabler Icons v3.46.0 - embedded 51-icon subset
@@ -4120,7 +4120,7 @@ html[data-ph-perf="lite"] #is-phone-root :is(.ph-screen,.ph-stat,.chd-portrait,.
 <div class="ph-drawer" data-ph="drawer">
   <div class="ph-screen" data-ph="screen">
     <div class="ph-stat" data-ph="grab">
-      <span><span style="font-weight:500" data-ph="clock">--:--</span><span data-ph="src" style="font-size:10px;font-size:calc(10px * var(--ph-font-scale));color:rgba(255,255,255,.28);margin-left:6px"></span><span data-ph="build" style="font-weight:500;color:var(--g);margin-left:6px">UniPhone v1.1.3</span><span class="ph-stat-ctx" data-ph="statctx"></span></span>
+      <span><span style="font-weight:500" data-ph="clock">--:--</span><span data-ph="src" style="font-size:10px;font-size:calc(10px * var(--ph-font-scale));color:rgba(255,255,255,.28);margin-left:6px"></span><span data-ph="build" style="font-weight:500;color:var(--g);margin-left:6px">UniPhone v1.2.0</span><span class="ph-stat-ctx" data-ph="statctx"></span></span>
       <span style="display:flex;gap:6px;align-items:center"><span data-ph="statusicons" style="display:inline-flex;gap:6px;align-items:center"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-2"></i></span><i class="ti ti-arrows-move" data-ph="floatgrab" title="拖动手机"></i><button type="button" class="ph-stat-btn ph-fs-dockbtn" data-ph="fsdockbtn" data-ph-act="fsdock" aria-pressed="false" title="展开右侧小手机"><svg class="ph-ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span class="ph-fs-lbl" data-ph="fsdocklbl">侧栏手机</span></button><button type="button" class="ph-stat-btn ph-osfs-btn" data-ph="osfsbtn" title="进入全屏" aria-label="全屏" aria-pressed="false"><i class="ti ti-fs-expand"></i><span class="ph-fs-lbl" data-ph="osfslbl">全屏</span></button><button type="button" class="ph-stat-btn" data-ph="fsbtn" data-ph-act="fullscreen" title="全屏模式" aria-label="全屏模式"><i class="ti ti-fs-expand"></i><span class="ph-fs-lbl">还原小窗</span></button><i class="ti ti-x" data-ph="close" title="收起手机" style="cursor:pointer;margin-left:2px;font-size:13px;font-size:calc(13px * var(--ph-font-scale))"></i></span>
     </div>
     <nav class="ph-fs-rail" data-ph="fsrail" aria-label="全屏导航"></nav>
@@ -4162,7 +4162,7 @@ function getStat(){if(window.__isphStatBridge){dataSrc='bridge';var dcS=window._
 /* ================= 状态与本地 UI 配置（不写 stat_data） ================= */
 var mode='page',cur=1,ca='',tabIdx=0,chSel='',subSel='',chModal=null,charArchOpen=false,uiTipText='',lastNavMode='',lastNavCur=-1,homeEditing=false,selectedWidgetId='',aiDraft={mode:'host',enabled:false,apiurl:'',key:'',model:'',maxTokens:63500,models:[],hasKey:false},aiReady=false,aiBusy=false,aiTipText='',aiTipBad=false,chatScope='',chatStore={threads:{},drafts:{},groups:[]},chatDrafts={},chatPending=null,chatFailedReply=null,chatTipText='',chatTipBad=false,chatTipRole='',chatSaveTimer=0,chatSeq=0,chatScrollBottom=false,contentScope='',contentStore={version:1,draft:'',searches:[],generatedNews:[]},contentDraft='',contentPending=null,contentTipText='',contentTipBad=false,contentSaveTimer=0,contentSeq=0,marketScope='',marketStore={version:1,drafts:{food:'',shopping:''},catalogs:{food:{revision:'',query:'',generatedAt:0,items:[]},shopping:{revision:'',query:'',generatedAt:0,items:[]}},orders:[]},marketDrafts={food:'',shopping:''},marketPending=null,marketTipText='',marketTipBad=false,marketSaveTimer=0,marketSeq=0,mediaVariant={},mediaOpenName='',mediaBusy=false,mediaTipText='',mediaTipBad=false,charTipName='',charTipText='',charTipBad=false,charBondBusyName='';
 /* APP 注册表与主屏布局由 build.mjs 按 apps.json 填入（通用套件 · 2026-10-26 分叉） */
-var PHONE_BUILD=(window.__twPhoneConfig&&window.__twPhoneConfig.buildLabel)||"UniPhone v1.1.3";
+var PHONE_BUILD=(window.__twPhoneConfig&&window.__twPhoneConfig.buildLabel)||"UniPhone v1.2.0";
 try{var buildEl=q('build');if(buildEl&&PHONE_BUILD)buildEl.textContent=String(PHONE_BUILD);if(PHONE_BUILD)root.setAttribute('data-ph-build',String(PHONE_BUILD))}catch(e){}
 var APPS=[{"id":"me","n":"自身","i":"user","c":"#3e63dd"},{"id":"ch","n":"角色档案","i":"users","c":"#e93d82"},{"id":"hx","n":"幽讯","i":"messages","c":"#12a594"},{"id":"st","n":"设置","i":"settings","c":"#696e77"},{"id":"zc","n":"资产","i":"briefcase","c":"#30a46c"},{"id":"home","n":"居所","i":"home","c":"#f76b15"},{"id":"vehicle","n":"载具","i":"car","c":"#0090ff"},{"id":"dz","n":"锻造","i":"hammer","c":"#e54d2e"},{"id":"fm","n":"论坛","i":"message-circle","c":"#5b5bd6"},{"id":"bd","n":"编队","i":"users-group","c":"#29a383"},{"id":"news","n":"新闻","i":"news","c":"#00a2c7"},{"id":"memory","n":"近期事件","i":"notebook","c":"#6e56cf"},{"id":"shop","n":"系统商店","i":"shopping-bag","c":"#ab4aba"},{"id":"quests","n":"任务","i":"clipboard-plus","c":"#ffc53d"},{"id":"world","n":"世界","i":"world","c":"#86ead4"},{"id":"work","n":"创意工坊","i":"tools","c":"#bdee63"},{"id":"music","n":"电台","i":"music","c":"#d6409f"},{"id":"summon","n":"抽卡与召唤","i":"sparkles","c":"#8e4ec6"},{"id":"rules","n":"规则变化","i":"shield-check","c":"#8da4ef"},{"id":"wardrobe","n":"衣柜","i":"shirt","c":"#e54666"},{"id":"ga","n":"相册","i":"photo","c":"#7ce2fe"},{"id":"zb","n":"直播","i":"antenna-bars-5","c":"#e5484d"},{"id":"nr","n":"星探","i":"eye","c":"#ffe629"},{"id":"ep","n":"ero power","i":"flame","c":"#ff3d8b"},{"id":"mk","n":"网购","i":"shopping-cart-plus","c":"#ad7f58"},{"id":"dn","n":"dark net","i":"ghost","c":"#3dd68c"},{"id":"paint","n":"AI 绘坊","i":"palette","c":"#ff7a45"},{"id":"diy","n":"DIY 工坊","i":"tools","c":"#8e4ec6"},{"id":"cheat","n":"金手指","i":"wand","c":"#f5a524"}];
 var APP_DEFAULT=["me","ch","hx","st","zc","home","vehicle","dz","fm","bd","news","memory","shop","quests","world","work","music","summon","rules","wardrobe","ga","zb","nr","ep","mk","dn","paint","diy","cheat"];
@@ -4939,50 +4939,7 @@ function htoGrowthAdjust(kind,key){
   return '<div class="ph-growth-adjust">'+htoGrowthButton('minus:'+encodeURIComponent(key),'−',d.busy||!delta)+'<span aria-live="polite">'+value+(delta?' → '+(value+delta):'')+'</span>'+htoGrowthButton('plus:'+encodeURIComponent(key),'+',d.busy||left<=0||value+delta>=cap)+'</div>';
 }
 function htoTalentCard(name,item){return '<div class="ph-gl ph-growth"><div class="ph-growth-line"><b>'+esc(item.天赋名称||name)+'</b><span>'+esc(item.天赋稀有度||'普通')+'</span></div><div>'+esc(item.天赋效果||'')+'</div></div>';}
-function phHasGrowthTabs(S){
-  if(HaitianGrowth&&typeof HaitianGrowth.normalize==='function')return true;
-  var u=S&&S.user||{};
-  if(u.核心属性&&typeof u.核心属性==='object'&&keys(u.核心属性).length)return true;
-  if(S&&S.天赋与技能&&typeof S.天赋与技能==='object'&&(keys(S.天赋与技能.技能||{}).length||keys(S.天赋与技能.天赋||{}).length))return true;
-  return false;
-}
-function appME(S){
-  var hasGrowth=phHasGrowthTabs(S);
-  if(tabIdx===0||!hasGrowth)return appMEState(S);
-  if(!HaitianGrowth||typeof HaitianGrowth.normalize!=='function'){
-    var h0=hd('自身')+tabs(['状态','属性','天赋技能']);
-    if(tabIdx===1){
-      var uAttrs=(S.user&&S.user.核心属性)||{};
-      return h0+(keys(uAttrs).length?htoVariablePanel('核心属性',uAttrs,'/user/核心属性',true):'<div class="ph-gl">当前角色卡未配置核心属性。</div>');
-    }
-    var rawTs=S.天赋与技能||{};
-    return h0+(keys(rawTs).length?htoVariablePanel('天赋与技能',rawTs,'/天赋与技能',true):'<div class="ph-gl">当前角色卡未配置天赋与技能。</div>');
-  }
-  var h=hd('自身')+tabs(['状态','属性','天赋技能'])+htoGrowthSummary(S),d=htoGrowthCurrent(),view=S;
-  try{view=d&&d.preview.needsMigration?d.preview.stat:HaitianGrowth.normalize(S);}catch(error){return h+'<div class="ph-gl">'+esc(error.message)+'</div>'+htoGrowthControls('skills',S);}
-  if(d&&d.preview.needsMigration)view=d.preview.stat;
-  var kind=tabIdx===1?'attrs':'skills';h+=htoGrowthControls(kind,view);
-  if(tabIdx===1){
-    var attrs=view.user.核心属性||{},total=0;h+='<div class="ph-gl ph-growth">'+htoAttributeRadar(attrs);
-    HaitianGrowth.attrs.forEach(function(k){var v=n(attrs[k]),mod=Math.floor((v-10)/2);total+=v;h+='<div class="ph-growth-attribute"><div><b>'+esc(k)+'</b><span>'+v+' · 调整 '+(mod>0?'+':'')+mod+'</span></div>'+htoGrowthAdjust('attrs',k)+'</div>'+htoAttributeBar(k,attrs);});
-    return h+'<div class="ph-growth-note">合计 '+total+' · 开局六维共60点；升级点数另行结算。调整值 = floor((属性−10)/2)</div></div>';
-  }
-  var ts=view.天赋与技能||{},talents=ts.天赋||{},skills=ts.技能||{};
-  h+='<div class="ph-growth-label">技能与熟练经验</div>';
-  keys(skills).forEach(function(k){
-    var s=skills[k],lv=HaitianGrowth.level(s.技能等级),b=HaitianGrowth.bonus(lv),xp=s.熟练经验||0;
-    h+='<div class="ph-gl ph-growth"><div class="ph-growth-line"><b>'+esc(s.技能名称||k)+'</b><span>'+esc(s.技能等级)+' · '+b.阶段+'</span></div>';
-    h+='<div class="ph-growth-line ph-growth-note"><span>熟练经验 '+xp+(lv===15?' · 已满级':' / '+HaitianGrowth.skillCost(lv))+'</span><span>通用检定 '+(b.通用>=0?'+':'')+b.通用+'</span></div><div class="ph-bar"><i style="width:'+(lv===15?100:Math.min(100,100*xp/HaitianGrowth.skillCost(lv)))+'%;background:var(--g)"></i></div>';
-    h+='<div>'+esc(s.技能效果||'')+'</div>';
-    if(s.技能熟练度&&s.技能熟练度!==b.阶段)h+='<div class="ph-growth-note">熟练描述：'+esc(s.技能熟练度)+'</div>';
-    h+=htoGrowthAdjust('skills',k)+'<button type="button" class="ph-ui-chip" data-ph-act="gr:skilldel:'+esc(encodeURIComponent(k))+'"'+(d?' disabled':'')+'>删除技能</button></div>';
-  });
-  if(!keys(skills).length)h+='<div class="ph-gl">暂无技能；首次实际尝试会建立技能并获得经验。</div>';
-  h+='<div class="ph-growth-label">天赋</div>';
-  keys(talents).forEach(function(k){h+=htoTalentCard(k,talents[k]);});
-  if(!keys(talents).length)h+='<div class="ph-gl">暂无天赋</div>';
-  return h;
-}
+/* 自身界面（phHasGrowthTabs / appME / appMEState / 六维图）已迁至独立契约 APP apps/me.js */
 var htoSkillDeleteBusy=false;
 async function htoDeleteSkill(name){
   if(htoSkillDeleteBusy||htoGrowthCurrent())return;
@@ -5016,48 +4973,6 @@ function actGrowth(p){
       Promise.resolve(window.__isphGrowth('commit',{id:d.preview.id,kind:d.kind,deltas:d.deltas})).then(function(){htoGrowthDrafts.delete(htoGrowthScopeKey(d.preview.scope));},function(error){d.tip=error.message||String(error);d.error=true;}).finally(function(){d.busy=false;render(true);});return;
     }
   }catch(error){if(d){d.tip=error.message||String(error);d.error=true;}else{window.alert(error.message||String(error));}render(true);}
-}
-
-function appMEState(S){
-  var d=S.island||{},u=S.user||{},physical=Array.isArray(S.physiologyView)?S.physiologyView:[],isIsland=!!d.runId||d.health!=null;
-  var h=hd('自身')+(phHasGrowthTabs(S)?tabs(['状态','属性','天赋技能']):'');
-  function statusItem(label,shown,value,level,status,bar){
-    level=['normal','notice','urgent'].indexOf(level)>=0?level:'normal';
-    var ratio=Number(value),width=Number.isFinite(ratio)?Math.max(0,Math.min(100,ratio)):0;
-    return '<div class="ph-survival-item" data-ph-level="'+level+'"><div class="ph-survival-line"><span>'+esc(label)+'</span><b>'+esc(shown)+'</b></div>'+
-      (status?'<span class="ph-survival-status">'+esc(status)+'</span>':'')+
-      (bar?'<div class="ph-survival-meter"><i style="width:'+width+'%"></i></div>':'')+'</div>';
-  }
-  var headTitle=isIsland?'生存状态':(u.姓名?esc(u.姓名)+' · 状态':'主角状态');
-  var headBadge='';
-  if(isIsland&&S.terminalSummary){
-    headBadge='<span class="ph-survival-points">终端点数 <b>'+n(S.terminalSummary.balance)+'</b></span>';
-  }else{
-    var moneyBits=[];
-    if(u.现金!=null)moneyBits.push('现金 <b>'+esc(u.现金)+'</b>');
-    if(u.存款!=null&&Number(u.存款)!==0)moneyBits.push('存款 <b>'+esc(u.存款)+'</b>');
-    if(S.系统&&S.系统.积分!=null&&Number(S.系统.积分)!==0)moneyBits.push('积分 <b>'+esc(S.系统.积分)+'</b>');
-    if(!moneyBits.length&&u.状态)moneyBits.push('<b>'+esc(u.状态)+'</b>');
-    headBadge=moneyBits.length?'<span class="ph-survival-points">'+moneyBits.join(' · ')+'</span>':'';
-  }
-  h+='<section class="ph-gl ph-survival" aria-label="主角状态"><div class="ph-survival-head"><strong>'+headTitle+'</strong>'+headBadge+'</div><div class="ph-survival-grid">';
-  if(isIsland){
-    var life=Math.max(0,Math.min(100,n(d.health)));
-    h+=statusItem('生命',life+' / 100',life,life<=30?'urgent':life<=60?'notice':'normal','',true);
-  }
-  [['体力',u.体力],['饱腹',u.饱腹值],['水分',u.水分值],['洁净',u.洁净值]].forEach(function(row){
-    var hasVal=row[1]!==undefined&&row[1]!==null&&row[1]!=='';
-    var value=hasVal?Math.max(0,Math.min(100,n(row[1]))):100;
-    var lv=value<=25?'urgent':value<=50?'notice':'normal';
-    h+=statusItem(row[0],hasVal?(value+' / 100'):'—',hasVal?value:0,hasVal?lv:'normal','',true);
-  });
-  physical.filter(function(row){return row&&['体温','尿意','疲劳','疼痛'].indexOf(row.key)>=0}).forEach(function(row){
-    var value=Number(row.value),shown=row.display||((Number.isFinite(value)?value:'—')+(row.unit||''));
-    h+=statusItem(row.label||row.key,shown,value,row.level,row.status||'',row.key!=='体温');
-  });
-  h+='</div></section>';
-  var meWr=isAppVisible('wardrobe')?'<div class="tw-flow chd-tools" style="margin:0 0 10px"><button type="button" data-ph-act="chwardrobe:%E7%8E%A9%E5%AE%B6">'+TW.ui.glyph('hanger')+'<span>打开我的衣柜</span></button>'+(isAppVisible('paint')?'<button type="button" data-ph-act="chpaint:portrait:%E7%8E%A9%E5%AE%B6">'+TW.ui.glyph('palette')+'<span>AI 绘坊</span></button>':'')+'</div>':'';
-  return h+meWr+htoGrowthSummary(S)+htoUserDetails(S);
 }
 /* ---- 角色档案(列表→点入详情) ---- */
 var phCharacterBusy=false,phCharacterTip='',phCharacterBad=false,phDeletingNames=new Map(),phFloorLogEpoch=0;
@@ -5228,136 +5143,10 @@ function submitChModal(){
 function onCharacterMediaClick(ev){var target=ev.target&&ev.target.closest?ev.target.closest('[data-ph-media-settings],[data-ph-media-close],[data-ph-media-action],[data-ph-bond],[data-ph-portrait],[data-ph-profile-image],[data-ph-profile-package],[data-ph-character-delete],[data-ph-character-rename]'):null;if(!target){if(!ev.target.closest||!ev.target.closest('[data-ph-media-popover]'))closeMediaPopover();return}ev.preventDefault();ev.stopPropagation();if(target.hasAttribute('data-ph-character-rename')){requestCharacterRename(decodeURIComponent(target.getAttribute('data-ph-character-rename')));return}if(target.hasAttribute('data-ph-character-delete')){requestCharacterDelete(decodeURIComponent(target.getAttribute('data-ph-character-delete')));return;}if(target.hasAttribute('data-ph-media-close')){closeMediaPopover();return}if(target.hasAttribute('data-ph-media-settings')){var name=decodeURIComponent(target.getAttribute('data-ph-media-settings')||'');if(mediaOpenName===name&&!mediaPopover().hidden)closeMediaPopover();else openMediaPopover(target,name);return}if(target.hasAttribute('data-ph-media-action')){runMediaAction(target);return}if(target.hasAttribute('data-ph-bond')){requestCharacterBond(decodeURIComponent(target.getAttribute('data-ph-bond')||''));return}if(target.hasAttribute('data-ph-profile-image')){phShowPortrait(decodeURIComponent(target.getAttribute('data-ph-profile-image')));return}if(target.hasAttribute('data-ph-profile-package')){phConvertProfile(decodeURIComponent(target.getAttribute('data-ph-profile-package')));return}if(target.hasAttribute('data-ph-portrait')){var portraitName=decodeURIComponent(target.getAttribute('data-ph-portrait')||'');mediaVariant[portraitName]=mediaNextPortrait(portraitName);render()}}
 function onMediaKey(ev){if(ev.key==='Escape'&&mediaOpenName)closeMediaPopover()}
 function onMediaViewport(){if(mediaOpenName)refreshMediaPopover()}
-// 列表页沿用旧版「同行者」卡片（apps.css 的 dc-person），与其他梦核 App 一致；点头像或正文进入完整详情页，按钮行在点击区外。
-// 第二行是「身份 · 文字位置」；去向按钮与详情页一致，已处在的去向显示成「✓ 同行中」。平板宽度两栏。
-function charCard(nm,c){
-  function known(v){return chdKnown(v)?chdText(v):''}
-  var fav=Math.max(0,Math.min(1000,n(c.好感度))),bond=c.羁绊标签===true,st=String(c.同行状态||'').trim(),age=known(c.年龄),src=mediaSrc(nm,'avatar','normal'),open=' data-ph-act="chsel:'+esc(nm)+'"';
-  var status=st==='同行'?['同行中','ok']:st==='驻守据点'?['驻守据点','accent']:st==='失联'?['失联','danger']:[known(st)||'未同行','blue'];
-  var where=known(c.位置)||(known(c.最后已知位置)?'最后见于 '+known(c.最后已知位置):''),note=known(c.心声)?'「'+known(c.心声)+'」':known(c.与user的关系);
-  function btn(label,verb,icon,state,now){var cur=st===state;return '<button type="button" class="ph-ui-chip dc-btn" data-ph-act="chdream:'+verb+':'+esc(nm)+'"'+(cur?' disabled aria-current="true"':'')+'>'+TW.ui.glyph(cur?'check':icon)+(cur?now:label)+'</button>'}
-  return '<article class="dc-card dc-person"><span class="dc-avatar dc-avatar-lg"'+open+'>'+(src?'<img src="'+esc(src)+'" alt="'+esc(nm)+'头像">':'<b>'+mediaInitial(nm)+'</b>')+'</span><div class="dc-person-main"'+open+'><div class="dc-person-head"><strong>'+esc(nm)+'</strong>'+(age?'<small>'+esc(/^\d+$/.test(age)?age+' 岁':age)+'</small>':'')+(bond?'<i class="ti ti-heart-filled" style="color:#c25a82"></i>':'')+'<span class="dc-tag" data-dc-tone="'+status[1]+'">'+esc(status[0])+'</span></div>'
-    +'<p class="dc-person-line">'+esc(known(c.身份)||'身份未记录')+(where?'<span class="chl-where">'+TW.ui.glyph('pin')+esc(where)+'</span>':'')+'</p><div class="dc-affinity"><span>好感 · '+chFavLv(fav)+'</span><span class="dc-meter" data-dc-tone="accent"><i style="width:'+(fav/10)+'%"></i></span><b>'+fav+'</b></div>'+(note?'<p class="dc-person-note">'+esc(note)+'</p>':'')+'</div>'
-    +'<div class="dc-row-actions">'+btn('邀请同行','follow','users','同行','同行中')+btn('留驻此处','stay','pin','留驻','留驻中')+btn('带回营地','home','home','驻守据点','驻守中')+'</div></article>';
-}
-// 花名册：角色档案的只读映射（星月「关系网」同义）——档案里每个角色一行关系摘要（身份 · 年龄 · 关系 · 好感），出场与否都在；不带按钮，点一行进详情页
-function rosterRow(nm,c){
-  function known(v){return chdKnown(v)?chdText(v):''}
-  var fav=Math.max(0,Math.min(1000,n(c.好感度))),src=mediaSrc(nm,'avatar','normal'),age=known(c.年龄);
-  var tag=c.羁绊标签===true?['羁绊','accent']:c.变量冻结===true?['已冻结','']:/^已知/.test(String(c.角色类型||''))?['已知','blue']:['当前互动','ok'];
-  var line=[known(c.身份),age?(/^\d+$/.test(age)?age+' 岁':age):'',known(c.与user的关系)].filter(Boolean).join(' · ');
-  return '<button type="button" class="chl-row" data-ph-act="chsel:'+esc(nm)+'"><span class="dc-avatar">'+(src?'<img src="'+esc(src)+'" alt="">':'<b>'+mediaInitial(nm)+'</b>')+'</span><span class="chl-row-main"><span class="chl-row-head"><b>'+esc(nm)+'</b><span class="dc-tag"'+(tag[1]?' data-dc-tone="'+tag[1]+'"':'')+'>'+tag[0]+'</span></span>'+(line?'<small>'+esc(line)+'</small>':'')+'</span><span class="chl-row-fav"><b>'+fav+'</b><small>'+chFavLv(fav)+'</small></span></button>';
-}
 function htoRosterCharacter(c){return !!c&&c.羁绊标签!==true&&(c.变量冻结===true||/^已知/.test(String(c.角色类型||'')));}
-// 三页：角色档案 = 已实际出场且没冻结的（含羁绊）；羁绊 = 羁绊角色；花名册 = 全部角色的只读映射
-function appCH(S){
-  var cs=S.角色档案||{};
-  if(chSel&&cs[chSel])return chDetail(chSel,cs[chSel]);
-  var all=keys(cs),pick=[function(c){return !htoRosterCharacter(c)},function(c){return c.羁绊标签===true},function(){return true}],tab=pick[tabIdx]?tabIdx:0;
-  var count=pick.map(function(f){return all.filter(function(name){return f(cs[name])}).length});
-  var h=hd('角色档案')+tabs(['角色档案 '+count[0],'羁绊 '+count[1],'花名册 '+count[2]])+characterPendingPanel();
-  var names=all.filter(function(name){return pick[tab](cs[name])});
-  if(!names.length)return h+emptyView(['暂无角色','还没有羁绊角色','还没有角色'][tab],'users');
-  if(tab===2)return h+'<div class="tw-cols chl-cols">'+names.map(function(name){return rosterRow(name,cs[name])}).join('')+'</div><p class="dc-caption">花名册是角色档案的只读映射，出场与否都列在这里。点一行查看完整档案。</p>';
-  return h+'<div class="tw-cols chl-cols">'+names.map(function(name){return charCard(name,cs[name])}).join('')+'</div><p class="dc-caption">邀请会写入聊天草稿，关系与决定在故事中发展。点头像或名字查看完整档案。只听说过或已离场冻结的角色在花名册里。</p>';
-}
-function htoAttributeValues(attrs){var d=htoGrowthCurrent();return HaitianGrowth.attrs.map(function(k){return Math.max(0,Math.min(99,n(attrs[k])+(d&&d.kind==='attrs'?n(d.deltas[k]):0)));});}
-function htoAttributeRadar(attrs){
-  var values=htoAttributeValues(attrs),scale=Math.max(20,Math.ceil(Math.max.apply(null,values)/10)*10),cx=140,cy=114,r=78;
-  function point(i,ratio){var a=-Math.PI/2+i*Math.PI/3;return [cx+Math.cos(a)*r*ratio,cy+Math.sin(a)*r*ratio];}
-  function polygon(ratio){return values.map(function(v,i){return point(i,ratio).join(',');}).join(' ');}
-  var h='<svg class="ph-attr-radar" viewBox="0 0 280 230" role="img" aria-label="六维属性：'+esc(HaitianGrowth.attrs.map(function(k,i){return k+' '+values[i];}).join('，'))+'">';
-  [0.25,0.5,0.75,1].forEach(function(ratio){h+='<polygon points="'+polygon(ratio)+'" class="ph-radar-ring"/>';});
-  values.forEach(function(v,i){var p=point(i,1),label=point(i,1.24);h+='<line x1="'+cx+'" y1="'+cy+'" x2="'+p[0]+'" y2="'+p[1]+'" class="ph-radar-ring"/><text x="'+label[0]+'" y="'+label[1]+'" text-anchor="middle" dominant-baseline="middle">'+esc(HaitianGrowth.attrs[i])+' '+v+'</text>';});
-  h+='<polygon class="ph-radar-value" points="'+values.map(function(v,i){return point(i,v/scale).join(',');}).join(' ')+'"/>';
-  values.forEach(function(v,i){var p=point(i,v/scale);h+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="2" fill="var(--g)"/>';});
-  return h+'</svg><div class="ph-growth-note">六维图外圈 '+scale+' · 随属性范围缩放</div>';
-}
-function htoAttributeBar(k,attrs){var index=HaitianGrowth.attrs.indexOf(k),v=htoAttributeValues(attrs)[index];return '<div class="ph-attr-meter" role="progressbar" aria-label="'+esc(k)+'属性点" aria-valuemin="0" aria-valuemax="99" aria-valuenow="'+v+'"><i style="width:'+(v/99*100)+'%"></i></div>';}
-
 function contactName(id,S){var c=(S&&S.角色档案||{})[id]||{};return String(c.姓名||id||'')}
 function contactDigestName(id,S){return contactName(id,S)+'（梦境ID:'+id+'）'}
-/* 幽讯界面、转账面板与群聊管理已迁至契约 APP apps/hx.js */
-
-/* 角色详情页（第二版）：主卡（立绘 · 名字 · 身份 · 去向与关系 · 文字位置 · 好感阶梯）→ 去向按钮与档案工具 → 心声 → 此刻（在做什么 + 四项指标按阈值着色）
-   → 外貌 / 衣着 → 其余字段按变量结构自动成区（不写死卡专属字段清单）→ 删除单独放在底部。平板宽度下各分区自动两栏（.tw-cols）。
-   「未知」「不详」这类占位值不显示；诊断开关（显示空值）开着时照常显示。 */
-var CHD_FAV=[[0,'陌生'],[200,'熟稔'],[400,'亲近'],[600,'深交'],[800,'伴侣']];
-var CHD_METERS=[['体力值','体力'],['饱腹值','饱腹'],['水分值','水分'],['洁净值','洁净']];
-var CHD_GO={同行:'ok',驻守据点:'accent',失联:'danger'};
-// 主卡与固定分区已经用掉的字段；其余字段按结构自动成区（标量并进「资料」，对象各成一区）
-var CHD_USED={姓名:1,身份:1,年龄:1,与user的关系:1,好感度:1,羁绊标签:1,同行状态:1,位置:1,最后已知位置:1,所在空间:1,坐标:1,已知:1,在线:1,角色类型:1,心声:1,自我认知:1,意识路线:1,状态:1,外貌描写:1,身高:1,颜值评分:1,衣着:1,最后互动摘要:1,变量冻结:1,冻结原因:1,冻结时间:1,备注:1};
-function chdKnown(v){return shouldRenderValue(v)&&(!!uiDraft.showEmpty||typeof v!=='string'||!/^(未知|不详)$/.test(v.trim()))}
-function chdText(v){return String(displayValue(v))}
-function chdChip(label,tone){return '<span class="chd-chip"'+(tone?' data-tone="'+tone+'"':'')+'>'+esc(label)+'</span>'}
-function chdKv(label,v){return '<span class="chd-kv"><i>'+esc(label)+'</i><b>'+esc(chdText(v))+'</b></span>'}
-function chdDl(o){var rows=keys(o).filter(function(k){return chdKnown(o[k])}).map(function(k){return '<dt>'+esc(k)+'</dt><dd>'+esc(chdText(o[k]))+'</dd>'}).join('');return rows?'<dl class="chd-dl">'+rows+'</dl>':''}
-function chdSec(title,body,cls){return body?'<section class="chd-sec'+(cls?' '+cls:'')+'" data-chd-sec="'+esc(title)+'">'+(cls?'':'<h3>'+esc(title)+'</h3>')+body+'</section>':''}
-function chdLadder(fav){
-  fav=Math.max(0,Math.min(1000,fav));var lv=chFavLv(fav);
-  var rungs=CHD_FAV.map(function(r,i){var hi=i+1<CHD_FAV.length?CHD_FAV[i+1][0]:1000,fill=Math.max(0,Math.min(1,(fav-r[0])/(hi-r[0])));return '<span class="chd-rung'+(lv===r[1]?' chd-on':'')+'"><i><em style="width:'+Math.round(fill*100)+'%"></em></i><b>'+r[1]+'</b></span>'}).join('');
-  return '<div class="chd-fav" role="meter" aria-label="好感度 '+fav+'，'+lv+'" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="'+fav+'"><div class="chd-fav-top"><span>好感</span><b>'+lv+'</b><em>'+fav+'</em></div><div class="chd-ladder">'+rungs+'</div></div>';
-}
-function chdHero(nm,c){
-  var token=encodeURIComponent(nm),bond=c.羁绊标签===true,busy=charBondBusyName===nm,age=String(c.年龄==null?'':c.年龄).trim(),go=String(c.同行状态||'').trim(),chips='';
-  var who=[chdKnown(c.身份)?chdText(c.身份):'',chdKnown(c.年龄)?(/^\d+$/.test(age)?age+' 岁':age):''].filter(Boolean).join(' · ');
-  if(htoRosterCharacter(c))chips+=chdChip(c.变量冻结===true?'已冻结':'已知','');
-  else if(chdKnown(go))chips+=chdChip(go==='同行'?'同行中':go,CHD_GO[go]||'');
-  if(chdKnown(c.与user的关系))chips+=chdChip(chdText(c.与user的关系),'');
-  if(chdKnown(c.角色类型))chips+=chdChip(chdText(c.角色类型),'faint');
-  var where=chdKnown(c.位置)?chdText(c.位置):chdKnown(c.最后已知位置)?'最后见于 '+chdText(c.最后已知位置):'';
-  return '<section class="chd-hero" data-big="'+phPortraitLarge(nm)+'"><button type="button" class="chd-portrait" aria-label="切换立绘状态" data-ph-portrait="'+token+'">'+characterPortrait(nm)+'</button>'
-    +'<div class="chd-id"><div class="chd-name"><b>'+esc(chdKnown(c.姓名)?chdText(c.姓名):nm)+'</b>'+(c.在线===true?'<i class="chd-online" role="img" aria-label="在线"></i>':'')
-    +'<button type="button" class="chd-bond" data-ph-bond="'+token+'" data-active="'+(bond?'1':'0')+'" aria-pressed="'+bond+'" title="'+(bond?'解除羁绊':'加入羁绊')+'"'+(busy?' disabled':'')+'>'+TW.ui.glyph('heart')+'<span>'+(busy?'正在保存…':bond?'羁绊':'加入羁绊')+'</span></button></div>'
-    +(who?'<p class="chd-who">'+esc(who)+'</p>':'')+(chips?'<div class="chd-chips">'+chips+'</div>':'')
-    +(where?'<p class="chd-where">'+TW.ui.glyph('pin')+'<span>'+esc(where)+'</span></p>':'')+chdLadder(n(c.好感度))+'</div></section>';
-}
-function chdActions(nm,c){
-  var token=encodeURIComponent(nm),go=String(c.同行状态||''),big=phPortraitLarge(nm);
-  // 已处在这个去向时按钮变成状态（打勾 + 「同行中」之类），不可再点
-  function to(verb,label,icon,state,now){var cur=go===state;return '<button type="button" class="chd-go" data-ph-act="chdream:'+verb+':'+esc(nm)+'"'+(cur?' disabled aria-current="true"':'')+'>'+TW.ui.glyph(cur?'check':icon)+'<span>'+(cur?now:label)+'</span></button>'}
-  function tool(attr,icon,label){return '<button type="button" '+attr+'>'+TW.ui.glyph(icon)+'<span>'+label+'</span></button>'}
-  return (htoRosterCharacter(c)?'':'<div class="chd-gos">'+to('follow','邀请同行','users','同行','同行中')+to('stay','留驻此处','pin','留驻','留驻中')+to('home','带回营地','home','驻守据点','驻守中')+'</div>')
-    +(charTipName===nm&&charTipText?TW.ui.status(charTipText,charTipBad):'')
-    +'<div class="tw-flow chd-tools">'+tool('data-ph-act="chpaint:portrait:'+token+'"','palette','生成立绘')+(isAppVisible('wardrobe')?tool('data-ph-act="chwardrobe:'+token+'"','hanger','衣柜换装'):'')+tool('data-ph-act="chpaint:tags:'+token+'"','tag','绘图词条')+tool('data-ph-act="chfill:'+esc(nm)+'"','wand','补全档案')+tool('data-ph-media-settings="'+token+'" aria-expanded="false"','photo','媒体设置')
-    +tool('data-ph-profile-image="'+token+'" aria-pressed="'+big+'"',big?'minimize':'maximize',big?'立绘缩小':'立绘大图')+tool('data-ph-profile-package="'+token+'"','package','转为工坊角色')
-    +tool('data-ph-character-rename="'+token+'"','pencil','重命名')+'</div>';
-}
-function chdVoice(c){
-  var voice=chdKnown(c.心声)?chdText(c.心声):'',self=chdKnown(c.自我认知)?chdText(c.自我认知):'';
-  return chdSec('心声',(voice?'<blockquote>'+esc(voice)+'</blockquote><small>心声</small>':'')+(self?'<p><i>自我认知</i>'+esc(self)+'</p>':''),'chd-voice');
-}
-function chdNow(c){
-  var raw=c.状态,st=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{},rest={},meters='';
-  // 状态直接写成一句话（不是对象）时当作当前状态显示
-  var doing=chdKnown(st.姿态与交互)?chdText(st.姿态与交互):'',mood=chdKnown(st.当前状态)?chdText(st.当前状态):st!==raw&&chdKnown(raw)?chdText(raw):'',recent=chdKnown(c.最后互动摘要)?chdText(c.最后互动摘要):'';
-  CHD_METERS.forEach(function(m){var v=st[m[0]];if(!chdKnown(v))return;var num=typeof v==='number'?v:parseFloat(v),ok=isFinite(num),pct=ok?Math.max(0,Math.min(100,num)):0;
-    meters+='<div class="chd-meter"'+(ok?' data-tone="'+(pct>=60?'ok':pct>=30?'warn':'danger')+'"':'')+'><span>'+m[1]+'</span><i><em style="width:'+pct+'%"></em></i><b>'+esc(chdText(v))+'</b></div>'});
-  keys(st).forEach(function(k){if(k!=='姿态与交互'&&k!=='当前状态'&&!CHD_METERS.some(function(m){return m[0]===k}))rest[k]=st[k]});
-  return chdSec('此刻',(doing||mood?'<p class="chd-doing">'+esc(doing)+(mood?chdChip(mood,'accent'):'')+'</p>':'')+(meters?'<div class="chd-meters">'+meters+'</div>':'')+chdDl(rest)+(recent?'<p class="chd-recent"><i>最近</i>'+esc(recent)+'</p>':''));
-}
-function chdLook(c){
-  var kv=[['身高',c.身高],['颜值',c.颜值评分]].filter(function(p){return chdKnown(p[1])}).map(function(p){return chdKv(p[0],p[1])}).join('');
-  return chdSec('外貌',(chdKnown(c.外貌描写)?'<p class="chd-desc">'+esc(chdText(c.外貌描写))+'</p>':'')+(kv?'<div class="tw-flow chd-kvs">'+kv+'</div>':''));
-}
-function chdWear(nm,c){
-  var o=c.衣着||c.当前穿着||c.服装;
-  var token=encodeURIComponent(nm);
-  var wrAct=isAppVisible('wardrobe')?'<div style="margin-top:8px"><button type="button" class="ph-ui-chip" data-ph-act="chwardrobe:'+token+'">'+TW.ui.glyph('hanger')+' 去衣柜换装 / 拍立绘</button></div>':'';
-  if(!o||typeof o!=='object'||Array.isArray(o))return chdSec('衣着',(chdKnown(o)?'<p class="chd-desc">'+esc(chdText(o))+'</p>':'')+wrAct);
-  var kv=keys(o).filter(function(k){return chdKnown(o[k])}).map(function(k){return chdKv(k,o[k])}).join('');
-  return chdSec('衣着',(kv?'<div class="tw-flow chd-kvs">'+kv+'</div>':'')+wrAct);
-}
-function chdRest(c){
-  var plain={},out='';
-  keys(c).forEach(function(k){if(CHD_USED[k])return;var v=c[k];if(v&&typeof v==='object'&&!Array.isArray(v))out+=chdSec(k,chdDl(v));else plain[k]=v});
-  return chdSec('资料',chdDl(plain))+out;
-}
-function chDetail(nm,c){
-  var secs=chdVoice(c)+chdNow(c)+chdLook(c)+chdWear(nm,c)+chdRest(c)+chdSec('归档状态',chdDl({变量冻结:c.变量冻结,冻结原因:c.冻结原因,冻结时间:c.冻结时间}))+chdSec('备注',chdKnown(c.备注)?'<p class="chd-note">'+esc(chdText(c.备注))+'</p>':'');
-  return dhead(nm,'chback','')+'<div class="chd">'+chdHero(nm,c)+chdActions(nm,c)+(secs?'<div class="tw-cols chd-cols">'+secs+'</div>':'')
-    +'<footer class="chd-foot">'+characterPendingPanel()+'<button type="button" class="chd-del" data-ph-character-delete="'+esc(encodeURIComponent(nm))+'"'+(phCharacterBusy?' disabled':'')+'>'+TW.ui.glyph('trash')+'<span>删除角色</span></button></footer></div>';
-}
+/* 角色档案（appCH / chDetail / charCard / rosterRow）已迁至独立契约 APP apps/ch.js；幽讯已迁至 apps/hx.js */
 /* ---- 幽讯：角色档案映射的独立远程聊天，不写 stat_data ---- */
 var CHAT_STORE_KEY='is_chat_v1';
 function chatScopeId(){
@@ -5548,13 +5337,18 @@ window.addEventListener('ph-character-change',onCharacterChange);
  * 过渡适配：TW.legacy({ views, act(act, p), mounted(id) })——旧家族 APP 迁完一个删一个，全部迁完删掉
  */
 var TW = (function () {
-  var apps = {}, legacies = [];
+  var apps = {}, appMeta = {}, legacies = [], allowReplace = false;
 
-  function register(def) {
+  function register(def, opts) {
     if (!def || !def.id || typeof def.view !== 'function') throw new Error('契约 APP 缺 id 或 view');
-    if (apps[def.id]) throw new Error('契约 APP 重复注册：' + def.id);
+    if (apps[def.id] && !allowReplace && !(opts && opts.replace)) throw new Error('契约 APP 重复注册：' + def.id);
     apps[def.id] = def;
   }
+
+  function setAllowReplace(on) { allowReplace = !!on; }
+  function setAppMeta(id, meta) { if (id) appMeta[id] = meta || {}; }
+  function getAppMeta(id) { return appMeta[id] || null; }
+  function listAppMeta() { return Object.assign({}, appMeta); }
 
   function legacy(adapter) { legacies.push(adapter); }
 
@@ -5577,9 +5371,11 @@ var TW = (function () {
 
   // 视图出错（变量结构异常等）时显示错误卡，不让整页打不开
   function view(id, S) {
-    var html;
-    try { html = apps[id].view(ctx(id, S)); }
+    var app = apps[id], html;
+    if (!app) return TW.ui.head((A(id) || {}).n || id, '', [], uiDraft.appNav ? '' : 'tw:_:back') + TW.ui.empty('close', '应用模块尚未加载', '正在等待该 APP 模块就绪，可稍后重试或重新打开。');
+    try { html = app.view(ctx(id, S)); }
     catch (e) { console.error('[通用套件] 视图失败', id, e); html = TW.ui.head((A(id) || {}).n || id, '', [], uiDraft.appNav ? '' : 'tw:_:back') + TW.ui.empty('close', '这个页面暂时显示不了', '变量里有它读不懂的内容：' + (e && e.message ? e.message : String(e))); }
+    if (app.legacyChrome) return html;
     return '<section class="tw-app" data-tw-app="' + esc(id) + '" style="' + themeOf(id) + '">' + html + '</section>';
   }
 
@@ -5874,12 +5670,12 @@ var TW = (function () {
     // 底部导航栏开着时，外壳顶栏的返回键（旧 APP 用）也藏起来，避免两处返回
     if (uiDraft.appNav) root.setAttribute('data-tw-appnav', ''); else root.removeAttribute('data-tw-appnav');
     var app = apps[id], c = app ? ctx(id, lastRenderedStat || getStat()) : null, lay = layer();
-    paintScreen(mode === 'app' ? id : '', !!app);
+    paintScreen(mode === 'app' ? id : '', !!(app && !app.legacyChrome));
     if (lay) {
       var html = '';
       if (TW.agentGuard && TW.agentGuard.hasPending && TW.agentGuard.hasPending()) try { html = TW.agentGuard.overlayHtml() || ''; } catch (e) { console.error('[通用套件] 提醒浮层失败', e); }
       else if (app && app.overlay) try { html = app.overlay(c) || ''; } catch (e) { console.error('[通用套件] 浮层失败', id, e); }
-      else if (!app && typeof TW.shellOverlay === 'function') try { html = TW.shellOverlay(id) || ''; } catch (e) { console.error('[通用套件] 外壳浮层失败', id, e); }
+      else if ((!app || app.legacyChrome) && typeof TW.shellOverlay === 'function') try { html = TW.shellOverlay(id) || ''; } catch (e) { console.error('[通用套件] 外壳浮层失败', id, e); }
       paintLayer(lay, html, id);
     }
     if (app && app.mounted) {
@@ -5889,7 +5685,7 @@ var TW = (function () {
   }
 
   // app(id)：注册表里的 APP 信息（设计沙盘改种子色用）
-  return { register: register, legacy: legacy, bindViews: bindViews, act: act, mounted: mounted, vars: vars, floor: floor, busy: generating, redraw: redraw, app: function (id) { return A(id); } };
+  return { register: register, setAllowReplace: setAllowReplace, setAppMeta: setAppMeta, getAppMeta: getAppMeta, listAppMeta: listAppMeta, legacy: legacy, bindViews: bindViews, act: act, mounted: mounted, vars: vars, floor: floor, busy: generating, redraw: redraw, app: function (id) { return A(id); } };
 })();
 root.__tw = TW; // 供设计沙盘调参，不参与运行
 
@@ -11001,7 +10797,7 @@ if (typeof TW !== 'undefined') {
       modKind: kind === 'mod' ? item.kind : undefined,
       targetApp: kind === 'mod' ? (modMeta.app || '') : 'desktop',
       requestedPermissions: reqPerms,
-      uniphoneVersion: '1.1.3',
+      uniphoneVersion: '1.2.0',
     };
 
     var readmeLines = [
@@ -11277,19 +11073,7 @@ if (typeof TW !== 'undefined') {
 })();
 
 /* ---- legacy/adapter.js ---- */
-/* 过渡适配：仅保留按定案不动的孤岛 IslandUI 抽卡（summon）；旧地图类（map/pool/journal/dreammap）、神豪移植与星月移植已全部清零删除。 */
-function twEmptyApp(id) {
-  var a = (typeof A === 'function' ? A(id) : null) || { n: id };
-  return hd(a.n) + '<section class="ph-gl" style="padding:16px;margin-bottom:12px"><b>' + esc(a.n) + '</b><p style="font-size:12px;color:var(--t2);line-height:1.7;margin-top:8px">这个 APP 暂时打不开。</p></section>';
-}
-function twIslandView(id) {
-  return function (S) { try { return window.__IslandUI.view(id, S); } catch (e) { return twEmptyApp(id); } };
-}
-TW.legacy({
-  views: {
-    summon: twIslandView('summon')
-  }
-});
+/* 全部 29 个 APP 均已迁为独立契约模块（apps/*.js）；保留此空桩兼容旧脚本引用。 */
 
 /* ---- apps/bd.js ---- */
 /* 编队（契约 APP，替代孤岛的 appBD）
@@ -11362,6 +11146,147 @@ TW.legacy({
     },
     leave: function () { st.tip = ''; },
   });
+})();
+
+/* ---- apps/ch.js ---- */
+/* 角色档案（独立契约 APP · 由外壳迁出，保留 legacyChrome 顶栏、立绘大图与重命名/删除浮层） */
+(function () {
+  var CHD_FAV = [[0, '陌生'], [200, '熟稔'], [400, '亲近'], [600, '深交'], [800, '伴侣']];
+  var CHD_METERS = [['体力值', '体力'], ['饱腹值', '饱腹'], ['水分值', '水分'], ['洁净值', '洁净']];
+  var CHD_GO = { 同行: 'ok', 驻守据点: 'accent', 失联: 'danger' };
+  var CHD_USED = { 姓名: 1, 身份: 1, 年龄: 1, 与user的关系: 1, 好感度: 1, 羁绊标签: 1, 同行状态: 1, 位置: 1, 最后已知位置: 1, 所在空间: 1, 坐标: 1, 已知: 1, 在线: 1, 角色类型: 1, 心声: 1, 自我认知: 1, 意识路线: 1, 状态: 1, 外貌描写: 1, 身高: 1, 颜值评分: 1, 衣着: 1, 最后互动摘要: 1, 变量冻结: 1, 冻结原因: 1, 冻结时间: 1, 备注: 1 };
+
+  function chdKnown(v) { return shouldRenderValue(v) && (!!uiDraft.showEmpty || typeof v !== 'string' || !/^(未知|不详)$/.test(v.trim())); }
+  function chdText(v) { return String(displayValue(v)); }
+  function chdChip(label, tone) { return '<span class="chd-chip"' + (tone ? ' data-tone="' + tone + '"' : '') + '>' + esc(label) + '</span>'; }
+  function chdKv(label, v) { return '<span class="chd-kv"><i>' + esc(label) + '</i><b>' + esc(chdText(v)) + '</b></span>'; }
+  function chdDl(o) {
+    var rows = keys(o).filter(function (k) { return chdKnown(o[k]); }).map(function (k) { return '<dt>' + esc(k) + '</dt><dd>' + esc(chdText(o[k])) + '</dd>'; }).join('');
+    return rows ? '<dl class="chd-dl">' + rows + '</dl>' : '';
+  }
+  function chdSec(title, bodyHtml, cls) { return bodyHtml ? '<section class="chd-sec' + (cls ? ' ' + cls : '') + '" data-chd-sec="' + esc(title) + '">' + (cls ? '' : '<h3>' + esc(title) + '</h3>') + bodyHtml + '</section>' : ''; }
+  function chdLadder(fav) {
+    fav = Math.max(0, Math.min(1000, fav));
+    var lv = chFavLv(fav);
+    var rungs = CHD_FAV.map(function (r, i) {
+      var hi = i + 1 < CHD_FAV.length ? CHD_FAV[i + 1][0] : 1000;
+      var fill = Math.max(0, Math.min(1, (fav - r[0]) / (hi - r[0])));
+      return '<span class="chd-rung' + (lv === r[1] ? ' chd-on' : '') + '"><i><em style="width:' + Math.round(fill * 100) + '%"></em></i><b>' + r[1] + '</b></span>';
+    }).join('');
+    return '<div class="chd-fav" role="meter" aria-label="好感度 ' + fav + '，' + lv + '" aria-valuemin="0" aria-valuemax="1000" aria-valuenow="' + fav + '"><div class="chd-fav-top"><span>好感</span><b>' + lv + '</b><em>' + fav + '</em></div><div class="chd-ladder">' + rungs + '</div></div>';
+  }
+  function chdHero(nm, c) {
+    var token = encodeURIComponent(nm), bond = c.羁绊标签 === true, busy = charBondBusyName === nm, age = String(c.年龄 == null ? '' : c.年龄).trim(), go = String(c.同行状态 || '').trim(), chips = '';
+    var who = [chdKnown(c.身份) ? chdText(c.身份) : '', chdKnown(c.年龄) ? (/^\d+$/.test(age) ? age + ' 岁' : age) : ''].filter(Boolean).join(' · ');
+    if (htoRosterCharacter(c)) chips += chdChip(c.变量冻结 === true ? '已冻结' : '已知', '');
+    else if (chdKnown(go)) chips += chdChip(go === '同行' ? '同行中' : go, CHD_GO[go] || '');
+    if (chdKnown(c.与user的关系)) chips += chdChip(chdText(c.与user的关系), '');
+    if (chdKnown(c.角色类型)) chips += chdChip(chdText(c.角色类型), 'faint');
+    var where = chdKnown(c.位置) ? chdText(c.位置) : chdKnown(c.最后已知位置) ? '最后见于 ' + chdText(c.最后已知位置) : '';
+    return '<section class="chd-hero" data-big="' + phPortraitLarge(nm) + '"><button type="button" class="chd-portrait" aria-label="切换立绘状态" data-ph-portrait="' + token + '">' + characterPortrait(nm) + '</button>'
+      + '<div class="chd-id"><div class="chd-name"><b>' + esc(chdKnown(c.姓名) ? chdText(c.姓名) : nm) + '</b>' + (c.在线 === true ? '<i class="chd-online" role="img" aria-label="在线"></i>' : '')
+      + '<button type="button" class="chd-bond" data-ph-bond="' + token + '" data-active="' + (bond ? '1' : '0') + '" aria-pressed="' + bond + '" title="' + (bond ? '解除羁绊' : '加入羁绊') + '"' + (busy ? ' disabled' : '') + '>' + TW.ui.glyph('heart') + '<span>' + (busy ? '正在保存…' : bond ? '羁绊' : '加入羁绊') + '</span></button></div>'
+      + (who ? '<p class="chd-who">' + esc(who) + '</p>' : '') + (chips ? '<div class="chd-chips">' + chips + '</div>' : '')
+      + (where ? '<p class="chd-where">' + TW.ui.glyph('pin') + '<span>' + esc(where) + '</span></p>' : '') + chdLadder(n(c.好感度)) + '</div></section>';
+  }
+  function chdActions(nm, c) {
+    var token = encodeURIComponent(nm), go = String(c.同行状态 || ''), big = phPortraitLarge(nm);
+    function to(verb, label, icon, state, now) {
+      var curSt = go === state;
+      return '<button type="button" class="chd-go" data-ph-act="chdream:' + verb + ':' + esc(nm) + '"' + (curSt ? ' disabled aria-current="true"' : '') + '>' + TW.ui.glyph(curSt ? 'check' : icon) + '<span>' + (curSt ? now : label) + '</span></button>';
+    }
+    function tool(attr, icon, label) { return '<button type="button" ' + attr + '>' + TW.ui.glyph(icon) + '<span>' + label + '</span></button>'; }
+    return (htoRosterCharacter(c) ? '' : '<div class="chd-gos">' + to('follow', '邀请同行', 'users', '同行', '同行中') + to('stay', '留驻此处', 'pin', '留驻', '留驻中') + to('home', '带回营地', 'home', '驻守据点', '驻守中') + '</div>')
+      + (charTipName === nm && charTipText ? TW.ui.status(charTipText, charTipBad) : '')
+      + '<div class="tw-flow chd-tools">' + tool('data-ph-act="chpaint:portrait:' + token + '"', 'palette', '生成立绘') + (isAppVisible('wardrobe') ? tool('data-ph-act="chwardrobe:' + token + '"', 'hanger', '衣柜换装') : '') + tool('data-ph-act="chpaint:tags:' + token + '"', 'tag', '绘图词条') + tool('data-ph-act="chfill:' + esc(nm) + '"', 'wand', '补全档案') + tool('data-ph-media-settings="' + token + '" aria-expanded="false"', 'photo', '媒体设置')
+      + tool('data-ph-profile-image="' + token + '" aria-pressed="' + big + '"', big ? 'minimize' : 'maximize', big ? '立绘缩小' : '立绘大图') + tool('data-ph-profile-package="' + token + '"', 'package', '转为工坊角色')
+      + tool('data-ph-character-rename="' + token + '"', 'pencil', '重命名') + '</div>';
+  }
+  function chdVoice(c) {
+    var voice = chdKnown(c.心声) ? chdText(c.心声) : '', self = chdKnown(c.自我认知) ? chdText(c.自我认知) : '';
+    return chdSec('心声', (voice ? '<blockquote>' + esc(voice) + '</blockquote><small>心声</small>' : '') + (self ? '<p><i>自我认知</i>' + esc(self) + '</p>' : ''), 'chd-voice');
+  }
+  function chdNow(c) {
+    var raw = c.状态, st = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {}, rest = {}, meters = '';
+    var doing = chdKnown(st.姿态与交互) ? chdText(st.姿态与交互) : '', mood = chdKnown(st.当前状态) ? chdText(st.当前状态) : st !== raw && chdKnown(raw) ? chdText(raw) : '', recent = chdKnown(c.最后互动摘要) ? chdText(c.最后互动摘要) : '';
+    CHD_METERS.forEach(function (m) {
+      var v = st[m[0]];
+      if (!chdKnown(v)) return;
+      var num = typeof v === 'number' ? v : parseFloat(v), ok = isFinite(num), pct = ok ? Math.max(0, Math.min(100, num)) : 0;
+      meters += '<div class="chd-meter"' + (ok ? ' data-tone="' + (pct >= 60 ? 'ok' : pct >= 30 ? 'warn' : 'danger') + '"' : '') + '><span>' + m[1] + '</span><i><em style="width:' + pct + '%"></em></i><b>' + esc(chdText(v)) + '</b></div>';
+    });
+    keys(st).forEach(function (k) { if (k !== '姿态与交互' && k !== '当前状态' && !CHD_METERS.some(function (m) { return m[0] === k; })) rest[k] = st[k]; });
+    return chdSec('此刻', (doing || mood ? '<p class="chd-doing">' + esc(doing) + (mood ? chdChip(mood, 'accent') : '') + '</p>' : '') + (meters ? '<div class="chd-meters">' + meters + '</div>' : '') + chdDl(rest) + (recent ? '<p class="chd-recent"><i>最近</i>' + esc(recent) + '</p>' : ''));
+  }
+  function chdLook(c) {
+    var kv = [['身高', c.身高], ['颜值', c.颜值评分]].filter(function (p) { return chdKnown(p[1]); }).map(function (p) { return chdKv(p[0], p[1]); }).join('');
+    return chdSec('外貌', (chdKnown(c.外貌描写) ? '<p class="chd-desc">' + esc(chdText(c.外貌描写)) + '</p>' : '') + (kv ? '<div class="tw-flow chd-kvs">' + kv + '</div>' : ''));
+  }
+  function chdWear(nm, c) {
+    var o = c.衣着 || c.当前穿着 || c.服装;
+    var token = encodeURIComponent(nm);
+    var wrAct = isAppVisible('wardrobe') ? '<div style="margin-top:8px"><button type="button" class="ph-ui-chip" data-ph-act="chwardrobe:' + token + '">' + TW.ui.glyph('hanger') + ' 去衣柜换装 / 拍立绘</button></div>' : '';
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return chdSec('衣着', (chdKnown(o) ? '<p class="chd-desc">' + esc(chdText(o)) + '</p>' : '') + wrAct);
+    var kv = keys(o).filter(function (k) { return chdKnown(o[k]); }).map(function (k) { return chdKv(k, o[k]); }).join('');
+    return chdSec('衣着', (kv ? '<div class="tw-flow chd-kvs">' + kv + '</div>' : '') + wrAct);
+  }
+  function chdRest(c) {
+    var plain = {}, out = '';
+    keys(c).forEach(function (k) {
+      if (CHD_USED[k]) return;
+      var v = c[k];
+      if (v && typeof v === 'object' && !Array.isArray(v)) out += chdSec(k, chdDl(v));
+      else plain[k] = v;
+    });
+    return chdSec('资料', chdDl(plain)) + out;
+  }
+  function chDetail(nm, c) {
+    var secs = chdVoice(c) + chdNow(c) + chdLook(c) + chdWear(nm, c) + chdRest(c) + chdSec('归档状态', chdDl({ 变量冻结: c.变量冻结, 冻结原因: c.冻结原因, 冻结时间: c.冻结时间 })) + chdSec('备注', chdKnown(c.备注) ? '<p class="chd-note">' + esc(chdText(c.备注)) + '</p>' : '');
+    return dhead(nm, 'chback', '') + '<div class="chd">' + chdHero(nm, c) + chdActions(nm, c) + (secs ? '<div class="tw-cols chd-cols">' + secs + '</div>' : '')
+      + '<footer class="chd-foot">' + characterPendingPanel() + '<button type="button" class="chd-del" data-ph-character-delete="' + esc(encodeURIComponent(nm)) + '"' + (phCharacterBusy ? ' disabled' : '') + '>' + TW.ui.glyph('trash') + '<span>删除角色</span></button></footer></div>';
+  }
+
+  function charCard(nm, c) {
+    function known(v) { return chdKnown(v) ? chdText(v) : ''; }
+    var fav = Math.max(0, Math.min(1000, n(c.好感度))), bond = c.羁绊标签 === true, st = String(c.同行状态 || '').trim(), age = known(c.年龄), src = mediaSrc(nm, 'avatar', 'normal'), open = ' data-ph-act="chsel:' + esc(nm) + '"';
+    var status = st === '同行' ? ['同行中', 'ok'] : st === '驻守据点' ? ['驻守据点', 'accent'] : st === '失联' ? ['失联', 'danger'] : [known(st) || '未同行', 'blue'];
+    var where = known(c.位置) || (known(c.最后已知位置) ? '最后见于 ' + known(c.最后已知位置) : ''), note = known(c.心声) ? '「' + known(c.心声) + '」' : known(c.与user的关系);
+    function btn(label, verb, icon, state, now) {
+      var curSt = st === state;
+      return '<button type="button" class="ph-ui-chip dc-btn" data-ph-act="chdream:' + verb + ':' + esc(nm) + '"' + (curSt ? ' disabled aria-current="true"' : '') + '>' + TW.ui.glyph(curSt ? 'check' : icon) + (curSt ? now : label) + '</button>';
+    }
+    return '<article class="dc-card dc-person"><span class="dc-avatar dc-avatar-lg"' + open + '>' + (src ? '<img src="' + esc(src) + '" alt="' + esc(nm) + '头像">' : '<b>' + mediaInitial(nm) + '</b>') + '</span><div class="dc-person-main"' + open + '><div class="dc-person-head"><strong>' + esc(nm) + '</strong>' + (age ? '<small>' + esc(/^\d+$/.test(age) ? age + ' 岁' : age) + '</small>' : '') + (bond ? '<i class="ti ti-heart-filled" style="color:#c25a82"></i>' : '') + '<span class="dc-tag" data-dc-tone="' + status[1] + '">' + esc(status[0]) + '</span></div>'
+      + '<p class="dc-person-line">' + esc(known(c.身份) || '身份未记录') + (where ? '<span class="chl-where">' + TW.ui.glyph('pin') + esc(where) + '</span>' : '') + '</p><div class="dc-affinity"><span>好感 · ' + chFavLv(fav) + '</span><span class="dc-meter" data-dc-tone="accent"><i style="width:' + (fav / 10) + '%"></i></span><b>' + fav + '</b></div>' + (note ? '<p class="dc-person-note">' + esc(note) + '</p>' : '') + '</div>'
+      + '<div class="dc-row-actions">' + btn('邀请同行', 'follow', 'users', '同行', '同行中') + btn('留驻此处', 'stay', 'pin', '留驻', '留驻中') + btn('带回营地', 'home', 'home', '驻守据点', '驻守中') + '</div></article>';
+  }
+
+  function rosterRow(nm, c) {
+    function known(v) { return chdKnown(v) ? chdText(v) : ''; }
+    var fav = Math.max(0, Math.min(1000, n(c.好感度))), src = mediaSrc(nm, 'avatar', 'normal'), age = known(c.年龄);
+    var tag = c.羁绊标签 === true ? ['羁绊', 'accent'] : c.变量冻结 === true ? ['已冻结', ''] : /^已知/.test(String(c.角色类型 || '')) ? ['已知', 'blue'] : ['当前互动', 'ok'];
+    var line = [known(c.身份), age ? (/^\d+$/.test(age) ? age + ' 岁' : age) : '', known(c.与user的关系)].filter(Boolean).join(' · ');
+    return '<button type="button" class="chl-row" data-ph-act="chsel:' + esc(nm) + '"><span class="dc-avatar">' + (src ? '<img src="' + esc(src) + '" alt="">' : '<b>' + mediaInitial(nm) + '</b>') + '</span><span class="chl-row-main"><span class="chl-row-head"><b>' + esc(nm) + '</b><span class="dc-tag"' + (tag[1] ? ' data-dc-tone="' + tag[1] + '"' : '') + '>' + tag[0] + '</span></span>' + (line ? '<small>' + esc(line) + '</small>' : '') + '</span><span class="chl-row-fav"><b>' + fav + '</b><small>' + chFavLv(fav) + '</small></span></button>';
+  }
+
+  function appCH(S) {
+    var cs = S.角色档案 || {};
+    if (chSel && cs[chSel]) return chDetail(chSel, cs[chSel]);
+    var all = keys(cs);
+    var pick = [function (c) { return !htoRosterCharacter(c); }, function (c) { return c.羁绊标签 === true; }, function () { return true; }];
+    var tab = pick[tabIdx] ? tabIdx : 0;
+    var count = pick.map(function (f) { return all.filter(function (name) { return f(cs[name]); }).length; });
+    var h = hd('角色档案') + tabs(['角色档案 ' + count[0], '羁绊 ' + count[1], '花名册 ' + count[2]]) + characterPendingPanel();
+    var names = all.filter(function (name) { return pick[tab](cs[name]); });
+    if (!names.length) return h + emptyView(['暂无角色', '还没有羁绊角色', '还没有角色'][tab], 'users');
+    if (tab === 2) return h + '<div class="tw-cols chl-cols">' + names.map(function (name) { return rosterRow(name, cs[name]); }).join('') + '</div><p class="dc-caption">花名册是角色档案的只读映射，出场与否都列在这里。点一行查看完整档案。</p>';
+    return h + '<div class="tw-cols chl-cols">' + names.map(function (name) { return charCard(name, cs[name]); }).join('') + '</div><p class="dc-caption">邀请会写入聊天草稿，关系与决定在故事中发展。点头像或名字查看完整档案。只听说过或已离场冻结的角色在花名册里。</p>';
+  }
+
+  TW.register({
+    id: 'ch',
+    legacyChrome: true,
+    view: function (ctx) { return appCH(ctx.S); },
+  }, { replace: true });
 })();
 
 /* ---- apps/cheat.js ---- */
@@ -16776,6 +16701,151 @@ TW.legacy({
     },
     leave: function () { captureChatDraft(); flushChatStore(); st.search = ''; st.searchOpen = false; st.searchFocus = false; st.sTyping = null; st.tools = false; st.ask = null; st.form = null; st.commentOpen = ''; st.commentText = ''; tip(''); },
   });
+})();
+
+/* ---- apps/me.js ---- */
+/* 自身（独立契约 APP · 由外壳迁出，保留 legacyChrome 顶栏与成长六维雷达） */
+(function () {
+  function phHasGrowthTabs(S) {
+    if (typeof HaitianGrowth !== 'undefined' && HaitianGrowth && typeof HaitianGrowth.normalize === 'function') return true;
+    var u = (S && S.user) || {};
+    if (u.核心属性 && typeof u.核心属性 === 'object' && keys(u.核心属性).length) return true;
+    if (S && S.天赋与技能 && typeof S.天赋与技能 === 'object' && (keys(S.天赋与技能.技能 || {}).length || keys(S.天赋与技能.天赋 || {}).length)) return true;
+    return false;
+  }
+
+  function htoAttributeValues(attrs) {
+    var d = htoGrowthCurrent();
+    return HaitianGrowth.attrs.map(function (k) {
+      return Math.max(0, Math.min(99, n(attrs[k]) + (d && d.kind === 'attrs' ? n(d.deltas[k]) : 0)));
+    });
+  }
+
+  function htoAttributeRadar(attrs) {
+    var values = htoAttributeValues(attrs),
+      scale = Math.max(20, Math.ceil(Math.max.apply(null, values) / 10) * 10),
+      cx = 140,
+      cy = 114,
+      r = 78;
+    function point(i, ratio) {
+      var a = -Math.PI / 2 + i * Math.PI / 3;
+      return [cx + Math.cos(a) * r * ratio, cy + Math.sin(a) * r * ratio];
+    }
+    function polygon(ratio) {
+      return values.map(function (v, i) { return point(i, ratio).join(','); }).join(' ');
+    }
+    var h = '<svg class="ph-attr-radar" viewBox="0 0 280 230" role="img" aria-label="六维属性：' + esc(HaitianGrowth.attrs.map(function (k, i) { return k + ' ' + values[i]; }).join('，')) + '">';
+    [0.25, 0.5, 0.75, 1].forEach(function (ratio) {
+      h += '<polygon points="' + polygon(ratio) + '" class="ph-radar-ring"/>';
+    });
+    values.forEach(function (v, i) {
+      var p = point(i, 1), label = point(i, 1.24);
+      h += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0] + '" y2="' + p[1] + '" class="ph-radar-ring"/><text x="' + label[0] + '" y="' + label[1] + '" text-anchor="middle" dominant-baseline="middle">' + esc(HaitianGrowth.attrs[i]) + ' ' + v + '</text>';
+    });
+    h += '<polygon class="ph-radar-value" points="' + values.map(function (v, i) { return point(i, v / scale).join(','); }).join(' ') + '"/>';
+    values.forEach(function (v, i) {
+      var p = point(i, v / scale);
+      h += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2" fill="var(--g)"/>';
+    });
+    return h + '</svg><div class="ph-growth-note">六维图外圈 ' + scale + ' · 随属性范围缩放</div>';
+  }
+
+  function htoAttributeBar(k, attrs) {
+    var index = HaitianGrowth.attrs.indexOf(k), v = htoAttributeValues(attrs)[index];
+    return '<div class="ph-attr-meter" role="progressbar" aria-label="' + esc(k) + '属性点" aria-valuemin="0" aria-valuemax="99" aria-valuenow="' + v + '"><i style="width:' + (v / 99 * 100) + '%"></i></div>';
+  }
+
+  function appMEState(S) {
+    var d = S.island || {}, u = S.user || {}, physical = Array.isArray(S.physiologyView) ? S.physiologyView : [], isIsland = !!d.runId || d.health != null;
+    var h = hd('自身') + (phHasGrowthTabs(S) ? tabs(['状态', '属性', '天赋技能']) : '');
+    function statusItem(label, shown, value, level, status, bar) {
+      level = ['normal', 'notice', 'urgent'].indexOf(level) >= 0 ? level : 'normal';
+      var ratio = Number(value), width = Number.isFinite(ratio) ? Math.max(0, Math.min(100, ratio)) : 0;
+      return '<div class="ph-survival-item" data-ph-level="' + level + '"><div class="ph-survival-line"><span>' + esc(label) + '</span><b>' + esc(shown) + '</b></div>' +
+        (status ? '<span class="ph-survival-status">' + esc(status) + '</span>' : '') +
+        (bar ? '<div class="ph-survival-meter"><i style="width:' + width + '%"></i></div>' : '') + '</div>';
+    }
+    var headTitle = isIsland ? '生存状态' : (u.姓名 ? esc(u.姓名) + ' · 状态' : '主角状态');
+    var headBadge = '';
+    if (isIsland && S.terminalSummary) {
+      headBadge = '<span class="ph-survival-points">终端点数 <b>' + n(S.terminalSummary.balance) + '</b></span>';
+    } else {
+      var moneyBits = [];
+      if (u.现金 != null) moneyBits.push('现金 <b>' + esc(u.现金) + '</b>');
+      if (u.存款 != null && Number(u.存款) !== 0) moneyBits.push('存款 <b>' + esc(u.存款) + '</b>');
+      if (S.系统 && S.系统.积分 != null && Number(S.系统.积分) !== 0) moneyBits.push('积分 <b>' + esc(S.系统.积分) + '</b>');
+      if (!moneyBits.length && u.状态) moneyBits.push('<b>' + esc(u.状态) + '</b>');
+      headBadge = moneyBits.length ? '<span class="ph-survival-points">' + moneyBits.join(' · ') + '</span>' : '';
+    }
+    h += '<section class="ph-gl ph-survival" aria-label="主角状态"><div class="ph-survival-head"><strong>' + headTitle + '</strong>' + headBadge + '</div><div class="ph-survival-grid">';
+    if (isIsland) {
+      var life = Math.max(0, Math.min(100, n(d.health)));
+      h += statusItem('生命', life + ' / 100', life, life <= 30 ? 'urgent' : life <= 60 ? 'notice' : 'normal', '', true);
+    }
+    [['体力', u.体力], ['饱腹', u.饱腹值], ['水分', u.水分值], ['洁净', u.洁净值]].forEach(function (row) {
+      var hasVal = row[1] !== undefined && row[1] !== null && row[1] !== '';
+      var value = hasVal ? Math.max(0, Math.min(100, n(row[1]))) : 100;
+      var lv = value <= 25 ? 'urgent' : value <= 50 ? 'notice' : 'normal';
+      h += statusItem(row[0], hasVal ? (value + ' / 100') : '—', hasVal ? value : 0, hasVal ? lv : 'normal', '', true);
+    });
+    physical.filter(function (row) { return row && ['体温', '尿意', '疲劳', '疼痛'].indexOf(row.key) >= 0; }).forEach(function (row) {
+      var value = Number(row.value), shown = row.display || ((Number.isFinite(value) ? value : '—') + (row.unit || ''));
+      h += statusItem(row.label || row.key, shown, value, row.level, row.status || '', row.key !== '体温');
+    });
+    h += '</div></section>';
+    var meWr = isAppVisible('wardrobe') ? '<div class="tw-flow chd-tools" style="margin:0 0 10px"><button type="button" data-ph-act="chwardrobe:%E7%8E%A9%E5%AE%B6">' + TW.ui.glyph('hanger') + '<span>打开我的衣柜</span></button>' + (isAppVisible('paint') ? '<button type="button" data-ph-act="chpaint:portrait:%E7%8E%A9%E5%AE%B6">' + TW.ui.glyph('palette') + '<span>AI 绘坊</span></button>' : '') + '</div>' : '';
+    return h + meWr + htoGrowthSummary(S) + htoUserDetails(S);
+  }
+
+  function appME(S) {
+    var hasGrowth = phHasGrowthTabs(S);
+    if (tabIdx === 0 || !hasGrowth) return appMEState(S);
+    if (typeof HaitianGrowth === 'undefined' || !HaitianGrowth || typeof HaitianGrowth.normalize !== 'function') {
+      var h0 = hd('自身') + tabs(['状态', '属性', '天赋技能']);
+      if (tabIdx === 1) {
+        var uAttrs = (S.user && S.user.核心属性) || {};
+        return h0 + (keys(uAttrs).length ? htoVariablePanel('核心属性', uAttrs, '/user/核心属性', true) : '<div class="ph-gl">当前角色卡未配置核心属性。</div>');
+      }
+      var rawTs = S.天赋与技能 || {};
+      return h0 + (keys(rawTs).length ? htoVariablePanel('天赋与技能', rawTs, '/天赋与技能', true) : '<div class="ph-gl">当前角色卡未配置天赋与技能。</div>');
+    }
+    var h = hd('自身') + tabs(['状态', '属性', '天赋技能']) + htoGrowthSummary(S), d = htoGrowthCurrent(), view = S;
+    try { view = d && d.preview.needsMigration ? d.preview.stat : HaitianGrowth.normalize(S); } catch (error) { return h + '<div class="ph-gl">' + esc(error.message) + '</div>' + htoGrowthControls('skills', S); }
+    if (d && d.preview.needsMigration) view = d.preview.stat;
+    var kind = tabIdx === 1 ? 'attrs' : 'skills';
+    h += htoGrowthControls(kind, view);
+    if (tabIdx === 1) {
+      var attrs = view.user.核心属性 || {}, total = 0;
+      h += '<div class="ph-gl ph-growth">' + htoAttributeRadar(attrs);
+      HaitianGrowth.attrs.forEach(function (k) {
+        var v = n(attrs[k]), mod = Math.floor((v - 10) / 2);
+        total += v;
+        h += '<div class="ph-growth-attribute"><div><b>' + esc(k) + '</b><span>' + v + ' · 调整 ' + (mod > 0 ? '+' : '') + mod + '</span></div>' + htoGrowthAdjust('attrs', k) + '</div>' + htoAttributeBar(k, attrs);
+      });
+      return h + '<div class="ph-growth-note">合计 ' + total + ' · 开局六维共60点；升级点数另行结算。调整值 = floor((属性−10)/2)</div></div>';
+    }
+    var ts = view.天赋与技能 || {}, talents = ts.天赋 || {}, skills = ts.技能 || {};
+    h += '<div class="ph-growth-label">技能与熟练经验</div>';
+    keys(skills).forEach(function (k) {
+      var s = skills[k], lv = HaitianGrowth.level(s.技能等级), b = HaitianGrowth.bonus(lv), xp = s.熟练经验 || 0;
+      h += '<div class="ph-gl ph-growth"><div class="ph-growth-line"><b>' + esc(s.技能名称 || k) + '</b><span>' + esc(s.技能等级) + ' · ' + b.阶段 + '</span></div>';
+      h += '<div class="ph-growth-line ph-growth-note"><span>熟练经验 ' + xp + (lv === 15 ? ' · 已满级' : ' / ' + HaitianGrowth.skillCost(lv)) + '</span><span>通用检定 ' + (b.通用 >= 0 ? '+' : '') + b.通用 + '</span></div><div class="ph-bar"><i style="width:' + (lv === 15 ? 100 : Math.min(100, 100 * xp / HaitianGrowth.skillCost(lv))) + '%;background:var(--g)"></i></div>';
+      h += '<div>' + esc(s.技能效果 || '') + '</div>';
+      if (s.技能熟练度 && s.技能熟练度 !== b.阶段) h += '<div class="ph-growth-note">熟练描述：' + esc(s.技能熟练度) + '</div>';
+      h += htoGrowthAdjust('skills', k) + '<button type="button" class="ph-ui-chip" data-ph-act="gr:skilldel:' + esc(encodeURIComponent(k)) + '"' + (d ? ' disabled' : '') + '>删除技能</button></div>';
+    });
+    if (!keys(skills).length) h += '<div class="ph-gl">暂无技能；首次实际尝试会建立技能并获得经验。</div>';
+    h += '<div class="ph-growth-label">天赋</div>';
+    keys(talents).forEach(function (k) { h += htoTalentCard(k, talents[k]); });
+    if (!keys(talents).length) h += '<div class="ph-gl">暂无天赋</div>';
+    return h;
+  }
+
+  TW.register({
+    id: 'me',
+    legacyChrome: true,
+    view: function (ctx) { return appME(ctx.S); },
+  }, { replace: true });
 })();
 
 /* ---- apps/memory.js ---- */
@@ -22342,7 +22412,7 @@ TW.shop = (function () {
       }
     } catch (e) {}
     h += '<section class="st-card st-about"><div class="st-card-h"><b>关于</b></div>' +
-      '<div class="st-kv"><span>小手机版本</span><b>' + esc((typeof PHONE_BUILD === 'string' && PHONE_BUILD) || 'UniPhone v1.1.3') + '</b></div>' +
+      '<div class="st-kv"><span>小手机版本</span><b>' + esc((typeof PHONE_BUILD === 'string' && PHONE_BUILD) || 'UniPhone v1.2.0') + '</b></div>' +
       '<div class="st-kv"><span>当前角色卡</span><b>' + esc(charCardName()) + '</b></div>' +
       '<div class="st-kv"><span>桌面应用</span><b>已启用 ' + enabledCnt + ' / ' + APPS.length + '</b></div>' +
       (hasHostMgr ? '<div class="st-chips-wrap" style="margin-top:8px">' +
@@ -22647,6 +22717,27 @@ TW.shop = (function () {
       st.appQuery = ''; st.qTyping = null; st.previewRules = false; st.varTip = '';
     },
   });
+})();
+
+/* ---- apps/summon.js ---- */
+/* 抽卡与召唤（独立契约 APP · 桥接 IslandUI 抽卡终端，保留 legacyChrome） */
+(function () {
+  function fallbackView() {
+    var a = (typeof A === 'function' ? A('summon') : null) || { n: '抽卡与召唤' };
+    return hd(a.n) + '<section class="ph-gl" style="padding:16px;margin-bottom:12px"><b>' + esc(a.n) + '</b><p style="font-size:12px;color:var(--t2);line-height:1.7;margin-top:8px">抽卡终端暂时未就绪。</p></section>';
+  }
+
+  TW.register({
+    id: 'summon',
+    legacyChrome: true,
+    view: function (ctx) {
+      try {
+        return window.__IslandUI.view('summon', ctx.S);
+      } catch (e) {
+        return fallbackView();
+      }
+    },
+  }, { replace: true });
 })();
 
 /* ---- apps/vehicle.js ---- */
@@ -24906,7 +24997,7 @@ TW.shop = (function () {
       setCount: cleanPack.sets.length,
       imageCount: imgIndex.length,
       coverRef: imgIndex[0] ? imgIndex[0].ref : '',
-      uniphoneVersion: '1.1.3'
+      uniphoneVersion: '1.2.0'
     };
 
     var readmeLines = [
@@ -28095,7 +28186,212 @@ TW.shop = (function () {
   });
 })();
 
-var VIEWS={ch:appCH};['summon'].forEach(function(id){VIEWS[id]=function(S){return window.__IslandUI.view(id,S)}});VIEWS.me=function(S){return appME(S)};TW.bindViews(VIEWS);TW.shellOverlay=chModalOverlay;
+var VIEWS={};TW.bindViews(VIEWS);TW.shellOverlay=chModalOverlay;
+function __twBuildRuntimeEnv(){
+var e=Object.create(null);
+e.A=A;e.actAssets=actAssets;e.actGrowth=actGrowth;e.actionForTarget=actionForTarget;e.activeLayout=activeLayout;e.addWidget=addWidget;e.afterChatRound=afterChatRound;e.aiBridge=aiBridge;e.aiClearKey=aiClearKey;e.aiFailure=aiFailure;e.aiFetchModels=aiFetchModels;e.aiSave=aiSave;e.aiStateApply=aiStateApply;e.aiSync=aiSync;e.appAt=appAt;e.appHideScopeKey=appHideScopeKey;e.appNavBar=appNavBar;e.applyUi=applyUi;e.assetCommit=assetCommit;e.assetEntry=assetEntry;e.assetLocation=assetLocation;e.assetName=assetName;e.assetRefId=assetRefId;e.assetState=assetState;e.assetStorageLabel=assetStorageLabel;e.blurContentInput=blurContentInput;e.bondCharacter=bondCharacter;e.buildPhDigest=buildPhDigest;e.cancelContent=cancelContent;e.cancelMarket=cancelMarket;e.captureChatDraft=captureChatDraft;e.captureContentDraft=captureContentDraft;e.captureMarketDraft=captureMarketDraft;e.chFavLv=chFavLv;e.chModalOverlay=chModalOverlay;e.characterAvailable=characterAvailable;e.characterAvatar=characterAvatar;e.characterDeleteButton=characterDeleteButton;e.characterLocks=characterLocks;e.characterPendingPanel=characterPendingPanel;e.characterPortrait=characterPortrait;e.characterValidGroup=characterValidGroup;e.chatBubble=chatBubble;e.chatDecode=chatDecode;e.chatEnsureScope=chatEnsureScope;e.chatGroupById=chatGroupById;e.chatGroupKey=chatGroupKey;e.chatGroupSystemPrompt=chatGroupSystemPrompt;e.chatHelper=chatHelper;e.chatScopeId=chatScopeId;e.chatSelKind=chatSelKind;e.chatSystemPrompt=chatSystemPrompt;e.chatTailUserRun=chatTailUserRun;e.chatThreadKeyOf=chatThreadKeyOf;e.chatTime=chatTime;e.closeMediaPopover=closeMediaPopover;e.closestAttr=closestAttr;e.cnNumber=cnNumber;e.commitCharacterBond=commitCharacterBond;e.commitCharacterDelete=commitCharacterDelete;e.commitCharacterRename=commitCharacterRename;e.contactDigestName=contactDigestName;e.contactName=contactName;e.contentContext=contentContext;e.contentEnsureScope=contentEnsureScope;e.contentRecord=contentRecord;e.contentSafeId=contentSafeId;e.contentSystemPrompt=contentSystemPrompt;e.contentText=contentText;e.contentTime=contentTime;e.currentHomePage=currentHomePage;e.deleteWidget=deleteWidget;e.deliver=deliver;e.dhead=dhead;e.displayValue=displayValue;e.dreamCharacter=dreamCharacter;e.drow=drow;e.dsec=dsec;e.editableElement=editableElement;e.editableInputFocused=editableInputFocused;e.effectiveHomeLayout=effectiveHomeLayout;e.effectiveMotionMode=effectiveMotionMode;e.emptyMarketCatalog=emptyMarketCatalog;e.emptyMarketStore=emptyMarketStore;e.emptyView=emptyView;e.enterHomeEdit=enterHomeEdit;e.esc=esc;e.exitHomeEdit=exitHomeEdit;e.externalScopeChanged=externalScopeChanged;e.fillCharacter=fillCharacter;e.firstEntry=firstEntry;e.firstFreeRect=firstFreeRect;e.floorCtx=floorCtx;e.floorCurrent=floorCurrent;e.floorLimitApply=floorLimitApply;e.floorLogChat=floorLogChat;e.flushChatStore=flushChatStore;e.flushContentStore=flushContentStore;e.flushExternalRender=flushExternalRender;e.flushMarketStore=flushMarketStore;e.fsRailHtml=fsRailHtml;e.gestureBusy=gestureBusy;e.getStat=getStat;e.giAppearanceSnapshot=giAppearanceSnapshot;e.giApplyRoleItem=giApplyRoleItem;e.giBlob=giBlob;e.giBuildNovelPayload=giBuildNovelPayload;e.giBuildStructuredPlan=giBuildStructuredPlan;e.giCallComfyViaSt=giCallComfyViaSt;e.giCallNovelDirect=giCallNovelDirect;e.giCallOpenAiCompat=giCallOpenAiCompat;e.giCallSdWebUi=giCallSdWebUi;e.giCallStNovel=giCallStNovel;e.giCancel=giCancel;e.giCharCenter=giCharCenter;e.giCharacterIdentity=giCharacterIdentity;e.giCharacterWardrobeText=giCharacterWardrobeText;e.giCheck=giCheck;e.giCleanTagText=giCleanTagText;e.giClearSecret=giClearSecret;e.giCommit=giCommit;e.giCommitImport=giCommitImport;e.giCompressImageDataUrl=giCompressImageDataUrl;e.giDataUrl=giDataUrl;e.giDecode=giDecode;e.giDefaultSettings=giDefaultSettings;e.giDeleteCharTag=giDeleteCharTag;e.giDeleteFile=giDeleteFile;e.giDeleteItem=giDeleteItem;e.giDeletePreset=giDeletePreset;e.giDeleteScene=giDeleteScene;e.giDispatchImage=giDispatchImage;e.giDownloadBlob=giDownloadBlob;e.giDownloadItem=giDownloadItem;e.giEnsure=giEnsure;e.giEnvSummary=giEnvSummary;e.giError=giError;e.giExportBackup=giExportBackup;e.giExportStudioJson=giExportStudioJson;e.giExtractCharTags=giExtractCharTags;e.giFetchImage=giFetchImage;e.giFind=giFind;e.giGenerate=giGenerate;e.giGenerateAsync=giGenerateAsync;e.giGetPreset=giGetPreset;e.giGetScene=giGetScene;e.giGetSecret=giGetSecret;e.giHasSecret=giHasSecret;e.giHash=giHash;e.giHostOrigin=giHostOrigin;e.giIdbGet=giIdbGet;e.giIdbOpen=giIdbOpen;e.giImageBridgeGenerate=giImageBridgeGenerate;e.giImageUrl=giImageUrl;e.giImportStudioJson=giImportStudioJson;e.giImportWardrobeImage=giImportWardrobeImage;e.giIsNaiV4Model=giIsNaiV4Model;e.giKnownCharacters=giKnownCharacters;e.giLoad=giLoad;e.giMergedCharacters=giMergedCharacters;e.giNormalizeApiBase=giNormalizeApiBase;e.giNormalizePos=giNormalizePos;e.giNormalizeSettings=giNormalizeSettings;e.giNormalizeStudio=giNormalizeStudio;e.giNotify=giNotify;e.giObserveMedia=giObserveMedia;e.giPayload=giPayload;e.giPeopleCountTag=giPeopleCountTag;e.giPrepareImportFile=giPrepareImportFile;e.giProbeRoles=giProbeRoles;e.giProviderInfo=giProviderInfo;e.giQuickOutfitTags=giQuickOutfitTags;e.giReadSecretsMap=giReadSecretsMap;e.giReadWardrobeImageForPack=giReadWardrobeImageForPack;e.giRebindChatRefs=giRebindChatRefs;e.giRecoverRow=giRecoverRow;e.giRepaint=giRepaint;e.giRequest=giRequest;e.giRoleEntries=giRoleEntries;e.giRoleKeyOf=giRoleKeyOf;e.giRoleMediaHas=giRoleMediaHas;e.giRoleMediaSrc=giRoleMediaSrc;e.giRolePromptFor=giRolePromptFor;e.giRound64=giRound64;e.giSaveCharTag=giSaveCharTag;e.giSavePreset=giSavePreset;e.giSaveScene=giSaveScene;e.giSaveSecret=giSaveSecret;e.giSaveSettings=giSaveSettings;e.giSaveStudio=giSaveStudio;e.giScanRecovery=giScanRecovery;e.giSetAuto=giSetAuto;e.giSetItemAsRole=giSetItemAsRole;e.giSettings=giSettings;e.giStRequestHeaders=giStRequestHeaders;e.giStudio=giStudio;e.giStudioRaw=giStudioRaw;e.giTestGenerate=giTestGenerate;e.giUnpackNovelZip=giUnpackNovelZip;e.giValidateImageBytes=giValidateImageBytes;e.giWardrobeBindImage=giWardrobeBindImage;e.giWardrobeSetsOf=giWardrobeSetsOf;e.giWardrobeSlotText=giWardrobeSlotText;e.gridAppCount=gridAppCount;e.gridKey=gridKey;e.gridPos=gridPos;e.hasContentControlTags=hasContentControlTags;e.hasVal=hasVal;e.hd=hd;e.homeMetrics=homeMetrics;e.homePageCount=homePageCount;e.hostTop=hostTop;e.htoAppBegin=htoAppBegin;e.htoAppClean=htoAppClean;e.htoAppPaint=htoAppPaint;e.htoAppPreview=htoAppPreview;e.htoAppRest=htoAppRest;e.htoCreatePager=htoCreatePager;e.htoDeleteSkill=htoDeleteSkill;e.htoEnvironmentDetails=htoEnvironmentDetails;e.htoFeedFallbackPanel=htoFeedFallbackPanel;e.htoGrowthAdjust=htoGrowthAdjust;e.htoGrowthButton=htoGrowthButton;e.htoGrowthControls=htoGrowthControls;e.htoGrowthCurrent=htoGrowthCurrent;e.htoGrowthScopeKey=htoGrowthScopeKey;e.htoGrowthSummary=htoGrowthSummary;e.htoPickVariables=htoPickVariables;e.htoRememberVariablePanels=htoRememberVariablePanels;e.htoRosterCharacter=htoRosterCharacter;e.htoTalentCard=htoTalentCard;e.htoUserDetails=htoUserDetails;e.htoVariablePanel=htoVariablePanel;e.htoVariableRows=htoVariableRows;e.ic=ic;e.insertGeneratedNews=insertGeneratedNews;e.inside=inside;e.interactiveTarget=interactiveTarget;e.isAppVisible=isAppVisible;e.isEmptyValue=isEmptyValue;e.karmaColor=karmaColor;e.keys=keys;e.loadUi=loadUi;e.marketAdoptRpClock=marketAdoptRpClock;e.marketCash=marketCash;e.marketCashOk=marketCashOk;e.marketCashText=marketCashText;e.marketCatalogRecord=marketCatalogRecord;e.marketContext=marketContext;e.marketDefaults=marketDefaults;e.marketEnsureScope=marketEnsureScope;e.marketHourMinute=marketHourMinute;e.marketHours=marketHours;e.marketKind=marketKind;e.marketKindName=marketKindName;e.marketLeadMinutes=marketLeadMinutes;e.marketLeadText=marketLeadText;e.marketMoney=marketMoney;e.marketMoneyText=marketMoneyText;e.marketNumber=marketNumber;e.marketPrice=marketPrice;e.marketRpClock=marketRpClock;e.marketRpValue=marketRpValue;e.marketSalvage=marketSalvage;e.marketSettings=marketSettings;e.marketSystemPrompt=marketSystemPrompt;e.marketText=marketText;e.mediaActionButton=mediaActionButton;e.mediaActionRow=mediaActionRow;e.mediaAsset=mediaAsset;e.mediaAssetKey=mediaAssetKey;e.mediaExact=mediaExact;e.mediaImportLocal=mediaImportLocal;e.mediaImportUrl=mediaImportUrl;e.mediaInitial=mediaInitial;e.mediaNextPortrait=mediaNextPortrait;e.mediaPopover=mediaPopover;e.mediaPopoverHtml=mediaPopoverHtml;e.mediaPortraitCycle=mediaPortraitCycle;e.mediaRemove=mediaRemove;e.mediaSrc=mediaSrc;e.mediaUpsert=mediaUpsert;e.mediaVariableApi=mediaVariableApi;e.mediaVariantLabel=mediaVariantLabel;e.metricsFromGridKey=metricsFromGridKey;e.mini=mini;e.motionClick=motionClick;e.motionColor=motionColor;e.motionDrop=motionDrop;e.motionEase=motionEase;e.motionGhost=motionGhost;e.motionIcon=motionIcon;e.motionInterrupt=motionInterrupt;e.motionLevel=motionLevel;e.motionOnScreen=motionOnScreen;e.motionPlan=motionPlan;e.motionRect=motionRect;e.motionRun=motionRun;e.motionScrollCopy=motionScrollCopy;e.motionStop=motionStop;e.motionStrip=motionStrip;e.motionToken=motionToken;e.n=n;e.navBar=navBar;e.nearbyPeople=nearbyPeople;e.nearestFreeCell=nearestFreeCell;e.nextRecordId=nextRecordId;e.normalizeAppLayout=normalizeAppLayout;e.normalizeChatStore=normalizeChatStore;e.normalizeContentNews=normalizeContentNews;e.normalizeContentSearch=normalizeContentSearch;e.normalizeContentStore=normalizeContentStore;e.normalizeLayoutProfile=normalizeLayoutProfile;e.normalizeMarketCatalog=normalizeMarketCatalog;e.normalizeMarketItem=normalizeMarketItem;e.normalizeMarketOrder=normalizeMarketOrder;e.normalizeMarketSettings=normalizeMarketSettings;e.normalizeMarketStore=normalizeMarketStore;e.normalizeMediaMeta=normalizeMediaMeta;e.normalizeUi=normalizeUi;e.normalizeWidgetLayout=normalizeWidgetLayout;e.occupiedOnPage=occupiedOnPage;e.onBodyScroll=onBodyScroll;e.onCharacterChange=onCharacterChange;e.onCharacterMediaClick=onCharacterMediaClick;e.onMediaKey=onMediaKey;e.onMediaViewport=onMediaViewport;e.openMediaPopover=openMediaPopover;e.pageFeed=pageFeed;e.pageGrid=pageGrid;e.pageLabelText=pageLabelText;e.pageNumber=pageNumber;e.pageOrder=pageOrder;e.parseContentJson=parseContentJson;e.persistAppLayout=persistAppLayout;e.persistChatStore=persistChatStore;e.persistContentSnapshot=persistContentSnapshot;e.persistLayouts=persistLayouts;e.persistMarketSnapshot=persistMarketSnapshot;e.persistUi=persistUi;e.phCheckRecords=phCheckRecords;e.phClosePortrait=phClosePortrait;e.phConvertProfile=phConvertProfile;e.phEnvKnown=phEnvKnown;e.phEnvironmentPlace=phEnvironmentPlace;e.phFloorLogOn=phFloorLogOn;e.phFormatFailure=phFormatFailure;e.phFormatNotice=phFormatNotice;e.phFormatOutfitSummary=phFormatOutfitSummary;e.phNumericField=phNumericField;e.phParseJsonFormat=phParseJsonFormat;e.phPortraitLarge=phPortraitLarge;e.phShowPortrait=phShowPortrait;e.phSyncPortraitScope=phSyncPortraitScope;e.placeWidget=placeWidget;e.positionMediaPopover=positionMediaPopover;e.publishPerfMode=publishPerfMode;e.queueExternalRender=queueExternalRender;e.readChatStore=readChatStore;e.readChatValue=readChatValue;e.readContentStore=readContentStore;e.readMarketStore=readMarketStore;e.readStoredUi=readStoredUi;e.refreshHostTop=refreshHostTop;e.refreshMarket=refreshMarket;e.refreshMediaPopover=refreshMediaPopover;e.refreshPhDigest=refreshPhDigest;e.removeRecord=removeRecord;e.render=render;e.requestCharacterBond=requestCharacterBond;e.requestCharacterDelete=requestCharacterDelete;e.requestCharacterRename=requestCharacterRename;e.requestExternalRender=requestExternalRender;e.resetHiddenApps=resetHiddenApps;e.resizeWidget=resizeWidget;e.runAction=runAction;e.runMediaAction=runMediaAction;e.safeBackground=safeBackground;e.scheduleChatStore=scheduleChatStore;e.scheduleContentStore=scheduleContentStore;e.scheduleMarketStore=scheduleMarketStore;e.searchWidgetCard=searchWidgetCard;e.seedSearchWidget=seedSearchWidget;e.setAppVisible=setAppVisible;e.setPhFloorLog=setPhFloorLog;e.shMediaVariableApi=shMediaVariableApi;e.shouldRenderValue=shouldRenderValue;e.slotKey=slotKey;e.squadFollow=squadFollow;e.stopMarketTransient=stopMarketTransient;e.storeUiSaved=storeUiSaved;e.streamBackup=streamBackup;e.streamCompat=streamCompat;e.streamCtx=streamCtx;e.streamSnapshot=streamSnapshot;e.streamStatus=streamStatus;e.streamSync=streamSync;e.submitChModal=submitChModal;e.submitContent=submitContent;e.summary=summary;e.syncAppChrome=syncAppChrome;e.syncFsChrome=syncFsChrome;e.syncHiddenApps=syncHiddenApps;e.syncNavPlacement=syncNavPlacement;e.syncNavState=syncNavState;e.syncToastLift=syncToastLift;e.systemReducedMotion=systemReducedMotion;e.tabs=tabs;e.tickHX=tickHX;e.titleScroll=titleScroll;e.toggleFullscreen=toggleFullscreen;e.trimEmptyPages=trimEmptyPages;e.uiChoice=uiChoice;e.uiColor=uiColor;e.uiCopy=uiCopy;e.uiPreset=uiPreset;e.updateUiSetting=updateUiSetting;e.viewKey=viewKey;e.viewportBox=viewportBox;e.visibleCharacter=visibleCharacter;e.widgetBlocked=widgetBlocked;e.widgetByType=widgetByType;e.widgetCard=widgetCard;e.widgetCells=widgetCells;e.widgetChip=widgetChip;e.widgetContent=widgetContent;e.widgetDef=widgetDef;e.widgetEmpty=widgetEmpty;e.widgetKnownCount=widgetKnownCount;e.widgetLead=widgetLead;e.widgetMetric=widgetMetric;e.widgetPlace=widgetPlace;e.widgetRow=widgetRow;e.widgetSelfCore=widgetSelfCore;e.widgetSelfPhys=widgetSelfPhys;e.widgetSizeValid=widgetSizeValid;e.widgetText=widgetText;e.widgetTime=widgetTime;e.widgetTray=widgetTray;e.writeChatValue=writeChatValue;
+Object.defineProperties(e,{
+APPS:{enumerable:true,get:function(){return APPS},set:function(_v){APPS=_v}},
+APP_DEFAULT:{enumerable:true,get:function(){return APP_DEFAULT},set:function(_v){APP_DEFAULT=_v}},
+APP_HIDE_PREFIX:{enumerable:true,get:function(){return APP_HIDE_PREFIX},set:function(_v){APP_HIDE_PREFIX=_v}},
+APP_LAYOUT_DEFAULT:{enumerable:true,get:function(){return APP_LAYOUT_DEFAULT},set:function(_v){APP_LAYOUT_DEFAULT=_v}},
+CHAT_STORE_KEY:{enumerable:true,get:function(){return CHAT_STORE_KEY},set:function(_v){CHAT_STORE_KEY=_v}},
+CONTENT_STORE_KEY:{enumerable:true,get:function(){return CONTENT_STORE_KEY},set:function(_v){CONTENT_STORE_KEY=_v}},
+DOCK_SLOT_COUNT:{enumerable:true,get:function(){return DOCK_SLOT_COUNT},set:function(_v){DOCK_SLOT_COUNT=_v}},
+EMPTY_STAT:{enumerable:true,get:function(){return EMPTY_STAT},set:function(_v){EMPTY_STAT=_v}},
+EXT_ACTIONS:{enumerable:true,get:function(){return EXT_ACTIONS},set:function(_v){EXT_ACTIONS=_v}},
+EXT_TICKS:{enumerable:true,get:function(){return EXT_TICKS},set:function(_v){EXT_TICKS=_v}},
+GI_BUILTIN_PRESETS:{enumerable:true,get:function(){return GI_BUILTIN_PRESETS},set:function(_v){GI_BUILTIN_PRESETS=_v}},
+GI_BUILTIN_SCENES:{enumerable:true,get:function(){return GI_BUILTIN_SCENES},set:function(_v){GI_BUILTIN_SCENES=_v}},
+GI_KEY:{enumerable:true,get:function(){return GI_KEY},set:function(_v){GI_KEY=_v}},
+GI_LABELS:{enumerable:true,get:function(){return GI_LABELS},set:function(_v){GI_LABELS=_v}},
+GI_NAI_MODELS:{enumerable:true,get:function(){return GI_NAI_MODELS},set:function(_v){GI_NAI_MODELS=_v}},
+GI_NAI_SAMPLERS:{enumerable:true,get:function(){return GI_NAI_SAMPLERS},set:function(_v){GI_NAI_SAMPLERS=_v}},
+GI_OUTFIT_DICT:{enumerable:true,get:function(){return GI_OUTFIT_DICT},set:function(_v){GI_OUTFIT_DICT=_v}},
+GI_PROVIDERS:{enumerable:true,get:function(){return GI_PROVIDERS},set:function(_v){GI_PROVIDERS=_v}},
+GI_SECRETS_KEY:{enumerable:true,get:function(){return GI_SECRETS_KEY},set:function(_v){GI_SECRETS_KEY=_v}},
+GI_SETTINGS_KEY:{enumerable:true,get:function(){return GI_SETTINGS_KEY},set:function(_v){GI_SETTINGS_KEY=_v}},
+GI_STUDIO_KEY:{enumerable:true,get:function(){return GI_STUDIO_KEY},set:function(_v){GI_STUDIO_KEY=_v}},
+HOME_PAGE_MAX:{enumerable:true,get:function(){return HOME_PAGE_MAX},set:function(_v){HOME_PAGE_MAX=_v}},
+HaitianGrowth:{enumerable:true,get:function(){return HaitianGrowth},set:function(_v){HaitianGrowth=_v}},
+MARKET_CASH:{enumerable:true,get:function(){return MARKET_CASH},set:function(_v){MARKET_CASH=_v}},
+MARKET_FIELD_WORDS:{enumerable:true,get:function(){return MARKET_FIELD_WORDS},set:function(_v){MARKET_FIELD_WORDS=_v}},
+MARKET_STORE_KEY:{enumerable:true,get:function(){return MARKET_STORE_KEY},set:function(_v){MARKET_STORE_KEY=_v}},
+MEDIA_MAX_LOCAL:{enumerable:true,get:function(){return MEDIA_MAX_LOCAL},set:function(_v){MEDIA_MAX_LOCAL=_v}},
+MOTION_SCROLLERS:{enumerable:true,get:function(){return MOTION_SCROLLERS},set:function(_v){MOTION_SCROLLERS=_v}},
+MOTION_STRIP:{enumerable:true,get:function(){return MOTION_STRIP},set:function(_v){MOTION_STRIP=_v}},
+PHONE_BUILD:{enumerable:true,get:function(){return PHONE_BUILD},set:function(_v){PHONE_BUILD=_v}},
+PH_FLOORLOG_LS:{enumerable:true,get:function(){return PH_FLOORLOG_LS},set:function(_v){PH_FLOORLOG_LS=_v}},
+STREAM_BACKUP:{enumerable:true,get:function(){return STREAM_BACKUP},set:function(_v){STREAM_BACKUP=_v}},
+STREAM_KEYS:{enumerable:true,get:function(){return STREAM_KEYS},set:function(_v){STREAM_KEYS=_v}},
+THEME_LINKS:{enumerable:true,get:function(){return THEME_LINKS},set:function(_v){THEME_LINKS=_v}},
+TW:{enumerable:true,get:function(){return TW},set:function(_v){TW=_v}},
+TW_GLYPHS:{enumerable:true,get:function(){return TW_GLYPHS},set:function(_v){TW_GLYPHS=_v}},
+TW_THEME_KNOBS:{enumerable:true,get:function(){return TW_THEME_KNOBS},set:function(_v){TW_THEME_KNOBS=_v}},
+ThomasImages:{enumerable:true,get:function(){return ThomasImages},set:function(_v){ThomasImages=_v}},
+UI_BOOLEAN_SETTINGS:{enumerable:true,get:function(){return UI_BOOLEAN_SETTINGS},set:function(_v){UI_BOOLEAN_SETTINGS=_v}},
+UI_DEFAULT:{enumerable:true,get:function(){return UI_DEFAULT},set:function(_v){UI_DEFAULT=_v}},
+UI_KEY:{enumerable:true,get:function(){return UI_KEY},set:function(_v){UI_KEY=_v}},
+UI_LEGACY_KEY:{enumerable:true,get:function(){return UI_LEGACY_KEY},set:function(_v){UI_LEGACY_KEY=_v}},
+UI_NUMBER_SETTINGS:{enumerable:true,get:function(){return UI_NUMBER_SETTINGS},set:function(_v){UI_NUMBER_SETTINGS=_v}},
+UI_STRING_SETTINGS:{enumerable:true,get:function(){return UI_STRING_SETTINGS},set:function(_v){UI_STRING_SETTINGS=_v}},
+VIEWS:{enumerable:true,get:function(){return VIEWS},set:function(_v){VIEWS=_v}},
+WIDGETS:{enumerable:true,get:function(){return WIDGETS},set:function(_v){WIDGETS=_v}},
+aiBusy:{enumerable:true,get:function(){return aiBusy},set:function(_v){aiBusy=_v}},
+aiDraft:{enumerable:true,get:function(){return aiDraft},set:function(_v){aiDraft=_v}},
+aiReady:{enumerable:true,get:function(){return aiReady},set:function(_v){aiReady=_v}},
+aiTipBad:{enumerable:true,get:function(){return aiTipBad},set:function(_v){aiTipBad=_v}},
+aiTipText:{enumerable:true,get:function(){return aiTipText},set:function(_v){aiTipText=_v}},
+alive:{enumerable:true,get:function(){return alive},set:function(_v){alive=_v}},
+appReturnPage:{enumerable:true,get:function(){return appReturnPage},set:function(_v){appReturnPage=_v}},
+appSwipe:{enumerable:true,get:function(){return appSwipe},set:function(_v){appSwipe=_v}},
+assetUi:{enumerable:true,get:function(){return assetUi},set:function(_v){assetUi=_v}},
+body:{enumerable:true,get:function(){return body},set:function(_v){body=_v}},
+ca:{enumerable:true,get:function(){return ca},set:function(_v){ca=_v}},
+cachedHostTop:{enumerable:true,get:function(){return cachedHostTop},set:function(_v){cachedHostTop=_v}},
+chModal:{enumerable:true,get:function(){return chModal},set:function(_v){chModal=_v}},
+chSel:{enumerable:true,get:function(){return chSel},set:function(_v){chSel=_v}},
+charArchOpen:{enumerable:true,get:function(){return charArchOpen},set:function(_v){charArchOpen=_v}},
+charBondBusyName:{enumerable:true,get:function(){return charBondBusyName},set:function(_v){charBondBusyName=_v}},
+charTipBad:{enumerable:true,get:function(){return charTipBad},set:function(_v){charTipBad=_v}},
+charTipName:{enumerable:true,get:function(){return charTipName},set:function(_v){charTipName=_v}},
+charTipText:{enumerable:true,get:function(){return charTipText},set:function(_v){charTipText=_v}},
+charm:{enumerable:true,get:function(){return charm},set:function(_v){charm=_v}},
+chatDrafts:{enumerable:true,get:function(){return chatDrafts},set:function(_v){chatDrafts=_v}},
+chatFailedReply:{enumerable:true,get:function(){return chatFailedReply},set:function(_v){chatFailedReply=_v}},
+chatPending:{enumerable:true,get:function(){return chatPending},set:function(_v){chatPending=_v}},
+chatSaveTimer:{enumerable:true,get:function(){return chatSaveTimer},set:function(_v){chatSaveTimer=_v}},
+chatScope:{enumerable:true,get:function(){return chatScope},set:function(_v){chatScope=_v}},
+chatScrollBottom:{enumerable:true,get:function(){return chatScrollBottom},set:function(_v){chatScrollBottom=_v}},
+chatSeq:{enumerable:true,get:function(){return chatSeq},set:function(_v){chatSeq=_v}},
+chatStore:{enumerable:true,get:function(){return chatStore},set:function(_v){chatStore=_v}},
+chatTipBad:{enumerable:true,get:function(){return chatTipBad},set:function(_v){chatTipBad=_v}},
+chatTipRole:{enumerable:true,get:function(){return chatTipRole},set:function(_v){chatTipRole=_v}},
+chatTipText:{enumerable:true,get:function(){return chatTipText},set:function(_v){chatTipText=_v}},
+contentDraft:{enumerable:true,get:function(){return contentDraft},set:function(_v){contentDraft=_v}},
+contentFormatNotes:{enumerable:true,get:function(){return contentFormatNotes},set:function(_v){contentFormatNotes=_v}},
+contentPending:{enumerable:true,get:function(){return contentPending},set:function(_v){contentPending=_v}},
+contentSaveTimer:{enumerable:true,get:function(){return contentSaveTimer},set:function(_v){contentSaveTimer=_v}},
+contentScope:{enumerable:true,get:function(){return contentScope},set:function(_v){contentScope=_v}},
+contentSeq:{enumerable:true,get:function(){return contentSeq},set:function(_v){contentSeq=_v}},
+contentStore:{enumerable:true,get:function(){return contentStore},set:function(_v){contentStore=_v}},
+contentTipBad:{enumerable:true,get:function(){return contentTipBad},set:function(_v){contentTipBad=_v}},
+contentTipText:{enumerable:true,get:function(){return contentTipText},set:function(_v){contentTipText=_v}},
+cur:{enumerable:true,get:function(){return cur},set:function(_v){cur=_v}},
+dataSrc:{enumerable:true,get:function(){return dataSrc},set:function(_v){dataSrc=_v}},
+disposers:{enumerable:true,get:function(){return disposers},set:function(_v){disposers=_v}},
+drawer:{enumerable:true,get:function(){return drawer},set:function(_v){drawer=_v}},
+externalRenderDeferred:{enumerable:true,get:function(){return externalRenderDeferred},set:function(_v){externalRenderDeferred=_v}},
+externalRenderFlushed:{enumerable:true,get:function(){return externalRenderFlushed},set:function(_v){externalRenderFlushed=_v}},
+externalRenderPending:{enumerable:true,get:function(){return externalRenderPending},set:function(_v){externalRenderPending=_v}},
+externalRenderRaf:{enumerable:true,get:function(){return externalRenderRaf},set:function(_v){externalRenderRaf=_v}},
+externalRenderSkipped:{enumerable:true,get:function(){return externalRenderSkipped},set:function(_v){externalRenderSkipped=_v}},
+externalScopeDirty:{enumerable:true,get:function(){return externalScopeDirty},set:function(_v){externalScopeDirty=_v}},
+floorTipText:{enumerable:true,get:function(){return floorTipText},set:function(_v){floorTipText=_v}},
+fsStage:{enumerable:true,get:function(){return fsStage},set:function(_v){fsStage=_v}},
+gesture:{enumerable:true,get:function(){return gesture},set:function(_v){gesture=_v}},
+giBad:{enumerable:true,get:function(){return giBad},set:function(_v){giBad=_v}},
+giEpoch:{enumerable:true,get:function(){return giEpoch},set:function(_v){giEpoch=_v}},
+giMediaBridge:{enumerable:true,get:function(){return giMediaBridge},set:function(_v){giMediaBridge=_v}},
+giMediaStop:{enumerable:true,get:function(){return giMediaStop},set:function(_v){giMediaStop=_v}},
+giOp:{enumerable:true,get:function(){return giOp},set:function(_v){giOp=_v}},
+giOwner:{enumerable:true,get:function(){return giOwner},set:function(_v){giOwner=_v}},
+giPending:{enumerable:true,get:function(){return giPending},set:function(_v){giPending=_v}},
+giRoleGeneratorStop:{enumerable:true,get:function(){return giRoleGeneratorStop},set:function(_v){giRoleGeneratorStop=_v}},
+giRoleHydrating:{enumerable:true,get:function(){return giRoleHydrating},set:function(_v){giRoleHydrating=_v}},
+giRoleProbed:{enumerable:true,get:function(){return giRoleProbed},set:function(_v){giRoleProbed=_v}},
+giRoleSrcCache:{enumerable:true,get:function(){return giRoleSrcCache},set:function(_v){giRoleSrcCache=_v}},
+giScope:{enumerable:true,get:function(){return giScope},set:function(_v){giScope=_v}},
+giStore:{enumerable:true,get:function(){return giStore},set:function(_v){giStore=_v}},
+giTip:{enumerable:true,get:function(){return giTip},set:function(_v){giTip=_v}},
+hiddenAppsOverride:{enumerable:true,get:function(){return hiddenAppsOverride},set:function(_v){hiddenAppsOverride=_v}},
+hiddenAppsScope:{enumerable:true,get:function(){return hiddenAppsScope},set:function(_v){hiddenAppsScope=_v}},
+hiddenAppsSet:{enumerable:true,get:function(){return hiddenAppsSet},set:function(_v){hiddenAppsSet=_v}},
+homeEditing:{enumerable:true,get:function(){return homeEditing},set:function(_v){homeEditing=_v}},
+hostTopDirty:{enumerable:true,get:function(){return hostTopDirty},set:function(_v){hostTopDirty=_v}},
+htoAppMotion:{enumerable:true,get:function(){return htoAppMotion},set:function(_v){htoAppMotion=_v}},
+htoGrowthDrafts:{enumerable:true,get:function(){return htoGrowthDrafts},set:function(_v){htoGrowthDrafts=_v}},
+htoSkillDeleteBusy:{enumerable:true,get:function(){return htoSkillDeleteBusy},set:function(_v){htoSkillDeleteBusy=_v}},
+htoVariableOpen:{enumerable:true,get:function(){return htoVariableOpen},set:function(_v){htoVariableOpen=_v}},
+htoVariableScope:{enumerable:true,get:function(){return htoVariableScope},set:function(_v){htoVariableScope=_v}},
+lastNavCur:{enumerable:true,get:function(){return lastNavCur},set:function(_v){lastNavCur=_v}},
+lastNavMode:{enumerable:true,get:function(){return lastNavMode},set:function(_v){lastNavMode=_v}},
+lastRenderedScope:{enumerable:true,get:function(){return lastRenderedScope},set:function(_v){lastRenderedScope=_v}},
+lastRenderedStat:{enumerable:true,get:function(){return lastRenderedStat},set:function(_v){lastRenderedStat=_v}},
+lastView:{enumerable:true,get:function(){return lastView},set:function(_v){lastView=_v}},
+launchSource:{enumerable:true,get:function(){return launchSource},set:function(_v){launchSource=_v}},
+marketDrafts:{enumerable:true,get:function(){return marketDrafts},set:function(_v){marketDrafts=_v}},
+marketFormatNotes:{enumerable:true,get:function(){return marketFormatNotes},set:function(_v){marketFormatNotes=_v}},
+marketPending:{enumerable:true,get:function(){return marketPending},set:function(_v){marketPending=_v}},
+marketSaveTimer:{enumerable:true,get:function(){return marketSaveTimer},set:function(_v){marketSaveTimer=_v}},
+marketScope:{enumerable:true,get:function(){return marketScope},set:function(_v){marketScope=_v}},
+marketSeq:{enumerable:true,get:function(){return marketSeq},set:function(_v){marketSeq=_v}},
+marketStore:{enumerable:true,get:function(){return marketStore},set:function(_v){marketStore=_v}},
+marketTipBad:{enumerable:true,get:function(){return marketTipBad},set:function(_v){marketTipBad=_v}},
+marketTipText:{enumerable:true,get:function(){return marketTipText},set:function(_v){marketTipText=_v}},
+mediaBusy:{enumerable:true,get:function(){return mediaBusy},set:function(_v){mediaBusy=_v}},
+mediaOpenName:{enumerable:true,get:function(){return mediaOpenName},set:function(_v){mediaOpenName=_v}},
+mediaTipBad:{enumerable:true,get:function(){return mediaTipBad},set:function(_v){mediaTipBad=_v}},
+mediaTipText:{enumerable:true,get:function(){return mediaTipText},set:function(_v){mediaTipText=_v}},
+mediaVariant:{enumerable:true,get:function(){return mediaVariant},set:function(_v){mediaVariant=_v}},
+mode:{enumerable:true,get:function(){return mode},set:function(_v){mode=_v}},
+motion:{enumerable:true,get:function(){return motion},set:function(_v){motion=_v}},
+motionPending:{enumerable:true,get:function(){return motionPending},set:function(_v){motionPending=_v}},
+nav:{enumerable:true,get:function(){return nav},set:function(_v){nav=_v}},
+osFs:{enumerable:true,get:function(){return osFs},set:function(_v){osFs=_v}},
+perfPublished:{enumerable:true,get:function(){return perfPublished},set:function(_v){perfPublished=_v}},
+phCharacterBad:{enumerable:true,get:function(){return phCharacterBad},set:function(_v){phCharacterBad=_v}},
+phCharacterBusy:{enumerable:true,get:function(){return phCharacterBusy},set:function(_v){phCharacterBusy=_v}},
+phCharacterTip:{enumerable:true,get:function(){return phCharacterTip},set:function(_v){phCharacterTip=_v}},
+phDeletingNames:{enumerable:true,get:function(){return phDeletingNames},set:function(_v){phDeletingNames=_v}},
+phDigestClean:{enumerable:true,get:function(){return phDigestClean},set:function(_v){phDigestClean=_v}},
+phDigestSignature:{enumerable:true,get:function(){return phDigestSignature},set:function(_v){phDigestSignature=_v}},
+phFloorLogEpoch:{enumerable:true,get:function(){return phFloorLogEpoch},set:function(_v){phFloorLogEpoch=_v}},
+phFormatNotes:{enumerable:true,get:function(){return phFormatNotes},set:function(_v){phFormatNotes=_v}},
+phPortraitModes:{enumerable:true,get:function(){return phPortraitModes},set:function(_v){phPortraitModes=_v}},
+phPortraitScope:{enumerable:true,get:function(){return phPortraitScope},set:function(_v){phPortraitScope=_v}},
+phProfileBusy:{enumerable:true,get:function(){return phProfileBusy},set:function(_v){phProfileBusy=_v}},
+phProfileEpoch:{enumerable:true,get:function(){return phProfileEpoch},set:function(_v){phProfileEpoch=_v}},
+phToastLift:{enumerable:true,get:function(){return phToastLift},set:function(_v){phToastLift=_v}},
+q:{enumerable:true,get:function(){return q},set:function(_v){q=_v}},
+root:{enumerable:true,get:function(){return root},set:function(_v){root=_v}},
+screen:{enumerable:true,get:function(){return screen},set:function(_v){screen=_v}},
+selectedWidgetId:{enumerable:true,get:function(){return selectedWidgetId},set:function(_v){selectedWidgetId=_v}},
+sheet:{enumerable:true,get:function(){return sheet},set:function(_v){sheet=_v}},
+streamTipText:{enumerable:true,get:function(){return streamTipText},set:function(_v){streamTipText=_v}},
+subSel:{enumerable:true,get:function(){return subSel},set:function(_v){subSel=_v}},
+swipe:{enumerable:true,get:function(){return swipe},set:function(_v){swipe=_v}},
+tabIdx:{enumerable:true,get:function(){return tabIdx},set:function(_v){tabIdx=_v}},
+titleRaf:{enumerable:true,get:function(){return titleRaf},set:function(_v){titleRaf=_v}},
+uiDraft:{enumerable:true,get:function(){return uiDraft},set:function(_v){uiDraft=_v}},
+uiSaved:{enumerable:true,get:function(){return uiSaved},set:function(_v){uiSaved=_v}},
+uiTipText:{enumerable:true,get:function(){return uiTipText},set:function(_v){uiTipText=_v}}
+});
+return e;}
+root.__twRuntime=(function(){
+  var env=typeof __twBuildRuntimeEnv==='function'?__twBuildRuntimeEnv():Object.create(null);
+  return {
+    shellApiVersion:1,
+    env:env,
+    applyAppModule:function(id,moduleFn,cssText,meta){
+      if(!alive||!id||typeof moduleFn!=='function')return false;
+      var stEl=root.querySelector('style[data-tw-app-style="'+id+'"]');
+      if(cssText){
+        if(!stEl){stEl=document.createElement('style');stEl.setAttribute('data-tw-app-style',id);root.insertBefore(stEl,root.firstChild);}
+        stEl.textContent=String(cssText);
+      }else if(stEl){stEl.remove();}
+      TW.setAllowReplace(true);
+      try{moduleFn(env);}finally{TW.setAllowReplace(false);}
+      TW.bindViews(VIEWS);
+      if(meta)TW.setAppMeta(id,meta);
+      if(mode==='app'&&ca===id)render(true);
+      return true;
+    },
+    listAppMeta:function(){return TW.listAppMeta()},
+    getAppMeta:function(id){return TW.getAppMeta(id)},
+    hasApp:function(id){return !!VIEWS[id]}
+  };
+})();
 
 /* ================= 导航与渲染 ================= */
 function widgetTray(){
@@ -28867,7 +29163,7 @@ root.__isphDestroy=function(){
   root.__isphRender=null;
   root.__isphOpenApp=null;
   root.__isphRenderDebug=null;
-  root.__tw=null;try{var twLayer=root.querySelector('.tw-layer');if(twLayer)twLayer.remove()}catch(e){}
+  root.__tw=null;root.__twRuntime=null;try{var twLayer=root.querySelector('.tw-layer');if(twLayer)twLayer.remove()}catch(e){}
   root.__isphGesture=null;
   root.__isphDestroy=null;
 };

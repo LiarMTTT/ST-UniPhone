@@ -1,0 +1,198 @@
+/* AI 绘坊 v2（Plana-App 低门槛层级：创作 / 图库 / 灵感库 / 渠道） */
+#is-phone-root .tw-app[data-tw-app="paint"]{display:flex;flex-direction:column;padding-bottom:0;background:var(--tw-surface)}
+#is-phone-root .pt-topbar{position:sticky;top:0;z-index:8;display:flex;align-items:center;gap:6px;min-height:46px;padding:6px 0;margin:0 calc(-1 * var(--tw-pad));padding-left:var(--tw-pad);padding-right:var(--tw-pad);background:color-mix(in oklab,var(--tw-surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in oklab,var(--tw-outline-variant) 55%,transparent)}
+#is-phone-root .pt-top-pill{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:44%;height:32px;padding:0 9px;border:0;border-radius:10px;background:transparent;color:var(--tw-on-surface);font:600 12.5px/1 inherit;cursor:pointer;white-space:nowrap}
+#is-phone-root .pt-top-pill:hover{background:var(--tw-surface-high)}
+#is-phone-root .pt-top-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#is-phone-root .pt-top-pill .tw-g{width:14px;height:14px;flex:none;opacity:.85}
+#is-phone-root .pt-top-model{background:color-mix(in oklab,var(--tw-primary-container) 78%,var(--tw-surface-high));color:var(--tw-on-primary-container);border:1px solid color-mix(in oklab,var(--tw-primary) 26%,transparent);border-radius:999px;font-size:11.5px;padding:0 10px;margin:0 auto}
+#is-phone-root .pt-top-stat{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 9px;border-radius:999px;border:1px solid color-mix(in oklab,var(--tw-outline-variant) 70%,transparent);background:var(--tw-surface-low);color:var(--tw-on-surface-variant);font:600 11px/1 inherit;cursor:pointer;white-space:nowrap;flex:none}
+#is-phone-root .pt-top-stat i{width:7px;height:7px;border-radius:50%;background:#47c78e;flex:none}
+#is-phone-root .pt-top-stat.pt-warn i{background:#f0b85b}
+#is-phone-root .pt-top-stat.pt-warn{color:#f0b85b;border-color:rgba(240,184,91,.36)}
+#is-phone-root .pt-top-stat.pt-busy i{background:var(--tw-primary);animation:pt-pulse 1s ease-in-out infinite}
+@keyframes pt-pulse{50%{opacity:.25;transform:scale(.7)}}
+
+/* 主内容区 */
+#is-phone-root .pt-main{flex:1 0 auto;display:flex;flex-direction:column;gap:10px;padding:10px 0 14px;min-width:0}
+
+/* Plana 轻卡片 */
+#is-phone-root .pt-card{background:var(--tw-surface-low);border:1px solid color-mix(in oklab,var(--tw-outline-variant) 58%,transparent);border-radius:16px;overflow:hidden;flex:none}
+#is-phone-root .pt-card-hd{display:flex;align-items:center;gap:7px;min-height:44px;padding:6px 8px 6px 13px}
+#is-phone-root .pt-card-hd.pt-click{cursor:pointer}
+#is-phone-root .pt-card-hd.pt-click:hover{background:color-mix(in oklab,var(--tw-surface-high) 40%,transparent)}
+#is-phone-root .pt-card-hd .tw-g{width:16px;height:16px;color:var(--tw-primary);flex:none}
+#is-phone-root .pt-card-title{font-size:13.5px;font-weight:700;color:var(--tw-on-surface)}
+#is-phone-root .pt-badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:var(--tw-surface-high);color:var(--tw-on-surface-variant);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+#is-phone-root .pt-sp{flex:1}
+#is-phone-root .pt-ic{width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:var(--tw-on-surface-variant);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+#is-phone-root .pt-ic:hover{background:var(--tw-surface-high);color:var(--tw-on-surface)}
+#is-phone-root .pt-ic.pt-ac{background:color-mix(in oklab,var(--tw-primary-container) 78%,transparent);color:var(--tw-on-primary-container)}
+#is-phone-root .pt-ic .tw-g{width:15px;height:15px;color:inherit}
+#is-phone-root .pt-bar-thin{height:2.5px;margin:0 13px;border-radius:99px;background:var(--tw-surface-high);overflow:hidden}
+#is-phone-root .pt-bar-thin i{display:block;height:100%;background:var(--tw-primary);border-radius:99px;transition:width .2s ease}
+
+/* Plana PromptCard：2 行点击预览 + 折叠负面词 */
+#is-phone-root .pt-prompt-box{display:flex;flex-direction:column;gap:6px;width:100%;padding:10px 13px 11px;border:0;background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
+#is-phone-root .pt-prompt-box:hover{background:color-mix(in oklab,var(--tw-surface-high) 35%,transparent)}
+#is-phone-root .pt-prompt-txt{font-size:13px;line-height:1.5;color:var(--tw-on-surface);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+#is-phone-root .pt-prompt-ph{font-size:12.5px;color:var(--tw-outline)}
+#is-phone-root .pt-meta-pills{display:flex;flex-wrap:wrap;gap:5px}
+#is-phone-root .pt-pill-xs{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:6px;background:color-mix(in oklab,var(--tw-primary-container) 58%,var(--tw-surface-high));color:var(--tw-on-primary-container);font-size:10.5px;font-weight:500}
+#is-phone-root .pt-neg-row{display:flex;align-items:center;gap:8px;width:100%;padding:8px 13px;border:0;border-top:1px solid color-mix(in oklab,var(--tw-outline-variant) 50%,transparent);background:transparent;color:var(--tw-on-surface-variant);font:inherit;font-size:11.5px;text-align:left;cursor:pointer}
+#is-phone-root .pt-neg-row:hover{background:color-mix(in oklab,var(--tw-surface-high) 35%,transparent);color:var(--tw-on-surface)}
+#is-phone-root .pt-neg-row span:first-child{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Plana CharacterCard 横向角色条 */
+#is-phone-root .pt-char-list{display:flex;flex-direction:column;gap:8px;padding:2px 10px 10px}
+#is-phone-root .pt-char-tile{display:flex;gap:10px;padding:8px;border-radius:12px;background:var(--tw-surface-mid);border:1px solid color-mix(in oklab,var(--tw-outline-variant) 55%,transparent);align-items:stretch}
+#is-phone-root .pt-char-av{position:relative;width:52px;height:74px;border-radius:9px;flex:none;overflow:hidden;border:0;padding:0;cursor:pointer;background:linear-gradient(150deg,color-mix(in oklab,var(--tw-primary) 50%,var(--tw-surface-high)),var(--tw-surface-high));color:var(--tw-on-surface);display:grid;place-items:center;font-weight:700;font-size:17px}
+#is-phone-root .pt-char-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+#is-phone-root .pt-char-av small{position:absolute;left:0;right:0;bottom:0;padding:2px 0;background:rgba(0,0,0,.55);color:#fff;font-size:9px;font-weight:500;text-align:center}
+#is-phone-root .pt-char-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+#is-phone-root .pt-char-top{display:flex;align-items:center;gap:4px;min-width:0}
+#is-phone-root .pt-char-name{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#is-phone-root .pt-xsbtn{display:inline-flex;align-items:center;gap:3px;height:22px;padding:0 7px;border-radius:7px;border:1px solid color-mix(in oklab,var(--tw-outline-variant) 70%,transparent);background:var(--tw-surface-high);color:var(--tw-on-surface-variant);font:600 10.5px/1 inherit;cursor:pointer;white-space:nowrap;flex:none}
+#is-phone-root .pt-xsbtn .tw-g{width:11px;height:11px}
+#is-phone-root .pt-xsbtn.pt-on{border-color:color-mix(in oklab,var(--tw-primary) 50%,transparent);background:color-mix(in oklab,var(--tw-primary-container) 70%,transparent);color:var(--tw-on-primary-container)}
+#is-phone-root .pt-char-tags{padding:0;border:0;background:none;color:var(--tw-on-surface-variant);font:inherit;font-size:11.5px;line-height:1.4;text-align:left;cursor:pointer;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+#is-phone-root .pt-char-tags:hover{color:var(--tw-on-surface)}
+#is-phone-root .pt-char-wear{font-size:10.5px;color:#62d4a0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 刚出图快捷结果条 */
+#is-phone-root .pt-res-strip{display:flex;gap:10px;padding:10px;align-items:center}
+#is-phone-root .pt-res-thumb{width:54px;height:74px;border-radius:10px;flex:none;overflow:hidden;border:0;padding:0;background:var(--tw-surface-high);cursor:pointer;display:grid;place-items:center;color:var(--tw-on-surface-variant)}
+#is-phone-root .pt-res-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+#is-phone-root .pt-res-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+#is-phone-root .pt-res-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#is-phone-root .pt-res-top b{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#is-phone-root .pt-res-acts{display:flex;flex-wrap:wrap;gap:5px}
+#is-phone-root .pt-mini{height:26px;padding:0 9px;border-radius:8px;border:1px solid color-mix(in oklab,var(--tw-outline-variant) 70%,transparent);background:var(--tw-surface-high);color:var(--tw-on-surface);font:600 11px/1 inherit;cursor:pointer}
+#is-phone-root .pt-mini.pt-pri{background:var(--tw-primary-container);color:var(--tw-on-primary-container);border-color:color-mix(in oklab,var(--tw-primary) 45%,transparent)}
+
+/* Plana 吸底操作栏 + 浮空步数滑条 + 4 签底栏 */
+#is-phone-root .pt-footer{position:sticky;bottom:0;z-index:10;margin:auto calc(-1 * var(--tw-pad)) 0;background:color-mix(in oklab,var(--tw-surface) 95%,transparent);backdrop-filter:blur(12px);border-top:1px solid color-mix(in oklab,var(--tw-outline-variant) 60%,transparent)}
+#is-phone-root .pt-dock-action{position:relative;display:flex;flex-direction:column;gap:7px;padding:8px var(--tw-pad) 8px}
+#is-phone-root .pt-step-pill{position:absolute;left:var(--tw-pad);right:var(--tw-pad);bottom:calc(100% + 8px);z-index:18;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:var(--tw-surface-high);border:1px solid color-mix(in oklab,var(--tw-primary) 48%,transparent);box-shadow:0 12px 28px rgba(0,0,0,.45)}
+#is-phone-root .pt-step-pill span{font-size:12px;color:var(--tw-on-surface-variant);white-space:nowrap}
+#is-phone-root .pt-step-pill input[type=range]{flex:1;accent-color:var(--tw-primary);min-width:0}
+#is-phone-root .pt-step-pill b{min-width:26px;text-align:right;font-size:13px;font-variant-numeric:tabular-nums;color:var(--tw-primary)}
+#is-phone-root .pt-param-row{display:flex;gap:6px}
+#is-phone-root .pt-pchip{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:31px;padding:0 8px;border-radius:10px;border:1px solid color-mix(in oklab,var(--tw-outline-variant) 65%,transparent);background:var(--tw-surface-low);color:var(--tw-on-surface-variant);font:inherit;font-size:11.5px;cursor:pointer;white-space:nowrap}
+#is-phone-root .pt-pchip .tw-g{width:14px;height:14px;flex:none}
+#is-phone-root .pt-pchip b{color:var(--tw-on-surface);font-weight:600;overflow:hidden;text-overflow:ellipsis}
+#is-phone-root .pt-pchip.pt-on{border-color:var(--tw-primary);background:color-mix(in oklab,var(--tw-primary-container) 65%,transparent);color:var(--tw-on-primary-container)}
+#is-phone-root .pt-cta-row{display:flex;align-items:center;gap:7px}
+#is-phone-root .pt-sq{width:42px;height:42px;border-radius:13px;border:1px solid color-mix(in oklab,var(--tw-outline-variant) 65%,transparent);background:var(--tw-surface-low);color:var(--tw-on-surface-variant);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+#is-phone-root .pt-sq:hover{background:var(--tw-surface-high);color:var(--tw-on-surface)}
+#is-phone-root .pt-gen-wrap{flex:1;min-width:0;display:flex;align-items:stretch;gap:6px}
+#is-phone-root .pt-gen-btn{flex:1;min-width:0;height:42px;padding:0 14px;border:0;border-radius:13px;background:var(--tw-primary);color:var(--tw-on-primary);font:700 13.5px/1 inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 6px 18px color-mix(in oklab,var(--tw-primary) 28%,transparent)}
+#is-phone-root .pt-gen-btn:hover{filter:brightness(1.06)}
+#is-phone-root .pt-gen-btn .tw-g{width:16px;height:16px}
+#is-phone-root .pt-gen-cancel{flex:none;height:42px;padding:0 12px;border:0;border-radius:13px;background:#d94848;color:#fff;font:600 12.5px/1 inherit;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+#is-phone-root .pt-gen-cancel .tw-g{width:14px;height:14px}
+
+/* Plana 4-Tab 底部导航 */
+#is-phone-root .pt-bnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:5px var(--tw-pad) max(6px,env(safe-area-inset-bottom));border-top:1px solid color-mix(in oklab,var(--tw-outline-variant) 45%,transparent)}
+#is-phone-root .pt-bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:44px;border:0;border-radius:11px;background:transparent;color:var(--tw-on-surface-variant);font:600 10.5px/1 inherit;cursor:pointer;padding:0}
+#is-phone-root .pt-bnav button .tw-g{width:18px;height:18px}
+#is-phone-root .pt-bnav button[aria-selected="true"]{background:color-mix(in oklab,var(--tw-primary-container) 78%,transparent);color:var(--tw-on-primary-container)}
+
+/* 图库页（Plana GalleryPage：全幅主画布 + 右侧悬浮操作轨 + 底部胶片条） */
+#is-phone-root .pt-gal-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#is-phone-root .pt-gal-head b{font-size:14px}
+#is-phone-root .pt-gal-hero{position:relative;border-radius:16px;overflow:hidden;min-height:320px;max-height:58dvh;aspect-ratio:3/4;width:100%;margin:0 auto;background:var(--tw-surface-low);border:1px solid color-mix(in oklab,var(--tw-outline-variant) 60%,transparent);display:flex;align-items:center;justify-content:center}
+#is-phone-root .pt-gal-hero img{width:100%;height:100%;object-fit:contain;display:block;background:#0a0d13}
+#is-phone-root .pt-gal-cap{position:absolute;left:0;right:0;bottom:0;padding:28px 54px 12px 14px;background:linear-gradient(180deg,transparent,rgba(8,10,16,.86) 65%);color:#fff}
+#is-phone-root .pt-gal-cap b{display:block;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#is-phone-root .pt-gal-cap small{display:block;font-size:11px;color:rgba(255,255,255,.78);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#is-phone-root .pt-gal-rail{position:absolute;right:10px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:4}
+#is-phone-root .pt-gal-rail button{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(12,16,24,.72);color:#fff;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(8px);padding:0}
+#is-phone-root .pt-gal-rail button:hover{background:var(--tw-primary);color:var(--tw-on-primary);border-color:transparent}
+#is-phone-root .pt-gal-rail button .tw-g{width:16px;height:16px}
+#is-phone-root .pt-strip{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px}
+#is-phone-root .pt-strip-it{position:relative;width:54px;height:72px;border-radius:10px;flex:none;overflow:hidden;padding:0;border:2px solid transparent;background:var(--tw-surface-high);cursor:pointer}
+#is-phone-root .pt-strip-it.pt-on{border-color:var(--tw-primary)}
+#is-phone-root .pt-strip-it img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* 灵感库（Plana Codex：4 段胶囊 + 视觉卡片网格 + 法典站直连） */
+#is-phone-root .pt-seg-bar{display:flex;align-items:center;gap:8px}
+#is-phone-root .pt-seg{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;border-radius:12px;background:var(--tw-surface-low);border:1px solid color-mix(in oklab,var(--tw-outline-variant) 55%,transparent)}
+#is-phone-root .pt-seg.pt-seg-4{grid-template-columns:repeat(4,1fr)}
+#is-phone-root .pt-seg button{border:0;border-radius:9px;padding:7px 4px;background:transparent;color:var(--tw-on-surface-variant);font:600 12px/1 inherit;cursor:pointer;white-space:nowrap}
+#is-phone-root .pt-seg button[aria-pressed="true"]{background:var(--tw-primary-container);color:var(--tw-on-primary-container)}
+#is-phone-root .pt-cx-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#is-phone-root .pt-cx-mode{display:inline-flex;padding:2px;border-radius:10px;background:var(--tw-surface-low);border:1px solid color-mix(in oklab,var(--tw-outline-variant) 55%,transparent)}
+#is-phone-root .pt-cx-mode button{height:26px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--tw-on-surface-variant);font:600 11.5px/1 inherit;cursor:pointer;white-space:nowrap}
+#is-phone-root .pt-cx-mode button[aria-pressed="true"]{background:var(--tw-primary-container);color:var(--tw-on-primary-container)}
+#is-phone-root .pt-cx-tools{display:inline-flex;align-items:center;gap:4px}
+#is-phone-root .pt-cx-quick{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:7px 10px;border-radius:12px;background:var(--tw-surface-low);border:1px solid color-mix(in oklab,var(--tw-outline-variant) 55%,transparent)}
+#is-phone-root .pt-cx-qhint{font-size:11px;color:var(--tw-on-surface-variant);margin-right:auto}
+#is-phone-root .pt-cx-frame-wrap{flex:1 1 auto;min-height:260px;height:clamp(260px,40dvh,340px);border-radius:14px;overflow:hidden;border:1px solid color-mix(in oklab,var(--tw-outline-variant) 65%,transparent);background:#0b0e14;display:flex}
+#is-phone-root[data-ph-fullscreen="1"][data-ph-fs-mode="phone"] .pt-cx-frame-wrap{min-height:420px;height:clamp(420px,calc(100dvh - 280px),760px)}
+#is-phone-root .pt-cx-frame{width:100%;height:100%;border:0;background:#0b0e14;display:block}
+#is-phone-root .pt-cx-pick{display:flex;align-items:center;gap:6px}
+#is-phone-root .pt-cx-pick select{flex:1;min-width:0;height:34px;padding:0 10px;border-radius:10px;border:1px solid color-mix(in oklab,var(--tw-outline-variant) 70%,transparent);background:var(--tw-surface-low);color:var(--tw-on-surface);font:600 12px/1 inherit}
+#is-phone-root .pt-cx-search input{width:100%;box-sizing:border-box;height:34px;padding:0 12px;border-radius:10px;border:1px solid color-mix(in oklab,var(--tw-outline-variant) 65%,transparent);background:var(--tw-surface-low);color:var(--tw-on-surface);font:inherit;font-size:12.5px;outline:none}
+#is-phone-root .pt-cx-search input:focus{border-color:var(--tw-primary)}
+#is-phone-root .pt-cx-cats{display:flex;gap:5px;overflow-x:auto;padding:2px 0;scrollbar-width:none}
+#is-phone-root .pt-cx-cats::-webkit-scrollbar{display:none}
+#is-phone-root .pt-cx-preview{max-height:240px;border-radius:12px;overflow:hidden;background:#0a0d13;display:grid;place-items:center}
+#is-phone-root .pt-cx-preview img{max-width:100%;max-height:240px;object-fit:contain;display:block}
+#is-phone-root .pt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#is-phone-root .pt-codex-card{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:var(--tw-surface-low);border:1px solid color-mix(in oklab,var(--tw-outline-variant) 55%,transparent)}
+#is-phone-root .pt-codex-card.pt-on{border-color:var(--tw-primary)}
+#is-phone-root .pt-codex-art{position:relative;height:96px;background:linear-gradient(145deg,color-mix(in oklab,var(--tw-primary) 34%,var(--tw-surface-high)),var(--tw-surface-mid));display:flex;align-items:flex-end;justify-content:space-between;padding:7px;overflow:hidden}
+#is-phone-root .pt-codex-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+#is-phone-root .pt-codex-art::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(180deg,transparent,rgba(8,10,16,.7));pointer-events:none}
+#is-phone-root .pt-codex-badge{position:relative;z-index:1;padding:2px 6px;border-radius:6px;background:rgba(10,14,22,.66);color:#eef4ff;font-size:10px;font-weight:600}
+#is-phone-root .pt-codex-init{position:absolute;inset:0;display:grid;place-items:center;font-size:28px;font-weight:700;color:rgba(255,255,255,.32)}
+#is-phone-root .pt-codex-body{padding:8px 9px 9px;display:flex;flex-direction:column;gap:5px;flex:1}
+#is-phone-root .pt-codex-body b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#is-phone-root .pt-codex-body small{font-size:11px;color:var(--tw-on-surface-variant);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
+#is-phone-root .pt-codex-acts{display:flex;gap:5px;margin-top:auto}
+#is-phone-root .pt-codex-acts button{flex:1;height:27px;padding:0 6px;border-radius:8px;border:1px solid color-mix(in oklab,var(--tw-outline-variant) 65%,transparent);background:var(--tw-surface-high);color:var(--tw-on-surface);font:600 11px/1 inherit;cursor:pointer;white-space:nowrap}
+#is-phone-root .pt-codex-acts button.pt-pri{background:var(--tw-primary-container);color:var(--tw-on-primary-container);border-color:transparent}
+
+/* 渠道页（Plana ProfilePage 下钻清单） */
+#is-phone-root .pt-prof-hero{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:linear-gradient(145deg,color-mix(in oklab,var(--tw-primary-container) 55%,var(--tw-surface-low)),var(--tw-surface-low));border:1px solid color-mix(in oklab,var(--tw-outline-variant) 55%,transparent)}
+#is-phone-root .pt-prof-ic{width:42px;height:42px;border-radius:12px;background:var(--tw-primary);color:var(--tw-on-primary);display:grid;place-items:center;flex:none}
+#is-phone-root .pt-prof-meta{min-width:0;flex:1}
+#is-phone-root .pt-prof-meta b{display:block;font-size:14px}
+#is-phone-root .pt-prof-meta small{display:block;font-size:11.5px;color:var(--tw-on-surface-variant);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#is-phone-root .pt-list{background:var(--tw-surface-low);border:1px solid color-mix(in oklab,var(--tw-outline-variant) 58%,transparent);border-radius:16px;overflow:hidden}
+#is-phone-root .pt-list-row{display:flex;align-items:center;gap:11px;width:100%;padding:13px 14px;border:0;border-bottom:1px solid color-mix(in oklab,var(--tw-outline-variant) 48%,transparent);background:transparent;color:inherit;text-align:left;font:inherit;cursor:pointer}
+#is-phone-root .pt-list-row:last-child{border-bottom:0}
+#is-phone-root .pt-list-row:hover{background:color-mix(in oklab,var(--tw-surface-high) 45%,transparent)}
+#is-phone-root .pt-list-row .tw-g:first-child{width:19px;height:19px;color:var(--tw-primary)}
+#is-phone-root .pt-list-row span{flex:1;min-width:0}
+#is-phone-root .pt-list-row b{display:block;font-size:13.5px}
+#is-phone-root .pt-list-row small{display:block;font-size:11.5px;color:var(--tw-on-surface-variant);margin-top:2px}
+
+/* 弹层与表单 */
+#is-phone-root .pt-sheet{display:flex;flex-direction:column;gap:10px;padding-bottom:16px}
+#is-phone-root .pt-field{display:flex;flex-direction:column;gap:5px}
+#is-phone-root .pt-field>span{font-size:12px;font-weight:600;color:var(--tw-on-surface-variant)}
+#is-phone-root .pt-field input,#is-phone-root .pt-field textarea,#is-phone-root .pt-field select{width:100%;box-sizing:border-box;padding:9px 11px;border-radius:10px;border:1px solid color-mix(in oklab,var(--tw-outline-variant) 75%,transparent);background:var(--tw-surface-high);color:var(--tw-on-surface);font:inherit;font-size:13px;outline:none}
+#is-phone-root .pt-field textarea{min-height:84px;resize:vertical;line-height:1.5}
+#is-phone-root .pt-field input:focus,#is-phone-root .pt-field textarea:focus,#is-phone-root .pt-field select:focus{border-color:var(--tw-primary)}
+#is-phone-root .pt-size-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#is-phone-root .pt-size-opt{padding:11px 6px;border-radius:12px;border:1px solid color-mix(in oklab,var(--tw-outline-variant) 70%,transparent);background:var(--tw-surface-low);color:var(--tw-on-surface);text-align:center;cursor:pointer;font:inherit}
+#is-phone-root .pt-size-opt.pt-on{border-color:var(--tw-primary);background:var(--tw-primary-container);color:var(--tw-on-primary-container)}
+#is-phone-root .pt-size-opt b{display:block;font-size:12.5px}
+#is-phone-root .pt-size-opt small{display:block;font-size:10.5px;opacity:.78;margin-top:2px}
+#is-phone-root .pt-pos-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#is-phone-root .pt-pos-cell{height:38px;border-radius:9px;border:1px solid color-mix(in oklab,var(--tw-outline-variant) 68%,transparent);background:var(--tw-surface-low);color:var(--tw-on-surface-variant);font:600 11.5px/1 inherit;cursor:pointer}
+#is-phone-root .pt-pos-cell.pt-on{background:var(--tw-primary);color:var(--tw-on-primary);border-color:transparent}
+#is-phone-root .pt-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#is-phone-root .pt-sheet-foot{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+#is-phone-root .pt-sheet-foot .tw-btn{flex:1 0 auto}
+#is-phone-root .pt-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:11px;background:var(--tw-surface-low);border:1px solid color-mix(in oklab,var(--tw-outline-variant) 50%,transparent)}
+#is-phone-root .pt-toggle-row span b{display:block;font-size:13px}
+#is-phone-root .pt-toggle-row span small{display:block;font-size:11px;color:var(--tw-on-surface-variant)}
+
+/* 全屏宽屏适配 */
+@media (min-width:760px){
+  #is-phone-root[data-ph-fullscreen="1"][data-ph-fs-mode="phone"] .pt-grid{grid-template-columns:repeat(auto-fill,minmax(185px,1fr))}
+  #is-phone-root[data-ph-fullscreen="1"][data-ph-fs-mode="phone"] .pt-gal-hero{max-width:560px}
+}
