@@ -8,7 +8,7 @@
     <div class="inline-drawer-content">
       <div class="tw-up-stub">
         <div class="tw-up-meta">
-          <span class="tw-up-badge" data-tw-up-ver>UniPhone v1.1.2</span>
+          <span class="tw-up-badge" data-tw-up-ver>UniPhone v1.1.3</span>
           <span class="tw-up-badge is-info" data-tw-up-upd-badge>版本检测中…</span>
           <span class="tw-up-badge is-ok" data-tw-up-th>检测酒馆助手…</span>
           <span data-tw-up-hash style="opacity:.75"></span>
@@ -41,7 +41,7 @@
       <div class="tw-up-modal-title-wrap">
         <i class="fa-solid fa-mobile-screen-button tw-up-modal-ic"></i>
         <b id="tw_up_modal_title">UniPhone 通用套件管理</b>
-        <span class="tw-up-badge" id="tw_up_ver" data-tw-up-ver>UniPhone v1.1.2</span>
+        <span class="tw-up-badge" id="tw_up_ver" data-tw-up-ver>UniPhone v1.1.3</span>
         <span class="tw-up-badge is-ok" id="tw_up_th_stat" data-tw-up-th>检测酒馆助手…</span>
         <span class="tw-up-modal-hash" id="tw_up_hash" data-tw-up-hash></span>
       </div>
@@ -202,6 +202,12 @@
         <div class="tw-up-sec-bar">
           <span>管理已接入 UniPhone 的角色卡、同步删除注入卡与独立世界书、差异升级与备份还原</span>
           <div class="tw-up-sec-btns">
+            <button type="button" id="tw_up_cards_auto_toggle" class="menu_button tw-up-auto-btn" style="flex:none;width:auto" title="切换插件更新后自动同步未改动项（持久化保存）">
+              <i class="fa-solid fa-bolt"></i><span>自动更新：关</span>
+            </button>
+            <button type="button" id="tw_up_cards_auto_cfg" class="menu_button" style="flex:none;width:auto" title="配置允许自动更新的脚本与 APP 白名单">
+              <i class="fa-solid fa-sliders"></i><span>策略</span>
+            </button>
             <label class="menu_button tw-up-file-btn" title="从先前导出的整卡备份 JSON 还原角色卡数据">
               <i class="fa-solid fa-file-import"></i><span>从备份还原</span>
               <input type="file" id="tw_up_restore_file" accept=".json,application/json" hidden />
@@ -302,6 +308,70 @@
               <i class="fa-solid fa-copy"></i><span>复制仓库链接</span>
             </button>
           </div>
+        </div>
+
+        <div class="tw-up-card tw-up-auto-card" id="tw_up_auto_card">
+          <div class="tw-up-mods-hd">
+            <b>自动更新与适配保护策略</b>
+            <span id="tw_up_auto_badge" class="tw-up-badge">已关闭（手动模式）</span>
+          </div>
+          <label class="tw-up-check">
+            <input type="checkbox" id="tw_up_auto_enabled" />
+            <span><b>开启自动更新（持久化保存）</b>—— 插件更新且带有脚本或 APP 更新时，未手改脚本自动热同步、未适配修改的 APP 自动跟进；已被适配修改的 APP 绝不静默覆盖并提醒重新适配</span>
+          </label>
+
+          <div class="tw-up-auto-sub">
+            <label class="tw-up-check">
+              <input type="checkbox" id="tw_up_auto_scripts_sw" checked />
+              <span><b>卡内酒馆助手脚本自动热同步</b>（仅同步未被手工改过的脚本；若检测到脚本被手改过则跳过并提醒去「差异升级」确认）</span>
+            </label>
+            <details class="tw-up-auto-details" id="tw_up_auto_scripts_details">
+              <summary>
+                <span>按条选择允许自动更新的酒馆助手脚本</span>
+                <span id="tw_up_auto_scripts_cnt" class="tw-up-badge is-info">全部</span>
+              </summary>
+              <div class="tw-up-auto-picker-bar">
+                <button type="button" id="tw_up_auto_scripts_all" class="menu_button tw-up-mini-btn">全选脚本</button>
+                <button type="button" id="tw_up_auto_scripts_none" class="menu_button tw-up-mini-btn">全不选</button>
+              </div>
+              <div id="tw_up_auto_scripts_list" class="tw-up-auto-chips"></div>
+            </details>
+          </div>
+
+          <div class="tw-up-auto-sub" role="radiogroup" aria-label="内置 APP 自动跟进范围">
+            <div class="tw-up-auto-sub-hd"><b>内置 APP 更新策略</b><small>命中搭桥/字段合并/老卡适配或 DIY 原生拓展时自动提醒重新适配</small></div>
+            <label class="tw-up-radio">
+              <input type="radio" name="tw_up_auto_apps_mode" value="all-unmodified" checked />
+              <span><b>全部未适配修改的内置 APP 允许自动跟进（推荐）</b>（未改过直接用新版；被适配修改过则强提醒需重新适配）</span>
+            </label>
+            <label class="tw-up-radio">
+              <input type="radio" name="tw_up_auto_apps_mode" value="selected" />
+              <span><b>仅勾选的指定内置 APP 允许自动跟进</b>（只给某几个常用软件开自动更新，其余 APP 有更新时列出变动供复核）</span>
+            </label>
+            <details class="tw-up-auto-details" id="tw_up_auto_apps_details">
+              <summary>
+                <span>选择指定内置 APP 白名单</span>
+                <span id="tw_up_auto_apps_cnt" class="tw-up-badge is-info">全部未改</span>
+              </summary>
+              <div class="tw-up-auto-picker-bar">
+                <button type="button" id="tw_up_auto_apps_all" class="menu_button tw-up-mini-btn">全选 29 APP</button>
+                <button type="button" id="tw_up_auto_apps_none" class="menu_button tw-up-mini-btn">清空</button>
+              </div>
+              <div id="tw_up_auto_apps_list" class="tw-up-auto-chips"></div>
+            </details>
+          </div>
+
+          <div class="tw-up-auto-iso-note">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span><b>用户自制 APP 隔离保护：</b>你在「DIY 工坊」自己创建的微应用独立存于 <code>tw_diy_apps_v1</code>，永远不受插件更新或自动更新策略影响。</span>
+          </div>
+
+          <div class="tw-up-acts">
+            <button type="button" id="tw_up_auto_run_now" class="menu_button tw-up-pri-btn">
+              <i class="fa-solid fa-play"></i><span>立即按当前策略检查并同步</span>
+            </button>
+          </div>
+          <div id="tw_up_auto_report" class="tw-up-auto-report" hidden></div>
         </div>
 
         <div class="tw-up-card">

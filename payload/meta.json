@@ -1,25 +1,313 @@
 {
   "schema": "tavernweave/uniphone-extension-payload/v3",
   "extensionId": "tw-uniphone-suite",
-  "version": "1.1.2",
-  "buildLabel": "UniPhone v1.1.2",
-  "builtAt": "2026-12-07T02:36:46.214Z",
+  "version": "1.1.3",
+  "buildLabel": "UniPhone v1.1.3",
+  "builtAt": "2026-12-07T03:03:37.451Z",
   "appCount": 29,
   "phoneBytes": 2254084,
-  "phoneSha256": "8b7539ce4a4b370c251e46f7a2d5d7ff1d9b8434f41c2d6f5818f8e75809acb5",
+  "phoneSha256": "f4a0d93b37608d2b83547e0031937c15da57c6c4d2f19d802bb79d9ab56d1cf2",
   "mediaBytes": 19436,
   "mediaSha256": "f7f615bf3debf587b944c725e4251dad19b3e503bc9329ccbff8db8e3b85b8ba",
   "zodSchemaBytes": 26439,
   "zodSchemaSha256": "9427403c9a919d245d832cedcb6771cb3aded66ae58f2cfd659251a75cad26de",
   "orbBytes": 29292,
   "orbSha256": "41cf3fd1d1ee052058f4541195ecb44578cf22b92701b3790d123edb08e752ca",
-  "modulesSha256": "f756f069baaeb9fee8e40255cc4a1ba8d9880ab93cb75519f150a1e7de119f86",
+  "modulesSha256": "a4a6de05af91e91b67f8c39af2b808507e1d038858af7d2784dfed36bd4427a8",
   "availableModules": [
     "bubble",
     "options",
     "dice",
     "varbar",
     "memory"
+  ],
+  "appHashes": {
+    "me": "3d0d396bef48",
+    "ch": "c40405567ee5",
+    "hx": "a1304e578459",
+    "st": "0e6239617f1a",
+    "zc": "5a96c18d2dc8",
+    "home": "87a9a67347a3",
+    "vehicle": "61dceaf28935",
+    "dz": "0d3f442ac3d1",
+    "fm": "5f33ee20a236",
+    "bd": "71bfabdc0b15",
+    "news": "8a64f3ed589c",
+    "memory": "be8deeac76f6",
+    "shop": "dd2eb5a33e83",
+    "quests": "475d6d678879",
+    "world": "be2d17eba4ec",
+    "work": "cdb3cb92ca0a",
+    "music": "27faf1e346af",
+    "summon": "e8e6cf43965b",
+    "rules": "c8de49cb17b8",
+    "wardrobe": "bed9913352e6",
+    "ga": "2d3fa58864a6",
+    "zb": "86fbf0b56267",
+    "nr": "33dcd8df4bee",
+    "ep": "750468866bb1",
+    "mk": "2a5d20b113b3",
+    "dn": "d3eab8772586",
+    "paint": "51a44681acb6",
+    "diy": "e8d3292dc354",
+    "cheat": "65b4254cd402"
+  },
+  "appCatalog": [
+    {
+      "id": "me",
+      "name": "自身",
+      "impl": "shell",
+      "hash": "3d0d396bef48"
+    },
+    {
+      "id": "ch",
+      "name": "角色档案",
+      "impl": "shell",
+      "hash": "c40405567ee5"
+    },
+    {
+      "id": "hx",
+      "name": "幽讯",
+      "impl": "contract",
+      "hash": "a1304e578459"
+    },
+    {
+      "id": "st",
+      "name": "设置",
+      "impl": "contract",
+      "hash": "0e6239617f1a"
+    },
+    {
+      "id": "zc",
+      "name": "资产",
+      "impl": "contract",
+      "hash": "5a96c18d2dc8"
+    },
+    {
+      "id": "home",
+      "name": "居所",
+      "impl": "contract",
+      "hash": "87a9a67347a3"
+    },
+    {
+      "id": "vehicle",
+      "name": "载具",
+      "impl": "contract",
+      "hash": "61dceaf28935"
+    },
+    {
+      "id": "dz",
+      "name": "锻造",
+      "impl": "contract",
+      "hash": "0d3f442ac3d1"
+    },
+    {
+      "id": "fm",
+      "name": "论坛",
+      "impl": "contract",
+      "hash": "5f33ee20a236"
+    },
+    {
+      "id": "bd",
+      "name": "编队",
+      "impl": "contract",
+      "hash": "71bfabdc0b15"
+    },
+    {
+      "id": "news",
+      "name": "新闻",
+      "impl": "contract",
+      "hash": "8a64f3ed589c"
+    },
+    {
+      "id": "memory",
+      "name": "近期事件",
+      "impl": "contract",
+      "hash": "be8deeac76f6"
+    },
+    {
+      "id": "shop",
+      "name": "系统商店",
+      "impl": "contract",
+      "hash": "dd2eb5a33e83"
+    },
+    {
+      "id": "quests",
+      "name": "任务",
+      "impl": "contract",
+      "hash": "475d6d678879"
+    },
+    {
+      "id": "world",
+      "name": "世界",
+      "impl": "contract",
+      "hash": "be2d17eba4ec"
+    },
+    {
+      "id": "work",
+      "name": "创意工坊",
+      "impl": "contract",
+      "hash": "cdb3cb92ca0a"
+    },
+    {
+      "id": "music",
+      "name": "电台",
+      "impl": "contract",
+      "hash": "27faf1e346af"
+    },
+    {
+      "id": "summon",
+      "name": "抽卡与召唤",
+      "impl": "legacy",
+      "hash": "e8e6cf43965b"
+    },
+    {
+      "id": "rules",
+      "name": "规则变化",
+      "impl": "contract",
+      "hash": "c8de49cb17b8"
+    },
+    {
+      "id": "wardrobe",
+      "name": "衣柜",
+      "impl": "contract",
+      "hash": "bed9913352e6"
+    },
+    {
+      "id": "ga",
+      "name": "相册",
+      "impl": "contract",
+      "hash": "2d3fa58864a6"
+    },
+    {
+      "id": "zb",
+      "name": "直播",
+      "impl": "contract",
+      "hash": "86fbf0b56267"
+    },
+    {
+      "id": "nr",
+      "name": "星探",
+      "impl": "contract",
+      "hash": "33dcd8df4bee"
+    },
+    {
+      "id": "ep",
+      "name": "ero power",
+      "impl": "contract",
+      "hash": "750468866bb1"
+    },
+    {
+      "id": "mk",
+      "name": "网购",
+      "impl": "contract",
+      "hash": "2a5d20b113b3"
+    },
+    {
+      "id": "dn",
+      "name": "dark net",
+      "impl": "contract",
+      "hash": "d3eab8772586"
+    },
+    {
+      "id": "paint",
+      "name": "AI 绘坊",
+      "impl": "contract",
+      "hash": "51a44681acb6"
+    },
+    {
+      "id": "diy",
+      "name": "DIY 工坊",
+      "impl": "contract",
+      "hash": "e8d3292dc354"
+    },
+    {
+      "id": "cheat",
+      "name": "金手指",
+      "impl": "contract",
+      "hash": "65b4254cd402"
+    }
+  ],
+  "scriptHashes": {
+    "tw-uniphone-zod-schema": "9427403c9a91",
+    "tw-uniphone-mvu-global": "f33bce282d75",
+    "tw-uniphone-mvu-cn": "bb3a63d0c209",
+    "tw-uniphone-media-service": "f7f615bf3deb",
+    "tw-uniphone-launcher": "7bc79f094098",
+    "tw-uniphone-orb": "41cf3fd1d1ee",
+    "tw-uniphone-media-library": "d9e6961315b2",
+    "tw-uniphone-avatar-bubble": "7361e785be60",
+    "tw-uniphone-options-bridge": "9859bfeeb445",
+    "tw-uniphone-dice-bridge": "126f7dc50286",
+    "tw-uniphone-var-toolbox": "117fb9f975ec"
+  },
+  "scriptCatalog": [
+    {
+      "id": "tw-uniphone-zod-schema",
+      "name": "[UniPhone·MVU] UniPhone Zod Schema",
+      "scope": "core",
+      "hash": "9427403c9a91"
+    },
+    {
+      "id": "tw-uniphone-mvu-global",
+      "name": "[UniPhone·MVU] MVU Zod 脚本（国外使用·自动切国内镜像）",
+      "scope": "core",
+      "hash": "f33bce282d75"
+    },
+    {
+      "id": "tw-uniphone-mvu-cn",
+      "name": "[UniPhone·MVU] MVU Zod 脚本（国内镜像备用）",
+      "scope": "core",
+      "hash": "bb3a63d0c209"
+    },
+    {
+      "id": "tw-uniphone-media-service",
+      "name": "[UniPhone] 媒体存储与本机图库服务",
+      "scope": "core",
+      "hash": "f7f615bf3deb"
+    },
+    {
+      "id": "tw-uniphone-launcher",
+      "name": "[UniPhone] 通用小手机启动器 (UniPhone v1.1.3)",
+      "scope": "core",
+      "hash": "7bc79f094098"
+    },
+    {
+      "id": "tw-uniphone-orb",
+      "name": "[UniPhone] 动态轮盘悬浮球",
+      "scope": "core",
+      "hash": "41cf3fd1d1ee"
+    },
+    {
+      "id": "tw-uniphone-media-library",
+      "name": "[UniPhone] 气泡与音频本地媒体库",
+      "scope": "bubble",
+      "hash": "d9e6961315b2"
+    },
+    {
+      "id": "tw-uniphone-avatar-bubble",
+      "name": "[UniPhone] 对话头像气泡与皮肤管理",
+      "scope": "bubble",
+      "hash": "7361e785be60"
+    },
+    {
+      "id": "tw-uniphone-options-bridge",
+      "name": "[UniPhone] 行动选项与骰子楼层交互桥",
+      "scope": "options",
+      "hash": "9859bfeeb445"
+    },
+    {
+      "id": "tw-uniphone-dice-bridge",
+      "name": "[UniPhone] 掷骰面板样式与楼层水合",
+      "scope": "dice",
+      "hash": "126f7dc50286"
+    },
+    {
+      "id": "tw-uniphone-var-toolbox",
+      "name": "[UniPhone] 变量更新栏与万金油工具箱",
+      "scope": "varbar",
+      "hash": "117fb9f975ec"
+    }
   ],
   "scripts": [
     {
@@ -40,7 +328,7 @@
     },
     {
       "id": "tw-uniphone-launcher",
-      "name": "[UniPhone] 通用小手机启动器 (UniPhone v1.1.2)"
+      "name": "[UniPhone] 通用小手机启动器 (UniPhone v1.1.3)"
     },
     {
       "id": "tw-uniphone-orb",

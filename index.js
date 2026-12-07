@@ -27,7 +27,7 @@
     const raw = EXT_BASE.split('/').filter(Boolean).pop() || EXT_ID;
     try { return decodeURIComponent(raw); } catch (_) { return raw; }
   })();
-  const EXT_VERSION = '1.1.2';
+  const EXT_VERSION = '1.1.3';
   const AI_CFG_KEY = 'tw_uniphone_ai_cfg_v1';
   const AI_SEC_KEY = 'tw_uniphone_ai_sec_v1';
   const AGENT_NOTICE_KEY = 'tw_agent_notice_v1';
@@ -36,7 +36,9 @@
   const DIY_MODS_KEY = 'tw_diy_mods_v1';
   const DIY_HIST_KEY = 'tw_diy_history_v1';
   const LAST_SEEN_BUILD_KEY = 'tw_uniphone_last_seen_build_v1';
+  const LAST_SEEN_META_KEY = 'tw_uniphone_last_seen_meta_v1';
   const LAST_REMOTE_NOTIFIED_KEY = 'tw_uniphone_last_remote_notified_v1';
+  const AUTO_UPDATE_KEY = 'tw_uniphone_autoupdate_v1';
 
   const HIDE_LEGACY_REGEX_ID = 'tw-uniphone-hide-legacy-status';
   const MODULE_KEYS = ['bubble', 'options', 'dice', 'varbar', 'memory'];
@@ -158,6 +160,12 @@
     showLauncherQr: false,
     showMvuQr: true,
     installedRegistry: {},
+    autoUpdateEnabled: false,
+    autoUpdateScripts: true,
+    autoUpdateScriptIds: null,
+    autoUpdateAppsMode: 'all-unmodified',
+    autoUpdateAppIds: [],
+    autoUpdateUpdatedAt: 0,
   });
 
   const REPO_URL = 'https://github.com/LiarMTTT/ST-UniPhone';
@@ -169,6 +177,7 @@
   const MVU_QR_LABELS = new Set(['重新处理变量', '重新读取初始变量', '重试额外模型解析']);
   let qrBarObserver = null;
   let lastUpdateCheck = null;
+  let lastAutoUpdateReport = null;
   let pendingDeletePlan = null;
   let topBannerAction = null;
 
@@ -223,6 +232,243 @@
 
   function isPlainObj(v) {
     return !!v && typeof v === 'object' && !Array.isArray(v);
+  }
+
+  // 纯 JS 同步 SHA-256（与 Node crypto.createHash('sha256') 逐位一致；兼容平板局域网 HTTP 非安全上下文，不依赖 crypto.subtle）
+  const SHA256_K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+  ];
+  function sha256HexSync(input) {
+    const str = String(input == null ? '' : input);
+    let bytes;
+    if (typeof TextEncoder === 'function') {
+      bytes = new TextEncoder().encode(str);
+    } else {
+      const utf8 = unescape(encodeURIComponent(str));
+      bytes = new Uint8Array(utf8.length);
+      for (let i = 0; i < utf8.length; i++) bytes[i] = utf8.charCodeAt(i);
+    }
+    const bitLen = bytes.length * 8;
+    const padLen = ((bytes.length + 9 + 63) >> 6) << 6;
+    const buf = new Uint8Array(padLen);
+    buf.set(bytes);
+    buf[bytes.length] = 0x80;
+    const hi = Math.floor(bitLen / 0x100000000);
+    const lo = bitLen >>> 0;
+    buf[padLen - 8] = (hi >>> 24) & 0xff;
+    buf[padLen - 7] = (hi >>> 16) & 0xff;
+    buf[padLen - 6] = (hi >>> 8) & 0xff;
+    buf[padLen - 5] = hi & 0xff;
+    buf[padLen - 4] = (lo >>> 24) & 0xff;
+    buf[padLen - 3] = (lo >>> 16) & 0xff;
+    buf[padLen - 2] = (lo >>> 8) & 0xff;
+    buf[padLen - 1] = lo & 0xff;
+    let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+    let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+    const w = new Int32Array(64);
+    for (let off = 0; off < padLen; off += 64) {
+      for (let i = 0; i < 16; i++) {
+        w[i] = (buf[off + i * 4] << 24) | (buf[off + i * 4 + 1] << 16) | (buf[off + i * 4 + 2] << 8) | buf[off + i * 4 + 3];
+      }
+      for (let i = 16; i < 64; i++) {
+        const s0 = ((w[i - 15] >>> 7) | (w[i - 15] << 25)) ^ ((w[i - 15] >>> 18) | (w[i - 15] << 14)) ^ (w[i - 15] >>> 3);
+        const s1 = ((w[i - 2] >>> 17) | (w[i - 2] << 15)) ^ ((w[i - 2] >>> 19) | (w[i - 2] << 13)) ^ (w[i - 2] >>> 10);
+        w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+      }
+      let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+      for (let i = 0; i < 64; i++) {
+        const S1 = ((e >>> 6) | (e << 26)) ^ ((e >>> 11) | (e << 21)) ^ ((e >>> 25) | (e << 7));
+        const ch = (e & f) ^ ((~e) & g);
+        const temp1 = (h + S1 + ch + SHA256_K[i] + w[i]) | 0;
+        const S0 = ((a >>> 2) | (a << 30)) ^ ((a >>> 13) | (a << 19)) ^ ((a >>> 22) | (a << 10));
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const temp2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + temp1) | 0;
+        d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+      }
+      h0 = (h0 + a) | 0; h1 = (h1 + b) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0;
+      h4 = (h4 + e) | 0; h5 = (h5 + f) | 0; h6 = (h6 + g) | 0; h7 = (h7 + h) | 0;
+    }
+    return [h0, h1, h2, h3, h4, h5, h6, h7].map((x) => (x >>> 0).toString(16).padStart(8, '0')).join('');
+  }
+
+  function buildScriptContentHashMap(scripts) {
+    const out = {};
+    (Array.isArray(scripts) ? scripts : []).forEach((s) => {
+      if (!s || !s.id) return;
+      out[String(s.id)] = sha256HexSync(String(s.content || '')).slice(0, 12);
+    });
+    return out;
+  }
+
+  /* ---- v1.1.3：可持久化自动更新与适配保护策略（ST extensionSettings + localStorage 双向持久） ---- */
+  function readAutoUpdateMirror() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(AUTO_UPDATE_KEY) || 'null');
+      return isPlainObj(raw) ? raw : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function normalizeAutoUpdatePolicy(raw) {
+    raw = isPlainObj(raw) ? raw : {};
+    return {
+      enabled: raw.enabled === true || raw.autoUpdateEnabled === true,
+      scriptsEnabled: raw.scriptsEnabled !== undefined ? !!raw.scriptsEnabled : (raw.autoUpdateScripts !== false),
+      scriptIds: Array.isArray(raw.scriptIds)
+        ? Array.from(new Set(raw.scriptIds.map((x) => String(x || '').trim()).filter(Boolean)))
+        : (Array.isArray(raw.autoUpdateScriptIds)
+          ? Array.from(new Set(raw.autoUpdateScriptIds.map((x) => String(x || '').trim()).filter(Boolean)))
+          : null),
+      appsMode: (raw.appsMode === 'selected' || raw.autoUpdateAppsMode === 'selected') ? 'selected' : 'all-unmodified',
+      appIds: Array.isArray(raw.appIds)
+        ? Array.from(new Set(raw.appIds.map((x) => String(x || '').trim()).filter(Boolean)))
+        : (Array.isArray(raw.autoUpdateAppIds)
+          ? Array.from(new Set(raw.autoUpdateAppIds.map((x) => String(x || '').trim()).filter(Boolean)))
+          : []),
+      updatedAt: Number(raw.updatedAt || raw.autoUpdateUpdatedAt || 0) || 0,
+    };
+  }
+
+  function getAutoUpdatePolicy() {
+    const settings = getSettings();
+    const fromSt = normalizeAutoUpdatePolicy(settings);
+    const mirror = readAutoUpdateMirror();
+    if (mirror) {
+      const fromLs = normalizeAutoUpdatePolicy(mirror);
+      if (fromLs.updatedAt > fromSt.updatedAt) {
+        settings.autoUpdateEnabled = fromLs.enabled;
+        settings.autoUpdateScripts = fromLs.scriptsEnabled;
+        settings.autoUpdateScriptIds = fromLs.scriptIds;
+        settings.autoUpdateAppsMode = fromLs.appsMode;
+        settings.autoUpdateAppIds = fromLs.appIds;
+        settings.autoUpdateUpdatedAt = fromLs.updatedAt;
+        saveSettings();
+        return fromLs;
+      }
+    }
+    return fromSt;
+  }
+
+  function saveAutoUpdatePolicy(patch) {
+    const cur = getAutoUpdatePolicy();
+    const next = normalizeAutoUpdatePolicy(Object.assign({}, cur, isPlainObj(patch) ? patch : {}, { updatedAt: Date.now() }));
+    const settings = getSettings();
+    settings.autoUpdateEnabled = next.enabled;
+    settings.autoUpdateScripts = next.scriptsEnabled;
+    settings.autoUpdateScriptIds = next.scriptIds;
+    settings.autoUpdateAppsMode = next.appsMode;
+    settings.autoUpdateAppIds = next.appIds;
+    settings.autoUpdateUpdatedAt = next.updatedAt;
+    saveSettings();
+    try { localStorage.setItem(AUTO_UPDATE_KEY, JSON.stringify(next)); } catch (_) {}
+    syncAutoUpdateUi();
+    return next;
+  }
+
+  const DIY_MOD_TARGET_APP = Object.freeze({
+    music_pack: 'music',
+    paint_pack: 'paint',
+    fm_pack: 'fm',
+    dn_pack: 'dn',
+  });
+
+  function detectAdaptedAppsForCard(card, diyMods) {
+    const m = (card && card.data && card.data.extensions && card.data.extensions.tw_uniphone_suite) || {};
+    const map = {};
+    const addReason = (appId, reason) => {
+      const id = String(appId || '').trim();
+      if (!id || id === 'env') return;
+      if (!map[id]) map[id] = [];
+      if (reason && !map[id].includes(reason)) map[id].push(reason);
+    };
+    const domains = (m.bridgeConfig && Array.isArray(m.bridgeConfig.domains)) ? m.bridgeConfig.domains : [];
+    domains.forEach((d) => {
+      if (!d || (d.strategy !== 'bridge' && d.strategy !== 'merge')) return;
+      const reason = d.strategy === 'bridge'
+        ? `变量搭桥（${d.label || d.id} → ${d.cardPath || '原卡路径'}）`
+        : `字段级合并（${d.label || d.id} → ${d.cardPath || '原卡路径'}）`;
+      const appIds = Array.isArray(d.appIds) ? d.appIds : [];
+      appIds.forEach((aid) => addReason(aid, reason));
+    });
+    if (m.autoAdapt === true && m.cardType === 'text-status') {
+      const am = isPlainObj(m.adapterMap) ? m.adapterMap : null;
+      if (am && isPlainObj(am.customMappings)) {
+        Object.keys(am.customMappings).forEach((aid) => addReason(aid, '老卡定制映射适配'));
+      } else if (!domains.length && am && Array.isArray(am.summaries) && am.summaries.length) {
+        ['me', 'zc', 'ch', 'world'].forEach((aid) => addReason(aid, '老卡文字状态栏自动映射'));
+      }
+    }
+    const mods = Array.isArray(diyMods) ? diyMods : readDiyStorage().mods;
+    mods.forEach((mod) => {
+      if (!mod || mod.enabled === false) return;
+      const targetApp = DIY_MOD_TARGET_APP[mod.kind];
+      if (targetApp) addReason(targetApp, `已挂载 DIY 原生拓展「${mod.name || mod.kind}」`);
+    });
+    return { map, ids: Object.keys(map) };
+  }
+
+  function inspectCardAdaptationStatus(card, meta, prevMetaSnap) {
+    const m = (card && card.data && card.data.extensions && card.data.extensions.tw_uniphone_suite) || {};
+    const diyStore = readDiyStorage();
+    const adapted = detectAdaptedAppsForCard(card, diyStore.mods);
+    const curHashes = (meta && isPlainObj(meta.appHashes)) ? meta.appHashes : {};
+    const nameById = {};
+    ((meta && Array.isArray(meta.appCatalog)) ? meta.appCatalog : []).forEach((a) => {
+      if (a && a.id) nameById[a.id] = a.name || a.id;
+    });
+    const baseHashes = (isPlainObj(m.appHashes) && Object.keys(m.appHashes).length)
+      ? m.appHashes
+      : ((prevMetaSnap && isPlainObj(prevMetaSnap.appHashes) && Object.keys(prevMetaSnap.appHashes).length) ? prevMetaSnap.appHashes : null);
+
+    let changedAppIds = [];
+    let legacyWholePhoneChanged = false;
+    if (baseHashes) {
+      changedAppIds = Object.keys(curHashes).filter((id) => baseHashes[id] && baseHashes[id] !== curHashes[id]);
+      // 新增 APP 也归入变更
+      Object.keys(curHashes).forEach((id) => {
+        if (!baseHashes[id] && !changedAppIds.includes(id)) changedAppIds.push(id);
+      });
+    } else if (m.phoneSha256 && meta && meta.phoneSha256 && m.phoneSha256 !== meta.phoneSha256) {
+      legacyWholePhoneChanged = true;
+    }
+
+    const conflictApps = [];
+    const unmodifiedChangedApps = [];
+    if (legacyWholePhoneChanged) {
+      adapted.ids.forEach((id) => {
+        conflictApps.push({
+          id,
+          name: nameById[id] || id,
+          reasons: adapted.map[id].concat(['手机本体已跨版本升级（旧卡未存分 APP 哈希）']),
+        });
+      });
+    } else {
+      changedAppIds.forEach((id) => {
+        if (adapted.map[id]) {
+          conflictApps.push({ id, name: nameById[id] || id, reasons: adapted.map[id].slice() });
+        } else {
+          unmodifiedChangedApps.push({ id, name: nameById[id] || id });
+        }
+      });
+    }
+
+    return {
+      changedAppIds,
+      legacyWholePhoneChanged,
+      adaptedAppMap: adapted.map,
+      conflictApps,
+      unmodifiedChangedApps,
+      protectedDiyAppCount: diyStore.apps.length,
+    };
   }
 
   function getSettings() {
@@ -1489,11 +1735,14 @@
     const nextDisable = nextMode === 'disable-only' || nextMode === 'disable-and-adapt';
     const nextAdapt = nextMode === 'disable-and-adapt' || nextMode === 'keep-and-bridge';
     const nextBridge = normalizeBridgeConfig(nextOpts.bridgeConfig || prevMeta.bridgeConfig, diag, nextMode);
+    const latestMeta = await loadPayloadMeta(false).catch(() => null);
     const nextMeta = Object.assign({}, prevMeta, {
       legacyMode: nextMode,
       disableLegacy: nextDisable,
       autoAdapt: nextAdapt,
       bridgeConfig: nextBridge,
+      appHashes: (latestMeta && isPlainObj(latestMeta.appHashes)) ? cloneJson(latestMeta.appHashes) : prevMeta.appHashes,
+      reAdaptedAt: new Date().toISOString(),
     });
     await stPostJson('/api/characters/merge-attributes', {
       avatar: avatarUrl,
@@ -1893,6 +2142,8 @@
       modulesSha256: meta.modulesSha256 || '',
       zodSchemaSha256: meta.zodSchemaSha256 || '',
       orbSha256: meta.orbSha256 || '',
+      appHashes: isPlainObj(meta.appHashes) ? cloneJson(meta.appHashes) : {},
+      scriptContentHashes: buildScriptContentHashMap(addedScripts),
       duplicatedFrom: duplicatedFrom || prevMeta.duplicatedFrom || null,
       injectedAt: new Date().toISOString(),
       cardType: diag.cardType,
@@ -2116,6 +2367,7 @@
       zodSchemaSha256: meta.zodSchemaSha256 || '',
       orbSha256: meta.orbSha256 || '',
       scriptIds: addedScripts.map((s) => s.id),
+      scriptContentHashes: buildScriptContentHashMap(addedScripts),
       scriptsUpdatedAt: new Date().toISOString(),
     });
 
@@ -2156,6 +2408,291 @@
       verifiedScripts: verifyScripts,
       thHotSynced,
     };
+  }
+
+  async function autoSyncCardScripts(avatarUrl, allowedScriptIdSet, opts) {
+    opts = opts || {};
+    const [card, tpl, modMap, meta] = await Promise.all([
+      stPostJson('/api/characters/get', { avatar_url: avatarUrl }),
+      loadThScriptsTemplate(),
+      loadSuiteModules(true),
+      loadPayloadMeta(true),
+    ]);
+    const wbInfo = await loadEffectiveCardWorldbook(card);
+    const diag = inspectCardObject(card, wbInfo.entries, wbInfo.sourceKind === 'linked' ? `独立书「${wbInfo.sourceName}」` : '内嵌 character_book');
+    const prevMeta = (card.data && card.data.extensions && card.data.extensions.tw_uniphone_suite) || {};
+    const prevMods = isPlainObj(prevMeta.modules) ? prevMeta.modules : {};
+    const dicePolicy = prevMeta.dicePolicy === 'use-uniphone' ? 'use-uniphone' : 'prefer-card';
+    const skippedUniDiceForOrig = !!(diag.hasOrigDice && (prevMods.dice !== false || prevMeta.skippedUniDiceForOrig === true) && dicePolicy === 'prefer-card');
+    const origHasEnabledDiceRegex = (diag.origDiceRegexes || []).some((r) => r && !r.disabled);
+    const wantDiceUi = (prevMods.dice !== false || prevMeta.skippedUniDiceForOrig === true) && (!skippedUniDiceForOrig || !origHasEnabledDiceRegex);
+    const effectiveMods = {
+      bubble: prevMods.bubble !== false,
+      options: prevMods.options !== false,
+      dice: wantDiceUi,
+      varbar: prevMods.varbar !== false,
+      memory: prevMods.memory !== false,
+    };
+
+    const allCardScripts = extractThScripts(card);
+    const curUniById = new Map(allCardScripts.filter(isUniPhoneScript).map((s) => [String(s.id || ''), s]));
+    const existingNonUni = allCardScripts.filter((s) => !isUniPhoneScript(s));
+    const origHasEnabledSchemaScript = existingNonUni.some((s) => s && s.enabled !== false && /schema|registerMvuSchema|__phMvuSchema|__kaidanMvuSchema/i.test(`${s.id || ''} ${s.name || ''} ${String(s.content || '').slice(0, 800)}`));
+    const origHasEnabledMvuScript = existingNonUni.some((s) => {
+      if (!s || s.enabled === false) return false;
+      const metaText = `${s.id || ''} ${s.name || ''}`;
+      const bodyHead = String(s.content || '').slice(0, 800);
+      if (/magvarupdate/i.test(`${metaText} ${bodyHead}`)) return true;
+      if (/mvu[-_\s]?zod[-_\s]?(global|cn)|mvu.*加载器|mvu\s*zod\s*脚本/i.test(metaText)) return true;
+      if (/mvu/i.test(metaText) && !/schema|registerMvuSchema/i.test(`${metaText} ${bodyHead}`)) return true;
+      return false;
+    });
+
+    const targetScripts = cloneJson(tpl);
+    MODULE_KEYS.forEach((mk) => {
+      if (effectiveMods[mk] && modMap[mk] && Array.isArray(modMap[mk].scripts)) {
+        targetScripts.push(...cloneJson(modMap[mk].scripts));
+      }
+    });
+    const prevBaseHashes = isPlainObj(prevMeta.scriptContentHashes) ? prevMeta.scriptContentHashes : {};
+    const nextBaseHashes = Object.assign({}, prevBaseHashes);
+    const nextUniScripts = [];
+    const updatedScripts = [];
+    const skippedModified = [];
+    const skippedExcluded = [];
+
+    targetScripts.forEach((sc) => {
+      const id = String(sc.id || '');
+      const old = curUniById.get(id);
+      const targetHash = sha256HexSync(String(sc.content || '')).slice(0, 12);
+      const isAllowed = !allowedScriptIdSet || allowedScriptIdSet.has(id);
+      if (old) {
+        const actualHash = sha256HexSync(String(old.content || '')).slice(0, 12);
+        const same = actualHash === targetHash && String(old.name || '') === String(sc.name || '');
+        if (same) {
+          nextUniScripts.push(cloneJson(old));
+          nextBaseHashes[id] = actualHash;
+          return;
+        }
+        const baseHash = prevBaseHashes[id] || '';
+        const renamedByUser = !baseHash && old.name && !/^\[UniPhone/.test(String(old.name));
+        const userModified = !!(baseHash && actualHash !== baseHash) || renamedByUser;
+        if (userModified) {
+          nextUniScripts.push(cloneJson(old));
+          skippedModified.push({ id, name: old.name || sc.name || id });
+          return;
+        }
+        if (!isAllowed) {
+          nextUniScripts.push(cloneJson(old));
+          skippedExcluded.push({ id, name: sc.name || id });
+          return;
+        }
+      } else if (!isAllowed) {
+        skippedExcluded.push({ id, name: sc.name || id });
+        return;
+      }
+
+      if (id === 'tw-uniphone-mvu-global' && origHasEnabledMvuScript) sc.enabled = false;
+      if (id === 'tw-uniphone-zod-schema' && origHasEnabledSchemaScript) sc.enabled = false;
+      if (id === 'tw-uniphone-launcher' && sc.button && typeof sc.button === 'object') sc.button.enabled = false;
+      nextUniScripts.push(sc);
+      nextBaseHashes[id] = targetHash;
+      updatedScripts.push({ id, name: sc.name || id });
+    });
+
+    const cardName = (card.data && card.data.name) || card.name || avatarUrl;
+    const conflictIds = new Set(Array.isArray(opts.conflictAppIds) ? opts.conflictAppIds : []);
+    const nextAppHashes = isPlainObj(prevMeta.appHashes) ? Object.assign({}, prevMeta.appHashes) : {};
+    let appHashesChanged = false;
+    if (opts.acceptUnmodifiedApps && isPlainObj(meta.appHashes)) {
+      Object.keys(meta.appHashes).forEach((aid) => {
+        if (conflictIds.has(aid)) return;
+        if (opts.allowedAppIdSet && !opts.allowedAppIdSet.has(aid)) return;
+        if (nextAppHashes[aid] !== meta.appHashes[aid]) {
+          nextAppHashes[aid] = meta.appHashes[aid];
+          appHashesChanged = true;
+        }
+      });
+    }
+    const missingBaselineInit = !isPlainObj(prevMeta.scriptContentHashes) || !Object.keys(prevMeta.scriptContentHashes).length;
+    const needWrite = updatedScripts.length > 0 || appHashesChanged || (missingBaselineInit && skippedModified.length === 0 && skippedExcluded.length === 0);
+
+    let thHotSynced = false;
+    if (needWrite) {
+      const nextScripts = existingNonUni.concat(nextUniScripts);
+      const oldTh = (card.data && card.data.extensions && card.data.extensions.tavern_helper && !Array.isArray(card.data.extensions.tavern_helper))
+        ? card.data.extensions.tavern_helper
+        : {};
+      const nextSuiteMeta = Object.assign({}, prevMeta, {
+        installed: true,
+        extensionId: EXT_ID,
+        version: skippedModified.length || skippedExcluded.length ? (prevMeta.version || meta.version) : meta.version,
+        buildLabel: skippedModified.length || skippedExcluded.length ? (prevMeta.buildLabel || meta.buildLabel) : (meta.buildLabel || `UniPhone v${meta.version}`),
+        phoneSha256: conflictIds.size ? (prevMeta.phoneSha256 || meta.phoneSha256) : meta.phoneSha256,
+        zodSchemaSha256: skippedModified.some((x) => x.id === 'tw-uniphone-zod-schema') ? (prevMeta.zodSchemaSha256 || '') : (meta.zodSchemaSha256 || ''),
+        orbSha256: skippedModified.some((x) => x.id === 'tw-uniphone-orb') ? (prevMeta.orbSha256 || '') : (meta.orbSha256 || ''),
+        appHashes: nextAppHashes,
+        scriptIds: nextUniScripts.map((s) => s.id),
+        scriptContentHashes: nextBaseHashes,
+        autoSyncedAt: new Date().toISOString(),
+      });
+      await stPostJson('/api/characters/merge-attributes', {
+        avatar: avatarUrl,
+        data: {
+          extensions: {
+            tavern_helper: Object.assign({}, oldTh, { scripts: nextScripts }),
+            tw_uniphone_suite: nextSuiteMeta,
+          },
+        },
+      });
+      const ctx = getCtx();
+      if (ctx && typeof ctx.getCharacters === 'function') {
+        try { await ctx.getCharacters(); } catch (_) {}
+      }
+      if (updatedScripts.length > 0) {
+        clearPayloadTextCache();
+        thHotSynced = syncLiveTavernHelperScripts(avatarUrl, nextScripts);
+        const curCh = ctx && ctx.characters && ctx.characters[ctx.characterId];
+        if (curCh && curCh.avatar === avatarUrl) {
+          mountUniPhone({ cardAvatar: avatarUrl, reason: 'post-inject', autoOpen: false }).catch((err) => {
+            console.warn('[UniPhone] post-auto-sync remount warn:', err);
+          });
+        }
+      }
+    }
+
+    return {
+      ok: true,
+      avatarUrl,
+      cardName,
+      updatedScripts,
+      skippedModified,
+      skippedExcluded,
+      thHotSynced,
+      wrote: needWrite,
+    };
+  }
+
+  async function runAutoUpdatePolicy(opts) {
+    opts = opts || {};
+    const policy = getAutoUpdatePolicy();
+    const meta = await loadPayloadMeta(true).catch(() => null);
+    if (!meta) throw new Error('未能读取本地载荷 meta.json');
+    const diyStore = readDiyStorage();
+    const installed = listInstalledCharacters();
+    const prevMetaSnap = opts.prevMetaSnap || (() => {
+      try { return JSON.parse(localStorage.getItem(LAST_SEEN_META_KEY) || 'null'); } catch (_) { return null; }
+    })();
+
+    const report = {
+      ranAt: new Date().toISOString(),
+      trigger: opts.trigger || 'manual',
+      policyEnabled: policy.enabled,
+      buildLabel: meta.buildLabel || `UniPhone v${meta.version || EXT_VERSION}`,
+      protectedDiyAppCount: diyStore.apps.length,
+      totalCards: installed.length,
+      syncedCards: [],
+      skippedModifiedScripts: [],
+      skippedExcludedScripts: [],
+      needReAdapt: [],
+      adoptedApps: [],
+      reviewApps: [],
+      errors: [],
+    };
+
+    if (!policy.enabled && !opts.force) {
+      lastAutoUpdateReport = report;
+      renderAutoUpdateReport(report);
+      return report;
+    }
+
+    const allowedScriptIdSet = policy.scriptsEnabled
+      ? (Array.isArray(policy.scriptIds) ? new Set(policy.scriptIds) : null)
+      : new Set();
+    const allowedAppIdSet = policy.appsMode === 'selected' ? new Set(policy.appIds || []) : null;
+
+    for (const c of installed) {
+      try {
+        const adapt = inspectCardAdaptationStatus(c, meta, prevMetaSnap);
+        if (adapt.conflictApps.length) {
+          report.needReAdapt.push({
+            avatar: c.avatar,
+            cardName: c.name || c.avatar,
+            apps: adapt.conflictApps,
+          });
+        }
+        adapt.unmodifiedChangedApps.forEach((a) => {
+          if (!allowedAppIdSet || allowedAppIdSet.has(a.id)) {
+            if (!report.adoptedApps.some((x) => x.id === a.id)) report.adoptedApps.push(a);
+          } else if (!report.reviewApps.some((x) => x.id === a.id)) {
+            report.reviewApps.push(a);
+          }
+        });
+
+        const res = await autoSyncCardScripts(c.avatar, allowedScriptIdSet, {
+          conflictAppIds: adapt.conflictApps.map((x) => x.id),
+          acceptUnmodifiedApps: true,
+          allowedAppIdSet,
+        });
+        if (res.updatedScripts.length) {
+          report.syncedCards.push({
+            avatar: c.avatar,
+            cardName: res.cardName,
+            scripts: res.updatedScripts,
+            thHotSynced: res.thHotSynced,
+          });
+        }
+        if (res.skippedModified.length) {
+          report.skippedModifiedScripts.push({
+            avatar: c.avatar,
+            cardName: res.cardName,
+            scripts: res.skippedModified,
+          });
+        }
+        if (res.skippedExcluded.length) {
+          report.skippedExcludedScripts.push({
+            avatar: c.avatar,
+            cardName: res.cardName,
+            scripts: res.skippedExcluded,
+          });
+        }
+      } catch (e) {
+        report.errors.push({ avatar: c.avatar, cardName: c.name || c.avatar, error: e && e.message ? e.message : String(e) });
+      }
+    }
+
+    lastAutoUpdateReport = report;
+    renderAutoUpdateReport(report);
+    await renderInstalledCardsList();
+
+    const syncedScriptTotal = report.syncedCards.reduce((acc, x) => acc + x.scripts.length, 0);
+    const conflictCardCount = report.needReAdapt.length;
+    const modSkipCount = report.skippedModifiedScripts.reduce((acc, x) => acc + x.scripts.length, 0);
+
+    if (conflictCardCount > 0) {
+      const sampleApps = report.needReAdapt[0].apps.slice(0, 4).map((a) => a.name).join('、');
+      setTopBanner(
+        `${report.buildLabel}：有 ${conflictCardCount} 张卡的已适配 APP（如 ${sampleApps}）发生更新，请复核或重新适配；未改动的脚本与 APP 已按策略处理。`,
+        '查看适配提醒',
+        () => { switchPanelTab('tools'); }
+      );
+      updateWandUpdateDot(true);
+      notify(`注意：${conflictCardCount} 张卡存在已适配 APP 更新，请在「提醒与工具」查看并重新适配`, 'warning');
+    } else if (modSkipCount > 0) {
+      setTopBanner(
+        `${report.buildLabel}：自动同步已跳过 ${modSkipCount} 条手工改过的脚本（已保留原改动），可前往「已装卡 → 差异升级」确认。`,
+        '前往差异升级',
+        () => { switchPanelTab('cards'); }
+      );
+      updateWandUpdateDot(true);
+      notify(`自动同步完成（更新 ${syncedScriptTotal} 条脚本，跳过 ${modSkipCount} 条手改脚本）`, 'info');
+    } else if (syncedScriptTotal > 0) {
+      notify(`${report.buildLabel} 自动同步完成：已更新 ${report.syncedCards.length} 张卡共 ${syncedScriptTotal} 条酒馆助手脚本`, 'success');
+    } else if (opts.trigger === 'manual') {
+      notify('检查完成：当前已装卡脚本与未适配 APP 均已是最新，用户自制 DIY APP 未受影响', 'success');
+    }
+
+    return report;
   }
 
   async function computeUpgradeDiff(avatarUrl) {
@@ -4320,6 +4857,7 @@
     renderDiyVersionList();
     syncAgentNoticeSwitch();
     syncQrButtons();
+    syncAutoUpdateUi();
     syncAgentCountBadge();
     updateInjectButtonLabel();
     return true;
@@ -4427,6 +4965,7 @@
     if (tabKey === 'tools') {
       syncAgentNoticeSwitch();
       syncQrButtons();
+      syncAutoUpdateUi();
     }
   }
 
@@ -4950,6 +5489,7 @@
     const installed = listInstalledCharacters();
     updateInstalledCountBadge();
     refreshDrawerStubStatus();
+    syncAutoUpdateUi();
 
     const orphanBox = document.getElementById('tw_up_orphan_wb_box');
     const orphanMsg = document.getElementById('tw_up_orphan_wb_msg');
@@ -4991,6 +5531,10 @@
       const brList = (m.bridgeConfig && Array.isArray(m.bridgeConfig.domains)) ? m.bridgeConfig.domains : [];
       const brCnt = brList.filter((x) => x && x.strategy === 'bridge').length;
       const mgCnt = brList.filter((x) => x && x.strategy === 'merge').length;
+      const adaptStatus = meta ? inspectCardAdaptationStatus(c, meta) : { conflictApps: [] };
+      const adaptWarnHtml = adaptStatus.conflictApps.length
+        ? `<div class="tw-up-card-adapt-warn"><i class="fa-solid fa-triangle-exclamation"></i> 检测到 ${adaptStatus.conflictApps.length} 个已适配/挂拓展的 APP 有更新（${escHtml(adaptStatus.conflictApps.slice(0, 4).map((x) => x.name).join('、'))}${adaptStatus.conflictApps.length > 4 ? ' 等' : ''}），建议复核或重新适配。</div>`
+        : '';
       const modeBadge = cardMode === 'keep-and-bridge'
         ? `保留原卡前端·搭桥${brCnt}/合并${mgCnt}`
         : (hasLegacyHidden
@@ -5009,6 +5553,7 @@
           ${m.worldbookMode === 'linked' && m.linkedWorldbook ? `<span class="tw-up-badge is-info">独立世界书：${escHtml(m.linkedWorldbook)}</span>` : ''}
           <span class="tw-up-badge ${hasLegacyHidden ? 'is-info' : ''}">${escHtml(modeBadge)}${disCount ? `（条目${disBooks}/正则${disRegex}）` : ''}</span>
         </div>
+        ${adaptWarnHtml}
         <div class="tw-up-item-acts">
           <button type="button" class="menu_button" data-tw-card-act="upgrade" data-avatar="${escHtml(c.avatar)}">
             <i class="fa-solid fa-arrow-up"></i><span>${upToDate ? '重新同步' : '一键升级'}</span>
@@ -5038,6 +5583,129 @@
         switchPanelTab('cards');
       });
     }
+  }
+
+  /* ---- v1.1.3：自动更新与适配保护 UI 渲染与联动 ---- */
+  function syncAutoUpdateUi() {
+    const policy = getAutoUpdatePolicy();
+    const meta = payloadMeta || {};
+    const scriptsCatalog = Array.isArray(meta.scriptCatalog) ? meta.scriptCatalog : [];
+    const appsCatalog = Array.isArray(meta.appCatalog) ? meta.appCatalog : [];
+
+    const badge = document.getElementById('tw_up_auto_badge');
+    if (badge) {
+      badge.textContent = policy.enabled ? '已开启 · 自动同步未改动项' : '已关闭（手动模式）';
+      badge.className = 'tw-up-badge ' + (policy.enabled ? 'is-ok' : '');
+    }
+    const cardToggle = document.getElementById('tw_up_cards_auto_toggle');
+    if (cardToggle) {
+      cardToggle.classList.toggle('is-on', policy.enabled);
+      const sp = cardToggle.querySelector('span');
+      if (sp) sp.textContent = policy.enabled ? '自动更新：开' : '自动更新：关';
+    }
+    const enChk = document.getElementById('tw_up_auto_enabled');
+    if (enChk) enChk.checked = policy.enabled;
+    const scChk = document.getElementById('tw_up_auto_scripts_sw');
+    if (scChk) scChk.checked = policy.scriptsEnabled;
+
+    document.querySelectorAll('#tw_up_auto_card input[name="tw_up_auto_apps_mode"]').forEach((rad) => {
+      rad.checked = rad.value === policy.appsMode;
+    });
+
+    const scCnt = document.getElementById('tw_up_auto_scripts_cnt');
+    const scSelectedSet = Array.isArray(policy.scriptIds) ? new Set(policy.scriptIds) : null;
+    if (scCnt) {
+      if (!policy.scriptsEnabled) scCnt.textContent = '已停用';
+      else if (!scSelectedSet) scCnt.textContent = `全部 (${scriptsCatalog.length || 11})`;
+      else scCnt.textContent = `已选 ${scSelectedSet.size} / ${scriptsCatalog.length || scSelectedSet.size}`;
+    }
+    const scListEl = document.getElementById('tw_up_auto_scripts_list');
+    if (scListEl && scriptsCatalog.length) {
+      scListEl.innerHTML = scriptsCatalog.map((sc) => {
+        const checked = policy.scriptsEnabled && (!scSelectedSet || scSelectedSet.has(sc.id));
+        const shortName = String(sc.name || sc.id).replace(/^\[UniPhone(?:·MVU)?\]\s*/, '').replace(/\s*\(UniPhone[^)]*\)\s*$/, '');
+        return `<label class="tw-up-auto-chip" title="${escHtml(sc.name || sc.id)}">
+          <input type="checkbox" data-auto-script-id="${escHtml(sc.id)}"${checked ? ' checked' : ''} />
+          <span>${escHtml(shortName)}</span>
+        </label>`;
+      }).join('');
+    }
+
+    const appCnt = document.getElementById('tw_up_auto_apps_cnt');
+    const appSelectedSet = new Set(policy.appIds || []);
+    if (appCnt) {
+      appCnt.textContent = policy.appsMode === 'all-unmodified'
+        ? `全部未改 (${appsCatalog.length || 29})`
+        : `已选 ${appSelectedSet.size} / ${appsCatalog.length || 29}`;
+    }
+    const appDetails = document.getElementById('tw_up_auto_apps_details');
+    if (appDetails && policy.appsMode === 'selected' && !appDetails.dataset.twAutoInitOpened) {
+      appDetails.open = true;
+      appDetails.dataset.twAutoInitOpened = '1';
+    }
+    const appListEl = document.getElementById('tw_up_auto_apps_list');
+    if (appListEl && appsCatalog.length) {
+      appListEl.innerHTML = appsCatalog.map((a) => {
+        const checked = policy.appsMode === 'all-unmodified' ? true : appSelectedSet.has(a.id);
+        return `<label class="tw-up-auto-chip" title="${escHtml(a.name)} (${escHtml(a.id)})">
+          <input type="checkbox" data-auto-app-id="${escHtml(a.id)}"${checked ? ' checked' : ''} />
+          <span>${escHtml(a.name)}</span>
+        </label>`;
+      }).join('');
+    }
+  }
+
+  function renderAutoUpdateReport(report) {
+    const box = document.getElementById('tw_up_auto_report');
+    if (!box) return;
+    if (!report) {
+      box.hidden = true;
+      box.innerHTML = '';
+      return;
+    }
+    const parts = [];
+    const syncedTotal = (report.syncedCards || []).reduce((n, x) => n + (x.scripts ? x.scripts.length : 0), 0);
+    if (!report.policyEnabled && report.trigger !== 'manual') {
+      parts.push(`<div class="tw-up-auto-report-line"><b>当前处于手动模式</b><span>自动更新开关未开启，未修改任何角色卡脚本。</span></div>`);
+    } else {
+      parts.push(`<div class="tw-up-auto-report-line"><b>检查结果（${escHtml(report.buildLabel)} · 共扫描 ${report.totalCards} 张已装卡）</b><span>已自动热同步脚本：${syncedTotal} 条（${report.syncedCards.length} 张卡） · 用户自制 DIY APP：${report.protectedDiyAppCount} 个（隔离保护，不受影响）</span></div>`);
+    }
+    if (report.syncedCards && report.syncedCards.length) {
+      parts.push(`<div class="tw-up-auto-report-line"><b>已自动更新的脚本：</b><span>${report.syncedCards.map((c) => `「${escHtml(c.cardName)}」${c.scripts.length} 条${c.thHotSynced ? '（已热同步）' : ''}`).join('；')}</span></div>`);
+    }
+    if (report.adoptedApps && report.adoptedApps.length) {
+      parts.push(`<div class="tw-up-auto-report-line"><b>未适配修改、已自动跟进新版的内置 APP：</b><span>${escHtml(report.adoptedApps.map((a) => a.name).join('、'))}</span></div>`);
+    }
+    if (report.reviewApps && report.reviewApps.length) {
+      parts.push(`<div class="tw-up-auto-report-line"><b>未勾选自动跟进的变动 APP（供复核）：</b><span>${escHtml(report.reviewApps.map((a) => a.name).join('、'))}</span></div>`);
+    }
+    if (report.skippedModifiedScripts && report.skippedModifiedScripts.length) {
+      const txt = report.skippedModifiedScripts.map((c) => `「${c.cardName}」：${c.scripts.map((s) => s.name).join('、')}`).join('；');
+      parts.push(`<div class="tw-up-auto-alert">
+        <div><b>已保护未覆盖（检测到手工修改过的卡内脚本）：</b>${escHtml(txt)}</div>
+        <div class="tw-up-auto-alert-acts">
+          <button type="button" class="menu_button tw-up-mini-btn" data-auto-goto-cards="1">前往「已装卡 → 差异升级」手动确认</button>
+        </div>
+      </div>`);
+    }
+    if (report.needReAdapt && report.needReAdapt.length) {
+      report.needReAdapt.forEach((item) => {
+        const detail = item.apps.map((a) => `${a.name}（${a.reasons.join(' / ')}）`).join('；');
+        parts.push(`<div class="tw-up-auto-alert">
+          <div><b>需要重新适配 / 复核 · 「${escHtml(item.cardName)}」</b></div>
+          <div>${escHtml(detail)}</div>
+          <div class="tw-up-auto-alert-acts">
+            <button type="button" class="menu_button tw-up-mini-btn tw-up-pri-btn" data-auto-readapt-avatar="${escHtml(item.avatar)}">前往适配设置</button>
+            <button type="button" class="menu_button tw-up-mini-btn" data-auto-agent-avatar="${escHtml(item.avatar)}">Agent 重新规划</button>
+          </div>
+        </div>`);
+      });
+    }
+    if (report.errors && report.errors.length) {
+      parts.push(`<div class="tw-up-auto-alert"><b>部分卡片检查异常：</b>${escHtml(report.errors.map((e) => `${e.cardName}: ${e.error}`).join('；'))}</div>`);
+    }
+    box.innerHTML = parts.join('');
+    box.hidden = false;
   }
 
   /* ---- DIY 版本管理（直连 localStorage['tw_diy_apps_v1' / 'tw_diy_mods_v1' / 'tw_diy_history_v1']） ---- */
@@ -5805,6 +6473,19 @@
       });
     }
 
+    bindBtn('tw_up_cards_auto_toggle', () => {
+      const cur = getAutoUpdatePolicy();
+      const next = saveAutoUpdatePolicy({ enabled: !cur.enabled });
+      notify(next.enabled ? '已开启持久化自动更新（未改动项自动同步，已适配 APP 提醒重适配）' : '已切换为手动更新模式', 'info');
+    });
+    bindBtn('tw_up_cards_auto_cfg', () => {
+      switchPanelTab('tools');
+      const card = document.getElementById('tw_up_auto_card');
+      if (card) {
+        try { card.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {}
+      }
+    });
+
     bindBtn('tw_up_cards_refresh', async () => {
       if (typeof ctx.getCharacters === 'function') {
         try { await ctx.getCharacters(); } catch (_) {}
@@ -5955,6 +6636,107 @@
       }
     });
 
+    // v1.1.3：自动更新与适配保护策略面板事件绑定
+    const autoEnEl = document.getElementById('tw_up_auto_enabled');
+    if (autoEnEl) {
+      autoEnEl.addEventListener('change', () => {
+        const next = saveAutoUpdatePolicy({ enabled: !!autoEnEl.checked });
+        notify(next.enabled ? '已开启持久化自动更新策略' : '已关闭自动更新，切回手动模式', 'info');
+      });
+    }
+    const autoScEl = document.getElementById('tw_up_auto_scripts_sw');
+    if (autoScEl) {
+      autoScEl.addEventListener('change', () => {
+        saveAutoUpdatePolicy({ scriptsEnabled: !!autoScEl.checked });
+      });
+    }
+    bindBtn('tw_up_auto_scripts_all', () => {
+      saveAutoUpdatePolicy({ scriptsEnabled: true, scriptIds: null });
+    });
+    bindBtn('tw_up_auto_scripts_none', () => {
+      saveAutoUpdatePolicy({ scriptIds: [] });
+    });
+    const autoScList = document.getElementById('tw_up_auto_scripts_list');
+    if (autoScList) {
+      autoScList.addEventListener('change', () => {
+        const checkedIds = Array.from(autoScList.querySelectorAll('input[data-auto-script-id]:checked'))
+          .map((el) => el.getAttribute('data-auto-script-id'))
+          .filter(Boolean);
+        const allCount = autoScList.querySelectorAll('input[data-auto-script-id]').length;
+        saveAutoUpdatePolicy({
+          scriptsEnabled: checkedIds.length > 0,
+          scriptIds: checkedIds.length === allCount ? null : checkedIds,
+        });
+      });
+    }
+    document.querySelectorAll('#tw_up_auto_card input[name="tw_up_auto_apps_mode"]').forEach((rad) => {
+      rad.addEventListener('change', () => {
+        if (!rad.checked) return;
+        const modeVal = rad.value === 'selected' ? 'selected' : 'all-unmodified';
+        const cur = getAutoUpdatePolicy();
+        const nextAppIds = (modeVal === 'selected' && (!cur.appIds || !cur.appIds.length) && payloadMeta && Array.isArray(payloadMeta.appCatalog))
+          ? payloadMeta.appCatalog.map((a) => a.id)
+          : cur.appIds;
+        saveAutoUpdatePolicy({ appsMode: modeVal, appIds: nextAppIds });
+        const det = document.getElementById('tw_up_auto_apps_details');
+        if (det && modeVal === 'selected') det.open = true;
+      });
+    });
+    bindBtn('tw_up_auto_apps_all', () => {
+      const allIds = (payloadMeta && Array.isArray(payloadMeta.appCatalog)) ? payloadMeta.appCatalog.map((a) => a.id) : [];
+      saveAutoUpdatePolicy({ appsMode: 'selected', appIds: allIds });
+    });
+    bindBtn('tw_up_auto_apps_none', () => {
+      saveAutoUpdatePolicy({ appsMode: 'selected', appIds: [] });
+    });
+    const autoAppList = document.getElementById('tw_up_auto_apps_list');
+    if (autoAppList) {
+      autoAppList.addEventListener('change', () => {
+        const checkedIds = Array.from(autoAppList.querySelectorAll('input[data-auto-app-id]:checked'))
+          .map((el) => el.getAttribute('data-auto-app-id'))
+          .filter(Boolean);
+        saveAutoUpdatePolicy({ appsMode: 'selected', appIds: checkedIds });
+      });
+    }
+    bindBtn('tw_up_auto_run_now', async () => {
+      try {
+        appendLog('正在按当前自动更新与适配保护策略检查全部已装卡…');
+        const rep = await runAutoUpdatePolicy({ trigger: 'manual', force: true });
+        const scCnt = rep.syncedCards.reduce((n, x) => n + x.scripts.length, 0);
+        appendLog(`策略检查完成：同步脚本 ${scCnt} 条（${rep.syncedCards.length} 张卡）· 需重适配提醒 ${rep.needReAdapt.length} 张卡 · 保护手改脚本 ${rep.skippedModifiedScripts.length} 张卡 · 用户自制 DIY APP ${rep.protectedDiyAppCount} 个未受影响。`);
+      } catch (e) {
+        appendLog(`策略检查失败：${e.message}`);
+        notify(e.message, 'error');
+      }
+    });
+    const autoReportEl = document.getElementById('tw_up_auto_report');
+    if (autoReportEl) {
+      autoReportEl.addEventListener('click', (ev) => {
+        const reBtn = ev.target && ev.target.closest && ev.target.closest('[data-auto-readapt-avatar]');
+        if (reBtn) {
+          const av = reBtn.getAttribute('data-auto-readapt-avatar');
+          switchPanelTab('inject');
+          if (sel && av && Array.from(sel.options).some((o) => o.value === av)) {
+            sel.value = av;
+            settings.lastTargetAvatar = av;
+            saveSettings();
+            refreshSelectedCardDiag();
+          }
+          return;
+        }
+        const agBtn = ev.target && ev.target.closest && ev.target.closest('[data-auto-agent-avatar]');
+        if (agBtn) {
+          openAgentConsole({ cardAvatar: agBtn.getAttribute('data-auto-agent-avatar') || '', autoQuickDiagnose: true });
+          return;
+        }
+        const goCards = ev.target && ev.target.closest && ev.target.closest('[data-auto-goto-cards]');
+        if (goCards) {
+          switchPanelTab('cards');
+        }
+      });
+    }
+    syncAutoUpdateUi();
+
     bindBtn('tw_up_open_cheat', () => {
       closeManagerModal();
       openCheatAt('');
@@ -6001,6 +6783,11 @@
       syncQrButtons,
       checkExtensionUpdate,
       runExtensionUpdate,
+      getAutoUpdatePolicy,
+      setAutoUpdatePolicy: saveAutoUpdatePolicy,
+      runAutoUpdatePolicy,
+      inspectCardAdaptationStatus,
+      sha256HexSync,
       refreshCharacters: populateCharacterSelect,
       refreshDrawerStubStatus,
       refreshDiy: renderDiyVersionList,
@@ -6056,28 +6843,54 @@
     bindMvuRefreshEvents();
     setTimeout(bindMvuRefreshEvents, 2000);
 
-    // 本地构建号变化提醒（扩展升级后首次打开页面提示同步旧卡）
+    // 本地构建号变化提醒与可持久化自动更新策略触发（扩展升级后首次打开页面执行）
     try {
       const curBuildSig = `${(bootMeta && bootMeta.version) || EXT_VERSION}:${verTag}`;
       const prevBuildSig = localStorage.getItem(LAST_SEEN_BUILD_KEY) || '';
+      let prevMetaSnap = null;
+      try { prevMetaSnap = JSON.parse(localStorage.getItem(LAST_SEEN_META_KEY) || 'null'); } catch (_) {}
+      const policy = getAutoUpdatePolicy();
       if (prevBuildSig && prevBuildSig !== curBuildSig) {
         const installed = listInstalledCharacters();
-        const outdated = installed.filter((c) => {
-          const m = (c.data && c.data.extensions && c.data.extensions.tw_uniphone_suite) || {};
-          return bootMeta && !isCardSuiteUpToDate(m, bootMeta);
-        });
         const label = (bootMeta && bootMeta.buildLabel) || (`UniPhone v${EXT_VERSION}`);
-        if (outdated.length) {
-          notify(`${label} 已生效！检测到 ${outdated.length} 张已装角色卡可前往「已装卡」一键升级同步`, 'info');
-          setTopBanner(`${label} 已生效：检测到 ${outdated.length} 张已装角色卡需要升级同步。`, '前往一键升级', () => {
-            switchPanelTab('cards');
-          });
-          updateWandUpdateDot(true);
+        if (policy.enabled && installed.length) {
+          setTimeout(() => {
+            runAutoUpdatePolicy({ trigger: 'extension-upgrade', prevMetaSnap }).catch((err) => {
+              console.warn('[UniPhone] auto-update policy run warn:', err);
+            });
+          }, 900);
         } else {
-          notify(`${label} 已更新并生效`, 'success');
+          const outdated = installed.filter((c) => {
+            const m = (c.data && c.data.extensions && c.data.extensions.tw_uniphone_suite) || {};
+            return bootMeta && !isCardSuiteUpToDate(m, bootMeta);
+          });
+          const adaptConflictCards = installed.filter((c) => bootMeta && inspectCardAdaptationStatus(c, bootMeta, prevMetaSnap).conflictApps.length > 0);
+          if (adaptConflictCards.length) {
+            notify(`${label} 已生效！有 ${adaptConflictCards.length} 张卡的已适配 APP 发生更新，建议前往复核重新适配`, 'warning');
+            setTopBanner(`${label} 已生效：有 ${adaptConflictCards.length} 张卡的已适配 APP 有新版更新，请前往复核或重新适配。`, '前往查看', () => {
+              switchPanelTab('cards');
+            });
+            updateWandUpdateDot(true);
+          } else if (outdated.length) {
+            notify(`${label} 已生效！检测到 ${outdated.length} 张已装角色卡可前往「已装卡」一键升级同步`, 'info');
+            setTopBanner(`${label} 已生效：检测到 ${outdated.length} 张已装角色卡需要升级同步。`, '前往一键升级', () => {
+              switchPanelTab('cards');
+            });
+            updateWandUpdateDot(true);
+          } else {
+            notify(`${label} 已更新并生效`, 'success');
+          }
         }
       }
       localStorage.setItem(LAST_SEEN_BUILD_KEY, curBuildSig);
+      if (bootMeta && isPlainObj(bootMeta.appHashes)) {
+        localStorage.setItem(LAST_SEEN_META_KEY, JSON.stringify({
+          version: bootMeta.version || EXT_VERSION,
+          phoneSha256: bootMeta.phoneSha256 || '',
+          appHashes: bootMeta.appHashes,
+          scriptHashes: bootMeta.scriptHashes || {},
+        }));
+      }
     } catch (_) {}
 
     // 启动后静默检测远端新版本，自动刷新抽屉角标 / 魔棒红点 / 弹窗横幅（每个新版仅轻提示一次）
