@@ -2,6 +2,10 @@
 
 为任意 SillyTavern（v1.14.0+）角色卡一键无损挂载 **UniPhone 通用小手机（29 APP）**、**动态粒子轮盘悬浮球**、**多皮肤对话头像气泡**、**行动选项（1~4 档）**、**暗骰/掷骰渲染**、**变量更新栏万金油** 与 **MVU 近期事件记忆**。
 
+> **免安装在线试用**：可直接打开 [**UniPhone 全量交互沙盒预览（29 APP + 楼层套件）**](https://liarmttt.github.io/ST-UniPhone/) 体验真实手机壳与内置 APP 交互（沙盒采用示例夹具数据，真实模型与世界书联动请以 SillyTavern 实机安装为准）。
+>
+> **开源自由改造 & 欢迎共创**：本项目完全开源，**你可以按自己的喜好随意改造、换皮、二改或增删 APP / 套件**，也非常欢迎通过 [GitHub Issues](https://github.com/LiarMTTT/ST-UniPhone/issues) 提出建议、反馈问题，或直接发 Pull Request 参与开发！
+
 ## 核心亮点
 
 - **完整自包含无损注入（双源 MVU + 模块化世界书 + 原卡世界书零丢失）**：按勾选模块将全套酒馆助手脚本（含**国外主源自动切国内镜像 + 国内镜像备用**双源 MVU 加载器，检测到原卡已启用自有 MVU 时自动禁用防双开冲突）、美化正则与模块化 MVU 世界书（`[initvar]` 初始变量、`00·变量输出格式与总则`、`01~07` 模块化 `[mvu_update]` 含 `04·近期事件与记忆压缩`，外加气泡/行动选项 1~4 档/掷骰）写入角色卡；支持「**创建并绑定完整独立世界书**（100% 完整克隆原卡世界书全部条目 + 合并套件条目，原卡旧书零改动并同步写回 `character_book` 保证导出 PNG 自包含）」与「纯内嵌 `character_book`」二选一，支持「先复制独立副本再注入」与一键干净卸载。
@@ -21,3 +25,20 @@
 3. 点击输入框左下角 **魔棒菜单 → UniPhone 套件管理** 打开管理窗口，选择任意角色卡一键接入（推荐保持勾选「先复制独立副本再注入」）。
 
 > 本插件支持从任意仓库名安装，扩展路径自动动态解析，无需手动改目录名。
+
+## 配套制卡工作流 · TavernWeave（双倍轮椅）
+
+如果你手里还没有角色卡，或想用 AI Agent（Codex / Claude Code / Antigravity / DeepSeek Harness）从零制作、拆改旧卡、写世界书/MVU 变量或定制专属开场页，推荐搭配同作者开源的 **[TavernWeave（TW）](https://github.com/LiarMTTT/TavernWeave)**：
+
+- **TavernWeave 管「做卡」**：用 23 个专职 Skill 辅助完成人设、开场白、世界书、MVU 变量与专属前端，经 `tw_card.py` 导出干净无侵入的标准 JSON / PNG 角色卡。
+- **ST-UniPhone 管「玩卡」**：卡导出进酒馆后，用 UniPhone 一键无损挂载 29 APP 通用小手机、动态悬浮球与 5 大楼层套件，老卡也能自动识别并双向搭桥。
+- **配套入口**：
+  - GitHub 仓库：[https://github.com/LiarMTTT/TavernWeave](https://github.com/LiarMTTT/TavernWeave)
+  - 奶人入门教程与全量沙盒引导：[https://liarmttt.github.io/TavernWeave/](https://liarmttt.github.io/TavernWeave/)
+
+## 自由改造与参与开发
+
+UniPhone 是完全开源项目，**欢迎你按自己的角色卡风格和游玩习惯随意魔改、换皮、删减模块或扩展新 APP**，也欢迎任何形式的交流与共建：
+
+- 发现 Bug、适配问题或有新点子：欢迎到 [Issues](https://github.com/LiarMTTT/ST-UniPhone/issues) 提建议；
+- 写出了新皮肤、新适配策略或实用改进：欢迎直接提交 Pull Request 一起完善！
