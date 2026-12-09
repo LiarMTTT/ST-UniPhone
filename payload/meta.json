@@ -1,23 +1,23 @@
 {
   "schema": "tavernweave/uniphone-extension-payload/v4",
   "extensionId": "tw-uniphone-suite",
-  "version": "1.2.2",
-  "buildLabel": "UniPhone v1.2.2",
-  "builtAt": "2026-12-09T12:25:27.518Z",
+  "version": "1.2.3",
+  "buildLabel": "UniPhone v1.2.3",
+  "builtAt": "2026-12-09T14:01:22.874Z",
   "modular": true,
   "shellApiVersion": 2,
   "appCount": 29,
-  "phoneBytes": 2299181,
-  "phoneSha256": "a86f68dd60cc1a006ffbbf09cb8f27518ca0b4c9a0f8c4f4e62fe7d48ef87d8e",
-  "shellBytes": 879878,
-  "shellSha256": "cbbdaf8e427c21b0d49711cf1df4f709f078d6fb4c46bc8a09767600782523a9",
+  "phoneBytes": 2306103,
+  "phoneSha256": "845939cb7b0ddf261249f7e5786f4f53a8b93be2af5406bf4ae54a0ade4327aa",
+  "shellBytes": 886759,
+  "shellSha256": "a1fe702d636e09f954b8e4bbedb43e15f9c03b2574954efa8491116b4b724cab",
   "mediaBytes": 19436,
   "mediaSha256": "f7f615bf3debf587b944c725e4251dad19b3e503bc9329ccbff8db8e3b85b8ba",
   "zodSchemaBytes": 26439,
   "zodSchemaSha256": "9427403c9a919d245d832cedcb6771cb3aded66ae58f2cfd659251a75cad26de",
   "orbBytes": 29292,
   "orbSha256": "41cf3fd1d1ee052058f4541195ecb44578cf22b92701b3790d123edb08e752ca",
-  "modulesSha256": "e09024662dd34802be83c9ba74bdb042944efc25f454a056fea9cec2e1ca065a",
+  "modulesSha256": "14effedd3cb2d69e2b35a5b0f2dcb89e9fbeac679476f37c2c3742278f4acc01",
   "availableModules": [
     "bubble",
     "options",
@@ -30,7 +30,7 @@
     "ch": "eacc2e4fda34",
     "hx": "e74d4fa98603",
     "st": "2e96726f547b",
-    "zc": "c75dbd3c5024",
+    "zc": "432be58f40e2",
     "home": "5c447d2caac4",
     "vehicle": "4c1cc5f407c8",
     "dz": "197a2b9f3224",
@@ -101,10 +101,10 @@
       "id": "zc",
       "name": "资产",
       "impl": "contract",
-      "hash": "c75dbd3c5024",
+      "hash": "432be58f40e2",
       "minShellApi": 1,
       "hasCss": true,
-      "jsBytes": 14377,
+      "jsBytes": 14418,
       "cssBytes": 8008
     },
     {
@@ -350,10 +350,10 @@
   ],
   "scriptHashes": {
     "tw-uniphone-zod-schema": "9427403c9a91",
-    "tw-uniphone-mvu-global": "2d6ec5d2ed06",
-    "tw-uniphone-mvu-cn": "703fadbb6463",
+    "tw-uniphone-mvu-global": "ccb60b60b48c",
+    "tw-uniphone-mvu-cn": "91eba0427eed",
     "tw-uniphone-media-service": "f7f615bf3deb",
-    "tw-uniphone-launcher": "3998a2ee1d54",
+    "tw-uniphone-launcher": "334e47d486e6",
     "tw-uniphone-orb": "41cf3fd1d1ee",
     "tw-uniphone-media-library": "d9e6961315b2",
     "tw-uniphone-avatar-bubble": "7361e785be60",
@@ -372,13 +372,13 @@
       "id": "tw-uniphone-mvu-global",
       "name": "[UniPhone·MVU] MVU Zod 脚本（国外使用·自动切国内镜像）",
       "scope": "core",
-      "hash": "2d6ec5d2ed06"
+      "hash": "ccb60b60b48c"
     },
     {
       "id": "tw-uniphone-mvu-cn",
       "name": "[UniPhone·MVU] MVU Zod 脚本（国内镜像备用）",
       "scope": "core",
-      "hash": "703fadbb6463"
+      "hash": "91eba0427eed"
     },
     {
       "id": "tw-uniphone-media-service",
@@ -388,9 +388,9 @@
     },
     {
       "id": "tw-uniphone-launcher",
-      "name": "[UniPhone] 通用小手机启动器 (UniPhone v1.2.2)",
+      "name": "[UniPhone] 通用小手机启动器 (UniPhone v1.2.3)",
       "scope": "core",
-      "hash": "3998a2ee1d54"
+      "hash": "334e47d486e6"
     },
     {
       "id": "tw-uniphone-orb",
@@ -448,7 +448,7 @@
     },
     {
       "id": "tw-uniphone-launcher",
-      "name": "[UniPhone] 通用小手机启动器 (UniPhone v1.2.2)"
+      "name": "[UniPhone] 通用小手机启动器 (UniPhone v1.2.3)"
     },
     {
       "id": "tw-uniphone-orb",

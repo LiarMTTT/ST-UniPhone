@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: work (创意工坊) · v1.2.2 · hash=2e39eca8eec3 · minShellApi=1 */
+/* UniPhone Runtime App Module: work (创意工坊) · v1.2.3 · hash=2e39eca8eec3 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("work", { id: "work", name: "创意工坊", version: "1.2.2", hash: "2e39eca8eec3", minShellApi: 1 }, function (__twEnv) {
+  reg("work", { id: "work", name: "创意工坊", version: "1.2.3", hash: "2e39eca8eec3", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/work.js ---- */
 /* 创意工坊（契约 APP，彻底替代 IslandUI 的空跳转桩，直连云端 Workshop Gateway + 本聊天世界书投影）

@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: zc (资产) · v1.2.2 · hash=c75dbd3c5024 · minShellApi=1 */
+/* UniPhone Runtime App Module: zc (资产) · v1.2.3 · hash=432be58f40e2 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("zc", { id: "zc", name: "资产", version: "1.2.2", hash: "c75dbd3c5024", minShellApi: 1 }, function (__twEnv) {
+  reg("zc", { id: "zc", name: "资产", version: "1.2.3", hash: "432be58f40e2", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/zc.js ---- */
 /* 资产（契约 APP，替代外壳原生的 appZC / assetDetail）
@@ -135,8 +135,8 @@
       }
       if (d.moving) {
         var targets = [], err = '';
-        try { targets = window.__isphGrowth('asset-targets') || []; } catch (e) { err = e && e.message || String(e); }
-        if (!Array.isArray(targets)) { err = '宿主没有返回可用的存放位置'; targets = []; }
+        try { targets = typeof assetListTargets === 'function' ? assetListTargets(ctx.S) : []; } catch (e) { err = e && e.message || String(e); }
+        if (!Array.isArray(targets) || !targets.length) { err = err || '暂无可用的存放位置'; targets = []; }
         return TW.ui.sheet('存入／取出到…', targets.map(function (t) {
           return { icon: t.group === '随身' ? 'backpack' : t.group === '仓储' ? 'warehouse' : 'pin', label: t.label, desc: t.group === '随身' ? '带在身上' : '', act: 'ast:target:' + encodeURIComponent(t.id), disabled: d.busy };
         }), 'ast:cancel', err || (d.moving.length + ' 条物品，整条连同全部数量一起搬。' + (d.tip && d.tip !== '正在保存…' ? d.tip : '')));

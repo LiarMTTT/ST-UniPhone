@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: paint (AI 绘坊) · v1.2.2 · hash=6ece9f5e1a85 · minShellApi=1 */
+/* UniPhone Runtime App Module: paint (AI 绘坊) · v1.2.3 · hash=6ece9f5e1a85 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("paint", { id: "paint", name: "AI 绘坊", version: "1.2.2", hash: "6ece9f5e1a85", minShellApi: 1 }, function (__twEnv) {
+  reg("paint", { id: "paint", name: "AI 绘坊", version: "1.2.3", hash: "6ece9f5e1a85", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/paint.js ---- */
 /* AI 绘坊 v2（契约 APP，id = paint，对齐 Plana-App 低门槛 4 签层级）

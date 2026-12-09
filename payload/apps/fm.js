@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: fm (论坛) · v1.2.2 · hash=3bde5fe5b8bd · minShellApi=1 */
+/* UniPhone Runtime App Module: fm (论坛) · v1.2.3 · hash=3bde5fe5b8bd · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("fm", { id: "fm", name: "论坛", version: "1.2.2", hash: "3bde5fe5b8bd", minShellApi: 1 }, function (__twEnv) {
+  reg("fm", { id: "fm", name: "论坛", version: "1.2.3", hash: "3bde5fe5b8bd", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/fm.js ---- */
 /* 论坛（契约 APP，替代外壳的孤岛单板块 appFM）

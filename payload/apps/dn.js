@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: dn (dark net) · v1.2.2 · hash=79987c76661d · minShellApi=1 */
+/* UniPhone Runtime App Module: dn (dark net) · v1.2.3 · hash=79987c76661d · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("dn", { id: "dn", name: "dark net", version: "1.2.2", hash: "79987c76661d", minShellApi: 1 }, function (__twEnv) {
+  reg("dn", { id: "dn", name: "dark net", version: "1.2.3", hash: "79987c76661d", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/dn.js ---- */
 /* dark net（新契约 APP，以神豪 1.4.6「都市暗网」为基线通用化）

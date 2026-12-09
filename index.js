@@ -27,7 +27,7 @@
     const raw = EXT_BASE.split('/').filter(Boolean).pop() || EXT_ID;
     try { return decodeURIComponent(raw); } catch (_) { return raw; }
   })();
-  const EXT_VERSION = '1.2.2';
+  const EXT_VERSION = '1.2.3';
   const EXT_API_VERSION = 1;
   const APP_MOD_DB_NAME = 'tw_uniphone_app_store_v1';
   const APP_MOD_STORE = 'apps';
@@ -5374,15 +5374,7 @@
         }
       }
 
-      const charm = rootEl.querySelector('[data-ph="charm"]');
-      if (charm && !charm.__twBound) {
-        charm.__twBound = true;
-        charm.addEventListener('click', (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          togglePhone();
-        });
-      }
+      // 挂饰（charmtag）的点击与拖拽展开/收起已由手机壳内 sheet.beginSheet/endSheet 唯一接管，此处不再重复绑定 click 以防双触发回弹
 
       runtime.mounted = true;
       runtime.modular = usedModular;

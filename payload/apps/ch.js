@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: ch (角色档案) · v1.2.2 · hash=eacc2e4fda34 · minShellApi=1 */
+/* UniPhone Runtime App Module: ch (角色档案) · v1.2.3 · hash=eacc2e4fda34 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("ch", { id: "ch", name: "角色档案", version: "1.2.2", hash: "eacc2e4fda34", minShellApi: 1 }, function (__twEnv) {
+  reg("ch", { id: "ch", name: "角色档案", version: "1.2.3", hash: "eacc2e4fda34", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/ch.js ---- */
 /* 角色档案（独立契约 APP · 由外壳迁出，保留 legacyChrome 顶栏、立绘大图与重命名/删除浮层） */

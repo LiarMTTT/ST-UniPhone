@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: music (电台) · v1.2.2 · hash=3a88fcc2701c · minShellApi=1 */
+/* UniPhone Runtime App Module: music (电台) · v1.2.3 · hash=3a88fcc2701c · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("music", { id: "music", name: "电台", version: "1.2.2", hash: "3a88fcc2701c", minShellApi: 1 }, function (__twEnv) {
+  reg("music", { id: "music", name: "电台", version: "1.2.3", hash: "3a88fcc2701c", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/music.js ---- */
 /* 电台（契约 APP，彻底脱离外部 IslandUI 打包件，内置于通用手机 dist/phone.html）
