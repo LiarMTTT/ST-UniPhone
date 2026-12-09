@@ -27,7 +27,8 @@
     const raw = EXT_BASE.split('/').filter(Boolean).pop() || EXT_ID;
     try { return decodeURIComponent(raw); } catch (_) { return raw; }
   })();
-  const EXT_VERSION = '1.2.1';
+  const EXT_VERSION = '1.2.2';
+  const EXT_API_VERSION = 1;
   const APP_MOD_DB_NAME = 'tw_uniphone_app_store_v1';
   const APP_MOD_STORE = 'apps';
   const AI_CFG_KEY = 'tw_uniphone_ai_cfg_v1';
@@ -4597,6 +4598,131 @@
     }
   }
 
+  // ───────── 外部扩展联动注册表（跨换卡持久保活，支持在挂载前提前注册） ─────────
+  const externalApps = new Map();
+  const EXT_APP_ID_RE = /^[a-zA-Z][a-zA-Z0-9_-]{1,47}$/;
+  const RESERVED_BUILTIN_APP_IDS = new Set([
+    'me', 'ch', 'hx', 'zc', 'dz', 'bd', 'home', 'vehicle', 'quests', 'shop', 'mk',
+    'news', 'world', 'rules', 'memory', 'fm', 'dn', 'ep', 'zb', 'nr', 'ga', 'paint',
+    'wardrobe', 'work', 'diy', 'music', 'summon', 'cheat', 'st',
+  ]);
+
+  function emitUniPhoneEvent(eventName, detail) {
+    try {
+      window.dispatchEvent(new CustomEvent(eventName, { detail: detail || {} }));
+    } catch (_) {}
+  }
+
+  function registerExternalApp(def) {
+    if (!def || typeof def !== 'object') {
+      return { ok: false, error: 'app definition must be an object' };
+    }
+    const id = String(def.id || '').trim();
+    if (!EXT_APP_ID_RE.test(id)) {
+      return { ok: false, error: 'invalid external app id (expected /^[a-zA-Z][a-zA-Z0-9_-]{1,47}$/, no colons)' };
+    }
+    if (RESERVED_BUILTIN_APP_IDS.has(id)) {
+      return { ok: false, error: `cannot override built-in UniPhone app id: ${id}` };
+    }
+    if (typeof def.view !== 'function') {
+      return { ok: false, error: 'external app requires a view(ctx) function' };
+    }
+    const normalized = {
+      id,
+      name: String(def.name || def.title || id).trim().slice(0, 24) || id,
+      icon: /^[a-z0-9-]+$/i.test(String(def.icon || '')) ? String(def.icon) : 'puzzle',
+      color: /^#[0-9a-f]{6}$/i.test(String(def.color || '')) ? String(def.color).toLowerCase() : '#6b8afd',
+      pluginId: String(def.pluginId || '').trim().slice(0, 64),
+      order: Number.isFinite(Number(def.order)) ? Number(def.order) : 100,
+      pinToHome: def.pinToHome !== false,
+      pinToRail: def.pinToRail === true,
+      css: typeof def.css === 'string' ? def.css : '',
+      shouldShow: typeof def.shouldShow === 'function' ? def.shouldShow : null,
+      view: def.view,
+      overlay: typeof def.overlay === 'function' ? def.overlay : null,
+      actions: def.actions && typeof def.actions === 'object' ? Object.assign({}, def.actions) : {},
+      mounted: typeof def.mounted === 'function' ? def.mounted : null,
+      leave: typeof def.leave === 'function' ? def.leave : null,
+      back: typeof def.back === 'function' ? def.back : null,
+    };
+    externalApps.set(id, normalized);
+    const root = document.getElementById('is-phone-root');
+    if (root && root.__twRuntime && typeof root.__twRuntime.registerExternalApp === 'function') {
+      try {
+        const res = root.__twRuntime.registerExternalApp(normalized);
+        return Object.assign({ mounted: true }, res);
+      } catch (err) {
+        return { ok: false, id, error: err && err.message ? err.message : String(err) };
+      }
+    }
+    return { ok: true, id, mounted: false };
+  }
+
+  function unregisterExternalApp(id) {
+    const cleanId = String(id || '').trim();
+    if (!cleanId || RESERVED_BUILTIN_APP_IDS.has(cleanId)) {
+      return { ok: false, id: cleanId, error: 'invalid or built-in app id' };
+    }
+    const existed = externalApps.delete(cleanId);
+    const root = document.getElementById('is-phone-root');
+    if (root && root.__twRuntime && typeof root.__twRuntime.unregisterExternalApp === 'function') {
+      try { root.__twRuntime.unregisterExternalApp(cleanId); } catch (_) {}
+    }
+    return { ok: existed, id: cleanId };
+  }
+
+  function listExternalApps() {
+    const root = document.getElementById('is-phone-root');
+    const rt = root && root.__twRuntime;
+    return Array.from(externalApps.values()).map((a) => ({
+      id: a.id,
+      name: a.name,
+      icon: a.icon,
+      color: a.color,
+      pluginId: a.pluginId,
+      order: a.order,
+      pinToHome: a.pinToHome,
+      pinToRail: a.pinToRail,
+      mounted: !!(rt && typeof rt.hasApp === 'function' && rt.hasApp(a.id)),
+    }));
+  }
+
+  function redrawExternalApp(id) {
+    const root = document.getElementById('is-phone-root');
+    if (root && root.__twRuntime && typeof root.__twRuntime.redrawExternalApp === 'function') {
+      try { return !!root.__twRuntime.redrawExternalApp(id); } catch (_) {}
+    }
+    return false;
+  }
+
+  function getCurrentStat() {
+    const root = document.getElementById('is-phone-root');
+    if (root && root.__twRuntime && typeof root.__twRuntime.getStat === 'function') {
+      try { return root.__twRuntime.getStat(); } catch (_) {}
+    }
+    try {
+      const c = getCtx();
+      const chat = c && Array.isArray(c.chat) ? c.chat : [];
+      for (let i = chat.length - 1; i >= 0; i--) {
+        const m = chat[i];
+        const vars = m && Array.isArray(m.variables) ? m.variables[m.swipe_id ?? 0] : null;
+        if (vars && isPlainObj(vars.stat_data)) return cloneJson(vars.stat_data);
+      }
+    } catch (_) {}
+    return {};
+  }
+
+  function syncExternalAppsToRoot(rootEl) {
+    if (!rootEl || !rootEl.__twRuntime || typeof rootEl.__twRuntime.registerExternalApp !== 'function') return;
+    externalApps.forEach((def) => {
+      try {
+        rootEl.__twRuntime.registerExternalApp(def);
+      } catch (err) {
+        console.warn('[UniPhone] external app sync failed:', def.id, err);
+      }
+    });
+  }
+
   function openApp(appId) {
     const root = document.getElementById('is-phone-root');
     if (!root) {
@@ -5263,10 +5389,21 @@
       runtime.helperWindow = opts.helperWindow || null;
       runtime.cardAvatar = opts.cardAvatar || '';
 
+      // 挂载已注册的第三方扩展 APP（无论模块化轻外壳还是单文件回退路径均自动重放）
+      syncExternalAppsToRoot(rootEl);
+
       // 挂载沙盒同款动态粒子轮盘悬浮球 + 本卡已启用的楼层配套套件（气泡/选项/骰子/变量更新栏）
       try { await mountDynamicOrb(seq); } catch (err) { console.error('[UniPhone] orb mount error:', err); }
       try { await mountCompanionModules(seq, false); } catch (err) { console.error('[UniPhone] companion modules mount error:', err); }
       try { ensureQrBarObserver(); syncQrButtons(); } catch (_) {}
+
+      emitUniPhoneEvent('tw-uniphone:mounted', {
+        cardAvatar: runtime.cardAvatar,
+        version: (meta && meta.version) || EXT_VERSION,
+        apiVersion: EXT_API_VERSION,
+        modular: usedModular,
+        externalAppCount: externalApps.size,
+      });
 
       if (opts.autoOpen === true) {
         setTimeout(() => {
@@ -5280,6 +5417,8 @@
   }
 
   function unmountUniPhone(opts) {
+    const prevAvatar = runtime.cardAvatar || '';
+    const wasMounted = !!runtime.mounted;
     if (!opts || !opts.keepSeq) {
       mountSeq++;
       mountInFlight = false;
@@ -5292,6 +5431,9 @@
       destroyCompanionRuntimes();
     }
     purgeAllPhoneRoots();
+    if (wasMounted) {
+      emitUniPhoneEvent('tw-uniphone:unmounted', { cardAvatar: prevAvatar });
+    }
     const stageStyle = document.getElementById('ph-fs-host-stage');
     if (stageStyle) stageStyle.remove();
     document.body.classList.remove('ph-fs-story-stage', 'ph-fs-story-dock', 'ph-fs-phone-cover');
@@ -7336,10 +7478,16 @@
       openCheatAt('');
     });
 
-    // 暴露给卡内酒馆助手脚本、动态轮盘悬浮球、楼层万金油工具与调试调用的稳定宿主入口
+    // 暴露给卡内酒馆助手脚本、动态轮盘悬浮球、楼层万金油工具、第三方酒馆扩展与调试调用的稳定宿主入口
     window.__twUniPhoneExt = {
       id: EXT_ID,
       version: (bootMeta && bootMeta.version) || EXT_VERSION,
+      apiVersion: EXT_API_VERSION,
+      registerExternalApp,
+      unregisterExternalApp,
+      listExternalApps,
+      redrawExternalApp,
+      getCurrentStat,
       mount: mountUniPhone,
       unmount: unmountUniPhone,
       isCurrentCardInstalled,
@@ -7401,6 +7549,8 @@
           extBase: EXT_BASE,
           extFolder: EXT_FOLDER,
           version: (bootMeta && bootMeta.version) || EXT_VERSION,
+          apiVersion: EXT_API_VERSION,
+          externalAppCount: externalApps.size,
           fullscreen: !!(root && root.getAttribute('data-ph-fullscreen') === '1'),
           story: root && root.__isphStory ? root.__isphStory.getState() : null,
           agentNoticeMuted: isAgentNoticeMuted(),
@@ -7412,6 +7562,24 @@
         };
       },
     };
+
+    // 消化在 UniPhone 启动之前由其他扩展预先推入 window.__twUniPhoneQueue 的联动回调或 APP 定义
+    try {
+      const queued = Array.isArray(window.__twUniPhoneQueue) ? window.__twUniPhoneQueue.splice(0) : [];
+      queued.forEach((entry) => {
+        try {
+          if (typeof entry === 'function') entry(window.__twUniPhoneExt);
+          else if (entry && typeof entry === 'object' && entry.id) registerExternalApp(entry);
+        } catch (qErr) {
+          console.warn('[UniPhone] queued external registration error:', qErr);
+        }
+      });
+    } catch (_) {}
+    emitUniPhoneEvent('tw-uniphone:ready', {
+      api: window.__twUniPhoneExt,
+      version: (bootMeta && bootMeta.version) || EXT_VERSION,
+      apiVersion: EXT_API_VERSION,
+    });
 
     const ev = ctx.eventTypes || ctx.event_types || {};
     if (ctx.eventSource) {

@@ -1,4 +1,4 @@
-<div id="is-phone-root" data-ph-hud-root data-ph-build="UniPhone v1.2.1">
+<div id="is-phone-root" data-ph-hud-root data-ph-build="UniPhone v1.2.2">
 <style>
 /*!
  * Tabler Icons v3.46.0 - embedded 51-icon subset
@@ -4120,7 +4120,7 @@ html[data-ph-perf="lite"] #is-phone-root :is(.ph-screen,.ph-stat,.chd-portrait,.
 <div class="ph-drawer" data-ph="drawer">
   <div class="ph-screen" data-ph="screen">
     <div class="ph-stat" data-ph="grab">
-      <span><span style="font-weight:500" data-ph="clock">--:--</span><span data-ph="src" style="font-size:10px;font-size:calc(10px * var(--ph-font-scale));color:rgba(255,255,255,.28);margin-left:6px"></span><span data-ph="build" style="font-weight:500;color:var(--g);margin-left:6px">UniPhone v1.2.1</span><span class="ph-stat-ctx" data-ph="statctx"></span></span>
+      <span><span style="font-weight:500" data-ph="clock">--:--</span><span data-ph="src" style="font-size:10px;font-size:calc(10px * var(--ph-font-scale));color:rgba(255,255,255,.28);margin-left:6px"></span><span data-ph="build" style="font-weight:500;color:var(--g);margin-left:6px">UniPhone v1.2.2</span><span class="ph-stat-ctx" data-ph="statctx"></span></span>
       <span style="display:flex;gap:6px;align-items:center"><span data-ph="statusicons" style="display:inline-flex;gap:6px;align-items:center"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-2"></i></span><i class="ti ti-arrows-move" data-ph="floatgrab" title="拖动手机"></i><button type="button" class="ph-stat-btn ph-fs-dockbtn" data-ph="fsdockbtn" data-ph-act="fsdock" aria-pressed="false" title="展开右侧小手机"><svg class="ph-ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span class="ph-fs-lbl" data-ph="fsdocklbl">侧栏手机</span></button><button type="button" class="ph-stat-btn ph-osfs-btn" data-ph="osfsbtn" title="进入全屏" aria-label="全屏" aria-pressed="false"><i class="ti ti-fs-expand"></i><span class="ph-fs-lbl" data-ph="osfslbl">全屏</span></button><button type="button" class="ph-stat-btn" data-ph="fsbtn" data-ph-act="fullscreen" title="全屏模式" aria-label="全屏模式"><i class="ti ti-fs-expand"></i><span class="ph-fs-lbl">还原小窗</span></button><i class="ti ti-x" data-ph="close" title="收起手机" style="cursor:pointer;margin-left:2px;font-size:13px;font-size:calc(13px * var(--ph-font-scale))"></i></span>
     </div>
     <nav class="ph-fs-rail" data-ph="fsrail" aria-label="全屏导航"></nav>
@@ -4162,9 +4162,13 @@ function getStat(){if(window.__isphStatBridge){dataSrc='bridge';var dcS=window._
 /* ================= 状态与本地 UI 配置（不写 stat_data） ================= */
 var mode='page',cur=1,ca='',tabIdx=0,chSel='',subSel='',chModal=null,charArchOpen=false,uiTipText='',lastNavMode='',lastNavCur=-1,homeEditing=false,selectedWidgetId='',aiDraft={mode:'host',enabled:false,apiurl:'',key:'',model:'',maxTokens:63500,models:[],hasKey:false},aiReady=false,aiBusy=false,aiTipText='',aiTipBad=false,chatScope='',chatStore={threads:{},drafts:{},groups:[]},chatDrafts={},chatPending=null,chatFailedReply=null,chatTipText='',chatTipBad=false,chatTipRole='',chatSaveTimer=0,chatSeq=0,chatScrollBottom=false,contentScope='',contentStore={version:1,draft:'',searches:[],generatedNews:[]},contentDraft='',contentPending=null,contentTipText='',contentTipBad=false,contentSaveTimer=0,contentSeq=0,marketScope='',marketStore={version:1,drafts:{food:'',shopping:''},catalogs:{food:{revision:'',query:'',generatedAt:0,items:[]},shopping:{revision:'',query:'',generatedAt:0,items:[]}},orders:[]},marketDrafts={food:'',shopping:''},marketPending=null,marketTipText='',marketTipBad=false,marketSaveTimer=0,marketSeq=0,mediaVariant={},mediaOpenName='',mediaBusy=false,mediaTipText='',mediaTipBad=false,charTipName='',charTipText='',charTipBad=false,charBondBusyName='';
 /* APP 注册表与主屏布局由 build.mjs 按 apps.json 填入（通用套件 · 2026-10-26 分叉） */
-var PHONE_BUILD=(window.__twPhoneConfig&&window.__twPhoneConfig.buildLabel)||"UniPhone v1.2.1";
+var PHONE_BUILD=(window.__twPhoneConfig&&window.__twPhoneConfig.buildLabel)||"UniPhone v1.2.2";
 try{var buildEl=q('build');if(buildEl&&PHONE_BUILD)buildEl.textContent=String(PHONE_BUILD);if(PHONE_BUILD)root.setAttribute('data-ph-build',String(PHONE_BUILD))}catch(e){}
 var APPS=[{"id":"me","n":"自身","i":"user","c":"#3e63dd"},{"id":"ch","n":"角色档案","i":"users","c":"#e93d82"},{"id":"hx","n":"幽讯","i":"messages","c":"#12a594"},{"id":"st","n":"设置","i":"settings","c":"#696e77"},{"id":"zc","n":"资产","i":"briefcase","c":"#30a46c"},{"id":"home","n":"居所","i":"home","c":"#f76b15"},{"id":"vehicle","n":"载具","i":"car","c":"#0090ff"},{"id":"dz","n":"锻造","i":"hammer","c":"#e54d2e"},{"id":"fm","n":"论坛","i":"message-circle","c":"#5b5bd6"},{"id":"bd","n":"编队","i":"users-group","c":"#29a383"},{"id":"news","n":"新闻","i":"news","c":"#00a2c7"},{"id":"memory","n":"近期事件","i":"notebook","c":"#6e56cf"},{"id":"shop","n":"系统商店","i":"shopping-bag","c":"#ab4aba"},{"id":"quests","n":"任务","i":"clipboard-plus","c":"#ffc53d"},{"id":"world","n":"世界","i":"world","c":"#86ead4"},{"id":"work","n":"创意工坊","i":"tools","c":"#bdee63"},{"id":"music","n":"电台","i":"music","c":"#d6409f"},{"id":"summon","n":"抽卡与召唤","i":"sparkles","c":"#8e4ec6"},{"id":"rules","n":"规则变化","i":"shield-check","c":"#8da4ef"},{"id":"wardrobe","n":"衣柜","i":"shirt","c":"#e54666"},{"id":"ga","n":"相册","i":"photo","c":"#7ce2fe"},{"id":"zb","n":"直播","i":"antenna-bars-5","c":"#e5484d"},{"id":"nr","n":"星探","i":"eye","c":"#ffe629"},{"id":"ep","n":"ero power","i":"flame","c":"#ff3d8b"},{"id":"mk","n":"网购","i":"shopping-cart-plus","c":"#ad7f58"},{"id":"dn","n":"dark net","i":"ghost","c":"#3dd68c"},{"id":"paint","n":"AI 绘坊","i":"palette","c":"#ff7a45"},{"id":"diy","n":"DIY 工坊","i":"tools","c":"#8e4ec6"},{"id":"cheat","n":"金手指","i":"wand","c":"#f5a524"}];
+var BUILTIN_APP_IDS={};APPS.forEach(function(a){if(a&&a.id)BUILTIN_APP_IDS[a.id]=1});
+var EXT_APPS=[];
+function extAppVisible(a,S){if(!a)return false;if(typeof a.shouldShow==='function'){try{return !!a.shouldShow(S||{})}catch(e){console.warn('[UniPhone·ExtApp] shouldShow error:',a.id,e);return false}}return true}
+function visibleExtApps(S,pred){var out=[];for(var i=0;i<EXT_APPS.length;i++){var a=EXT_APPS[i];if(pred&&!pred(a))continue;if(extAppVisible(a,S))out.push(a)}return out}
 var APP_DEFAULT=["me","ch","hx","st","zc","home","vehicle","dz","fm","bd","news","memory","shop","quests","world","work","music","summon","rules","wardrobe","ga","zb","nr","ep","mk","dn","paint","diy","cheat"];
 var DOCK_SLOT_COUNT=5;
 var APP_LAYOUT_DEFAULT={"me":{"zone":"dock","slot":0},"ch":{"zone":"dock","slot":1},"hx":{"zone":"dock","slot":2},"st":{"zone":"dock","slot":3},"zc":{"zone":"grid","page":1,"slot":0},"home":{"zone":"grid","page":1,"slot":1},"vehicle":{"zone":"grid","page":1,"slot":2},"dz":{"zone":"grid","page":1,"slot":3},"fm":{"zone":"grid","page":1,"slot":4},"bd":{"zone":"grid","page":1,"slot":5},"news":{"zone":"grid","page":1,"slot":6},"memory":{"zone":"grid","page":1,"slot":7},"shop":{"zone":"grid","page":1,"slot":8},"quests":{"zone":"dock","slot":4},"world":{"zone":"grid","page":1,"slot":9},"work":{"zone":"grid","page":1,"slot":10},"music":{"zone":"grid","page":1,"slot":11},"summon":{"zone":"grid","page":1,"slot":12},"rules":{"zone":"grid","page":1,"slot":13},"wardrobe":{"zone":"grid","page":1,"slot":14},"ga":{"zone":"grid","page":1,"slot":15},"zb":{"zone":"grid","page":1,"slot":16},"nr":{"zone":"grid","page":1,"slot":17},"ep":{"zone":"grid","page":1,"slot":18},"mk":{"zone":"grid","page":1,"slot":19},"dn":{"zone":"grid","page":2,"slot":0},"paint":{"zone":"grid","page":2,"slot":1},"diy":{"zone":"grid","page":2,"slot":2},"cheat":{"zone":"grid","page":2,"slot":3}};
@@ -4272,7 +4276,9 @@ function syncHiddenApps(){if(hiddenAppsOverride)return hiddenAppsSet;var k=appHi
 function isAppVisible(id){id=String(id||'');if(!id)return false;if(id==='st')return true;return !syncHiddenApps().has(id)}
 function setAppVisible(id,on,skipSync){id=String(id||'');if(!id||id==='st'||!A(id))return false;var s=syncHiddenApps();if(on)s.delete(id);else s.add(id);if(!hiddenAppsOverride){try{window.localStorage.setItem(appHideScopeKey(),JSON.stringify(Array.from(s)))}catch(e){}}cur=Math.min(cur,homePageCount());if(!skipSync&&typeof TW!=='undefined'&&TW.varRules&&typeof TW.varRules.sync==='function'){try{TW.varRules.sync({toggledId:id,toggledOn:!!on})}catch(e){}}return true}
 function resetHiddenApps(skipSync){var s=syncHiddenApps();s.clear();if(!hiddenAppsOverride){try{window.localStorage.removeItem(appHideScopeKey())}catch(e){}}cur=Math.min(cur,homePageCount());if(!skipSync&&typeof TW!=='undefined'&&TW.varRules&&typeof TW.varRules.sync==='function'){try{TW.varRules.sync({force:true})}catch(e){}}return true}
-function homePageCount(){var lay=effectiveHomeLayout(uiDraft);if(homeEditing)return lay.pageCount;var keep=1;APP_DEFAULT.forEach(function(id){var p=lay.appLayout[id];if(p&&p.zone==='grid'&&isAppVisible(id))keep=Math.max(keep,pageNumber(p.page))});(lay.widgetLayout||[]).forEach(function(w){keep=Math.max(keep,pageNumber(w.page))});return Math.min(lay.pageCount,keep)}
+function baseHomePageCount(){var lay=effectiveHomeLayout(uiDraft);if(homeEditing)return lay.pageCount;var keep=1;APP_DEFAULT.forEach(function(id){var p=lay.appLayout[id];if(p&&p.zone==='grid'&&isAppVisible(id))keep=Math.max(keep,pageNumber(p.page))});(lay.widgetLayout||[]).forEach(function(w){keep=Math.max(keep,pageNumber(w.page))});return Math.min(lay.pageCount,keep)}
+function pinnedOverflowExtras(S){var base=baseHomePageCount(),lay=effectiveHomeLayout(uiDraft),m=homeMetrics(uiDraft),blocked=widgetBlocked(lay.widgetLayout,m,'',base),used={};APP_DEFAULT.forEach(function(id){var pos=lay.appLayout[id],a=A(id);if(a&&isAppVisible(id)&&pos&&pos.zone==='grid'&&pageNumber(pos.page)===base)used[pos.slot]=1});var freeSlots=0;for(var s=0;s<m.cols*m.rows;s++)if(!used[s]&&!blocked[s])freeSlots++;var diyList=(typeof TW!=='undefined'&&TW&&TW.diy&&typeof TW.diy.pinnedApps==='function')?TW.diy.pinnedApps():[];var extList=visibleExtApps(S,function(a){return a.pinToHome!==false});return {base:base,freeSlots:freeSlots,diyList:diyList,extList:extList,total:diyList.length+extList.length}}
+function homePageCount(){var base=baseHomePageCount();if(homeEditing)return base;var ov=pinnedOverflowExtras(typeof getStat==='function'?getStat():{});if(ov.total>ov.freeSlots&&base<HOME_PAGE_MAX)return base+1;return base}
 // 拖完 APP 后收掉末尾的空页（含拖动中为放 APP 新建、最后没用上的页）：只保留到真正有 APP 或小组件的那一页
 function trimEmptyPages(appLayout){var lay=activeLayout(uiDraft),keep=1;keys(appLayout||lay.appLayout).forEach(function(id){var pos=(appLayout||lay.appLayout)[id];if(pos&&pos.zone==='grid')keep=Math.max(keep,pageNumber(pos.page))});(lay.widgetLayout||[]).forEach(function(w){keep=Math.max(keep,pageNumber(w.page))});if(lay.pageCount<=keep)return false;uiDraft.layouts[gridKey(uiDraft)]=normalizeLayoutProfile({appLayout:lay.appLayout,widgetLayout:lay.widgetLayout,pageCount:keep},homeMetrics(uiDraft));cur=Math.min(cur,keep);return true}
 function currentHomePage(){return Math.max(1,Math.min(homePageCount(),cur||1))}
@@ -4406,7 +4412,7 @@ function toggleFullscreen(force){
   applyUi(uiDraft);if(next&&sheet&&!sheet.isOpen())sheet.settle(true);render(true);
 }
 function uiPreset(name){if(name==='fullscreen'){toggleFullscreen(true);return}var before=gridKey(uiDraft),p=name==='tablet'?{width:700,height:820}:name==='wide'?{width:390,height:640}:{width:330,height:560};osFs.release();uiDraft.fullscreen=false;uiSaved.fullscreen=false;storeUiSaved();uiDraft.width=p.width;uiDraft.height=p.height;uiDraft=normalizeUi(uiDraft);if(gridKey(uiDraft)!==before){homeEditing=false;selectedWidgetId='';cur=Math.min(cur,homePageCount())}applyUi(uiDraft);render()}
-function A(id){for(var i=0;i<APPS.length;i++)if(APPS[i].id===id)return APPS[i]}
+function A(id){for(var i=0;i<APPS.length;i++)if(APPS[i].id===id)return APPS[i];for(var j=0;j<EXT_APPS.length;j++)if(EXT_APPS[j].id===id)return EXT_APPS[j]}
 function ic(a,sz,r){if(TW&&TW.icons&&TW.icons.has(a.id))return TW.icons.html(a,sz);return '<span class="ph-appicon" style="--ph-app-color:'+a.c+';--ph-app-radius:'+r+'px;width:'+sz+'px;height:'+sz+'px"><i class="ti ti-'+a.i+'" style="font-size:'+Math.round(sz*.5)+'px"></i></span>'}
 function keys(o){return o&&typeof o==='object'?Object.keys(o):[]}
 function n(v){var x=Number(v);return isFinite(x)?x:0}
@@ -4674,7 +4680,7 @@ function widgetCard(item,S,m){
   var def=widgetDef(item.type),selected=homeEditing&&selectedWidgetId===item.id;if(!def)return '';if(item.type==='sr')return searchWidgetCard(item,S,m,def,selected);
   return '<button class="ph-widget" data-ph-widget-id="'+item.id+'" data-ph-widget-type="'+item.type+'" data-ph-widget-span="'+item.w+'x'+item.h+'" data-ph-widget-density="'+(item.h<=1?'compact':item.w>=4?'wide':'regular')+'" data-ph-act="widgetopen:'+item.type+'" data-ph-widget-selected="'+(selected?'1':'0')+'" style="--wa:'+def.c+';'+gridPos(item.slot,item.w,item.h,m)+'" aria-label="'+esc(def.n)+'小组件，占用 '+item.w+'×'+item.h+' 网格">'+(homeEditing?'<div class="ph-widget-head"><i class="ti ti-'+def.i+'"></i><span>'+esc(def.n)+'</span><span style="margin-left:auto;color:var(--t3)">'+item.w+'×'+item.h+'</span></div>':'')+widgetContent(item.type,S,item.w,item.h)+(homeEditing?'<span class="ph-widget-editmark"><i class="ti ti-arrows-move"></i></span>'+(selected?'<span class="ph-widget-resize" data-ph-widget-resize="'+item.type+'" title="拖动调整小组件占用"><i class="ti ti-arrows-diagonal-2"></i></span>':''):'')+'</button>'
 }
-function pageGrid(S,page){page=pageNumber(page);var profile=effectiveHomeLayout(uiDraft),m=homeMetrics(uiDraft),blocked=widgetBlocked(profile.widgetLayout,m,'',page),used={},h='<div class="ph-appgrid" data-ph-home-grid data-ph-home-page="'+page+'" style="--ph-home-cols:'+m.cols+';--ph-home-rows:'+m.rows+'">';for(var slot=0;slot<m.cols*m.rows;slot++)h+='<div class="ph-appslot" data-ph-drop-slot data-ph-app-zone="grid" data-ph-home-page="'+page+'" data-ph-app-slot-index="'+slot+'" data-ph-widget-blocked="'+(blocked[slot]?'1':'0')+'" style="'+gridPos(slot,1,1,m)+'"></div>';APP_DEFAULT.forEach(function(id){var pos=profile.appLayout[id],a=A(id);if(!a||!isAppVisible(id)||!pos||pos.zone!=="grid"||pageNumber(pos.page)!==page)return;used[pos.slot]=1;h+='<div class="ph-home-app" data-ph-app-slot data-ph-app-zone="grid" data-ph-home-page="'+page+'" data-ph-app-slot-index="'+pos.slot+'" style="'+gridPos(pos.slot,1,1,m)+'"><button class="ph-appbtn" data-ph-app-id="'+a.id+'" data-ph-act="app:'+a.id+'">'+ic(a,44,13)+'<span style="font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--t2);text-align:center;line-height:1.15;max-width:58px">'+a.n+'</span></button></div>'});if(page===homePageCount()&&typeof TW!=='undefined'&&TW&&TW.diy&&typeof TW.diy.pinnedApps==='function'){TW.diy.pinnedApps().forEach(function(pa){var free=-1;for(var s=0;s<m.cols*m.rows;s++)if(!used[s]&&!blocked[s]){free=s;break}if(free<0)return;used[free]=1;h+='<div class="ph-home-app ph-diy-pinned" style="'+gridPos(free,1,1,m)+'"><button class="ph-appbtn" data-ph-diy-id="'+esc(pa.id)+'" data-ph-act="diyapp:'+esc(pa.id)+'"><span class="ph-appicon" style="--ph-app-color:'+esc(pa.color)+';--ph-app-radius:13px;width:44px;height:44px"><i class="ti ti-'+esc(pa.icon)+'" style="font-size:22px"></i></span><span style="font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--t2);text-align:center;line-height:1.15;max-width:58px">'+esc(pa.name)+'</span></button></div>'})}(profile.widgetLayout||[]).forEach(function(item){if(pageNumber(item.page)===page)h+=widgetCard(item,S,m)});if(homeEditing)h+='<div class="ph-home-edit-hint">拖到屏幕边缘可移到相邻主屏</div>';return h+'</div>'}
+function pageGrid(S,page){page=pageNumber(page);var profile=effectiveHomeLayout(uiDraft),m=homeMetrics(uiDraft),blocked=widgetBlocked(profile.widgetLayout,m,'',page),used={},h='<div class="ph-appgrid" data-ph-home-grid data-ph-home-page="'+page+'" style="--ph-home-cols:'+m.cols+';--ph-home-rows:'+m.rows+'">';for(var slot=0;slot<m.cols*m.rows;slot++)h+='<div class="ph-appslot" data-ph-drop-slot data-ph-app-zone="grid" data-ph-home-page="'+page+'" data-ph-app-slot-index="'+slot+'" data-ph-widget-blocked="'+(blocked[slot]?'1':'0')+'" style="'+gridPos(slot,1,1,m)+'"></div>';APP_DEFAULT.forEach(function(id){var pos=profile.appLayout[id],a=A(id);if(!a||!isAppVisible(id)||!pos||pos.zone!=="grid"||pageNumber(pos.page)!==page)return;used[pos.slot]=1;h+='<div class="ph-home-app" data-ph-app-slot data-ph-app-zone="grid" data-ph-home-page="'+page+'" data-ph-app-slot-index="'+pos.slot+'" style="'+gridPos(pos.slot,1,1,m)+'"><button class="ph-appbtn" data-ph-app-id="'+a.id+'" data-ph-act="app:'+a.id+'">'+ic(a,44,13)+'<span style="font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--t2);text-align:center;line-height:1.15;max-width:58px">'+a.n+'</span></button></div>'});var ov=pinnedOverflowExtras(S);if(page===ov.base||page===ov.base+1){var combined=[];ov.diyList.forEach(function(pa){combined.push({kind:'diy',item:pa})});ov.extList.forEach(function(ea){combined.push({kind:'ext',item:ea})});var slice=page===ov.base?combined.slice(0,ov.freeSlots):combined.slice(ov.freeSlots);slice.forEach(function(entry){var free=-1;for(var s=0;s<m.cols*m.rows;s++)if(!used[s]&&!blocked[s]){free=s;break}if(free<0)return;used[free]=1;if(entry.kind==='diy'){var pa=entry.item;h+='<div class="ph-home-app ph-diy-pinned" style="'+gridPos(free,1,1,m)+'"><button class="ph-appbtn" data-ph-diy-id="'+esc(pa.id)+'" data-ph-act="diyapp:'+esc(pa.id)+'"><span class="ph-appicon" style="--ph-app-color:'+esc(pa.color)+';--ph-app-radius:13px;width:44px;height:44px"><i class="ti ti-'+esc(pa.icon)+'" style="font-size:22px"></i></span><span style="font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--t2);text-align:center;line-height:1.15;max-width:58px">'+esc(pa.name)+'</span></button></div>'}else{var ea=entry.item;h+='<div class="ph-home-app ph-ext-pinned" style="'+gridPos(free,1,1,m)+'"><button class="ph-appbtn" data-ph-app-id="'+esc(ea.id)+'" data-ph-ext-app="1" data-ph-act="app:'+esc(ea.id)+'">'+ic(ea,44,13)+'<span style="font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--t2);text-align:center;line-height:1.15;max-width:58px">'+esc(ea.n)+'</span></button></div>'}})}(profile.widgetLayout||[]).forEach(function(item){if(pageNumber(item.page)===page)h+=widgetCard(item,S,m)});if(homeEditing)h+='<div class="ph-home-edit-hint">拖到屏幕边缘可移到相邻主屏</div>';return h+'</div>'}
 /* 根页大标题：返回键统一在顶栏，这里只留 iOS 式大标题，滚动后折叠进顶栏小标题 */
 function hd(t){return '<h1 class="ph-large-title" data-ph-large-title>'+esc(t)+'</h1>'}
 function tabs(arr){var h='<div style="display:flex;gap:6px;margin-bottom:16px">';arr.forEach(function(t,i){h+='<button class="ph-tabbtn'+(i===tabIdx?' ph-on':'')+'" data-ph-act="tab:'+i+'">'+esc(t)+'</button>'});return h+'</div>'}
@@ -5345,6 +5351,17 @@ var TW = (function () {
     apps[def.id] = def;
   }
 
+  function unregister(id) {
+    if (!id || !apps[id]) return false;
+    if (current === id && apps[id].leave) {
+      try { apps[id].leave(); } catch (e) { console.error('[通用套件] 卸载清理失败', id, e); }
+    }
+    delete apps[id];
+    delete appMeta[id];
+    if (current === id) current = '';
+    return true;
+  }
+
   function setAllowReplace(on) { allowReplace = !!on; }
   function setAppMeta(id, meta) { if (id) appMeta[id] = meta || {}; }
   function getAppMeta(id) { return appMeta[id] || null; }
@@ -5522,8 +5539,19 @@ var TW = (function () {
     disposers.push(function () { offs.forEach(function (f) { try { f(); } catch (e) {} }); });
   })();
   var BUSY = '主线正在生成回复，等它写完再操作（这时写进去会被覆盖）';
-  // 写完重绘；重绘出错不算写入失败（变量已经写好了）
+  // 写完重绘；重绘出错不算写入失败（变量已经写好了）；同时向外派发被动变更通知，便于第三方存档/状态插件同步
   function after() { if (alive) try { render(true); } catch (e) { console.error('[通用套件] 写入后重绘失败', e); } }
+  function emitVarsChanged(op, path) {
+    try {
+      window.dispatchEvent(new CustomEvent('tw-uniphone:vars-changed', {
+        detail: {
+          op: String(op || 'set'),
+          path: Array.isArray(path) ? path.map(String) : [],
+          scope: chatScopeId(),
+        }
+      }));
+    } catch (e) {}
+  }
   function hostVars() {
     try { var w = window; for (var i = 0; i < 4; i++) { if (w.__isphVars && typeof w.__isphVars.set === 'function') return w.__isphVars; if (w.parent === w) break; w = w.parent; } } catch (e) {}
     return null;
@@ -5534,12 +5562,7 @@ var TW = (function () {
     try { var d = typeof Mvu !== 'undefined' && Mvu.getMvuData ? Mvu.getMvuData({ type: 'message', message_id: 'latest' }) : null; if (d && d.stat_data && typeof d.stat_data === 'object') return d.stat_data; } catch (e) {}
     return getStat();
   }
-  var vars = {
-    get: function (path) {
-      var v = path.reduce(function (o, k) { return o && typeof o === 'object' ? o[k] : undefined; }, varsBase());
-      return v === undefined ? undefined : JSON.parse(JSON.stringify(v));
-    },
-    set: function (path, value) {
+  function setInternal(path, value, opName, eventPath) {
       var scope = chatScopeId();
       function write() {
         if (chatScopeId() !== scope) throw new Error('聊天已切换，没有写入');
@@ -5573,7 +5596,15 @@ var TW = (function () {
       }
       var done = writing.then(write);
       writing = done.catch(function () {});
-      return done.then(after);
+      return done.then(function () { emitVarsChanged(opName || 'set', eventPath || path); after(); });
+  }
+  var vars = {
+    get: function (path) {
+      var v = path.reduce(function (o, k) { return o && typeof o === 'object' ? o[k] : undefined; }, varsBase());
+      return v === undefined ? undefined : JSON.parse(JSON.stringify(v));
+    },
+    set: function (path, value) {
+      return setInternal(path, value, 'set', path);
     },
     // 删除变量里的一条记录：path 是键名数组。有宿主删除桥（__isphRemove，按 "a/b" 路径）且各段不含 "/" 时交给宿主；
     // 否则直接改变量（与 set 一样排队、切了聊天作废）。宿主返回 false 当作失败。
@@ -5587,13 +5618,13 @@ var TW = (function () {
           return Promise.resolve(api(path.join('/'))).then(function (r) { if (r === false) throw new Error('宿主拒绝删除'); });
         });
         writing = done.catch(function () {});
-        return done.then(after);
+        return done.then(function () { emitVarsChanged('remove', path); after(); });
       }
       var last = path[path.length - 1];
-      return vars.set(path.slice(0, -1), function (o) {
+      return setInternal(path.slice(0, -1), function (o) {
         if (!o || typeof o !== 'object' || !Object.prototype.hasOwnProperty.call(o, last)) throw new Error('要删除的记录不存在');
         delete o[last]; return o;
-      });
+      }, 'remove', path);
     },
   };
 
@@ -5685,7 +5716,7 @@ var TW = (function () {
   }
 
   // app(id)：注册表里的 APP 信息（设计沙盘改种子色用）
-  return { register: register, setAllowReplace: setAllowReplace, setAppMeta: setAppMeta, getAppMeta: getAppMeta, listAppMeta: listAppMeta, legacy: legacy, bindViews: bindViews, act: act, mounted: mounted, vars: vars, floor: floor, busy: generating, redraw: redraw, app: function (id) { return A(id); } };
+  return { register: register, unregister: unregister, has: function (id) { return !!apps[id]; }, setAllowReplace: setAllowReplace, setAppMeta: setAppMeta, getAppMeta: getAppMeta, listAppMeta: listAppMeta, legacy: legacy, bindViews: bindViews, act: act, mounted: mounted, vars: vars, floor: floor, busy: generating, redraw: redraw, app: function (id) { return A(id); } };
 })();
 root.__tw = TW; // 供设计沙盘调参，不参与运行
 
@@ -28198,17 +28229,19 @@ TW.shop = (function () {
 var VIEWS={};TW.bindViews(VIEWS);TW.shellOverlay=chModalOverlay;
 function __twBuildRuntimeEnv(){
 var e=Object.create(null);
-e.A=A;e.actAssets=actAssets;e.actGrowth=actGrowth;e.actionForTarget=actionForTarget;e.activeLayout=activeLayout;e.addWidget=addWidget;e.afterChatRound=afterChatRound;e.aiBridge=aiBridge;e.aiClearKey=aiClearKey;e.aiFailure=aiFailure;e.aiFetchModels=aiFetchModels;e.aiSave=aiSave;e.aiStateApply=aiStateApply;e.aiSync=aiSync;e.appAt=appAt;e.appHideScopeKey=appHideScopeKey;e.appNavBar=appNavBar;e.applyUi=applyUi;e.assetCommit=assetCommit;e.assetEntry=assetEntry;e.assetLocation=assetLocation;e.assetName=assetName;e.assetRefId=assetRefId;e.assetState=assetState;e.assetStorageLabel=assetStorageLabel;e.blurContentInput=blurContentInput;e.bondCharacter=bondCharacter;e.buildPhDigest=buildPhDigest;e.cancelContent=cancelContent;e.cancelMarket=cancelMarket;e.captureChatDraft=captureChatDraft;e.captureContentDraft=captureContentDraft;e.captureMarketDraft=captureMarketDraft;e.chFavLv=chFavLv;e.chModalOverlay=chModalOverlay;e.characterAvailable=characterAvailable;e.characterAvatar=characterAvatar;e.characterDeleteButton=characterDeleteButton;e.characterLocks=characterLocks;e.characterPendingPanel=characterPendingPanel;e.characterPortrait=characterPortrait;e.characterValidGroup=characterValidGroup;e.chatBubble=chatBubble;e.chatDecode=chatDecode;e.chatEnsureScope=chatEnsureScope;e.chatGroupById=chatGroupById;e.chatGroupKey=chatGroupKey;e.chatGroupSystemPrompt=chatGroupSystemPrompt;e.chatHelper=chatHelper;e.chatScopeId=chatScopeId;e.chatSelKind=chatSelKind;e.chatSystemPrompt=chatSystemPrompt;e.chatTailUserRun=chatTailUserRun;e.chatThreadKeyOf=chatThreadKeyOf;e.chatTime=chatTime;e.closeMediaPopover=closeMediaPopover;e.closestAttr=closestAttr;e.cnNumber=cnNumber;e.commitCharacterBond=commitCharacterBond;e.commitCharacterDelete=commitCharacterDelete;e.commitCharacterRename=commitCharacterRename;e.contactDigestName=contactDigestName;e.contactName=contactName;e.contentContext=contentContext;e.contentEnsureScope=contentEnsureScope;e.contentRecord=contentRecord;e.contentSafeId=contentSafeId;e.contentSystemPrompt=contentSystemPrompt;e.contentText=contentText;e.contentTime=contentTime;e.currentHomePage=currentHomePage;e.deleteWidget=deleteWidget;e.deliver=deliver;e.dhead=dhead;e.displayValue=displayValue;e.dreamCharacter=dreamCharacter;e.drow=drow;e.dsec=dsec;e.editableElement=editableElement;e.editableInputFocused=editableInputFocused;e.effectiveHomeLayout=effectiveHomeLayout;e.effectiveMotionMode=effectiveMotionMode;e.emptyMarketCatalog=emptyMarketCatalog;e.emptyMarketStore=emptyMarketStore;e.emptyView=emptyView;e.enterHomeEdit=enterHomeEdit;e.esc=esc;e.exitHomeEdit=exitHomeEdit;e.externalScopeChanged=externalScopeChanged;e.fillCharacter=fillCharacter;e.firstEntry=firstEntry;e.firstFreeRect=firstFreeRect;e.floorCtx=floorCtx;e.floorCurrent=floorCurrent;e.floorLimitApply=floorLimitApply;e.floorLogChat=floorLogChat;e.flushChatStore=flushChatStore;e.flushContentStore=flushContentStore;e.flushExternalRender=flushExternalRender;e.flushMarketStore=flushMarketStore;e.fsRailHtml=fsRailHtml;e.gestureBusy=gestureBusy;e.getStat=getStat;e.giAppearanceSnapshot=giAppearanceSnapshot;e.giApplyRoleItem=giApplyRoleItem;e.giBlob=giBlob;e.giBuildNovelPayload=giBuildNovelPayload;e.giBuildStructuredPlan=giBuildStructuredPlan;e.giCallComfyViaSt=giCallComfyViaSt;e.giCallNovelDirect=giCallNovelDirect;e.giCallOpenAiCompat=giCallOpenAiCompat;e.giCallSdWebUi=giCallSdWebUi;e.giCallStNovel=giCallStNovel;e.giCancel=giCancel;e.giCharCenter=giCharCenter;e.giCharacterIdentity=giCharacterIdentity;e.giCharacterWardrobeText=giCharacterWardrobeText;e.giCheck=giCheck;e.giCleanTagText=giCleanTagText;e.giClearSecret=giClearSecret;e.giCommit=giCommit;e.giCommitImport=giCommitImport;e.giCompressImageDataUrl=giCompressImageDataUrl;e.giDataUrl=giDataUrl;e.giDecode=giDecode;e.giDefaultSettings=giDefaultSettings;e.giDeleteCharTag=giDeleteCharTag;e.giDeleteFile=giDeleteFile;e.giDeleteItem=giDeleteItem;e.giDeletePreset=giDeletePreset;e.giDeleteScene=giDeleteScene;e.giDispatchImage=giDispatchImage;e.giDownloadBlob=giDownloadBlob;e.giDownloadItem=giDownloadItem;e.giEnsure=giEnsure;e.giEnvSummary=giEnvSummary;e.giError=giError;e.giExportBackup=giExportBackup;e.giExportStudioJson=giExportStudioJson;e.giExtractCharTags=giExtractCharTags;e.giFetchImage=giFetchImage;e.giFind=giFind;e.giGenerate=giGenerate;e.giGenerateAsync=giGenerateAsync;e.giGetPreset=giGetPreset;e.giGetScene=giGetScene;e.giGetSecret=giGetSecret;e.giHasSecret=giHasSecret;e.giHash=giHash;e.giHostOrigin=giHostOrigin;e.giIdbGet=giIdbGet;e.giIdbOpen=giIdbOpen;e.giImageBridgeGenerate=giImageBridgeGenerate;e.giImageUrl=giImageUrl;e.giImportStudioJson=giImportStudioJson;e.giImportWardrobeImage=giImportWardrobeImage;e.giIsNaiV4Model=giIsNaiV4Model;e.giKnownCharacters=giKnownCharacters;e.giLoad=giLoad;e.giMergedCharacters=giMergedCharacters;e.giNormalizeApiBase=giNormalizeApiBase;e.giNormalizePos=giNormalizePos;e.giNormalizeSettings=giNormalizeSettings;e.giNormalizeStudio=giNormalizeStudio;e.giNotify=giNotify;e.giObserveMedia=giObserveMedia;e.giPayload=giPayload;e.giPeopleCountTag=giPeopleCountTag;e.giPrepareImportFile=giPrepareImportFile;e.giProbeRoles=giProbeRoles;e.giProviderInfo=giProviderInfo;e.giQuickOutfitTags=giQuickOutfitTags;e.giReadSecretsMap=giReadSecretsMap;e.giReadWardrobeImageForPack=giReadWardrobeImageForPack;e.giRebindChatRefs=giRebindChatRefs;e.giRecoverRow=giRecoverRow;e.giRepaint=giRepaint;e.giRequest=giRequest;e.giRoleEntries=giRoleEntries;e.giRoleKeyOf=giRoleKeyOf;e.giRoleMediaHas=giRoleMediaHas;e.giRoleMediaSrc=giRoleMediaSrc;e.giRolePromptFor=giRolePromptFor;e.giRound64=giRound64;e.giSaveCharTag=giSaveCharTag;e.giSavePreset=giSavePreset;e.giSaveScene=giSaveScene;e.giSaveSecret=giSaveSecret;e.giSaveSettings=giSaveSettings;e.giSaveStudio=giSaveStudio;e.giScanRecovery=giScanRecovery;e.giSetAuto=giSetAuto;e.giSetItemAsRole=giSetItemAsRole;e.giSettings=giSettings;e.giStRequestHeaders=giStRequestHeaders;e.giStudio=giStudio;e.giStudioRaw=giStudioRaw;e.giTestGenerate=giTestGenerate;e.giUnpackNovelZip=giUnpackNovelZip;e.giValidateImageBytes=giValidateImageBytes;e.giWardrobeBindImage=giWardrobeBindImage;e.giWardrobeSetsOf=giWardrobeSetsOf;e.giWardrobeSlotText=giWardrobeSlotText;e.gridAppCount=gridAppCount;e.gridKey=gridKey;e.gridPos=gridPos;e.hasContentControlTags=hasContentControlTags;e.hasVal=hasVal;e.hd=hd;e.homeMetrics=homeMetrics;e.homePageCount=homePageCount;e.hostTop=hostTop;e.htoAppBegin=htoAppBegin;e.htoAppClean=htoAppClean;e.htoAppPaint=htoAppPaint;e.htoAppPreview=htoAppPreview;e.htoAppRest=htoAppRest;e.htoCreatePager=htoCreatePager;e.htoDeleteSkill=htoDeleteSkill;e.htoEnvironmentDetails=htoEnvironmentDetails;e.htoFeedFallbackPanel=htoFeedFallbackPanel;e.htoGrowthAdjust=htoGrowthAdjust;e.htoGrowthButton=htoGrowthButton;e.htoGrowthControls=htoGrowthControls;e.htoGrowthCurrent=htoGrowthCurrent;e.htoGrowthScopeKey=htoGrowthScopeKey;e.htoGrowthSummary=htoGrowthSummary;e.htoPickVariables=htoPickVariables;e.htoRememberVariablePanels=htoRememberVariablePanels;e.htoRosterCharacter=htoRosterCharacter;e.htoTalentCard=htoTalentCard;e.htoUserDetails=htoUserDetails;e.htoVariablePanel=htoVariablePanel;e.htoVariableRows=htoVariableRows;e.ic=ic;e.insertGeneratedNews=insertGeneratedNews;e.inside=inside;e.interactiveTarget=interactiveTarget;e.isAppVisible=isAppVisible;e.isEmptyValue=isEmptyValue;e.karmaColor=karmaColor;e.keys=keys;e.loadUi=loadUi;e.marketAdoptRpClock=marketAdoptRpClock;e.marketCash=marketCash;e.marketCashOk=marketCashOk;e.marketCashText=marketCashText;e.marketCatalogRecord=marketCatalogRecord;e.marketContext=marketContext;e.marketDefaults=marketDefaults;e.marketEnsureScope=marketEnsureScope;e.marketHourMinute=marketHourMinute;e.marketHours=marketHours;e.marketKind=marketKind;e.marketKindName=marketKindName;e.marketLeadMinutes=marketLeadMinutes;e.marketLeadText=marketLeadText;e.marketMoney=marketMoney;e.marketMoneyText=marketMoneyText;e.marketNumber=marketNumber;e.marketPrice=marketPrice;e.marketRpClock=marketRpClock;e.marketRpValue=marketRpValue;e.marketSalvage=marketSalvage;e.marketSettings=marketSettings;e.marketSystemPrompt=marketSystemPrompt;e.marketText=marketText;e.mediaActionButton=mediaActionButton;e.mediaActionRow=mediaActionRow;e.mediaAsset=mediaAsset;e.mediaAssetKey=mediaAssetKey;e.mediaExact=mediaExact;e.mediaImportLocal=mediaImportLocal;e.mediaImportUrl=mediaImportUrl;e.mediaInitial=mediaInitial;e.mediaNextPortrait=mediaNextPortrait;e.mediaPopover=mediaPopover;e.mediaPopoverHtml=mediaPopoverHtml;e.mediaPortraitCycle=mediaPortraitCycle;e.mediaRemove=mediaRemove;e.mediaSrc=mediaSrc;e.mediaUpsert=mediaUpsert;e.mediaVariableApi=mediaVariableApi;e.mediaVariantLabel=mediaVariantLabel;e.metricsFromGridKey=metricsFromGridKey;e.mini=mini;e.motionClick=motionClick;e.motionColor=motionColor;e.motionDrop=motionDrop;e.motionEase=motionEase;e.motionGhost=motionGhost;e.motionIcon=motionIcon;e.motionInterrupt=motionInterrupt;e.motionLevel=motionLevel;e.motionOnScreen=motionOnScreen;e.motionPlan=motionPlan;e.motionRect=motionRect;e.motionRun=motionRun;e.motionScrollCopy=motionScrollCopy;e.motionStop=motionStop;e.motionStrip=motionStrip;e.motionToken=motionToken;e.n=n;e.navBar=navBar;e.nearbyPeople=nearbyPeople;e.nearestFreeCell=nearestFreeCell;e.nextRecordId=nextRecordId;e.normalizeAppLayout=normalizeAppLayout;e.normalizeChatStore=normalizeChatStore;e.normalizeContentNews=normalizeContentNews;e.normalizeContentSearch=normalizeContentSearch;e.normalizeContentStore=normalizeContentStore;e.normalizeLayoutProfile=normalizeLayoutProfile;e.normalizeMarketCatalog=normalizeMarketCatalog;e.normalizeMarketItem=normalizeMarketItem;e.normalizeMarketOrder=normalizeMarketOrder;e.normalizeMarketSettings=normalizeMarketSettings;e.normalizeMarketStore=normalizeMarketStore;e.normalizeMediaMeta=normalizeMediaMeta;e.normalizeUi=normalizeUi;e.normalizeWidgetLayout=normalizeWidgetLayout;e.occupiedOnPage=occupiedOnPage;e.onBodyScroll=onBodyScroll;e.onCharacterChange=onCharacterChange;e.onCharacterMediaClick=onCharacterMediaClick;e.onMediaKey=onMediaKey;e.onMediaViewport=onMediaViewport;e.openMediaPopover=openMediaPopover;e.pageFeed=pageFeed;e.pageGrid=pageGrid;e.pageLabelText=pageLabelText;e.pageNumber=pageNumber;e.pageOrder=pageOrder;e.parseContentJson=parseContentJson;e.persistAppLayout=persistAppLayout;e.persistChatStore=persistChatStore;e.persistContentSnapshot=persistContentSnapshot;e.persistLayouts=persistLayouts;e.persistMarketSnapshot=persistMarketSnapshot;e.persistUi=persistUi;e.phCheckRecords=phCheckRecords;e.phClosePortrait=phClosePortrait;e.phConvertProfile=phConvertProfile;e.phEnvKnown=phEnvKnown;e.phEnvironmentPlace=phEnvironmentPlace;e.phFloorLogOn=phFloorLogOn;e.phFormatFailure=phFormatFailure;e.phFormatNotice=phFormatNotice;e.phFormatOutfitSummary=phFormatOutfitSummary;e.phNumericField=phNumericField;e.phParseJsonFormat=phParseJsonFormat;e.phPortraitLarge=phPortraitLarge;e.phShowPortrait=phShowPortrait;e.phSyncPortraitScope=phSyncPortraitScope;e.placeWidget=placeWidget;e.positionMediaPopover=positionMediaPopover;e.publishPerfMode=publishPerfMode;e.queueExternalRender=queueExternalRender;e.readChatStore=readChatStore;e.readChatValue=readChatValue;e.readContentStore=readContentStore;e.readMarketStore=readMarketStore;e.readStoredUi=readStoredUi;e.refreshHostTop=refreshHostTop;e.refreshMarket=refreshMarket;e.refreshMediaPopover=refreshMediaPopover;e.refreshPhDigest=refreshPhDigest;e.removeRecord=removeRecord;e.render=render;e.requestCharacterBond=requestCharacterBond;e.requestCharacterDelete=requestCharacterDelete;e.requestCharacterRename=requestCharacterRename;e.requestExternalRender=requestExternalRender;e.resetHiddenApps=resetHiddenApps;e.resizeWidget=resizeWidget;e.runAction=runAction;e.runMediaAction=runMediaAction;e.safeBackground=safeBackground;e.scheduleChatStore=scheduleChatStore;e.scheduleContentStore=scheduleContentStore;e.scheduleMarketStore=scheduleMarketStore;e.searchWidgetCard=searchWidgetCard;e.seedSearchWidget=seedSearchWidget;e.setAppVisible=setAppVisible;e.setPhFloorLog=setPhFloorLog;e.shMediaVariableApi=shMediaVariableApi;e.shouldRenderValue=shouldRenderValue;e.slotKey=slotKey;e.squadFollow=squadFollow;e.stopMarketTransient=stopMarketTransient;e.storeUiSaved=storeUiSaved;e.streamBackup=streamBackup;e.streamCompat=streamCompat;e.streamCtx=streamCtx;e.streamSnapshot=streamSnapshot;e.streamStatus=streamStatus;e.streamSync=streamSync;e.submitChModal=submitChModal;e.submitContent=submitContent;e.summary=summary;e.syncAppChrome=syncAppChrome;e.syncFsChrome=syncFsChrome;e.syncHiddenApps=syncHiddenApps;e.syncNavPlacement=syncNavPlacement;e.syncNavState=syncNavState;e.syncToastLift=syncToastLift;e.systemReducedMotion=systemReducedMotion;e.tabs=tabs;e.tickHX=tickHX;e.titleScroll=titleScroll;e.toggleFullscreen=toggleFullscreen;e.trimEmptyPages=trimEmptyPages;e.uiChoice=uiChoice;e.uiColor=uiColor;e.uiCopy=uiCopy;e.uiPreset=uiPreset;e.updateUiSetting=updateUiSetting;e.viewKey=viewKey;e.viewportBox=viewportBox;e.visibleCharacter=visibleCharacter;e.widgetBlocked=widgetBlocked;e.widgetByType=widgetByType;e.widgetCard=widgetCard;e.widgetCells=widgetCells;e.widgetChip=widgetChip;e.widgetContent=widgetContent;e.widgetDef=widgetDef;e.widgetEmpty=widgetEmpty;e.widgetKnownCount=widgetKnownCount;e.widgetLead=widgetLead;e.widgetMetric=widgetMetric;e.widgetPlace=widgetPlace;e.widgetRow=widgetRow;e.widgetSelfCore=widgetSelfCore;e.widgetSelfPhys=widgetSelfPhys;e.widgetSizeValid=widgetSizeValid;e.widgetText=widgetText;e.widgetTime=widgetTime;e.widgetTray=widgetTray;e.writeChatValue=writeChatValue;
+e.A=A;e.actAssets=actAssets;e.actGrowth=actGrowth;e.actionForTarget=actionForTarget;e.activeLayout=activeLayout;e.addWidget=addWidget;e.afterChatRound=afterChatRound;e.aiBridge=aiBridge;e.aiClearKey=aiClearKey;e.aiFailure=aiFailure;e.aiFetchModels=aiFetchModels;e.aiSave=aiSave;e.aiStateApply=aiStateApply;e.aiSync=aiSync;e.appAt=appAt;e.appHideScopeKey=appHideScopeKey;e.appNavBar=appNavBar;e.applyUi=applyUi;e.assetCommit=assetCommit;e.assetEntry=assetEntry;e.assetLocation=assetLocation;e.assetName=assetName;e.assetRefId=assetRefId;e.assetState=assetState;e.assetStorageLabel=assetStorageLabel;e.baseHomePageCount=baseHomePageCount;e.blurContentInput=blurContentInput;e.bondCharacter=bondCharacter;e.buildPhDigest=buildPhDigest;e.cancelContent=cancelContent;e.cancelMarket=cancelMarket;e.captureChatDraft=captureChatDraft;e.captureContentDraft=captureContentDraft;e.captureMarketDraft=captureMarketDraft;e.chFavLv=chFavLv;e.chModalOverlay=chModalOverlay;e.characterAvailable=characterAvailable;e.characterAvatar=characterAvatar;e.characterDeleteButton=characterDeleteButton;e.characterLocks=characterLocks;e.characterPendingPanel=characterPendingPanel;e.characterPortrait=characterPortrait;e.characterValidGroup=characterValidGroup;e.chatBubble=chatBubble;e.chatDecode=chatDecode;e.chatEnsureScope=chatEnsureScope;e.chatGroupById=chatGroupById;e.chatGroupKey=chatGroupKey;e.chatGroupSystemPrompt=chatGroupSystemPrompt;e.chatHelper=chatHelper;e.chatScopeId=chatScopeId;e.chatSelKind=chatSelKind;e.chatSystemPrompt=chatSystemPrompt;e.chatTailUserRun=chatTailUserRun;e.chatThreadKeyOf=chatThreadKeyOf;e.chatTime=chatTime;e.closeMediaPopover=closeMediaPopover;e.closestAttr=closestAttr;e.cnNumber=cnNumber;e.commitCharacterBond=commitCharacterBond;e.commitCharacterDelete=commitCharacterDelete;e.commitCharacterRename=commitCharacterRename;e.contactDigestName=contactDigestName;e.contactName=contactName;e.contentContext=contentContext;e.contentEnsureScope=contentEnsureScope;e.contentRecord=contentRecord;e.contentSafeId=contentSafeId;e.contentSystemPrompt=contentSystemPrompt;e.contentText=contentText;e.contentTime=contentTime;e.currentHomePage=currentHomePage;e.deleteWidget=deleteWidget;e.deliver=deliver;e.dhead=dhead;e.displayValue=displayValue;e.dreamCharacter=dreamCharacter;e.drow=drow;e.dsec=dsec;e.editableElement=editableElement;e.editableInputFocused=editableInputFocused;e.effectiveHomeLayout=effectiveHomeLayout;e.effectiveMotionMode=effectiveMotionMode;e.emptyMarketCatalog=emptyMarketCatalog;e.emptyMarketStore=emptyMarketStore;e.emptyView=emptyView;e.enterHomeEdit=enterHomeEdit;e.esc=esc;e.exitHomeEdit=exitHomeEdit;e.extAppVisible=extAppVisible;e.externalScopeChanged=externalScopeChanged;e.fillCharacter=fillCharacter;e.firstEntry=firstEntry;e.firstFreeRect=firstFreeRect;e.floorCtx=floorCtx;e.floorCurrent=floorCurrent;e.floorLimitApply=floorLimitApply;e.floorLogChat=floorLogChat;e.flushChatStore=flushChatStore;e.flushContentStore=flushContentStore;e.flushExternalRender=flushExternalRender;e.flushMarketStore=flushMarketStore;e.fsRailHtml=fsRailHtml;e.gestureBusy=gestureBusy;e.getStat=getStat;e.giAppearanceSnapshot=giAppearanceSnapshot;e.giApplyRoleItem=giApplyRoleItem;e.giBlob=giBlob;e.giBuildNovelPayload=giBuildNovelPayload;e.giBuildStructuredPlan=giBuildStructuredPlan;e.giCallComfyViaSt=giCallComfyViaSt;e.giCallNovelDirect=giCallNovelDirect;e.giCallOpenAiCompat=giCallOpenAiCompat;e.giCallSdWebUi=giCallSdWebUi;e.giCallStNovel=giCallStNovel;e.giCancel=giCancel;e.giCharCenter=giCharCenter;e.giCharacterIdentity=giCharacterIdentity;e.giCharacterWardrobeText=giCharacterWardrobeText;e.giCheck=giCheck;e.giCleanTagText=giCleanTagText;e.giClearSecret=giClearSecret;e.giCommit=giCommit;e.giCommitImport=giCommitImport;e.giCompressImageDataUrl=giCompressImageDataUrl;e.giDataUrl=giDataUrl;e.giDecode=giDecode;e.giDefaultSettings=giDefaultSettings;e.giDeleteCharTag=giDeleteCharTag;e.giDeleteFile=giDeleteFile;e.giDeleteItem=giDeleteItem;e.giDeletePreset=giDeletePreset;e.giDeleteScene=giDeleteScene;e.giDispatchImage=giDispatchImage;e.giDownloadBlob=giDownloadBlob;e.giDownloadItem=giDownloadItem;e.giEnsure=giEnsure;e.giEnvSummary=giEnvSummary;e.giError=giError;e.giExportBackup=giExportBackup;e.giExportStudioJson=giExportStudioJson;e.giExtractCharTags=giExtractCharTags;e.giFetchImage=giFetchImage;e.giFind=giFind;e.giGenerate=giGenerate;e.giGenerateAsync=giGenerateAsync;e.giGetPreset=giGetPreset;e.giGetScene=giGetScene;e.giGetSecret=giGetSecret;e.giHasSecret=giHasSecret;e.giHash=giHash;e.giHostOrigin=giHostOrigin;e.giIdbGet=giIdbGet;e.giIdbOpen=giIdbOpen;e.giImageBridgeGenerate=giImageBridgeGenerate;e.giImageUrl=giImageUrl;e.giImportStudioJson=giImportStudioJson;e.giImportWardrobeImage=giImportWardrobeImage;e.giIsNaiV4Model=giIsNaiV4Model;e.giKnownCharacters=giKnownCharacters;e.giLoad=giLoad;e.giMergedCharacters=giMergedCharacters;e.giNormalizeApiBase=giNormalizeApiBase;e.giNormalizePos=giNormalizePos;e.giNormalizeSettings=giNormalizeSettings;e.giNormalizeStudio=giNormalizeStudio;e.giNotify=giNotify;e.giObserveMedia=giObserveMedia;e.giPayload=giPayload;e.giPeopleCountTag=giPeopleCountTag;e.giPrepareImportFile=giPrepareImportFile;e.giProbeRoles=giProbeRoles;e.giProviderInfo=giProviderInfo;e.giQuickOutfitTags=giQuickOutfitTags;e.giReadSecretsMap=giReadSecretsMap;e.giReadWardrobeImageForPack=giReadWardrobeImageForPack;e.giRebindChatRefs=giRebindChatRefs;e.giRecoverRow=giRecoverRow;e.giRepaint=giRepaint;e.giRequest=giRequest;e.giRoleEntries=giRoleEntries;e.giRoleKeyOf=giRoleKeyOf;e.giRoleMediaHas=giRoleMediaHas;e.giRoleMediaSrc=giRoleMediaSrc;e.giRolePromptFor=giRolePromptFor;e.giRound64=giRound64;e.giSaveCharTag=giSaveCharTag;e.giSavePreset=giSavePreset;e.giSaveScene=giSaveScene;e.giSaveSecret=giSaveSecret;e.giSaveSettings=giSaveSettings;e.giSaveStudio=giSaveStudio;e.giScanRecovery=giScanRecovery;e.giSetAuto=giSetAuto;e.giSetItemAsRole=giSetItemAsRole;e.giSettings=giSettings;e.giStRequestHeaders=giStRequestHeaders;e.giStudio=giStudio;e.giStudioRaw=giStudioRaw;e.giTestGenerate=giTestGenerate;e.giUnpackNovelZip=giUnpackNovelZip;e.giValidateImageBytes=giValidateImageBytes;e.giWardrobeBindImage=giWardrobeBindImage;e.giWardrobeSetsOf=giWardrobeSetsOf;e.giWardrobeSlotText=giWardrobeSlotText;e.gridAppCount=gridAppCount;e.gridKey=gridKey;e.gridPos=gridPos;e.hasContentControlTags=hasContentControlTags;e.hasVal=hasVal;e.hd=hd;e.homeMetrics=homeMetrics;e.homePageCount=homePageCount;e.hostTop=hostTop;e.htoAppBegin=htoAppBegin;e.htoAppClean=htoAppClean;e.htoAppPaint=htoAppPaint;e.htoAppPreview=htoAppPreview;e.htoAppRest=htoAppRest;e.htoCreatePager=htoCreatePager;e.htoDeleteSkill=htoDeleteSkill;e.htoEnvironmentDetails=htoEnvironmentDetails;e.htoFeedFallbackPanel=htoFeedFallbackPanel;e.htoGrowthAdjust=htoGrowthAdjust;e.htoGrowthButton=htoGrowthButton;e.htoGrowthControls=htoGrowthControls;e.htoGrowthCurrent=htoGrowthCurrent;e.htoGrowthScopeKey=htoGrowthScopeKey;e.htoGrowthSummary=htoGrowthSummary;e.htoPickVariables=htoPickVariables;e.htoRememberVariablePanels=htoRememberVariablePanels;e.htoRosterCharacter=htoRosterCharacter;e.htoTalentCard=htoTalentCard;e.htoUserDetails=htoUserDetails;e.htoVariablePanel=htoVariablePanel;e.htoVariableRows=htoVariableRows;e.ic=ic;e.insertGeneratedNews=insertGeneratedNews;e.inside=inside;e.interactiveTarget=interactiveTarget;e.isAppVisible=isAppVisible;e.isEmptyValue=isEmptyValue;e.karmaColor=karmaColor;e.keys=keys;e.loadUi=loadUi;e.marketAdoptRpClock=marketAdoptRpClock;e.marketCash=marketCash;e.marketCashOk=marketCashOk;e.marketCashText=marketCashText;e.marketCatalogRecord=marketCatalogRecord;e.marketContext=marketContext;e.marketDefaults=marketDefaults;e.marketEnsureScope=marketEnsureScope;e.marketHourMinute=marketHourMinute;e.marketHours=marketHours;e.marketKind=marketKind;e.marketKindName=marketKindName;e.marketLeadMinutes=marketLeadMinutes;e.marketLeadText=marketLeadText;e.marketMoney=marketMoney;e.marketMoneyText=marketMoneyText;e.marketNumber=marketNumber;e.marketPrice=marketPrice;e.marketRpClock=marketRpClock;e.marketRpValue=marketRpValue;e.marketSalvage=marketSalvage;e.marketSettings=marketSettings;e.marketSystemPrompt=marketSystemPrompt;e.marketText=marketText;e.mediaActionButton=mediaActionButton;e.mediaActionRow=mediaActionRow;e.mediaAsset=mediaAsset;e.mediaAssetKey=mediaAssetKey;e.mediaExact=mediaExact;e.mediaImportLocal=mediaImportLocal;e.mediaImportUrl=mediaImportUrl;e.mediaInitial=mediaInitial;e.mediaNextPortrait=mediaNextPortrait;e.mediaPopover=mediaPopover;e.mediaPopoverHtml=mediaPopoverHtml;e.mediaPortraitCycle=mediaPortraitCycle;e.mediaRemove=mediaRemove;e.mediaSrc=mediaSrc;e.mediaUpsert=mediaUpsert;e.mediaVariableApi=mediaVariableApi;e.mediaVariantLabel=mediaVariantLabel;e.metricsFromGridKey=metricsFromGridKey;e.mini=mini;e.motionClick=motionClick;e.motionColor=motionColor;e.motionDrop=motionDrop;e.motionEase=motionEase;e.motionGhost=motionGhost;e.motionIcon=motionIcon;e.motionInterrupt=motionInterrupt;e.motionLevel=motionLevel;e.motionOnScreen=motionOnScreen;e.motionPlan=motionPlan;e.motionRect=motionRect;e.motionRun=motionRun;e.motionScrollCopy=motionScrollCopy;e.motionStop=motionStop;e.motionStrip=motionStrip;e.motionToken=motionToken;e.n=n;e.navBar=navBar;e.nearbyPeople=nearbyPeople;e.nearestFreeCell=nearestFreeCell;e.nextRecordId=nextRecordId;e.normalizeAppLayout=normalizeAppLayout;e.normalizeChatStore=normalizeChatStore;e.normalizeContentNews=normalizeContentNews;e.normalizeContentSearch=normalizeContentSearch;e.normalizeContentStore=normalizeContentStore;e.normalizeLayoutProfile=normalizeLayoutProfile;e.normalizeMarketCatalog=normalizeMarketCatalog;e.normalizeMarketItem=normalizeMarketItem;e.normalizeMarketOrder=normalizeMarketOrder;e.normalizeMarketSettings=normalizeMarketSettings;e.normalizeMarketStore=normalizeMarketStore;e.normalizeMediaMeta=normalizeMediaMeta;e.normalizeUi=normalizeUi;e.normalizeWidgetLayout=normalizeWidgetLayout;e.occupiedOnPage=occupiedOnPage;e.onBodyScroll=onBodyScroll;e.onCharacterChange=onCharacterChange;e.onCharacterMediaClick=onCharacterMediaClick;e.onMediaKey=onMediaKey;e.onMediaViewport=onMediaViewport;e.openMediaPopover=openMediaPopover;e.pageFeed=pageFeed;e.pageGrid=pageGrid;e.pageLabelText=pageLabelText;e.pageNumber=pageNumber;e.pageOrder=pageOrder;e.parseContentJson=parseContentJson;e.persistAppLayout=persistAppLayout;e.persistChatStore=persistChatStore;e.persistContentSnapshot=persistContentSnapshot;e.persistLayouts=persistLayouts;e.persistMarketSnapshot=persistMarketSnapshot;e.persistUi=persistUi;e.phCheckRecords=phCheckRecords;e.phClosePortrait=phClosePortrait;e.phConvertProfile=phConvertProfile;e.phEnvKnown=phEnvKnown;e.phEnvironmentPlace=phEnvironmentPlace;e.phFloorLogOn=phFloorLogOn;e.phFormatFailure=phFormatFailure;e.phFormatNotice=phFormatNotice;e.phFormatOutfitSummary=phFormatOutfitSummary;e.phNumericField=phNumericField;e.phParseJsonFormat=phParseJsonFormat;e.phPortraitLarge=phPortraitLarge;e.phShowPortrait=phShowPortrait;e.phSyncPortraitScope=phSyncPortraitScope;e.pinnedOverflowExtras=pinnedOverflowExtras;e.placeWidget=placeWidget;e.positionMediaPopover=positionMediaPopover;e.publishPerfMode=publishPerfMode;e.queueExternalRender=queueExternalRender;e.readChatStore=readChatStore;e.readChatValue=readChatValue;e.readContentStore=readContentStore;e.readMarketStore=readMarketStore;e.readStoredUi=readStoredUi;e.refreshHostTop=refreshHostTop;e.refreshMarket=refreshMarket;e.refreshMediaPopover=refreshMediaPopover;e.refreshPhDigest=refreshPhDigest;e.removeRecord=removeRecord;e.render=render;e.requestCharacterBond=requestCharacterBond;e.requestCharacterDelete=requestCharacterDelete;e.requestCharacterRename=requestCharacterRename;e.requestExternalRender=requestExternalRender;e.resetHiddenApps=resetHiddenApps;e.resizeWidget=resizeWidget;e.runAction=runAction;e.runMediaAction=runMediaAction;e.safeBackground=safeBackground;e.scheduleChatStore=scheduleChatStore;e.scheduleContentStore=scheduleContentStore;e.scheduleMarketStore=scheduleMarketStore;e.searchWidgetCard=searchWidgetCard;e.seedSearchWidget=seedSearchWidget;e.setAppVisible=setAppVisible;e.setPhFloorLog=setPhFloorLog;e.shMediaVariableApi=shMediaVariableApi;e.shouldRenderValue=shouldRenderValue;e.slotKey=slotKey;e.squadFollow=squadFollow;e.stopMarketTransient=stopMarketTransient;e.storeUiSaved=storeUiSaved;e.streamBackup=streamBackup;e.streamCompat=streamCompat;e.streamCtx=streamCtx;e.streamSnapshot=streamSnapshot;e.streamStatus=streamStatus;e.streamSync=streamSync;e.submitChModal=submitChModal;e.submitContent=submitContent;e.summary=summary;e.syncAppChrome=syncAppChrome;e.syncFsChrome=syncFsChrome;e.syncHiddenApps=syncHiddenApps;e.syncNavPlacement=syncNavPlacement;e.syncNavState=syncNavState;e.syncToastLift=syncToastLift;e.systemReducedMotion=systemReducedMotion;e.tabs=tabs;e.tickHX=tickHX;e.titleScroll=titleScroll;e.toggleFullscreen=toggleFullscreen;e.trimEmptyPages=trimEmptyPages;e.uiChoice=uiChoice;e.uiColor=uiColor;e.uiCopy=uiCopy;e.uiPreset=uiPreset;e.updateUiSetting=updateUiSetting;e.viewKey=viewKey;e.viewportBox=viewportBox;e.visibleCharacter=visibleCharacter;e.visibleExtApps=visibleExtApps;e.widgetBlocked=widgetBlocked;e.widgetByType=widgetByType;e.widgetCard=widgetCard;e.widgetCells=widgetCells;e.widgetChip=widgetChip;e.widgetContent=widgetContent;e.widgetDef=widgetDef;e.widgetEmpty=widgetEmpty;e.widgetKnownCount=widgetKnownCount;e.widgetLead=widgetLead;e.widgetMetric=widgetMetric;e.widgetPlace=widgetPlace;e.widgetRow=widgetRow;e.widgetSelfCore=widgetSelfCore;e.widgetSelfPhys=widgetSelfPhys;e.widgetSizeValid=widgetSizeValid;e.widgetText=widgetText;e.widgetTime=widgetTime;e.widgetTray=widgetTray;e.writeChatValue=writeChatValue;
 Object.defineProperties(e,{
 APPS:{enumerable:true,get:function(){return APPS},set:function(_v){APPS=_v}},
 APP_DEFAULT:{enumerable:true,get:function(){return APP_DEFAULT},set:function(_v){APP_DEFAULT=_v}},
 APP_HIDE_PREFIX:{enumerable:true,get:function(){return APP_HIDE_PREFIX},set:function(_v){APP_HIDE_PREFIX=_v}},
 APP_LAYOUT_DEFAULT:{enumerable:true,get:function(){return APP_LAYOUT_DEFAULT},set:function(_v){APP_LAYOUT_DEFAULT=_v}},
+BUILTIN_APP_IDS:{enumerable:true,get:function(){return BUILTIN_APP_IDS},set:function(_v){BUILTIN_APP_IDS=_v}},
 CHAT_STORE_KEY:{enumerable:true,get:function(){return CHAT_STORE_KEY},set:function(_v){CHAT_STORE_KEY=_v}},
 CONTENT_STORE_KEY:{enumerable:true,get:function(){return CONTENT_STORE_KEY},set:function(_v){CONTENT_STORE_KEY=_v}},
 DOCK_SLOT_COUNT:{enumerable:true,get:function(){return DOCK_SLOT_COUNT},set:function(_v){DOCK_SLOT_COUNT=_v}},
 EMPTY_STAT:{enumerable:true,get:function(){return EMPTY_STAT},set:function(_v){EMPTY_STAT=_v}},
 EXT_ACTIONS:{enumerable:true,get:function(){return EXT_ACTIONS},set:function(_v){EXT_ACTIONS=_v}},
+EXT_APPS:{enumerable:true,get:function(){return EXT_APPS},set:function(_v){EXT_APPS=_v}},
 EXT_TICKS:{enumerable:true,get:function(){return EXT_TICKS},set:function(_v){EXT_TICKS=_v}},
 GI_BUILTIN_PRESETS:{enumerable:true,get:function(){return GI_BUILTIN_PRESETS},set:function(_v){GI_BUILTIN_PRESETS=_v}},
 GI_BUILTIN_SCENES:{enumerable:true,get:function(){return GI_BUILTIN_SCENES},set:function(_v){GI_BUILTIN_SCENES=_v}},
@@ -28379,8 +28412,96 @@ uiTipText:{enumerable:true,get:function(){return uiTipText},set:function(_v){uiT
 return e;}
 root.__twRuntime=(function(){
   var env=typeof __twBuildRuntimeEnv==='function'?__twBuildRuntimeEnv():Object.create(null);
+  var EXT_ID_RE=/^[a-zA-Z][a-zA-Z0-9_-]{1,47}$/;
+  var ICON_RE=/^[a-z0-9-]+$/i;
+  var COLOR_RE=/^#[0-9a-f]{6}$/i;
+  function enrichExtCtx(c,appId){
+    return Object.assign({},c,{
+      ui:TW.ui,
+      vars:TW.vars,
+      redraw:function(){TW.redraw(appId)},
+      getStat:function(){try{return JSON.parse(JSON.stringify(getStat()||{}))}catch(e){return {}}},
+      themeVars:TW.theme&&A(appId)&&A(appId).c?TW.theme.vars(A(appId).c):''
+    });
+  }
+  function registerExternalApp(def){
+    if(!alive)return {ok:false,error:'phone runtime is not active'};
+    if(!def||typeof def!=='object')return {ok:false,error:'app definition must be an object'};
+    var id=String(def.id||'').trim();
+    if(!EXT_ID_RE.test(id))return {ok:false,error:'invalid external app id (expected /^[a-zA-Z][a-zA-Z0-9_-]{1,47}$/, no colons)'};
+    if(BUILTIN_APP_IDS[id])return {ok:false,error:'cannot override built-in UniPhone app id: '+id};
+    if(typeof def.view!=='function')return {ok:false,error:'external app requires a view(ctx) function'};
+    var name=String(def.name||def.title||id).trim().slice(0,24)||id;
+    var icon=ICON_RE.test(String(def.icon||''))?String(def.icon):'puzzle';
+    var color=COLOR_RE.test(String(def.color||''))?String(def.color).toLowerCase():'#6b8afd';
+    var order=Number.isFinite(Number(def.order))?Number(def.order):100;
+    var entry={
+      id:id,n:name,i:icon,c:color,impl:'external',
+      pluginId:String(def.pluginId||'').trim().slice(0,64),
+      order:order,
+      pinToHome:def.pinToHome!==false,
+      pinToRail:def.pinToRail===true,
+      shouldShow:typeof def.shouldShow==='function'?def.shouldShow:null
+    };
+    var idx=-1;for(var k=0;k<EXT_APPS.length;k++)if(EXT_APPS[k].id===id){idx=k;break}
+    if(idx>=0)EXT_APPS[idx]=entry;else EXT_APPS.push(entry);
+    EXT_APPS.sort(function(a,b){return (a.order||100)-(b.order||100)});
+    var stEl=root.querySelector('style[data-tw-ext-app-style="'+id+'"]');
+    if(def.css){
+      if(!stEl){stEl=document.createElement('style');stEl.setAttribute('data-tw-ext-app-style',id);root.insertBefore(stEl,root.firstChild);}
+      stEl.textContent=String(def.css);
+    }else if(stEl){stEl.remove();}
+    var wrappedActions={};
+    if(def.actions&&typeof def.actions==='object'){
+      Object.keys(def.actions).forEach(function(verb){
+        var fn=def.actions[verb];
+        if(typeof fn!=='function')return;
+        wrappedActions[verb]=function(c){
+          var args=[enrichExtCtx(c,id)].concat([].slice.call(arguments,1));
+          return fn.apply(null,args);
+        };
+      });
+    }
+    var contract={
+      id:id,
+      view:function(c){return def.view(enrichExtCtx(c,id))},
+      actions:wrappedActions
+    };
+    if(typeof def.overlay==='function')contract.overlay=function(c){return def.overlay(enrichExtCtx(c,id))};
+    if(typeof def.mounted==='function')contract.mounted=function(c,el,lay){return def.mounted(enrichExtCtx(c,id),el,lay)};
+    if(typeof def.leave==='function')contract.leave=function(){return def.leave()};
+    if(typeof def.back==='function')contract.back=function(c){return def.back(enrichExtCtx(c,id))};
+    TW.register(contract,{replace:true});
+    TW.setAppMeta(id,{id:id,name:name,external:true,pluginId:entry.pluginId});
+    TW.bindViews(VIEWS);
+    if(alive)render(true);
+    return {ok:true,id:id};
+  }
+  function unregisterExternalApp(id){
+    id=String(id||'').trim();
+    if(!id||BUILTIN_APP_IDS[id])return {ok:false,error:'invalid or built-in app id'};
+    var before=EXT_APPS.length;
+    EXT_APPS=EXT_APPS.filter(function(a){return a.id!==id});
+    TW.unregister(id);
+    delete VIEWS[id];
+    var stEl=root.querySelector('style[data-tw-ext-app-style="'+id+'"]');
+    if(stEl)stEl.remove();
+    if(mode==='app'&&ca===id){mode='page';ca='';cur=Math.max(1,Math.min(homePageCount(),appReturnPage||1));}
+    if(alive)render(true);
+    return {ok:before!==EXT_APPS.length,id:id};
+  }
+  function listExternalApps(){
+    return EXT_APPS.map(function(a){return {id:a.id,name:a.n,icon:a.i,color:a.c,pluginId:a.pluginId,order:a.order,pinToHome:a.pinToHome,pinToRail:a.pinToRail}});
+  }
+  function redrawExternalApp(id){
+    if(!alive)return false;
+    id=String(id||'').trim();
+    if(id&&mode==='app'&&ca===id){TW.redraw(id);return true}
+    if(mode==='page'||!id){render(true);return true}
+    return false;
+  }
   return {
-    shellApiVersion:1,
+    shellApiVersion:2,
     env:env,
     applyAppModule:function(id,moduleFn,cssText,meta){
       if(!alive||!id||typeof moduleFn!=='function')return false;
@@ -28396,6 +28517,11 @@ root.__twRuntime=(function(){
       if(mode==='app'&&ca===id)render(true);
       return true;
     },
+    registerExternalApp:registerExternalApp,
+    unregisterExternalApp:unregisterExternalApp,
+    listExternalApps:listExternalApps,
+    redrawExternalApp:redrawExternalApp,
+    getStat:function(){try{return JSON.parse(JSON.stringify(getStat()||{}))}catch(e){return {}}},
     listAppMeta:function(){return TW.listAppMeta()},
     getAppMeta:function(id){return TW.getAppMeta(id)},
     hasApp:function(id){return !!VIEWS[id]}
@@ -28419,7 +28545,7 @@ function navBar(dockReady){
   if(pageMode){d+='<div class="ph-dockwrap'+(dockReady&&cur>0?' ph-dock-on':'')+'" data-ph="dockwrap"><div class="ph-dockgrid">';for(var slot=0;slot<DOCK_SLOT_COUNT;slot++){var id=appAt('dock',slot,cur),a=A(id);d+='<div class="ph-dockslot" data-ph-app-slot data-ph-drop-slot data-ph-app-zone="dock" data-ph-app-slot-index="'+slot+'">';if(a&&isAppVisible(id))d+='<button data-ph-app-id="'+id+'" data-ph-act="app:'+id+'" style="background:none;border:none;cursor:pointer;padding:0;touch-action:pan-y">'+ic(a,42,12)+'</button>';d+='</div>'}d+='</div></div>'}
   return d;
 }
-function pageLabelText(){var count=homePageCount();if(mode==='app')return (APPS.find(function(a){return a.id===ca})||{}).n||'应用';if(cur===0)return '负一屏';return count===1?'主屏':cur+'/'+count}
+function pageLabelText(){var count=homePageCount();if(mode==='app')return (A(ca)||{}).n||'应用';if(cur===0)return '负一屏';return count===1?'主屏':cur+'/'+count}
 function appNavBar(){var a=A(ca)||{},ic=function(n){return '<i class="ti ti-'+n+'" style="font-size:12px;font-size:calc(12px * var(--ph-font-scale))"></i>'};return '<div class="ph-page-controls ph-app-nav" data-ph="appNav"><button class="ph-pagebtn" data-ph-act="tw:_:back" aria-label="返回">'+ic('chevron-left')+'</button><span class="ph-app-nav-name">'+esc(a.n||'')+'</span><button class="ph-pagebtn" data-ph-act="home" aria-label="回主屏">'+ic('home')+'</button></div>'}
 function syncNavPlacement(){
   nav.setAttribute('data-ph-nav-state',mode==='app'?'app':(cur===0?'feed':'home'));
@@ -28451,6 +28577,10 @@ function fsRailHtml(){
       h+='<button type="button" class="ph-fs-item ph-fs-mob-hide" data-ph-act="fsdiyapp:'+esc(pa.id)+'" aria-pressed="false" title="'+esc(pa.name)+'（自制）"><i class="ti ti-'+esc(pa.icon)+'"></i><span>'+esc(pa.name)+'</span></button>';
     });
   }
+  visibleExtApps(typeof getStat==='function'?getStat():{},function(a){return a.pinToRail===true}).slice(0,4).forEach(function(ea){
+    var eOn=phoneFull&&mode==='app'&&ca===ea.id;
+    h+='<button type="button" class="ph-fs-item ph-fs-mob-hide" data-ph-act="fsapp:'+esc(ea.id)+'" aria-pressed="'+eOn+'" title="'+esc(ea.n)+'（外部扩展）"><i class="ti ti-'+esc(ea.i)+'"></i><span>'+esc(ea.n)+'</span></button>';
+  });
   var stOn=phoneFull&&mode==='app'&&ca==='st';
   h+='<button type="button" class="ph-fs-item ph-fs-prefs" data-ph-act="fsapp:st" aria-pressed="'+stOn+'" title="设置"><i class="ti ti-settings"></i><span>设置</span></button>';
   return h;

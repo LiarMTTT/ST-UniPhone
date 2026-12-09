@@ -26,6 +26,48 @@
 
 > 本插件支持从任意仓库名安装，扩展路径自动动态解析，无需手动改目录名。
 
+## 外部扩展联动 JS 接口（`apiVersion: 1`）
+
+从 `v1.2.2` 起，`ST-UniPhone` 通过全局宿主对象 `window.__twUniPhoneExt` 对外提供轻量、跨换卡自动保活的第三方 SillyTavern 扩展联动接口，方便其他扩展（例如 MVU 存档、跑团系统、专属状态面板等）直接把页面挂载为小手机里的独立 APP，并感知小手机内的变量改动：
+
+- **方法一览**：
+  - `window.__twUniPhoneExt.registerExternalApp(def)`：注册独立外部 APP（`id` 须匹配 `/^[a-zA-Z][a-zA-Z0-9_-]{1,47}$/`，禁止覆盖内置 29 个 APP ID；换卡或重载小手机后自动重挂）
+  - `window.__twUniPhoneExt.unregisterExternalApp(id)`：卸载外部 APP 并清理独立样式（若正打开该 APP 会自动退回主屏）
+  - `window.__twUniPhoneExt.listExternalApps()`：列出当前已注册的外部 APP 及其挂载态
+  - `window.__twUniPhoneExt.redrawExternalApp(id)`：安全通知重绘（遵循输入法防打断，支持按 `shouldShow(stat)` 刷新主屏图标）
+  - `window.__twUniPhoneExt.getCurrentStat()`：只读获取当前最新 `stat_data` 副本
+  - `window.__twUniPhoneExt.openApp(id)`：展开小手机并直达指定 APP
+- **生命周期与变量事件（`window` 上的 `CustomEvent`）**：
+  - `tw-uniphone:ready`（`detail: { api, version, apiVersion }`）：UniPhone 宿主入口就绪（若第三方扩展先加载，也可先把回调 `(api) => ...` 或 APP 定义对象推入 `window.__twUniPhoneQueue` 数组，UniPhone 启动时自动消化）
+  - `tw-uniphone:mounted` / `tw-uniphone:unmounted`：小手机随当前角色卡挂载或卸载
+  - `tw-uniphone:vars-changed`（`detail: { op: 'set' | 'remove', path, scope }`）：玩家在金手指 / 衣柜 / 资产等小手机界面直接修改或删除变量落盘后触发，便于外部存档类插件同步状态
+- **最小接入示例（15 行代码）**：
+  ```js
+  function mountMyPluginApp(api) {
+    api.registerExternalApp({
+      id: 'ext_demo_panel',       // 仅字母/数字/_/-，不含冒号，不可与内置 APP 重名
+      name: '扩展面板',
+      icon: 'puzzle',             // Tabler 图标名
+      color: '#6b8afd',           // #rrggbb 主题强调色
+      pluginId: 'my-st-plugin',
+      pinToHome: true,            // 挂到主屏网格（自动避开内置布局，满页自动扩页）
+      pinToRail: false,           // 可选：同时挂到全屏模式左侧快捷栏
+      shouldShow: (S) => !!S,     // 可选：按当前卡变量决定是否显示图标
+      css: '.my-card{padding:12px;border-radius:12px;background:rgba(255,255,255,.06)}',
+      view(ctx) {
+        const keys = Object.keys(ctx.S || {});
+        return ctx.ui.head('扩展面板', `${keys.length} 个根变量`, [], ctx.back)
+          + `<div class="my-card"><button class="ph-btn" data-ph-act="${ctx.act('ping', 'ok')}">测试交互</button></div>`;
+      },
+      actions: {
+        ping(ctx, msg) { console.log('clicked:', msg, ctx.S); },
+      },
+    });
+  }
+  if (window.__twUniPhoneExt) mountMyPluginApp(window.__twUniPhoneExt);
+  else (window.__twUniPhoneQueue = window.__twUniPhoneQueue || []).push(mountMyPluginApp);
+  ```
+
 ## 配套制卡工作流 · TavernWeave（双倍轮椅）
 
 如果你手里还没有角色卡，或想用 AI Agent（Codex / Claude Code / Antigravity / DeepSeek Harness）从零制作、拆改旧卡、写世界书/MVU 变量或定制专属开场页，推荐搭配同作者开源的 **[TavernWeave（TW）](https://github.com/LiarMTTT/TavernWeave)**：

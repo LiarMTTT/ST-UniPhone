@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: zc (资产) · v1.2.1 · hash=c75dbd3c5024 · minShellApi=1 */
+/* UniPhone Runtime App Module: zc (资产) · v1.2.2 · hash=c75dbd3c5024 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("zc", { id: "zc", name: "资产", version: "1.2.1", hash: "c75dbd3c5024", minShellApi: 1 }, function (__twEnv) {
+  reg("zc", { id: "zc", name: "资产", version: "1.2.2", hash: "c75dbd3c5024", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/zc.js ---- */
 /* 资产（契约 APP，替代外壳原生的 appZC / assetDetail）

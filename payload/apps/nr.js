@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: nr (星探) · v1.2.1 · hash=4d56074f881d · minShellApi=1 */
+/* UniPhone Runtime App Module: nr (星探) · v1.2.2 · hash=4d56074f881d · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("nr", { id: "nr", name: "星探", version: "1.2.1", hash: "4d56074f881d", minShellApi: 1 }, function (__twEnv) {
+  reg("nr", { id: "nr", name: "星探", version: "1.2.2", hash: "4d56074f881d", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/nr.js ---- */
 /* 星探（契约 APP，替代神豪移植的 appNR）

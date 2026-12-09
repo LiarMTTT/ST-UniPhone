@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: world (世界) · v1.2.1 · hash=8a7e641cdf31 · minShellApi=1 */
+/* UniPhone Runtime App Module: world (世界) · v1.2.2 · hash=8a7e641cdf31 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("world", { id: "world", name: "世界", version: "1.2.1", hash: "8a7e641cdf31", minShellApi: 1 }, function (__twEnv) {
+  reg("world", { id: "world", name: "世界", version: "1.2.2", hash: "8a7e641cdf31", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/world.js ---- */
 /* 世界（契约 APP，替代外壳的 appWD）

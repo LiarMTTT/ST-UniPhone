@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: ga (相册) · v1.2.1 · hash=7bc8591d3b17 · minShellApi=1 */
+/* UniPhone Runtime App Module: ga (相册) · v1.2.2 · hash=7bc8591d3b17 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("ga", { id: "ga", name: "相册", version: "1.2.1", hash: "7bc8591d3b17", minShellApi: 1 }, function (__twEnv) {
+  reg("ga", { id: "ga", name: "相册", version: "1.2.2", hash: "7bc8591d3b17", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/ga.js ---- */
 /* 相册（契约 APP，id 沿用 ga）

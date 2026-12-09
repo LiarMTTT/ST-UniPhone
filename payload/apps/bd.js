@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: bd (编队) · v1.2.1 · hash=52b728692e25 · minShellApi=1 */
+/* UniPhone Runtime App Module: bd (编队) · v1.2.2 · hash=52b728692e25 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("bd", { id: "bd", name: "编队", version: "1.2.1", hash: "52b728692e25", minShellApi: 1 }, function (__twEnv) {
+  reg("bd", { id: "bd", name: "编队", version: "1.2.2", hash: "52b728692e25", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/bd.js ---- */
 /* 编队（契约 APP，替代孤岛的 appBD）

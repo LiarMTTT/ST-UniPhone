@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: home (居所) · v1.2.1 · hash=5c447d2caac4 · minShellApi=1 */
+/* UniPhone Runtime App Module: home (居所) · v1.2.2 · hash=5c447d2caac4 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("home", { id: "home", name: "居所", version: "1.2.1", hash: "5c447d2caac4", minShellApi: 1 }, function (__twEnv) {
+  reg("home", { id: "home", name: "居所", version: "1.2.2", hash: "5c447d2caac4", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/home.js ---- */
 /* 居所（契约 APP，替代星月移植的 appJS / homeDetail）
