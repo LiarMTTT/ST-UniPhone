@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: shop (系统商店) · v1.2.4 · hash=68891e5a8d6d · minShellApi=1 */
+/* UniPhone Runtime App Module: shop (系统商店) · v1.2.5 · hash=68891e5a8d6d · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("shop", { id: "shop", name: "系统商店", version: "1.2.4", hash: "68891e5a8d6d", minShellApi: 1 }, function (__twEnv) {
+  reg("shop", { id: "shop", name: "系统商店", version: "1.2.5", hash: "68891e5a8d6d", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/shop.js ---- */
 /* 系统商店（契约 APP，替代星月移植的 appSHOP）

@@ -27,7 +27,7 @@
     const raw = EXT_BASE.split('/').filter(Boolean).pop() || EXT_ID;
     try { return decodeURIComponent(raw); } catch (_) { return raw; }
   })();
-  const EXT_VERSION = '1.2.4';
+  const EXT_VERSION = '1.2.5';
   const EXT_API_VERSION = 1;
   const APP_MOD_DB_NAME = 'tw_uniphone_app_store_v1';
   const APP_MOD_STORE = 'apps';
@@ -2403,7 +2403,13 @@
       ? normalizeBridgeConfig(opts.bridgeConfig || prevMeta.bridgeConfig, diag, legacyMode)
       : (isPlainObj(prevMeta.bridgeConfig) ? prevMeta.bridgeConfig : null);
 
-    // 1. 组装脚本（保留全部原卡脚本，仅非破坏性停用旧状态栏脚本或被替换的原卡骰子脚本）
+    const wantBubble = !!effectiveMods.bubble;
+    const prevDisBubble = isPlainObj(prevMeta.disabledBubble) ? prevMeta.disabledBubble : {};
+    const disBubScriptIds = new Set(Array.isArray(prevDisBubble.scriptIds) ? prevDisBubble.scriptIds : []);
+    const disBubRegexIds = new Set(Array.isArray(prevDisBubble.regexIds) ? prevDisBubble.regexIds : []);
+    const disBubBookIds = new Set(Array.isArray(prevDisBubble.bookIds) ? prevDisBubble.bookIds : []);
+
+    // 1. 组装脚本（保留全部原卡脚本，仅非破坏性停用旧状态栏脚本、被替换的原卡骰子脚本或已关闭的原卡气泡脚本）
     const allCardScripts = extractThScripts(card);
     const curUniScriptsById = new Map(allCardScripts.filter(isUniPhoneScript).map((s) => [String(s.id || ''), s]));
     const existingScripts = allCardScripts.filter((s) => !isUniPhoneScript(s));
@@ -2411,14 +2417,23 @@
     const nextExistingScripts = existingScripts.map((s) => {
       const copy = cloneJson(s);
       const sid = copy.id || copy.name;
-      const shouldDisable = (disableLegacy && isLegacyPhoneOrStatusScript(copy)) || (disableOrigDice && isOrigDiceScript(copy));
-      if (shouldDisable && copy.enabled !== false) {
+      const shouldDisableLegacyOrDice = (disableLegacy && isLegacyPhoneOrStatusScript(copy)) || (disableOrigDice && isOrigDiceScript(copy));
+      const shouldDisableOrigBubble = !wantBubble && isBubbleRuntimeScript(copy);
+      if (shouldDisableLegacyOrDice && copy.enabled !== false) {
         copy.enabled = false;
         disabledScriptIds.add(sid);
-      } else if (!shouldDisable && (disabledScriptIds.has(copy.id) || disabledScriptIds.has(copy.name))) {
+      } else if (!shouldDisableLegacyOrDice && (disabledScriptIds.has(copy.id) || disabledScriptIds.has(copy.name))) {
         copy.enabled = true;
         disabledScriptIds.delete(copy.id);
         disabledScriptIds.delete(copy.name);
+      }
+      if (shouldDisableOrigBubble && copy.enabled !== false) {
+        copy.enabled = false;
+        if (sid) disBubScriptIds.add(sid);
+      } else if (wantBubble && (disBubScriptIds.has(copy.id) || disBubScriptIds.has(copy.name))) {
+        copy.enabled = true;
+        disBubScriptIds.delete(copy.id);
+        disBubScriptIds.delete(copy.name);
       }
       return copy;
     });
@@ -2459,6 +2474,7 @@
       const copy = cloneJson(r);
       const rid = copy.id || copy.scriptName;
       const shouldDisable = (disableLegacy && isLegacyStatusRegex(copy)) || (disableOrigDice && isOrigDiceRegex(copy));
+      const shouldDisableOrigBubble = !wantBubble && isBubbleRegexEntry(copy);
       if (shouldDisable && !copy.disabled) {
         copy.disabled = true;
         disabledRegexIds.add(rid);
@@ -2466,6 +2482,14 @@
         copy.disabled = false;
         disabledRegexIds.delete(copy.id);
         disabledRegexIds.delete(copy.scriptName);
+      }
+      if (shouldDisableOrigBubble && !copy.disabled) {
+        copy.disabled = true;
+        if (rid) disBubRegexIds.add(rid);
+      } else if (wantBubble && (disBubRegexIds.has(copy.id) || disBubRegexIds.has(copy.scriptName))) {
+        copy.disabled = false;
+        disBubRegexIds.delete(copy.id);
+        disBubRegexIds.delete(copy.scriptName);
       }
       return copy;
     });
@@ -2504,12 +2528,20 @@
       }
       const bid = bookEntryId(copy);
       const shouldDisable = (disableLegacy && isLegacyStatusBookEntry(copy)) || (disableOrigDice && isOrigDiceBookEntry(copy));
+      const shouldDisableOrigBubble = !wantBubble && isBubbleWorldbookEntry(copy);
       if (shouldDisable && !isBookEntryDisabled(copy)) {
         copy.disable = true;
         disabledBookIds.add(bid);
       } else if (!shouldDisable && disabledBookIds.has(bid)) {
         copy.disable = false;
         disabledBookIds.delete(bid);
+      }
+      if (shouldDisableOrigBubble && !isBookEntryDisabled(copy)) {
+        copy.disable = true;
+        if (bid) disBubBookIds.add(bid);
+      } else if (wantBubble && disBubBookIds.has(bid)) {
+        copy.disable = false;
+        disBubBookIds.delete(bid);
       }
       return copy;
     });
@@ -2663,6 +2695,11 @@
         bookIds: Array.from(disabledBookIds),
         regexIds: Array.from(disabledRegexIds),
         scriptIds: Array.from(disabledScriptIds),
+      },
+      disabledBubble: {
+        bookIds: Array.from(disBubBookIds),
+        regexIds: Array.from(disBubRegexIds),
+        scriptIds: Array.from(disBubScriptIds),
       },
       adapterMap,
       bridgeConfig,
@@ -3355,9 +3392,10 @@
     const card = await stPostJson('/api/characters/get', { avatar_url: avatarUrl });
     const prevMeta = (card.data && card.data.extensions && card.data.extensions.tw_uniphone_suite) || {};
     const legacy = prevMeta.disabledLegacy || { bookIds: [], regexIds: [], scriptIds: [] };
-    const bSet = new Set(Array.isArray(legacy.bookIds) ? legacy.bookIds : []);
-    const rSet = new Set(Array.isArray(legacy.regexIds) ? legacy.regexIds : []);
-    const sSet = new Set(Array.isArray(legacy.scriptIds) ? legacy.scriptIds : []);
+    const disBub = prevMeta.disabledBubble || { bookIds: [], regexIds: [], scriptIds: [] };
+    const bSet = new Set([].concat(Array.isArray(legacy.bookIds) ? legacy.bookIds : [], Array.isArray(disBub.bookIds) ? disBub.bookIds : []));
+    const rSet = new Set([].concat(Array.isArray(legacy.regexIds) ? legacy.regexIds : [], Array.isArray(disBub.regexIds) ? disBub.regexIds : []));
+    const sSet = new Set([].concat(Array.isArray(legacy.scriptIds) ? legacy.scriptIds : [], Array.isArray(disBub.scriptIds) ? disBub.scriptIds : []));
 
     let restoredBooks = 0;
     const origBook = (card.data && card.data.character_book && isPlainObj(card.data.character_book))
@@ -3543,9 +3581,10 @@
     }
 
     const legacy = prevMeta.disabledLegacy || { bookIds: [], regexIds: [], scriptIds: [] };
-    const bSet = new Set(Array.isArray(legacy.bookIds) ? legacy.bookIds : []);
-    const rSet = new Set(Array.isArray(legacy.regexIds) ? legacy.regexIds : []);
-    const sSet = new Set(Array.isArray(legacy.scriptIds) ? legacy.scriptIds : []);
+    const disBub = prevMeta.disabledBubble || { bookIds: [], regexIds: [], scriptIds: [] };
+    const bSet = new Set([].concat(Array.isArray(legacy.bookIds) ? legacy.bookIds : [], Array.isArray(disBub.bookIds) ? disBub.bookIds : []));
+    const rSet = new Set([].concat(Array.isArray(legacy.regexIds) ? legacy.regexIds : [], Array.isArray(disBub.regexIds) ? disBub.regexIds : []));
+    const sSet = new Set([].concat(Array.isArray(legacy.scriptIds) ? legacy.scriptIds : [], Array.isArray(disBub.scriptIds) ? disBub.scriptIds : []));
 
     const existingScripts = extractThScripts(card);
     const keptScripts = existingScripts
@@ -5112,6 +5151,895 @@
     runList('varbar', () => !!(window.__phVarToolboxRuntime && !window.__phVarToolboxRuntime.destroyed));
   }
 
+  /* ---- v1.2.5：对话头像气泡四合一联动开关（脚本 + 正则 + 双端世界书）与正文楼层气泡格式解包清洗 ---- */
+  function isBubbleRegexEntry(r) {
+    if (!r || typeof r !== 'object') return false;
+    const id = String(r.id || '');
+    if (id === 'tw-uniphone-dialog-bubble' || id === 'tw-uniphone-dialog-cot-bubble' || id === 'ph-dialog-bubble' || id === 'ph-dialog-cot-bubble') {
+      return true;
+    }
+    const find = String(r.findRegex || '');
+    const rep = String(r.replaceString || '');
+    const name = String(r.scriptName || '');
+    if (/<ph-(?:cot-)?dialog\b/i.test(find)) return true;
+    if (/对话气泡/.test(name) && /ph-(?:cot-)?dialog/i.test(`${find} ${rep}`)) return true;
+    return false;
+  }
+
+  function isBubbleWorldbookEntry(e) {
+    if (!e || typeof e !== 'object') return false;
+    if (e.tw_uniphone_module === 'bubble' || (e.extensions && e.extensions.tw_uniphone_module === 'bubble')) return true;
+    const cmt = String(e.comment || e.name || '').trim();
+    const body = String(e.content || '');
+    if (/^\[(?:UniPhone·气泡|cot)\]\s*对话气泡(?:格式)?$/i.test(cmt)) return true;
+    if (/<ph-(?:cot-)?dialog\b/i.test(body) && (/对话气泡/.test(cmt) || /<对话气泡>/.test(body.slice(0, 300)))) return true;
+    return false;
+  }
+
+  function isBubbleRuntimeScript(s) {
+    if (!s || typeof s !== 'object') return false;
+    const id = String(s.id || '');
+    if (id === 'tw-uniphone-avatar-bubble' || id === 'island-survival-avatar-bubble') return true;
+    const name = String(s.name || '');
+    const body = String(s.content || '');
+    return /avatar[-_]?bubble|头像气泡/i.test(`${id} ${name}`) && /__phAvatarBubbleRuntime|ph-dialog-bubble-wrap/.test(body);
+  }
+
+  function decodeHtmlEntitiesBasic(str) {
+    return String(str == null ? '' : str)
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;|&apos;/gi, "'")
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&amp;/gi, '&');
+  }
+
+  function isWrappedInDialogueQuotes(text) {
+    const s = String(text || '').trim();
+    if (s.length < 2) return false;
+    return (s.startsWith('“') && s.endsWith('”'))
+      || (s.startsWith('"') && s.endsWith('"'))
+      || (s.startsWith('「') && s.endsWith('」'))
+      || (s.startsWith('『') && s.endsWith('』'));
+  }
+
+  function wrapSpokenQuotes(text) {
+    const s = String(text || '').trim();
+    if (!s) return '';
+    return isWrappedInDialogueQuotes(s) ? s : `“${s}”`;
+  }
+
+  function convertInnerQuoteTags(raw) {
+    return String(raw || '').replace(/<q\b[^>]*>([\s\S]*?)<\/q\s*>/gi, (_, inner) => {
+      const t = String(inner || '').trim();
+      return t ? wrapSpokenQuotes(t) : '';
+    });
+  }
+
+  function formatUnwrappedDialogueLine(rawSpeaker, rawContent) {
+    const speaker = String(rawSpeaker || '').replace(/\*\*/g, '').replace(/^[「『]+|[」』]+$/g, '').trim();
+    const hasInnerQ = /<q\b[^>]*>/i.test(String(rawContent || ''));
+    let content = hasInnerQ
+      ? convertInnerQuoteTags(rawContent).trim()
+      : String(rawContent || '').replace(/<\/?q\b[^>]*>/gi, '').trim();
+    if (!content) return '';
+    if (!speaker) return hasInnerQ ? content : wrapSpokenQuotes(content);
+
+    // 若含有 <q> 混合旁白与台词段：若以引号开头则前置「角色名：」，否则保留自然混合段落或补角色名前缀
+    if (hasInnerQ) {
+      if (/^[“"「『]/.test(content)) return `${speaker}：${content}`;
+      if (content.indexOf(speaker) === 0) return content;
+      return `${speaker}：${content}`;
+    }
+
+    // 识别开头括号语气词，如：（压低声音）门外好像有人在听。 -> 角色名（压低声音）：“门外好像有人在听。”
+    const toneMatch = /^([（(][^）)\r\n]{1,40}[）)])\s*([\s\S]+)$/.exec(content);
+    if (toneMatch) {
+      const tone = toneMatch[1].trim();
+      const spoken = toneMatch[2].trim();
+      if (spoken) return `${speaker}${tone}：${wrapSpokenQuotes(spoken)}`;
+    }
+    return `${speaker}：${wrapSpokenQuotes(content)}`;
+  }
+
+  function parseCotDialogItemsForClean(rawBlock) {
+    const items = [];
+    if (rawBlock == null) return items;
+    const block = String(rawBlock).replace(/<\/?(?:ph-cot-dialog|ph-dialog)\b[^>]*>/gi, '');
+    const lineRe = /^\s*(?:\*\*\s*)?([^：:\r\n*]{1,48}?)(?:\s*\*\*)?\s*[：:]\s*([\s\S]*)$/;
+    const parseEntry = (inner, unwrapped) => {
+      const text = String(inner || '').trim();
+      if (!text) return null;
+      const mm = lineRe.exec(text);
+      let speaker = '';
+      let content = '';
+      if (mm) {
+        speaker = mm[1];
+        content = mm[2];
+      } else {
+        const nl = text.search(/\r\n|\r|\n/);
+        if (nl >= 0) {
+          const head = text.slice(0, nl).trim();
+          const rest = text.slice(nl + 1).trim();
+          if (head && head.length <= 32 && !/[。！？.!?，,]/.test(head) && rest) {
+            speaker = head;
+            content = rest;
+          }
+        }
+      }
+      if (!speaker && !content) {
+        return { speaker: '', content: text };
+      }
+      speaker = String(speaker).replace(/\*\*/g, '');
+      if (!unwrapped) {
+        speaker = speaker.replace(/^[「『]+|[」』]+$/g, '');
+        content = String(content).replace(/^[「『]+|[」』]+$/g, '');
+      }
+      speaker = speaker.trim();
+      content = String(content).trim();
+      return (speaker || content) ? { speaker, content } : null;
+    };
+
+    const bracketRe = /「([\s\S]*?)」|『([\s\S]*?)』/g;
+    let bm;
+    const strippedForCheck = block.replace(bracketRe, '').trim();
+    if (!strippedForCheck) {
+      while ((bm = bracketRe.exec(block)) !== null) {
+        const it = parseEntry(bm[1] !== undefined ? bm[1] : bm[2], true);
+        if (it) items.push(it);
+      }
+    }
+    if (!items.length) {
+      block.split(/\r\n|\r|\n/).forEach((rawLine) => {
+        const trimmed = rawLine.trim();
+        if (!trimmed) return;
+        const it = parseEntry(trimmed, false);
+        if (it) items.push(it);
+      });
+    }
+    return items;
+  }
+
+  function canonDialogueFingerprint(line) {
+    const s = String(line || '').trim();
+    if (!s || /^__TW_BUBBLE_PROT_/.test(s)) return '';
+    return s
+      .replace(/\*\*/g, '')
+      .replace(/[“”"'「」『』\s]/g, '')
+      .replace(/[:：]/g, ':');
+  }
+
+  function deduplicateAdjacentBubbleLines(fullText, unwrappedLineSet) {
+    if (!unwrappedLineSet || !unwrappedLineSet.size) return fullText;
+    const lines = String(fullText || '').split('\n');
+    const keep = new Array(lines.length).fill(true);
+    const nonEmptyIndices = [];
+    for (let i = 0; i < lines.length; i++) {
+      if (lines[i].trim()) nonEmptyIndices.push(i);
+    }
+    for (let p = 0; p < nonEmptyIndices.length - 1; p++) {
+      const idxA = nonEmptyIndices[p];
+      const idxB = nonEmptyIndices[p + 1];
+      if (!keep[idxA] || !keep[idxB]) continue;
+      const lineA = lines[idxA].trim();
+      const lineB = lines[idxB].trim();
+      const fpA = canonDialogueFingerprint(lineA);
+      const fpB = canonDialogueFingerprint(lineB);
+      if (!fpA || fpA !== fpB) continue;
+      const aFromBubble = unwrappedLineSet.has(lineA);
+      const bFromBubble = unwrappedLineSet.has(lineB);
+      if (!aFromBubble && !bFromBubble) continue;
+      // 优先保留带标准引号的解包行，消掉紧邻的重复裸行
+      const aHasQuote = /[“"「『]/.test(lineA);
+      const bHasQuote = /[“"「『]/.test(lineB);
+      if (bHasQuote && !aHasQuote) keep[idxA] = false;
+      else keep[idxB] = false;
+    }
+    return lines.filter((_, idx) => keep[idx]).join('\n');
+  }
+
+  function unwrapBubbleText(rawText) {
+    const orig = String(rawText == null ? '' : rawText);
+    if (!orig || (!/<ph-(?:cot-)?dialog\b/i.test(orig) && !/ph-(?:cot-)?dialog-render/i.test(orig))) {
+      return { text: orig, changed: false, blocks: 0 };
+    }
+
+    const nonce = Math.random().toString(36).slice(2, 10);
+    const protectedChunks = [];
+    const mask = (chunk) => {
+      const token = `__TW_BUBBLE_PROT_${nonce}_${protectedChunks.length}__`;
+      protectedChunks.push(chunk);
+      return token;
+    };
+
+    // 1. 严格保护 <UpdateVariable> 变量补丁、``` 围栏代码块（含 phorder 回执 / 暗骰）与 HTML 注释
+    let working = orig
+      .replace(/<UpdateVariable(?:variable)?>[\s\S]*?<\/UpdateVariable(?:variable)?>/gi, mask)
+      .replace(/```[\s\S]*?```/g, mask)
+      .replace(/<!--[\s\S]*?-->/g, mask);
+
+    let blocks = 0;
+    const unwrappedLines = new Set();
+
+    // 2. 兼容误存进文本的已渲染气泡 span 容器
+    working = working.replace(
+      /<span\b[^>]*class=["'][^"']*ph-dialog-render[^"']*["'][^>]*data-ph-dialog-speaker=["']([^"']*)["'][^>]*>[\s\S]*?<textarea\b[^>]*>([\s\S]*?)<\/textarea>[\s\S]*?<\/span>/gi,
+      (_, spk, body) => `<ph-dialog speaker="${spk}">${decodeHtmlEntitiesBasic(body)}</ph-dialog>`
+    );
+    working = working.replace(
+      /<span\b[^>]*class=["'][^"']*ph-cot-dialog-render[^"']*["'][^>]*>[\s\S]*?<textarea\b[^>]*>([\s\S]*?)<\/textarea>[\s\S]*?<\/span>/gi,
+      (_, body) => `<ph-cot-dialog>${decodeHtmlEntitiesBasic(body)}</ph-cot-dialog>`
+    );
+
+    // 3. 解包 <ph-cot-dialog>...</ph-cot-dialog>
+    working = working.replace(/<ph-cot-dialog\b[^>]*>([\s\S]*?)<\/ph-cot-dialog>/gi, (_, inner) => {
+      blocks++;
+      const items = parseCotDialogItemsForClean(inner);
+      if (!items.length) {
+        const plain = convertInnerQuoteTags(inner).trim();
+        if (plain) unwrappedLines.add(plain);
+        return plain;
+      }
+      const outLines = items.map((it) => {
+        const line = it.speaker
+          ? formatUnwrappedDialogueLine(it.speaker, it.content)
+          : convertInnerQuoteTags(it.content).trim();
+        if (line) unwrappedLines.add(line);
+        return line;
+      }).filter(Boolean);
+      return outLines.join('\n\n');
+    });
+
+    // 4. 解包 <ph-dialog speaker="..." avatar="...">...</ph-dialog>
+    working = working.replace(/<ph-dialog\b([^>]*)>([\s\S]*?)<\/ph-dialog>/gi, (_, attrs, inner) => {
+      blocks++;
+      const spkMatch = /\bspeaker\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(String(attrs || ''));
+      const speaker = decodeHtmlEntitiesBasic(spkMatch ? (spkMatch[1] !== undefined ? spkMatch[1] : spkMatch[2]) : '').trim();
+      const body = String(inner || '').trim();
+      if (!body) return '';
+      if (/<q\b[^>]*>/i.test(body)) {
+        const line = formatUnwrappedDialogueLine(speaker, body);
+        if (line) line.split('\n').map((s) => s.trim()).filter(Boolean).forEach((s) => unwrappedLines.add(s));
+        return line;
+      }
+      const paras = body.split(/\n{2,}|\r\n\r\n/).map((p) => p.trim()).filter(Boolean);
+      const formatted = paras.map((p, idx) => {
+        const line = idx === 0 ? formatUnwrappedDialogueLine(speaker, p) : wrapSpokenQuotes(p);
+        if (line) unwrappedLines.add(line);
+        return line;
+      }).filter(Boolean);
+      return formatted.join('\n\n');
+    });
+
+    // 5. 清理可能残余的孤立闭合/开标签（不删任何正文文字）
+    if (/<\/?ph-(?:cot-)?dialog\b[^>]*>/i.test(working)) {
+      blocks++;
+      working = working.replace(/<\/?ph-(?:cot-)?dialog\b[^>]*>/gi, '');
+    }
+
+    if (!blocks) {
+      return { text: orig, changed: false, blocks: 0 };
+    }
+
+    working = working.replace(/\r\n/g, '\n');
+    working = deduplicateAdjacentBubbleLines(working, unwrappedLines);
+    working = working.replace(/\n{3,}/g, '\n\n').trim();
+
+    // 6. 原样还原受保护的变量块与代码块
+    let restored = working;
+    for (let i = 0; i < protectedChunks.length; i++) {
+      const token = `__TW_BUBBLE_PROT_${nonce}_${i}__`;
+      restored = restored.split(token).join(protectedChunks[i]);
+    }
+
+    return {
+      text: restored,
+      changed: restored !== orig,
+      blocks,
+    };
+  }
+
+  function scanChatBubbleMarkupSummary() {
+    const ctx = getCtx();
+    const chat = (ctx && Array.isArray(ctx.chat)) ? ctx.chat : [];
+    let affectedFloors = 0;
+    let affectedSwipes = 0;
+    let totalBlocks = 0;
+    for (let i = 0; i < chat.length; i++) {
+      const msg = chat[i];
+      if (!msg || typeof msg !== 'object') continue;
+      let floorHit = false;
+      if (typeof msg.mes === 'string' && msg.mes) {
+        const r = unwrapBubbleText(msg.mes);
+        if (r.changed) {
+          floorHit = true;
+          totalBlocks += r.blocks;
+        }
+      }
+      if (Array.isArray(msg.swipes)) {
+        for (let s = 0; s < msg.swipes.length; s++) {
+          if (typeof msg.swipes[s] === 'string' && msg.swipes[s]) {
+            const rs = unwrapBubbleText(msg.swipes[s]);
+            if (rs.changed) {
+              floorHit = true;
+              affectedSwipes++;
+            }
+          }
+        }
+      }
+      if (floorHit) affectedFloors++;
+    }
+    return {
+      totalFloors: chat.length,
+      affectedFloors,
+      affectedSwipes,
+      totalBlocks,
+    };
+  }
+
+  function unwrapRenderedBubbleDomInPlace(doc) {
+    doc = doc || document;
+    if (!doc || !doc.querySelectorAll) return 0;
+    let converted = 0;
+    doc.querySelectorAll('[data-ph-dialog-render], .ph-dialog-render, .custom-ph-dialog-render').forEach((node) => {
+      const spk = node.getAttribute('data-ph-dialog-speaker') || '';
+      const srcEl = node.querySelector('[data-ph-dialog-content-source], .ph-dialog-content-source, textarea');
+      const raw = srcEl
+        ? String(srcEl.value || srcEl.textContent || '')
+        : String(node.getAttribute('data-ph-dialog-content-cache') || node.getAttribute('data-ph-dialog-content') || '');
+      const unwrapped = raw
+        ? formatUnwrappedDialogueLine(spk, raw)
+        : Array.from(node.querySelectorAll('.ph-dialog-bubble-wrap, .ph-dialog-narration')).map((el) => {
+            if (el.classList.contains('ph-dialog-narration')) return String(el.textContent || '').trim();
+            const sName = (el.querySelector('.ph-dialog-speaker') && el.querySelector('.ph-dialog-speaker').textContent) || spk;
+            const sTxt = (el.querySelector('.ph-dialog-text') && el.querySelector('.ph-dialog-text').textContent) || '';
+            return formatUnwrappedDialogueLine(sName, sTxt);
+          }).filter(Boolean).join('\n');
+      const p = doc.createElement('p');
+      p.textContent = unwrapped;
+      node.replaceWith(p);
+      converted++;
+    });
+    doc.querySelectorAll('[data-ph-cot-dialog-render], .ph-cot-dialog-render, .custom-ph-cot-dialog-render').forEach((node) => {
+      const srcEl = node.querySelector('[data-ph-cot-dialog-source], .ph-cot-dialog-source, textarea');
+      const raw = srcEl
+        ? String(srcEl.value || srcEl.textContent || '')
+        : String(node.getAttribute('data-ph-cot-dialog-cache') || node.getAttribute('data-ph-cot-dialog') || '');
+      const res = raw ? unwrapBubbleText(`<ph-cot-dialog>${raw}</ph-cot-dialog>`) : { text: '' };
+      const fallback = !res.text
+        ? Array.from(node.querySelectorAll('.ph-dialog-bubble-wrap, .ph-dialog-narration')).map((el) => {
+            if (el.classList.contains('ph-dialog-narration')) return String(el.textContent || '').trim();
+            const sName = (el.querySelector('.ph-dialog-speaker') && el.querySelector('.ph-dialog-speaker').textContent) || '';
+            const sTxt = (el.querySelector('.ph-dialog-text') && el.querySelector('.ph-dialog-text').textContent) || '';
+            return formatUnwrappedDialogueLine(sName, sTxt);
+          }).filter(Boolean).join('\n\n')
+        : res.text;
+      const frag = doc.createDocumentFragment();
+      String(fallback || '').split(/\n{2,}/).map((s) => s.trim()).filter(Boolean).forEach((para) => {
+        const p = doc.createElement('p');
+        p.textContent = para;
+        frag.appendChild(p);
+      });
+      node.replaceWith(frag);
+      converted++;
+    });
+    return converted;
+  }
+
+  function teardownLiveAvatarBubbleDom() {
+    try {
+      if (window.__phAvatarBubbleRuntime && typeof window.__phAvatarBubbleRuntime.destroy === 'function') {
+        window.__phAvatarBubbleRuntime.destroy('bubble-disabled');
+      }
+    } catch (_) {}
+    try {
+      if (runtime.helperWindow && runtime.helperWindow.__phAvatarBubbleRuntime && typeof runtime.helperWindow.__phAvatarBubbleRuntime.destroy === 'function') {
+        runtime.helperWindow.__phAvatarBubbleRuntime.destroy('bubble-disabled');
+      }
+    } catch (_) {}
+    [
+      '#ph-bubble-mgr',
+      '#ph-bubble-mgr-style',
+      '#ph-bubble-skin-style',
+      '#ph-bubble-gate-style',
+      '#ph-bubble-scale-style',
+      '#tw-up-rt-tw-uniphone-avatar-bubble',
+    ].forEach((sel) => {
+      document.querySelectorAll(sel).forEach((el) => { try { el.remove(); } catch (_) {} });
+    });
+    document.documentElement.classList.remove('ph-bubble-idle', 'ph-page-hidden');
+    unwrapRenderedBubbleDomInPlace(document);
+  }
+
+  async function cleanChatBubbleMarkup(opts) {
+    opts = opts || {};
+    const can = typeof window.__isphCanSend === 'function' ? window.__isphCanSend() : { ok: true };
+    if (can && can.ok === false) {
+      throw new Error('主线正在生成回复，请等本轮生成结束后再清理楼层气泡格式');
+    }
+    const ctx = getCtx();
+    const chat = (ctx && Array.isArray(ctx.chat)) ? ctx.chat : null;
+    if (!chat || !chat.length) {
+      unwrapRenderedBubbleDomInPlace(document);
+      return { ok: true, totalFloors: 0, cleanedFloors: 0, cleanedSwipes: 0, cleanedBlocks: 0 };
+    }
+
+    let cleanedFloors = 0;
+    let cleanedSwipes = 0;
+    let cleanedBlocks = 0;
+    const thUpdates = [];
+
+    for (let i = 0; i < chat.length; i++) {
+      const msg = chat[i];
+      if (!msg || typeof msg !== 'object') continue;
+      let floorChanged = false;
+
+      if (typeof msg.mes === 'string' && msg.mes) {
+        const res = unwrapBubbleText(msg.mes);
+        if (res.changed) {
+          msg.mes = res.text;
+          floorChanged = true;
+          cleanedBlocks += res.blocks;
+          thUpdates.push({ message_id: i, message: res.text });
+        }
+      }
+
+      if (Array.isArray(msg.swipes)) {
+        const activeSwipe = Number.isFinite(Number(msg.swipe_id)) ? Number(msg.swipe_id) : 0;
+        for (let s = 0; s < msg.swipes.length; s++) {
+          if (typeof msg.swipes[s] === 'string' && msg.swipes[s]) {
+            const rs = unwrapBubbleText(msg.swipes[s]);
+            if (rs.changed) {
+              msg.swipes[s] = rs.text;
+              cleanedSwipes++;
+              floorChanged = true;
+              if (s === activeSwipe && msg.mes !== rs.text) {
+                msg.mes = rs.text;
+                if (!thUpdates.some((u) => u.message_id === i)) {
+                  thUpdates.push({ message_id: i, message: rs.text });
+                }
+              }
+            }
+          }
+        }
+      }
+
+      if (floorChanged) cleanedFloors++;
+    }
+
+    if (cleanedFloors > 0) {
+      let thRefreshed = false;
+      try {
+        const setMsgFn = (window.TavernHelper && typeof window.TavernHelper.setChatMessages === 'function' && window.TavernHelper.setChatMessages.bind(window.TavernHelper))
+          || (typeof window.setChatMessages === 'function' && window.setChatMessages);
+        if (setMsgFn && thUpdates.length > 0) {
+          await Promise.resolve(setMsgFn(thUpdates, { refresh: 'affected' }));
+          thRefreshed = true;
+        }
+      } catch (_) {}
+
+      if (ctx && typeof ctx.saveChat === 'function') {
+        try { await ctx.saveChat(); } catch (_) {}
+      }
+
+      if (!thRefreshed && opts.reloadChat !== false && ctx && typeof ctx.reloadCurrentChat === 'function') {
+        try { await ctx.reloadCurrentChat(); } catch (_) {}
+      }
+    }
+
+    unwrapRenderedBubbleDomInPlace(document);
+    refreshMountedPhone();
+    syncQuickBubbleButtonsUi();
+    emitUniPhoneEvent('tw-uniphone:bubble-floors-cleaned', {
+      totalFloors: chat.length,
+      cleanedFloors,
+      cleanedSwipes,
+      cleanedBlocks,
+    });
+    return {
+      ok: true,
+      totalFloors: chat.length,
+      cleanedFloors,
+      cleanedSwipes,
+      cleanedBlocks,
+    };
+  }
+
+  function getCardAvatarBubbleStatus(avatarUrl) {
+    const ctx = getCtx();
+    const curCh = ctx && ctx.characters && ctx.characters[ctx.characterId];
+    const targetAvatar = String(avatarUrl || (curCh && curCh.avatar) || runtime.cardAvatar || '').trim();
+    const ch = (ctx && Array.isArray(ctx.characters))
+      ? (ctx.characters.find((c) => c && c.avatar === targetAvatar) || curCh)
+      : curCh;
+    const sm = (ch && ch.data && ch.data.extensions && ch.data.extensions.tw_uniphone_suite) || {};
+    const regexes = ch ? extractRegexScripts(ch).filter(isBubbleRegexEntry) : [];
+    const scripts = ch ? extractThScripts(ch).filter(isBubbleRuntimeScript) : [];
+    const books = ch ? extractBookEntries(ch).filter(isBubbleWorldbookEntry) : [];
+    const activeRegexCount = regexes.filter((r) => !r.disabled).length;
+    const activeScriptCount = scripts.filter((s) => s.enabled !== false).length;
+    const activeBookCount = books.filter((b) => !isBookEntryDisabled(b)).length;
+    const runtimeAlive = !!(window.__phAvatarBubbleRuntime && !window.__phAvatarBubbleRuntime.destroyed);
+    let enabled;
+    if (sm && isPlainObj(sm.modules) && typeof sm.modules.bubble === 'boolean') {
+      enabled = sm.modules.bubble;
+    } else if (regexes.length || scripts.length || books.length) {
+      enabled = activeRegexCount > 0 || activeScriptCount > 0;
+    } else {
+      enabled = runtimeAlive;
+    }
+    return {
+      hasCard: !!ch,
+      avatar: targetAvatar,
+      cardName: (ch && ((ch.data && ch.data.name) || ch.name)) || targetAvatar || '',
+      installed: !!(ch && cardHasUniPhone(ch)),
+      enabled: !!enabled,
+      runtimeAlive,
+      activeRegexCount,
+      totalBubbleRegexCount: regexes.length,
+      activeScriptCount,
+      activeBookCount,
+      floorScan: (!avatarUrl || (curCh && curCh.avatar === targetAvatar)) ? scanChatBubbleMarkupSummary() : { totalFloors: 0, affectedFloors: 0, affectedSwipes: 0, totalBlocks: 0 },
+    };
+  }
+
+  async function setCardAvatarBubbleEnabled(enabled, opts) {
+    opts = opts || {};
+    const targetEnabled = !!enabled;
+    const ctx = getCtx();
+    const curCh = ctx && ctx.characters && ctx.characters[ctx.characterId];
+    const targetAvatar = String(opts.avatarUrl || (curCh && curCh.avatar) || runtime.cardAvatar || '').trim();
+    if (!targetAvatar) {
+      throw new Error('请先打开一张角色卡后再切换头像气泡');
+    }
+
+    let card = null;
+    let canWriteBackend = true;
+    try {
+      card = await stPostJson('/api/characters/get', { avatar_url: targetAvatar });
+    } catch (_) {
+      canWriteBackend = false;
+      card = (ctx && Array.isArray(ctx.characters) && ctx.characters.find((c) => c && c.avatar === targetAvatar)) || curCh || null;
+    }
+    if (!card) throw new Error(`未找到角色卡：${targetAvatar}`);
+
+    const modMap = targetEnabled ? await loadSuiteModules(false).catch(() => ({})) : {};
+    const bubbleMod = (modMap && modMap.bubble) || null;
+    const prevMeta = (card.data && card.data.extensions && card.data.extensions.tw_uniphone_suite) || {};
+    const prevMods = isPlainObj(prevMeta.modules) ? prevMeta.modules : {};
+    const prevDis = isPlainObj(prevMeta.disabledBubble) ? prevMeta.disabledBubble : {};
+    const recRegexIds = new Set(Array.isArray(prevDis.regexIds) ? prevDis.regexIds : []);
+    const recBookIds = new Set(Array.isArray(prevDis.bookIds) ? prevDis.bookIds : []);
+    const recScriptIds = new Set(Array.isArray(prevDis.scriptIds) ? prevDis.scriptIds : []);
+
+    // 1. 联动处理角色正则（tw-uniphone-dialog-* 及原卡同款气泡正则）
+    let toggledRegexCount = 0;
+    const rawRegexes = extractRegexScripts(card).map((r) => cloneJson(r));
+    if (targetEnabled && bubbleMod && Array.isArray(bubbleMod.regex)) {
+      bubbleMod.regex.forEach((tplR) => {
+        if (!rawRegexes.some((x) => x && x.id === tplR.id)) {
+          rawRegexes.push(Object.assign(cloneJson(tplR), { disabled: false }));
+          toggledRegexCount++;
+        }
+      });
+    }
+    const nextRegexes = rawRegexes.map((r) => {
+      const rid = r.id || r.scriptName;
+      if (!targetEnabled) {
+        if (isBubbleRegexEntry(r) && !r.disabled) {
+          r.disabled = true;
+          if (!isUniPhoneRegex(r) && rid) recRegexIds.add(rid);
+          toggledRegexCount++;
+        }
+      } else if (isBubbleRegexEntry(r) || (rid && recRegexIds.has(rid))) {
+        if (r.disabled) {
+          r.disabled = false;
+          toggledRegexCount++;
+        }
+        if (rid) recRegexIds.delete(rid);
+      }
+      return r;
+    });
+
+    // 2. 联动处理卡内脚本（仅开关头像气泡渲染脚本，保留媒体库不影响音乐与立绘）
+    let toggledScriptCount = 0;
+    const rawScripts = extractThScripts(card).map((s) => cloneJson(s));
+    if (targetEnabled && bubbleMod && Array.isArray(bubbleMod.scripts)) {
+      bubbleMod.scripts.forEach((tplS) => {
+        if (!rawScripts.some((x) => x && x.id === tplS.id)) {
+          rawScripts.push(Object.assign(cloneJson(tplS), { enabled: true }));
+          toggledScriptCount++;
+        }
+      });
+    }
+    const nextScripts = rawScripts.map((s) => {
+      const sid = s.id || s.name;
+      if (!targetEnabled) {
+        if (isBubbleRuntimeScript(s) && s.enabled !== false) {
+          s.enabled = false;
+          if (!isUniPhoneScript(s) && sid) recScriptIds.add(sid);
+          toggledScriptCount++;
+        }
+      } else if (isBubbleRuntimeScript(s) || s.id === 'tw-uniphone-media-library' || (sid && recScriptIds.has(sid))) {
+        if (s.enabled === false) {
+          s.enabled = true;
+          toggledScriptCount++;
+        }
+        if (sid) recScriptIds.delete(sid);
+      }
+      return s;
+    });
+
+    // 3. 联动处理世界书（独立世界书 + 内嵌 character_book 双端同步 + 酒馆助手内存世界书缓存同步）
+    const priorRecBookIds = new Set(recBookIds);
+    const newlyDisabledBookIds = new Set();
+    const restoredBookIds = new Set();
+    let lwToggledCount = 0;
+    let embToggledCount = 0;
+
+    const applyBubbleFlagToStEntries = (entries) => {
+      let localToggled = 0;
+      const list = Array.isArray(entries) ? entries.map((e) => cloneJson(e)) : [];
+      if (targetEnabled && bubbleMod && Array.isArray(bubbleMod.worldbook)) {
+        const hasAnyBubbleWb = list.some((e) => isBubbleWorldbookEntry(e));
+        if (!hasAnyBubbleWb) {
+          bubbleMod.worldbook.forEach((tplB) => {
+            const stB = charBookEntryToStWorldEntry(tplB, list.length);
+            stB.disable = false;
+            stB.enabled = true;
+            list.push(stB);
+            localToggled++;
+          });
+        }
+      }
+      const mapped = list.map((e, idx) => {
+        const bid = bookEntryId(e);
+        if (!targetEnabled) {
+          if (isBubbleWorldbookEntry(e) && !isBookEntryDisabled(e)) {
+            e.disable = true;
+            e.enabled = false;
+            if (!isUniPhoneBookEntry(e) && bid) newlyDisabledBookIds.add(bid);
+            localToggled++;
+          }
+        } else if (isBubbleWorldbookEntry(e) || (bid && priorRecBookIds.has(bid))) {
+          if (isBookEntryDisabled(e)) {
+            e.disable = false;
+            e.enabled = true;
+            localToggled++;
+          }
+          if (bid) restoredBookIds.add(bid);
+        }
+        e.uid = idx;
+        e.displayIndex = idx;
+        return e;
+      });
+      return { list: mapped, toggled: localToggled };
+    };
+
+    const worldName = String(prevMeta.linkedWorldbook || (card.data && card.data.extensions && card.data.extensions.world) || '').trim();
+    if (canWriteBackend && worldName) {
+      const lwEntries = await fetchStWorldbookEntries(worldName);
+      if (Array.isArray(lwEntries) && lwEntries.length) {
+        const appliedLw = applyBubbleFlagToStEntries(lwEntries);
+        lwToggledCount = appliedLw.toggled;
+        const outMap = {};
+        appliedLw.list.forEach((cp, idx) => { outMap[String(idx)] = cp; });
+        await stPostJson('/api/worldinfo/edit', { name: worldName, data: { entries: outMap } });
+        // 同步刷新 TavernHelper / SillyTavern 内存态世界书缓存，确保下一轮生成免 F5 即刻生效
+        try {
+          const thApi = (runtime.helperWindow && runtime.helperWindow.TavernHelper) || window.TavernHelper || runtime.helperWindow || window;
+          if (thApi && typeof thApi.updateWorldbookWith === 'function') {
+            await thApi.updateWorldbookWith(worldName, (wbEntries) => {
+              if (!Array.isArray(wbEntries)) return wbEntries;
+              return wbEntries.map((item) => {
+                const cmt = String((item && (item.name || item.comment)) || '').trim();
+                const body = String((item && item.content) || '');
+                const hit = /^\[(?:UniPhone·气泡|cot)\]\s*对话气泡(?:格式)?$/i.test(cmt)
+                  || (/<ph-(?:cot-)?dialog\b/i.test(body) && (/对话气泡/.test(cmt) || /<对话气泡>/.test(body.slice(0, 300))));
+                if (!hit) return item;
+                return Object.assign({}, item, { enabled: targetEnabled, disable: !targetEnabled });
+              });
+            });
+          }
+        } catch (_) {}
+        await refreshStWorldInfoList();
+      }
+    }
+
+    let nextCharBook = (card.data && isPlainObj(card.data.character_book))
+      ? cloneJson(card.data.character_book)
+      : (targetEnabled && bubbleMod ? { name: `${(card.data && card.data.name) || card.name || 'UniPhone'} Worldbook`, entries: [] } : null);
+    if (nextCharBook && Array.isArray(nextCharBook.entries)) {
+      const embSt = nextCharBook.entries.map((e, i) => charBookEntryToStWorldEntry(e, i));
+      const appliedEmb = applyBubbleFlagToStEntries(embSt);
+      embToggledCount = appliedEmb.toggled;
+      nextCharBook.entries = appliedEmb.list.map((e, i) => stWorldEntryToCharBookEntry(e, i));
+    }
+
+    newlyDisabledBookIds.forEach((bid) => recBookIds.add(bid));
+    restoredBookIds.forEach((bid) => recBookIds.delete(bid));
+    const toggledBookCount = Math.max(lwToggledCount, embToggledCount);
+
+    const oldTh = (card.data && card.data.extensions && card.data.extensions.tavern_helper && !Array.isArray(card.data.extensions.tavern_helper))
+      ? card.data.extensions.tavern_helper
+      : {};
+    const uniScriptsOnly = nextScripts.filter(isUniPhoneScript);
+    const nextSuiteMeta = Object.assign({}, prevMeta, {
+      installed: prevMeta.installed !== undefined ? prevMeta.installed : uniScriptsOnly.length > 0,
+      modules: Object.assign({ bubble: true, options: true, dice: true, varbar: true, memory: true }, prevMods, { bubble: targetEnabled }),
+      disabledBubble: {
+        bookIds: Array.from(recBookIds),
+        regexIds: Array.from(recRegexIds),
+        scriptIds: Array.from(recScriptIds),
+      },
+      scriptIds: uniScriptsOnly.map((s) => s.id),
+      scriptContentHashes: Object.assign({}, isPlainObj(prevMeta.scriptContentHashes) ? prevMeta.scriptContentHashes : {}, buildScriptContentHashMap(uniScriptsOnly)),
+      bubbleUpdatedAt: new Date().toISOString(),
+    });
+
+    if (canWriteBackend) {
+      const patchData = {
+        extensions: {
+          tavern_helper: Object.assign({}, oldTh, { scripts: nextScripts }),
+          regex_scripts: nextRegexes,
+          tw_uniphone_suite: nextSuiteMeta,
+        },
+      };
+      if (nextCharBook) patchData.character_book = nextCharBook;
+      await stPostJson('/api/characters/merge-attributes', {
+        avatar: targetAvatar,
+        data: patchData,
+      });
+    }
+
+    // 4. 立即刷新酒馆内存态角色卡数据，确保正则与世界书免 F5 即刻生效
+    const memChars = (ctx && Array.isArray(ctx.characters)) ? ctx.characters : [];
+    memChars.forEach((mc) => {
+      if (!mc || mc.avatar !== targetAvatar) return;
+      if (!mc.data) mc.data = {};
+      if (!mc.data.extensions) mc.data.extensions = {};
+      mc.data.extensions.regex_scripts = cloneJson(nextRegexes);
+      mc.data.extensions.tavern_helper = Object.assign({}, oldTh, { scripts: cloneJson(nextScripts) });
+      mc.data.extensions.tw_uniphone_suite = cloneJson(nextSuiteMeta);
+      if (nextCharBook) mc.data.character_book = cloneJson(nextCharBook);
+    });
+    if (canWriteBackend && ctx && typeof ctx.getCharacters === 'function') {
+      try { await ctx.getCharacters(); } catch (_) {}
+    }
+
+    const isActiveCard = !!(curCh && curCh.avatar === targetAvatar);
+    if (isActiveCard) {
+      syncLiveTavernHelperScripts(targetAvatar, nextScripts);
+      if (!targetEnabled) {
+        teardownLiveAvatarBubbleDom();
+      } else {
+        closeDisabledBubblePanel();
+        await mountCompanionModules(mountSeq, true);
+        if (opts.reloadChat !== false && ctx && typeof ctx.reloadCurrentChat === 'function') {
+          try { await ctx.reloadCurrentChat(); } catch (_) {}
+        }
+        if (window.__phBubble && typeof window.__phBubble.render === 'function') {
+          try { window.__phBubble.render({ force: true }); } catch (_) {}
+        }
+      }
+    }
+
+    let floorCleanResult = null;
+    if (!targetEnabled && opts.cleanFloors && isActiveCard) {
+      floorCleanResult = await cleanChatBubbleMarkup({ reloadChat: opts.reloadChat });
+    } else if (!targetEnabled && isActiveCard && opts.reloadChat === true && ctx && typeof ctx.reloadCurrentChat === 'function') {
+      try { await ctx.reloadCurrentChat(); } catch (_) {}
+    }
+
+    refreshMountedPhone();
+    syncQuickBubbleButtonsUi();
+    try { await renderInstalledCardsList(); } catch (_) {}
+    try { refreshSelectedCardDiag(); } catch (_) {}
+
+    const result = {
+      ok: true,
+      avatar: targetAvatar,
+      cardName: (card.data && card.data.name) || card.name || targetAvatar,
+      enabled: targetEnabled,
+      toggledRegexCount,
+      toggledBookCount,
+      toggledScriptCount,
+      floorCleanResult,
+    };
+    emitUniPhoneEvent('tw-uniphone:bubble-changed', result);
+    return result;
+  }
+
+  function closeDisabledBubblePanel() {
+    const el = document.getElementById('ph-bubble-disabled-mgr');
+    if (el) { try { el.remove(); } catch (_) {} }
+  }
+
+  function openDisabledBubblePanel() {
+    closeDisabledBubblePanel();
+    const st = getCardAvatarBubbleStatus();
+    const scan = st.floorScan || { affectedFloors: 0, totalFloors: 0 };
+    const overlay = document.createElement('div');
+    overlay.id = 'ph-bubble-disabled-mgr';
+    overlay.style.cssText = 'position:fixed;left:0;top:0;width:100vw;width:100dvw;height:100vh;height:100dvh;z-index:2147483600;display:grid;place-items:center;background:rgba(8,10,14,.65)';
+    overlay.innerHTML = `<div role="dialog" aria-modal="true" aria-label="对话头像气泡开关与楼层清理" style="width:min(460px,92vw);background:#191c22;border:1px solid #333a46;border-radius:12px;padding:16px 18px;color:#dde2ea;font-size:13px;line-height:1.65;box-shadow:0 18px 48px rgba(0,0,0,.48)">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+        <strong style="font-size:15px">对话头像气泡 · 已关闭</strong>
+        <button type="button" data-tw-dbm-act="close" style="background:#242a34;border:1px solid #3a4250;color:#dde2ea;font-size:12px;padding:4px 12px;border-radius:6px;cursor:pointer">关闭</button>
+      </div>
+      <div style="padding:10px 12px;border-radius:8px;background:#12151b;border:1px solid #2b3240;margin-bottom:12px;font-size:12.5px;color:#aeb7c6">
+        <div>当前角色卡（<b style="color:#dde2ea">${escHtml(st.cardName || '当前卡')}</b>）的头像气泡脚本、气泡渲染正则与世界书格式条目均已停用。</div>
+        <div data-tw-dbm-scan style="margin-top:6px;color:${scan.affectedFloors > 0 ? '#f0b866' : '#6ce0aa'}">
+          ${scan.affectedFloors > 0
+            ? `检测到当前聊天仍有 <b>${scan.affectedFloors}</b> 个楼层含 <code>&lt;ph-cot-dialog&gt;</code> / <code>&lt;ph-dialog&gt;</code> 标签，建议一键清理以免裸露标签或引发 AI 模仿惯性。`
+            : '当前聊天楼层无残留对话气泡标签。'}
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <button type="button" data-tw-dbm-act="clean" style="flex:1 1 180px;background:#2a3444;border:1px solid #4d6282;color:#e6f0ff;font-size:12.5px;padding:8px 12px;border-radius:7px;cursor:pointer">清理当前聊天楼层气泡格式${scan.affectedFloors > 0 ? ` (${scan.affectedFloors}层)` : ''}</button>
+        <button type="button" data-tw-dbm-act="enable" style="flex:1 1 180px;background:#263b34;border:1px solid #3d7a64;color:#9ef0cc;font-size:12.5px;padding:8px 12px;border-radius:7px;cursor:pointer">重新开启头像气泡</button>
+      </div>
+    </div>`;
+    document.body.appendChild(overlay);
+
+    overlay.addEventListener('click', async (ev) => {
+      const t = ev.target;
+      if (t === overlay) { closeDisabledBubblePanel(); return; }
+      const btn = t && t.closest && t.closest('[data-tw-dbm-act]');
+      if (!btn) return;
+      const act = btn.getAttribute('data-tw-dbm-act');
+      if (act === 'close') { closeDisabledBubblePanel(); return; }
+      btn.disabled = true;
+      try {
+        if (act === 'clean') {
+          const res = await cleanChatBubbleMarkup();
+          const scanEl = overlay.querySelector('[data-tw-dbm-scan]');
+          if (scanEl) {
+            scanEl.style.color = '#6ce0aa';
+            scanEl.textContent = res.cleanedFloors > 0
+              ? `已清理 ${res.cleanedFloors} 个楼层（共解包 ${res.cleanedBlocks} 处对话气泡，含候选分支 ${res.cleanedSwipes} 条）并已保存聊天。`
+              : '当前聊天楼层无残留对话气泡标签，无需清理。';
+          }
+          btn.textContent = '当前楼层已清理完毕';
+          notify(res.cleanedFloors > 0 ? `已清理 ${res.cleanedFloors} 层对话气泡格式并保存聊天` : '当前聊天无残留气泡标签', 'success');
+        } else if (act === 'enable') {
+          const res = await setCardAvatarBubbleEnabled(true);
+          closeDisabledBubblePanel();
+          notify(`已重新开启「${res.cardName}」头像气泡（已恢复正则与世界书格式条目）`, 'success');
+          if (window.__phBubble && typeof window.__phBubble.openManager === 'function') {
+            window.__phBubble.openManager();
+          }
+        }
+      } catch (err) {
+        notify((err && err.message) || String(err), 'error');
+        btn.disabled = false;
+      }
+    });
+    return true;
+  }
+
+  function syncQuickBubbleButtonsUi() {
+    try {
+      const btnToggle = document.getElementById('tw_up_toggle_bubble');
+      const btnClean = document.getElementById('tw_up_clean_bubble_floors');
+      if (!btnToggle && !btnClean) return;
+      const st = getCardAvatarBubbleStatus();
+      if (btnToggle) {
+        const span = btnToggle.querySelector('span');
+        if (span) {
+          span.textContent = st.enabled ? '关闭头像气泡（关正则+世界书）' : '重新开启头像气泡';
+        }
+      }
+      if (btnClean) {
+        const span = btnClean.querySelector('span');
+        const cnt = st.floorScan ? st.floorScan.affectedFloors : 0;
+        if (span) {
+          span.textContent = cnt > 0 ? `清理当前楼层气泡格式 (${cnt}层)` : '清理当前楼层气泡格式';
+        }
+      }
+    } catch (_) {}
+  }
+
   async function openBubbleManager() {
     if (window.__phBubble && typeof window.__phBubble.openManager === 'function') {
       window.__phBubble.openManager();
@@ -5119,14 +6047,14 @@
     }
     const meta = currentCardSuiteMeta();
     if (meta && isPlainObj(meta.modules) && meta.modules.bubble === false) {
-      throw new Error('当前卡未开启「对话头像气泡」模块，可在套件管理中勾选启用');
+      return openDisabledBubblePanel();
     }
     await mountCompanionModules(mountSeq, true);
     if (window.__phBubble && typeof window.__phBubble.openManager === 'function') {
       window.__phBubble.openManager();
       return true;
     }
-    throw new Error('头像气泡管理器暂未就绪，请重新打开卡片后再试');
+    return openDisabledBubblePanel();
   }
 
   function destroyCompanionRuntimes() {
@@ -5706,6 +6634,7 @@
     if (!opts || !opts.keepCompanions) {
       destroyCompanionRuntimes();
     }
+    closeDisabledBubblePanel();
     purgeAllPhoneRoots();
     if (wasMounted) {
       emitUniPhoneEvent('tw-uniphone:unmounted', { cardAvatar: prevAvatar });
@@ -5810,6 +6739,7 @@
     syncAgentNoticeSwitch();
     syncQrButtons();
     syncAutoUpdateUi();
+    syncQuickBubbleButtonsUi();
     renderAppModuleStatusUi();
     syncAgentCountBadge();
     updateInjectButtonLabel();
@@ -6517,6 +7447,9 @@
           </button>
           <button type="button" class="menu_button" data-tw-card-act="diff" data-avatar="${escHtml(c.avatar)}">
             <i class="fa-solid fa-code-compare"></i><span>差异升级</span>
+          </button>
+          <button type="button" class="menu_button" data-tw-card-act="toggle-bubble" data-avatar="${escHtml(c.avatar)}" title="联动开关此卡的头像气泡脚本、气泡渲染正则与世界书对话气泡格式条目">
+            <i class="fa-solid ${mods.bubble !== false ? 'fa-comment-slash' : 'fa-comments'}"></i><span>${mods.bubble !== false ? '关闭气泡' : '开启气泡'}</span>
           </button>
           <button type="button" class="menu_button" data-tw-card-act="backup" data-avatar="${escHtml(c.avatar)}">
             <i class="fa-solid fa-floppy-disk"></i><span>备份</span>
@@ -7265,6 +8198,16 @@
               try { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (_) {}
             }
             appendLog(`已生成「${diff.cardName}」升级差异清单（共 ${diff.items.length} 项：新增 ${diff.items.filter((x) => x.status === 'new').length} · 变更 ${diff.items.filter((x) => x.status === 'changed').length} · 一致 ${diff.items.filter((x) => x.status === 'same').length}）。`);
+          } else if (act === 'toggle-bubble') {
+            const curSt = getCardAvatarBubbleStatus(avatar);
+            const nextOn = !curSt.enabled;
+            const res = await setCardAvatarBubbleEnabled(nextOn, { avatarUrl: avatar, cleanFloors: false });
+            const curChNow = ctx && ctx.characters && ctx.characters[ctx.characterId];
+            const scanHint = (!nextOn && curChNow && curChNow.avatar === avatar && curSt.floorScan && curSt.floorScan.affectedFloors > 0)
+              ? `；检测到当前聊天仍有 ${curSt.floorScan.affectedFloors} 层含气泡标签，可在「提醒与工具」或小手机「设置 → 通用」一键清理楼层气泡格式`
+              : '';
+            appendLog(`已${nextOn ? '开启' : '关闭'}「${res.cardName}」对话头像气泡（联动正则 ${res.toggledRegexCount} 项 · 世界书格式条目 ${res.toggledBookCount} 项 · 脚本 ${res.toggledScriptCount} 项${scanHint}）。`);
+            notify(`已${nextOn ? '开启' : '关闭'}「${res.cardName}」头像气泡（已联动正则与世界书）`, 'success');
           } else if (act === 'backup') {
             const bk = await backupCharacter(avatar);
             appendLog(`已导出整卡备份：${bk.cardName} (${bk.avatar})，包含世界书、正则与脚本完整快照。`);
@@ -7690,6 +8633,7 @@
       });
     }
     syncAutoUpdateUi();
+    syncQuickBubbleButtonsUi();
     renderAppModuleStatusUi();
 
     // v1.2.0：单 APP 运行时模块热升级按钮与列表委托
@@ -7753,6 +8697,50 @@
       closeManagerModal();
       openCheatAt('');
     });
+    bindBtn('tw_up_toggle_bubble', async () => {
+      try {
+        const curSt = getCardAvatarBubbleStatus();
+        if (!curSt.hasCard) {
+          notify('请先打开一张角色卡后再切换头像气泡', 'warning');
+          return;
+        }
+        const nextOn = !curSt.enabled;
+        const res = await setCardAvatarBubbleEnabled(nextOn, { cleanFloors: false });
+        appendLog(`已${nextOn ? '开启' : '关闭'}「${res.cardName}」对话头像气泡（联动正则 ${res.toggledRegexCount} 项 · 世界书格式条目 ${res.toggledBookCount} 项 · 脚本 ${res.toggledScriptCount} 项）。`);
+        notify(`已${nextOn ? '开启' : '关闭'}头像气泡（已联动正则与世界书）`, 'success');
+      } catch (e) {
+        appendLog(`切换头像气泡失败：${e.message}`);
+        notify(e.message, 'error');
+      }
+    });
+    bindBtn('tw_up_disable_clean_bubble', async () => {
+      try {
+        const curSt = getCardAvatarBubbleStatus();
+        if (!curSt.hasCard) {
+          notify('请先打开一张角色卡后再执行操作', 'warning');
+          return;
+        }
+        const res = await setCardAvatarBubbleEnabled(false, { cleanFloors: true });
+        const fc = res.floorCleanResult || { cleanedFloors: 0, cleanedBlocks: 0, cleanedSwipes: 0 };
+        appendLog(`已关闭「${res.cardName}」头像气泡（停用正则 ${res.toggledRegexCount} 项 · 世界书 ${res.toggledBookCount} 项 · 脚本 ${res.toggledScriptCount} 项），并清理当前聊天 ${fc.cleanedFloors} 个楼层（共解包 ${fc.cleanedBlocks} 处对话气泡，含候选分支 ${fc.cleanedSwipes} 条）。`);
+        notify(fc.cleanedFloors > 0 ? `已关闭头像气泡并清理 ${fc.cleanedFloors} 层气泡格式` : '已关闭头像气泡（当前聊天无残留气泡标签）', 'success');
+      } catch (e) {
+        appendLog(`关闭并清理头像气泡失败：${e.message}`);
+        notify(e.message, 'error');
+      }
+    });
+    bindBtn('tw_up_clean_bubble_floors', async () => {
+      try {
+        const fc = await cleanChatBubbleMarkup();
+        appendLog(fc.cleanedFloors > 0
+          ? `已清理当前聊天 ${fc.cleanedFloors} / ${fc.totalFloors} 个楼层的对话气泡标签（解包 ${fc.cleanedBlocks} 处气泡对白，同步清洗候选分支 ${fc.cleanedSwipes} 条）并已自动保存聊天。`
+          : '当前聊天楼层未发现 <ph-cot-dialog> 或 <ph-dialog> 气泡格式标签，无需清理。');
+        notify(fc.cleanedFloors > 0 ? `已清理 ${fc.cleanedFloors} 个楼层的对话气泡格式` : '当前聊天无残留气泡格式标签', 'success');
+      } catch (e) {
+        appendLog(`清理楼层气泡格式失败：${e.message}`);
+        notify(e.message, 'error');
+      }
+    });
 
     // 暴露给卡内酒馆助手脚本、动态轮盘悬浮球、楼层万金油工具、第三方酒馆扩展与调试调用的稳定宿主入口
     window.__twUniPhoneExt = {
@@ -7772,6 +8760,11 @@
       openApp,
       openCheatAt,
       openBubbleManager,
+      getCardAvatarBubbleStatus,
+      setCardAvatarBubbleEnabled,
+      cleanChatBubbleMarkup,
+      scanChatBubbleMarkupSummary,
+      unwrapBubbleText,
       openManager: openManagerModal,
       openAgentConsole,
       closeManager: closeManagerModal,

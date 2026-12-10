@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: st (设置) · v1.2.4 · hash=2e96726f547b · minShellApi=1 */
+/* UniPhone Runtime App Module: st (设置) · v1.2.5 · hash=62936e4a8716 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("st", { id: "st", name: "设置", version: "1.2.4", hash: "2e96726f547b", minShellApi: 1 }, function (__twEnv) {
+  reg("st", { id: "st", name: "设置", version: "1.2.5", hash: "62936e4a8716", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/st.js ---- */
 /* 设置（契约 APP，替代外壳旧 appST / settingsPanel / 沙盒临时注入的 mountPanel）
@@ -33,7 +33,22 @@
     qTyping: null,
     previewRules: false,
     varTip: '',
+    bubbleBusy: false,
+    bubbleTip: '',
+    bubbleBad: false,
   };
+
+  function hostUniPhoneExt() {
+    try {
+      var mw = window;
+      for (var mi = 0; mi < 4; mi++) {
+        if (mw.__twUniPhoneExt && typeof mw.__twUniPhoneExt === 'object') return mw.__twUniPhoneExt;
+        if (mw.parent === mw) break;
+        mw = mw.parent;
+      }
+    } catch (e) {}
+    return null;
+  }
 
   function uiDirty() {
     for (var i = 0; i < UI_COMPARE.length; i++) {
@@ -128,6 +143,30 @@
         '</div>' +
         (ms.tip ? '<p class="st-tip' + (ms.tipBad ? ' st-tip-bad' : '') + '">' + esc(ms.tip) + '</p>' : '') +
       '</section>';
+    }
+
+    var hostExt = hostUniPhoneExt();
+    if (hostExt && typeof hostExt.getCardAvatarBubbleStatus === 'function') {
+      var bs = null;
+      try { bs = hostExt.getCardAvatarBubbleStatus(); } catch (e) {}
+      if (bs) {
+        var fCnt = (bs.floorScan && bs.floorScan.affectedFloors) || 0;
+        h += '<section class="st-card" data-tw-bubble-settings><div class="st-card-h"><b>对话头像气泡与楼层格式</b><em class="st-badge' + (bs.enabled ? ' st-ok' : '') + '">' + (bs.enabled ? '已开启' : '已关闭') + '</em></div>' +
+          switchRow('启用正文对话头像气泡', '联动开关气泡渲染脚本、两条气泡正则与世界书「对话气泡格式」条目（免刷新即时生效）', bs.enabled, ctx.act('bubbletoggle')) +
+          '<p class="st-note">' + (fCnt > 0
+            ? ('检测到当前聊天有 ' + fCnt + ' 个楼层包含 <ph-cot-dialog> / <ph-dialog> 气泡标签；关闭气泡后建议顺手清理，将标签无损解包为正常正文对白并防止 AI 惯性模仿。')
+            : '当前聊天楼层无残留对话气泡格式标签；清理功能不会触碰变量更新块与回执代码块。') + '</p>' +
+          '<div class="st-chips-wrap">' +
+            (bs.enabled
+              ? (TW.ui.btn('气泡皮肤与头像', ctx.act('openbubblemgr'), 'tonal', 'users', { disabled: st.bubbleBusy }) +
+                 TW.ui.btn('关闭并清理楼层' + (fCnt > 0 ? ' (' + fCnt + '层)' : ''), ctx.act('bubbledisableclean'), 'filled', 'trash', { disabled: st.bubbleBusy }) +
+                 TW.ui.btn('仅清理楼层格式', ctx.act('bubbleclean'), 'tonal', 'refresh', { disabled: st.bubbleBusy }))
+              : (TW.ui.btn('重新开启头像气泡', ctx.act('bubbletoggle'), 'filled', 'check', { disabled: st.bubbleBusy }) +
+                 TW.ui.btn('清理残留楼层格式' + (fCnt > 0 ? ' (' + fCnt + '层)' : ''), ctx.act('bubbleclean'), 'tonal', 'trash', { disabled: st.bubbleBusy }))) +
+          '</div>' +
+          (st.bubbleTip ? '<p class="st-tip' + (st.bubbleBad ? ' st-tip-bad' : '') + '" data-ph="bubbletip" aria-live="polite">' + esc(st.bubbleTip) + '</p>' : '') +
+        '</section>';
+      }
     }
 
     h += '<section class="st-card"><div class="st-card-h"><b>界面与内容显示</b></div>' +
@@ -437,17 +476,88 @@
         return false;
       },
       openagent: function () {
-        try {
-          var mw = window;
-          for (var mi = 0; mi < 4; mi++) {
-            if (mw.__twUniPhoneExt && typeof mw.__twUniPhoneExt.openManager === 'function') {
-              mw.__twUniPhoneExt.openManager({ tab: 'agent' });
-              break;
-            }
-            if (mw.parent === mw) break;
-            mw = mw.parent;
-          }
-        } catch (e) {}
+        var ext = hostUniPhoneExt();
+        if (ext && typeof ext.openManager === 'function') ext.openManager({ tab: 'agent' });
+        return false;
+      },
+      openbubblemgr: function () {
+        var ext = hostUniPhoneExt();
+        if (ext && typeof ext.openBubbleManager === 'function') {
+          Promise.resolve(ext.openBubbleManager()).catch(function (err) {
+            st.bubbleTip = (err && err.message) || String(err);
+            st.bubbleBad = true;
+            render(true);
+          });
+        }
+        return false;
+      },
+      bubbletoggle: function () {
+        var ext = hostUniPhoneExt();
+        if (!ext || typeof ext.setCardAvatarBubbleEnabled !== 'function' || st.bubbleBusy) return false;
+        var cur = ext.getCardAvatarBubbleStatus ? ext.getCardAvatarBubbleStatus() : { enabled: true };
+        var nextOn = !cur.enabled;
+        st.bubbleBusy = true;
+        st.bubbleTip = nextOn ? '正在开启头像气泡并恢复正则与世界书…' : '正在关闭头像气泡并停用正则与世界书…';
+        st.bubbleBad = false;
+        render(true);
+        Promise.resolve(ext.setCardAvatarBubbleEnabled(nextOn, { cleanFloors: false })).then(function (res) {
+          st.bubbleBusy = false;
+          st.bubbleBad = false;
+          st.bubbleTip = nextOn
+            ? ('已开启头像气泡（恢复正则 ' + res.toggledRegexCount + ' 项 · 世界书 ' + res.toggledBookCount + ' 项）')
+            : ('已关闭头像气泡（停用正则 ' + res.toggledRegexCount + ' 项 · 世界书 ' + res.toggledBookCount + ' 项）');
+          render(true);
+        }, function (err) {
+          st.bubbleBusy = false;
+          st.bubbleBad = true;
+          st.bubbleTip = (err && err.message) || String(err);
+          render(true);
+        });
+        return false;
+      },
+      bubbledisableclean: function () {
+        var ext = hostUniPhoneExt();
+        if (!ext || typeof ext.setCardAvatarBubbleEnabled !== 'function' || st.bubbleBusy) return false;
+        st.bubbleBusy = true;
+        st.bubbleTip = '正在关闭头像气泡并解包清理当前聊天楼层…';
+        st.bubbleBad = false;
+        render(true);
+        Promise.resolve(ext.setCardAvatarBubbleEnabled(false, { cleanFloors: true })).then(function (res) {
+          var fc = (res && res.floorCleanResult) || { cleanedFloors: 0, cleanedBlocks: 0 };
+          st.bubbleBusy = false;
+          st.bubbleBad = false;
+          st.bubbleTip = fc.cleanedFloors > 0
+            ? ('已关闭头像气泡，并清理 ' + fc.cleanedFloors + ' 个楼层（解包 ' + fc.cleanedBlocks + ' 处对白）')
+            : '已关闭头像气泡（当前聊天楼层无残留气泡标签）';
+          render(true);
+        }, function (err) {
+          st.bubbleBusy = false;
+          st.bubbleBad = true;
+          st.bubbleTip = (err && err.message) || String(err);
+          render(true);
+        });
+        return false;
+      },
+      bubbleclean: function () {
+        var ext = hostUniPhoneExt();
+        if (!ext || typeof ext.cleanChatBubbleMarkup !== 'function' || st.bubbleBusy) return false;
+        st.bubbleBusy = true;
+        st.bubbleTip = '正在扫描并解包清理当前聊天楼层气泡标签…';
+        st.bubbleBad = false;
+        render(true);
+        Promise.resolve(ext.cleanChatBubbleMarkup()).then(function (fc) {
+          st.bubbleBusy = false;
+          st.bubbleBad = false;
+          st.bubbleTip = fc && fc.cleanedFloors > 0
+            ? ('已将 ' + fc.cleanedFloors + ' 个楼层的气泡标签无损还原为正常对白（共 ' + fc.cleanedBlocks + ' 处）')
+            : '当前聊天楼层无残留对话气泡格式标签';
+          render(true);
+        }, function (err) {
+          st.bubbleBusy = false;
+          st.bubbleBad = true;
+          st.bubbleTip = (err && err.message) || String(err);
+          render(true);
+        });
         return false;
       },
     },
@@ -463,7 +573,7 @@
       }
     },
     leave: function () {
-      st.appQuery = ''; st.qTyping = null; st.previewRules = false; st.varTip = '';
+      st.appQuery = ''; st.qTyping = null; st.previewRules = false; st.varTip = ''; st.bubbleTip = ''; st.bubbleBad = false;
     },
   });
 })();

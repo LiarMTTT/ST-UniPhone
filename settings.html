@@ -8,7 +8,7 @@
     <div class="inline-drawer-content">
       <div class="tw-up-stub">
         <div class="tw-up-meta">
-          <span class="tw-up-badge" data-tw-up-ver>UniPhone v1.2.4</span>
+          <span class="tw-up-badge" data-tw-up-ver>UniPhone v1.2.5</span>
           <span class="tw-up-badge is-info" data-tw-up-upd-badge>版本检测中…</span>
           <span class="tw-up-badge is-ok" data-tw-up-th>检测酒馆助手…</span>
           <span data-tw-up-hash style="opacity:.75"></span>
@@ -41,7 +41,7 @@
       <div class="tw-up-modal-title-wrap">
         <i class="fa-solid fa-mobile-screen-button tw-up-modal-ic"></i>
         <b id="tw_up_modal_title">UniPhone 通用套件管理</b>
-        <span class="tw-up-badge" id="tw_up_ver" data-tw-up-ver>UniPhone v1.2.4</span>
+        <span class="tw-up-badge" id="tw_up_ver" data-tw-up-ver>UniPhone v1.2.5</span>
         <span class="tw-up-badge is-ok" id="tw_up_th_stat" data-tw-up-th>检测酒馆助手…</span>
         <span class="tw-up-modal-hash" id="tw_up_hash" data-tw-up-hash></span>
       </div>
@@ -414,6 +414,20 @@
             <input type="checkbox" id="tw_up_agent_notice_sw" checked />
             <span><b>类 Agent 能力额度消耗明文提醒</b>（开启时，Agent 助手发对话、DIY AI 造应用/改版、老卡 AI 深度识别、MVU 记忆 AI 压缩前都会提醒比正常 RP 更消耗额度；与小手机「设置 → 通用」双向同步）</span>
           </label>
+        </div>
+        <div class="tw-up-card">
+          <div class="tw-up-mods-hd"><b>对话头像气泡与楼层格式清理</b><small>联动角色正则 + 独立/内嵌双端世界书 + 气泡脚本，无损解包历史楼层对白</small></div>
+          <div class="tw-up-acts">
+            <button type="button" id="tw_up_disable_clean_bubble" class="menu_button tw-up-pri-btn" title="一键关闭头像气泡（停用正则+世界书+脚本）并将当前聊天所有楼层的气泡标签解包还原为正常小说对白">
+              <i class="fa-solid fa-comment-slash"></i><span>关闭气泡并清理当前聊天楼层</span>
+            </button>
+            <button type="button" id="tw_up_toggle_bubble" class="menu_button" title="仅联动开关当前角色卡的头像气泡脚本、气泡正则与世界书格式条目">
+              <i class="fa-solid fa-power-off"></i><span>关闭头像气泡（关正则+世界书）</span>
+            </button>
+            <button type="button" id="tw_up_clean_bubble_floors" class="menu_button" title="不改开关，仅把当前聊天楼层（含 swipes 分支）里的 <ph-cot-dialog> / <ph-dialog> 解包还原为正常正文对白">
+              <i class="fa-solid fa-broom"></i><span>清理当前楼层气泡格式</span>
+            </button>
+          </div>
         </div>
         <div class="tw-up-card">
           <div class="tw-up-mods-hd"><b>当前聊天快捷操控</b><small>打开功能后自动收起本管理窗口</small></div>

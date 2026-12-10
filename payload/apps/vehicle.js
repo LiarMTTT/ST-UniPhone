@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: vehicle (载具) · v1.2.4 · hash=c3b42732992c · minShellApi=1 */
+/* UniPhone Runtime App Module: vehicle (载具) · v1.2.5 · hash=c3b42732992c · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("vehicle", { id: "vehicle", name: "载具", version: "1.2.4", hash: "c3b42732992c", minShellApi: 1 }, function (__twEnv) {
+  reg("vehicle", { id: "vehicle", name: "载具", version: "1.2.5", hash: "c3b42732992c", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/vehicle.js ---- */
 /* 载具（契约 APP，替代孤岛 IslandUI 的载具页）

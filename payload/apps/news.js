@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: news (新闻) · v1.2.4 · hash=9546c5aa0ae7 · minShellApi=1 */
+/* UniPhone Runtime App Module: news (新闻) · v1.2.5 · hash=9546c5aa0ae7 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("news", { id: "news", name: "新闻", version: "1.2.4", hash: "9546c5aa0ae7", minShellApi: 1 }, function (__twEnv) {
+  reg("news", { id: "news", name: "新闻", version: "1.2.5", hash: "9546c5aa0ae7", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/news.js ---- */
 /* 新闻（契约 APP，替代外壳的 appNW）

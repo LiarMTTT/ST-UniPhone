@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: memory (近期事件) · v1.2.4 · hash=3b0fdf0115f6 · minShellApi=1 */
+/* UniPhone Runtime App Module: memory (近期事件) · v1.2.5 · hash=3b0fdf0115f6 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("memory", { id: "memory", name: "近期事件", version: "1.2.4", hash: "3b0fdf0115f6", minShellApi: 1 }, function (__twEnv) {
+  reg("memory", { id: "memory", name: "近期事件", version: "1.2.5", hash: "3b0fdf0115f6", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/memory.js ---- */
 /* 近期事件 · MVU 记忆系统（星月 2.5.0 近期事件 10 字段 + 阶段归档压缩 + 记忆体检 + 世界搜索/事件生成）
