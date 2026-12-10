@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: quests (任务) · v1.2.3 · hash=b5255d512add · minShellApi=1 */
+/* UniPhone Runtime App Module: quests (任务) · v1.2.4 · hash=db84dc5827b6 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("quests", { id: "quests", name: "任务", version: "1.2.3", hash: "b5255d512add", minShellApi: 1 }, function (__twEnv) {
+  reg("quests", { id: "quests", name: "任务", version: "1.2.4", hash: "db84dc5827b6", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/quests.js ---- */
 /* 任务（契约 APP，替代星月移植的 appTASK；基线是孤岛 1.9.6 终端「求生任务」：母子任务、补到上限、上限设置、删除、领奖公式）
@@ -358,7 +358,7 @@ TW.quests = (function () {
     },
     leave: function () { st.ask = null; st.tip = ''; st.time = ''; },
   });
-  return { list: list };
+  return { list: list, summary: twQuestSummary };
 })();
 
     }

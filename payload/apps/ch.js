@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: ch (角色档案) · v1.2.3 · hash=eacc2e4fda34 · minShellApi=1 */
+/* UniPhone Runtime App Module: ch (角色档案) · v1.2.4 · hash=96d9695d72e3 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("ch", { id: "ch", name: "角色档案", version: "1.2.3", hash: "eacc2e4fda34", minShellApi: 1 }, function (__twEnv) {
+  reg("ch", { id: "ch", name: "角色档案", version: "1.2.4", hash: "96d9695d72e3", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/ch.js ---- */
 /* 角色档案（独立契约 APP · 由外壳迁出，保留 legacyChrome 顶栏、立绘大图与重命名/删除浮层） */
@@ -48,12 +48,12 @@
     var token = encodeURIComponent(nm), go = String(c.同行状态 || ''), big = phPortraitLarge(nm);
     function to(verb, label, icon, state, now) {
       var curSt = go === state;
-      return '<button type="button" class="chd-go" data-ph-act="chdream:' + verb + ':' + esc(nm) + '"' + (curSt ? ' disabled aria-current="true"' : '') + '>' + TW.ui.glyph(curSt ? 'check' : icon) + '<span>' + (curSt ? now : label) + '</span></button>';
+      return '<button type="button" class="chd-go" data-ph-act="chdream:' + verb + ':' + token + '"' + (curSt ? ' disabled aria-current="true"' : '') + '>' + TW.ui.glyph(curSt ? 'check' : icon) + '<span>' + (curSt ? now : label) + '</span></button>';
     }
     function tool(attr, icon, label) { return '<button type="button" ' + attr + '>' + TW.ui.glyph(icon) + '<span>' + label + '</span></button>'; }
-    return (htoRosterCharacter(c) ? '' : '<div class="chd-gos">' + to('follow', '邀请同行', 'users', '同行', '同行中') + to('stay', '留驻此处', 'pin', '留驻', '留驻中') + to('home', '带回营地', 'home', '驻守据点', '驻守中') + '</div>')
+    return (htoRosterCharacter(c) ? '' : '<div class="chd-gos">' + to('follow', '邀请同行', 'users', '同行', '同行中') + to('stay', '留驻此处', 'pin', '留驻', '留驻中') + to('home', '带回据点', 'home', '驻守据点', '驻守中') + '</div>')
       + (charTipName === nm && charTipText ? TW.ui.status(charTipText, charTipBad) : '')
-      + '<div class="tw-flow chd-tools">' + tool('data-ph-act="chpaint:portrait:' + token + '"', 'palette', '生成立绘') + (isAppVisible('wardrobe') ? tool('data-ph-act="chwardrobe:' + token + '"', 'hanger', '衣柜换装') : '') + tool('data-ph-act="chpaint:tags:' + token + '"', 'tag', '绘图词条') + tool('data-ph-act="chfill:' + esc(nm) + '"', 'wand', '补全档案') + tool('data-ph-media-settings="' + token + '" aria-expanded="false"', 'photo', '媒体设置')
+      + '<div class="tw-flow chd-tools">' + tool('data-ph-act="chpaint:portrait:' + token + '"', 'palette', '生成立绘') + (isAppVisible('wardrobe') ? tool('data-ph-act="chwardrobe:' + token + '"', 'hanger', '衣柜换装') : '') + tool('data-ph-act="chpaint:tags:' + token + '"', 'tag', '绘图词条') + tool('data-ph-act="chfill:' + token + '"', 'wand', '补全档案') + tool('data-ph-media-settings="' + token + '" aria-expanded="false"', 'photo', '媒体设置')
       + tool('data-ph-profile-image="' + token + '" aria-pressed="' + big + '"', big ? 'minimize' : 'maximize', big ? '立绘缩小' : '立绘大图') + tool('data-ph-profile-package="' + token + '"', 'package', '转为工坊角色')
       + tool('data-ph-character-rename="' + token + '"', 'pencil', '重命名') + '</div>';
   }
@@ -103,16 +103,16 @@
 
   function charCard(nm, c) {
     function known(v) { return chdKnown(v) ? chdText(v) : ''; }
-    var fav = Math.max(0, Math.min(1000, n(c.好感度))), bond = c.羁绊标签 === true, st = String(c.同行状态 || '').trim(), age = known(c.年龄), src = mediaSrc(nm, 'avatar', 'normal'), open = ' data-ph-act="chsel:' + esc(nm) + '"';
+    var token = encodeURIComponent(nm), fav = Math.max(0, Math.min(1000, n(c.好感度))), bond = c.羁绊标签 === true, st = String(c.同行状态 || '').trim(), age = known(c.年龄), src = mediaSrc(nm, 'avatar', 'normal'), open = ' data-ph-act="chsel:' + token + '"';
     var status = st === '同行' ? ['同行中', 'ok'] : st === '驻守据点' ? ['驻守据点', 'accent'] : st === '失联' ? ['失联', 'danger'] : [known(st) || '未同行', 'blue'];
     var where = known(c.位置) || (known(c.最后已知位置) ? '最后见于 ' + known(c.最后已知位置) : ''), note = known(c.心声) ? '「' + known(c.心声) + '」' : known(c.与user的关系);
     function btn(label, verb, icon, state, now) {
       var curSt = st === state;
-      return '<button type="button" class="ph-ui-chip dc-btn" data-ph-act="chdream:' + verb + ':' + esc(nm) + '"' + (curSt ? ' disabled aria-current="true"' : '') + '>' + TW.ui.glyph(curSt ? 'check' : icon) + (curSt ? now : label) + '</button>';
+      return '<button type="button" class="ph-ui-chip dc-btn" data-ph-act="chdream:' + verb + ':' + token + '"' + (curSt ? ' disabled aria-current="true"' : '') + '>' + TW.ui.glyph(curSt ? 'check' : icon) + (curSt ? now : label) + '</button>';
     }
     return '<article class="dc-card dc-person"><span class="dc-avatar dc-avatar-lg"' + open + '>' + (src ? '<img src="' + esc(src) + '" alt="' + esc(nm) + '头像">' : '<b>' + mediaInitial(nm) + '</b>') + '</span><div class="dc-person-main"' + open + '><div class="dc-person-head"><strong>' + esc(nm) + '</strong>' + (age ? '<small>' + esc(/^\d+$/.test(age) ? age + ' 岁' : age) + '</small>' : '') + (bond ? '<i class="ti ti-heart-filled" style="color:#c25a82"></i>' : '') + '<span class="dc-tag" data-dc-tone="' + status[1] + '">' + esc(status[0]) + '</span></div>'
       + '<p class="dc-person-line">' + esc(known(c.身份) || '身份未记录') + (where ? '<span class="chl-where">' + TW.ui.glyph('pin') + esc(where) + '</span>' : '') + '</p><div class="dc-affinity"><span>好感 · ' + chFavLv(fav) + '</span><span class="dc-meter" data-dc-tone="accent"><i style="width:' + (fav / 10) + '%"></i></span><b>' + fav + '</b></div>' + (note ? '<p class="dc-person-note">' + esc(note) + '</p>' : '') + '</div>'
-      + '<div class="dc-row-actions">' + btn('邀请同行', 'follow', 'users', '同行', '同行中') + btn('留驻此处', 'stay', 'pin', '留驻', '留驻中') + btn('带回营地', 'home', 'home', '驻守据点', '驻守中') + '</div></article>';
+      + '<div class="dc-row-actions">' + btn('邀请同行', 'follow', 'users', '同行', '同行中') + btn('留驻此处', 'stay', 'pin', '留驻', '留驻中') + btn('带回据点', 'home', 'home', '驻守据点', '驻守中') + '</div></article>';
   }
 
   function rosterRow(nm, c) {
@@ -120,7 +120,7 @@
     var fav = Math.max(0, Math.min(1000, n(c.好感度))), src = mediaSrc(nm, 'avatar', 'normal'), age = known(c.年龄);
     var tag = c.羁绊标签 === true ? ['羁绊', 'accent'] : c.变量冻结 === true ? ['已冻结', ''] : /^已知/.test(String(c.角色类型 || '')) ? ['已知', 'blue'] : ['当前互动', 'ok'];
     var line = [known(c.身份), age ? (/^\d+$/.test(age) ? age + ' 岁' : age) : '', known(c.与user的关系)].filter(Boolean).join(' · ');
-    return '<button type="button" class="chl-row" data-ph-act="chsel:' + esc(nm) + '"><span class="dc-avatar">' + (src ? '<img src="' + esc(src) + '" alt="">' : '<b>' + mediaInitial(nm) + '</b>') + '</span><span class="chl-row-main"><span class="chl-row-head"><b>' + esc(nm) + '</b><span class="dc-tag"' + (tag[1] ? ' data-dc-tone="' + tag[1] + '"' : '') + '>' + tag[0] + '</span></span>' + (line ? '<small>' + esc(line) + '</small>' : '') + '</span><span class="chl-row-fav"><b>' + fav + '</b><small>' + chFavLv(fav) + '</small></span></button>';
+    return '<button type="button" class="chl-row" data-ph-act="chsel:' + encodeURIComponent(nm) + '"><span class="dc-avatar">' + (src ? '<img src="' + esc(src) + '" alt="">' : '<b>' + mediaInitial(nm) + '</b>') + '</span><span class="chl-row-main"><span class="chl-row-head"><b>' + esc(nm) + '</b><span class="dc-tag"' + (tag[1] ? ' data-dc-tone="' + tag[1] + '"' : '') + '>' + tag[0] + '</span></span>' + (line ? '<small>' + esc(line) + '</small>' : '') + '</span><span class="chl-row-fav"><b>' + fav + '</b><small>' + chFavLv(fav) + '</small></span></button>';
   }
 
   function appCH(S) {

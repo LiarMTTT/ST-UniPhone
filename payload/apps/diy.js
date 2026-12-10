@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: diy (DIY 工坊) · v1.2.3 · hash=9a43e2267c78 · minShellApi=1 */
+/* UniPhone Runtime App Module: diy (DIY 工坊) · v1.2.4 · hash=9a43e2267c78 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("diy", { id: "diy", name: "DIY 工坊", version: "1.2.3", hash: "9a43e2267c78", minShellApi: 1 }, function (__twEnv) {
+  reg("diy", { id: "diy", name: "DIY 工坊", version: "1.2.4", hash: "9a43e2267c78", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/diy.js ---- */
 /* DIY 应用与原有内容拓展工坊（契约 APP · 第 28 APP）

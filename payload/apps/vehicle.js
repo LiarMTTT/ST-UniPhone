@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: vehicle (载具) · v1.2.3 · hash=4c1cc5f407c8 · minShellApi=1 */
+/* UniPhone Runtime App Module: vehicle (载具) · v1.2.4 · hash=c3b42732992c · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("vehicle", { id: "vehicle", name: "载具", version: "1.2.3", hash: "4c1cc5f407c8", minShellApi: 1 }, function (__twEnv) {
+  reg("vehicle", { id: "vehicle", name: "载具", version: "1.2.4", hash: "c3b42732992c", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/vehicle.js ---- */
 /* 载具（契约 APP，替代孤岛 IslandUI 的载具页）
@@ -27,8 +27,42 @@
   }
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function num(v) { return v === null || v === undefined || v === '' || !isFinite(Number(v)) ? null : Number(v); }
-  function fleet(S) { var a = obj(S && S.载具); if (!Object.keys(a).length) a = obj(obj(S && S.island).载具); return a; }
-  function rows(S) { var a = fleet(S); return Object.keys(a).filter(function (k) { return a[k] && typeof a[k] === 'object'; }).map(function (k) { return { name: k, x: a[k] }; }); }
+  function normalizeVehicle(v) {
+    if (v && typeof v === 'object' && !Array.isArray(v)) return v;
+    if (typeof v === 'number' || (typeof v === 'string' && /^[+-]?\d+(?:\.\d+)?$/.test(v.trim()))) {
+      var n = Number(v);
+      if (!isFinite(n) || n <= 0) return null;
+      return { 载具类型: '已拥有载具', 移动状态: n > 1 ? '已登记 ×' + Math.round(n) : '已登记', 备注: n > 1 ? '数量：' + Math.round(n) : '' };
+    }
+    if (typeof v === 'string') {
+      var s = v.trim();
+      if (!s || /^(0|false|无|未拥有|已移除)$/i.test(s)) return null;
+      return { 载具类型: '已拥有载具', 移动状态: '已登记', 备注: s };
+    }
+    if (v === true) return { 载具类型: '已拥有载具', 移动状态: '已登记' };
+    return null;
+  }
+  function hasValidVehicle(map) {
+    return Object.keys(map).some(function (k) { return !!normalizeVehicle(map[k]); });
+  }
+  function fleetSource(S) {
+    var top = obj(S && S.载具);
+    if (hasValidVehicle(top)) return { map: top, path: ['载具'] };
+    var isl = obj(obj(S && S.island).载具);
+    if (hasValidVehicle(isl)) return { map: isl, path: ['island', '载具'] };
+    if (Object.keys(top).length) return { map: top, path: ['载具'] };
+    if (Object.keys(isl).length) return { map: isl, path: ['island', '载具'] };
+    return { map: {}, path: ['载具'] };
+  }
+  function fleet(S) { return fleetSource(S).map; }
+  function rows(S) {
+    var a = fleet(S), out = [];
+    Object.keys(a).forEach(function (k) {
+      var norm = normalizeVehicle(a[k]);
+      if (norm) out.push({ name: k, x: norm });
+    });
+    return out;
+  }
   function callname(S) { return text(obj(obj(S && S.island).player).callname) || '你'; }
   function person(S, v) { v = text(v); if (NOBODY.test(v)) return ''; return v === '玩家' || v === '{{user}}' ? callname(S) : v; }
   function people(v) { return Array.isArray(v) ? v.map(text).filter(Boolean) : text(v).split(/[、，,]/).map(function (x) { return x.trim(); }).filter(Boolean); }
@@ -70,18 +104,24 @@
   }
   function card(S, r, ctx) {
     var x = r.x, perf = obj(x.性能), look = obj(x.外观), inner = obj(x.内饰), going = moving(x);
+    var fuelObj = x.燃油 && typeof x.燃油 === 'object' && !Array.isArray(x.燃油) ? x.燃油 : null;
+    var batObj = x.电池 && typeof x.电池 === 'object' && !Array.isArray(x.电池) ? x.电池 : null;
     var xy = obj(x.坐标), cx = num(xy.x), cy = num(xy.y);
-    var hasReading = num(obj(x.燃油).余量) !== null || num(obj(x.电池).余量) !== null;
+    var hasReading = num(obj(fuelObj).余量) !== null || num(obj(batObj).余量) !== null;
     var range = text(perf.续航) === '待检查，能源余量未确认' && hasReading ? '车机读数未同步' : text(perf.续航);
     var stats = [['耐久', x.耐久], ['续航', range], ['极速', perf.极速], ['载重', perf.载物], ['维护', x.维护状态]].filter(function (p) { return text(p[1]); });
-    var archive = [['牌号', x.牌号 || x.车牌], ['识别码', x.识别码], ['所在空间', x.所在空间], ['能源', hasReading && text(x.能源) === '待检查' ? '' : x.能源], ['驾驶权限', x.驾驶权限], ['购入来源', x.购入来源],
-      ['外观', [text(look.颜色), text(look.涂装特征)].filter(Boolean).join(' · ')], ['内饰', [text(inner.风格), text(inner.配置)].filter(Boolean).join(' · ')], ['储物', x.储物空间], ['入口', x.入口列表]].filter(function (p) { return text(p[1]); });
+    if (typeof x.性能 === 'string' && text(x.性能)) stats.push(['性能', x.性能]);
+    var energyStr = [hasReading && text(x.能源) === '待检查' ? '' : text(x.能源), (!fuelObj && typeof x.燃油 === 'string') ? text(x.燃油) : '', (!batObj && typeof x.电池 === 'string') ? text(x.电池) : ''].filter(Boolean).join(' · ');
+    var lookStr = typeof x.外观 === 'string' ? text(x.外观) : [text(look.颜色), text(look.涂装特征)].filter(Boolean).join(' · ');
+    var innerStr = typeof x.内饰 === 'string' ? text(x.内饰) : [text(inner.风格), text(inner.配置)].filter(Boolean).join(' · ');
+    var archive = [['牌号', x.牌号 || x.车牌], ['识别码', x.识别码], ['所在空间', x.所在空间], ['能源', energyStr], ['驾驶权限', x.驾驶权限], ['购入来源', x.购入来源],
+      ['外观', lookStr], ['内饰', innerStr], ['储物', x.储物空间], ['入口', x.入口列表]].filter(function (p) { return text(p[1]); });
     var locked = lockedByCamp(S, r.name);
     return '<article class="vh-card' + (going ? ' vh-moving' : '') + '">' +
       '<header class="vh-head"><div><span class="vh-kind">' + esc([text(x.载具类型) || '载具', text(x.品牌型号)].filter(Boolean).join(' · ')) + '</span><b>' + esc(r.name) + '</b></div>' +
         '<span class="vh-state">' + esc(text(x.移动状态) || '状态待检查') + '</span></header>' +
       '<p class="vh-where">' + TW.ui.glyph('pin') + esc(text(x.所在位置) || text(x.所在空间) || '位置待检查') + (cx !== null && cy !== null ? '<small>x ' + cx.toFixed(3) + ' / y ' + cy.toFixed(3) + '</small>' : '') + '</p>' +
-      ((x.燃油 || x.电池) ? '<div class="vh-gauges">' + (x.燃油 ? gauge('燃油', x.燃油, 'L') : '') + (x.电池 ? gauge('电池', x.电池, 'kWh') : '') + '</div>' : '') +
+      ((fuelObj || batObj) ? '<div class="vh-gauges">' + (fuelObj ? gauge('燃油', fuelObj, 'L') : '') + (batObj ? gauge('电池', batObj, 'kWh') : '') + '</div>' : '') +
       energy(x.能源系统) +
       (stats.length ? '<div class="vh-stats">' + stats.map(function (p) { return '<span><i>' + p[0] + '</i><b>' + esc(text(p[1])) + '</b></span>'; }).join('') + '</div>' : '') +
       crew(S, x) +
@@ -121,8 +161,8 @@
         var name = st.confirm; st.confirm = '';
         if (!name) return;
         if (st.scope !== chatScopeId()) { st.tip = '聊天已切换，这次删除作废'; st.bad = true; return; }
-        // 有宿主删除桥时交给宿主「载具/名」（孤岛宿主自己映射到 island.载具），否则直接改变量
-        TW.vars.remove(['载具', name]).then(function () { st.tip = '已删除「' + name + '」的档案'; st.bad = false; render(true); }, function (e) { st.tip = e && e.message ? e.message : '删除失败'; st.bad = true; render(true); });
+        var src = fleetSource(ctx.S);
+        TW.vars.remove(src.path.concat([name])).then(function () { st.tip = '已删除「' + name + '」的档案'; st.bad = false; render(true); }, function (e) { st.tip = e && e.message ? e.message : '删除失败'; st.bad = true; render(true); });
       },
     },
     leave: function () { st.confirm = ''; st.tip = ''; },

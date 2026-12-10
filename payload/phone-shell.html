@@ -1,4 +1,4 @@
-<div id="is-phone-root" data-ph-hud-root data-ph-build="UniPhone v1.2.3">
+<div id="is-phone-root" data-ph-hud-root data-ph-build="UniPhone v1.2.4">
 <style>
 /*!
  * Tabler Icons v3.46.0 - embedded 51-icon subset
@@ -1341,7 +1341,7 @@ html[data-ph-perf="lite"] #is-phone-root :is(.ph-screen,.ph-stat,.chd-portrait,.
 <div class="ph-drawer" data-ph="drawer">
   <div class="ph-screen" data-ph="screen">
     <div class="ph-stat" data-ph="grab">
-      <span><span style="font-weight:500" data-ph="clock">--:--</span><span data-ph="src" style="font-size:10px;font-size:calc(10px * var(--ph-font-scale));color:rgba(255,255,255,.28);margin-left:6px"></span><span data-ph="build" style="font-weight:500;color:var(--g);margin-left:6px">UniPhone v1.2.3</span><span class="ph-stat-ctx" data-ph="statctx"></span></span>
+      <span><span style="font-weight:500" data-ph="clock">--:--</span><span data-ph="src" style="font-size:10px;font-size:calc(10px * var(--ph-font-scale));color:rgba(255,255,255,.28);margin-left:6px"></span><span data-ph="build" style="font-weight:500;color:var(--g);margin-left:6px">UniPhone v1.2.4</span><span class="ph-stat-ctx" data-ph="statctx"></span></span>
       <span style="display:flex;gap:6px;align-items:center"><span data-ph="statusicons" style="display:inline-flex;gap:6px;align-items:center"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-2"></i></span><i class="ti ti-arrows-move" data-ph="floatgrab" title="拖动手机"></i><button type="button" class="ph-stat-btn ph-fs-dockbtn" data-ph="fsdockbtn" data-ph-act="fsdock" aria-pressed="false" title="展开右侧小手机"><svg class="ph-ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span class="ph-fs-lbl" data-ph="fsdocklbl">侧栏手机</span></button><button type="button" class="ph-stat-btn ph-osfs-btn" data-ph="osfsbtn" title="进入全屏" aria-label="全屏" aria-pressed="false"><i class="ti ti-fs-expand"></i><span class="ph-fs-lbl" data-ph="osfslbl">全屏</span></button><button type="button" class="ph-stat-btn" data-ph="fsbtn" data-ph-act="fullscreen" title="全屏模式" aria-label="全屏模式"><i class="ti ti-fs-expand"></i><span class="ph-fs-lbl">还原小窗</span></button><i class="ti ti-x" data-ph="close" title="收起手机" style="cursor:pointer;margin-left:2px;font-size:13px;font-size:calc(13px * var(--ph-font-scale))"></i></span>
     </div>
     <nav class="ph-fs-rail" data-ph="fsrail" aria-label="全屏导航"></nav>
@@ -1383,7 +1383,7 @@ function getStat(){if(window.__isphStatBridge){dataSrc='bridge';var dcS=window._
 /* ================= 状态与本地 UI 配置（不写 stat_data） ================= */
 var mode='page',cur=1,ca='',tabIdx=0,chSel='',subSel='',chModal=null,charArchOpen=false,uiTipText='',lastNavMode='',lastNavCur=-1,homeEditing=false,selectedWidgetId='',aiDraft={mode:'host',enabled:false,apiurl:'',key:'',model:'',maxTokens:63500,models:[],hasKey:false},aiReady=false,aiBusy=false,aiTipText='',aiTipBad=false,chatScope='',chatStore={threads:{},drafts:{},groups:[]},chatDrafts={},chatPending=null,chatFailedReply=null,chatTipText='',chatTipBad=false,chatTipRole='',chatSaveTimer=0,chatSeq=0,chatScrollBottom=false,contentScope='',contentStore={version:1,draft:'',searches:[],generatedNews:[]},contentDraft='',contentPending=null,contentTipText='',contentTipBad=false,contentSaveTimer=0,contentSeq=0,marketScope='',marketStore={version:1,drafts:{food:'',shopping:''},catalogs:{food:{revision:'',query:'',generatedAt:0,items:[]},shopping:{revision:'',query:'',generatedAt:0,items:[]}},orders:[]},marketDrafts={food:'',shopping:''},marketPending=null,marketTipText='',marketTipBad=false,marketSaveTimer=0,marketSeq=0,mediaVariant={},mediaOpenName='',mediaBusy=false,mediaTipText='',mediaTipBad=false,charTipName='',charTipText='',charTipBad=false,charBondBusyName='';
 /* APP 注册表与主屏布局由 build.mjs 按 apps.json 填入（通用套件 · 2026-10-26 分叉） */
-var PHONE_BUILD=(window.__twPhoneConfig&&window.__twPhoneConfig.buildLabel)||"UniPhone v1.2.3";
+var PHONE_BUILD=(window.__twPhoneConfig&&window.__twPhoneConfig.buildLabel)||"UniPhone v1.2.4";
 try{var buildEl=q('build');if(buildEl&&PHONE_BUILD)buildEl.textContent=String(PHONE_BUILD);if(PHONE_BUILD)root.setAttribute('data-ph-build',String(PHONE_BUILD))}catch(e){}
 var APPS=[{"id":"me","n":"自身","i":"user","c":"#3e63dd"},{"id":"ch","n":"角色档案","i":"users","c":"#e93d82"},{"id":"hx","n":"幽讯","i":"messages","c":"#12a594"},{"id":"st","n":"设置","i":"settings","c":"#696e77"},{"id":"zc","n":"资产","i":"briefcase","c":"#30a46c"},{"id":"home","n":"居所","i":"home","c":"#f76b15"},{"id":"vehicle","n":"载具","i":"car","c":"#0090ff"},{"id":"dz","n":"锻造","i":"hammer","c":"#e54d2e"},{"id":"fm","n":"论坛","i":"message-circle","c":"#5b5bd6"},{"id":"bd","n":"编队","i":"users-group","c":"#29a383"},{"id":"news","n":"新闻","i":"news","c":"#00a2c7"},{"id":"memory","n":"近期事件","i":"notebook","c":"#6e56cf"},{"id":"shop","n":"系统商店","i":"shopping-bag","c":"#ab4aba"},{"id":"quests","n":"任务","i":"clipboard-plus","c":"#ffc53d"},{"id":"world","n":"世界","i":"world","c":"#86ead4"},{"id":"work","n":"创意工坊","i":"tools","c":"#bdee63"},{"id":"music","n":"电台","i":"music","c":"#d6409f"},{"id":"summon","n":"抽卡与召唤","i":"sparkles","c":"#8e4ec6"},{"id":"rules","n":"规则变化","i":"shield-check","c":"#8da4ef"},{"id":"wardrobe","n":"衣柜","i":"shirt","c":"#e54666"},{"id":"ga","n":"相册","i":"photo","c":"#7ce2fe"},{"id":"zb","n":"直播","i":"antenna-bars-5","c":"#e5484d"},{"id":"nr","n":"星探","i":"eye","c":"#ffe629"},{"id":"ep","n":"ero power","i":"flame","c":"#ff3d8b"},{"id":"mk","n":"网购","i":"shopping-cart-plus","c":"#ad7f58"},{"id":"dn","n":"dark net","i":"ghost","c":"#3dd68c"},{"id":"paint","n":"AI 绘坊","i":"palette","c":"#ff7a45"},{"id":"diy","n":"DIY 工坊","i":"tools","c":"#8e4ec6"},{"id":"cheat","n":"金手指","i":"wand","c":"#f5a524"}];
 var BUILTIN_APP_IDS={};APPS.forEach(function(a){if(a&&a.id)BUILTIN_APP_IDS[a.id]=1});
@@ -1813,19 +1813,29 @@ function widgetContent(type,S,w,h){
     if(wide)body+='<div class="ph-widget-list">'+widgetRow('分类',Object.entries(types).slice(0,3).map(function(row){return row[0]+' '+row[1]}).join(' · ')||'尚无物品')+widgetRow('最近物品',ids.slice(-2).map(function(id){return assetName(id,items)}).join('、')||'空')+'</div>';
     else body+='<div class="ph-widget-micro">'+esc(ids.length?assetName(ids[ids.length-1],items):'尚无物品记录')+'</div>';
   }else if(type==='quests'){
-    // 任务 APP（apps/quests.js）的变量 系统：积分、进行中、待领
-    var qs=twQuestSummary(S),ready=qs.ready,active=qs.active,rows=ready.map(function(row){return {row:row,stage:'待领'}}).concat(active.map(function(row){return {row:row,stage:'进行中'}})).slice(0,3);
+    // 任务 APP（apps/quests.js）的变量 系统：积分、进行中、待领（模块化模式下经 TW.quests.summary 读取）
+    var qs=(typeof TW!=='undefined'&&TW.quests&&typeof TW.quests.summary==='function')?TW.quests.summary(S):(typeof twQuestSummary==='function'?twQuestSummary(S):{balance:Math.round(Number(S&&S.系统&&S.系统.积分)||0),active:[],ready:[]}),ready=qs.ready,active=qs.active,rows=ready.map(function(row){return {row:row,stage:'待领'}}).concat(active.map(function(row){return {row:row,stage:'进行中'}})).slice(0,3);
     lead=widgetLead(ready.length+' 项待领',active.length+' 项进行中 · '+qs.balance+' 积分');
     if(!regular)return lead;
     body='<div class="ph-widget-list">'+(rows.length?rows.slice(0,wide?3:2).map(function(entry){return widgetRow(widgetText(entry.row.title,'任务'),entry.stage+' · +'+entry.row.reward+' 积分',wide&&entry.row.goal?entry.row.goal:'')}).join(''):widgetEmpty('暂无任务 · 打开任务补满当前目标'))+'</div>';
     if(wide)foot='<div class="ph-widget-foot">奖励在任务 APP 里手动领取</div>';
   }else if(type==='summon'){
-    var batch=rawTerm.drawBatch||{},pending=rawTerm.pending||{},summon=rawTerm.summonPending||{},candidates=Array.isArray(batch.prizes)?batch.prizes:[],selected=Array.isArray(batch.selected)?batch.selected:[],state=summon.name?'角色 '+summon.name+' 待接引':pending.prize?'单抽 '+widgetText(pending.prize.name,'奖品')+' 待交付':batch.id?(candidates.length?'连抽 '+selected.length+'/'+batch.count+' 已选':'连抽候选生成中'):'可抽卡或接引';
-    lead=widgetLead(widgetText(term.balance,0)+' 终端点数',state);
-    if(!regular)return lead;
-    body='<div class="ph-widget-chips">'+widgetChip('单抽','100 点')+widgetChip('五连','500 点')+(wide?widgetChip('十连','1000 点'):'')+'</div>';
-    if(wide)body+='<div class="ph-widget-list">'+(candidates.length?widgetRow('本次候选',candidates.slice(0,3).map(function(row){return row&&row.name||'待揭晓'}).join('、')):pending.prize?widgetRow('待交付',widgetText(pending.prize.name,'已揭晓奖品')):summon.name?widgetRow('待接引',summon.name):widgetRow('当前','暂无待交付奖品'))+widgetRow('连抽选择',batch.id?selected.length+' / '+batch.count:'未开始')+'</div>';
-    else body+='<div class="ph-widget-micro">'+esc(batch.id?'连抽 '+selected.length+'/'+batch.count+' 已选':term.pending?'有待完成操作':'暂无待交付')+'</div>';
+    var useContractSummon=typeof TW!=='undefined'&&TW.summon&&typeof TW.summon.summary==='function'&&((S&&S.系统)||!(S&&S.island));
+    if(useContractSummon){
+      var sm=TW.summon.summary(S),smB=sm.batch||{},smP=sm.pending||{},smC=sm.summonPending||{},smCands=Array.isArray(smB.prizes)?smB.prizes:[];
+      lead=widgetLead(sm.balance+' 积分',sm.stateText);
+      if(!regular)return lead;
+      body='<div class="ph-widget-chips">'+widgetChip('单抽','100')+widgetChip('五连','500')+(wide?widgetChip('十连','1000'):'')+'</div>';
+      if(wide)body+='<div class="ph-widget-list">'+(smCands.length?widgetRow('连抽候选',smCands.slice(0,3).map(function(row){return row&&row.name||'待揭晓'}).join('、')):smP.prize?widgetRow('待交付',widgetText(smP.prize.name,'奖品')):smC.char?widgetRow('待接引',smC.char.姓名):widgetRow('当前','打开进行物资祈愿或角色召唤'))+widgetRow('暂存选择',smB.id?(sm.selectedCount+' / '+smB.count):'无暂存')+'</div>';
+      else body+='<div class="ph-widget-micro">'+esc(sm.stateText)+'</div>';
+    }else{
+      var batch=rawTerm.drawBatch||{},pending=rawTerm.pending||{},summon=rawTerm.summonPending||{},candidates=Array.isArray(batch.prizes)?batch.prizes:[],selected=Array.isArray(batch.selected)?batch.selected:[],state=summon.name?'角色 '+summon.name+' 待接引':pending.prize?'单抽 '+widgetText(pending.prize.name,'奖品')+' 待交付':batch.id?(candidates.length?'连抽 '+selected.length+'/'+batch.count+' 已选':'连抽候选生成中'):'可抽卡或接引';
+      lead=widgetLead(widgetText(term.balance,0)+' 终端点数',state);
+      if(!regular)return lead;
+      body='<div class="ph-widget-chips">'+widgetChip('单抽','100 点')+widgetChip('五连','500 点')+(wide?widgetChip('十连','1000 点'):'')+'</div>';
+      if(wide)body+='<div class="ph-widget-list">'+(candidates.length?widgetRow('本次候选',candidates.slice(0,3).map(function(row){return row&&row.name||'待揭晓'}).join('、')):pending.prize?widgetRow('待交付',widgetText(pending.prize.name,'已揭晓奖品')):summon.name?widgetRow('待接引',summon.name):widgetRow('当前','暂无待交付奖品'))+widgetRow('连抽选择',batch.id?selected.length+' / '+batch.count:'未开始')+'</div>';
+      else body+='<div class="ph-widget-micro">'+esc(batch.id?'连抽 '+selected.length+'/'+batch.count+' 已选':term.pending?'有待完成操作':'暂无待交付')+'</div>';
+    }
   }else if(type==='world'){
     var env=S.环境||{},condition=env.环境状况||{},loc=phEnvironmentPlace(env.所在位置||{})||phEnvKnown(env.当前位置)||phEnvKnown(env.地点),weather=phEnvKnown(env.天气)||phEnvKnown(condition.天气),temperature=phEnvKnown(env.温度)||phEnvKnown(condition.体感温度)||phEnvKnown(condition.大气温度),wind=phEnvKnown(condition.风力),timeTxt=phEnvKnown(env.当前时间)||[phEnvKnown(env.日期),phEnvKnown(env.时间)].filter(Boolean).join(' ')||(live?'第 '+d.day+' 天 · '+widgetTime(d.minute):'等待剧情同步'),rolesCnt=Object.keys(S.角色档案||d.角色档案||{}).length;
     lead=widgetLead(timeTxt,[weather,loc].filter(Boolean).join(' · ')||'环境尚未记录');
@@ -2215,14 +2225,77 @@ function requestCharacterDelete(name){
   chModal={kind:'delete',name:name,scope:chatScopeId()};
   render(true);
 }
+function purgeCharacterChatData(name){
+  if(chatSaveTimer)flushChatStore();
+  chatScope='';chatEnsureScope();
+  if(!chatStore)return;
+  delete chatStore.threads[name];
+  delete chatStore.drafts[name];
+  if(chatDrafts)delete chatDrafts[name];
+  var keptGroups=[];
+  (chatStore.groups||[]).forEach(function(g){
+    if(!g||!Array.isArray(g.members))return;
+    var nextMembers=g.members.filter(function(m){return m!==name;});
+    if(!nextMembers.length){
+      delete chatStore.threads['group:'+g.id];
+      delete chatStore.drafts['group:'+g.id];
+      if(chatDrafts)delete chatDrafts['group:'+g.id];
+      return;
+    }
+    g.members=nextMembers;
+    keptGroups.push(g);
+  });
+  chatStore.groups=keptGroups;
+  flushChatStore();
+  try{refreshPhDigest();}catch(_){}
+}
+function migrateCharacterChatData(oldName,newName){
+  if(chatSaveTimer)flushChatStore();
+  chatScope='';chatEnsureScope();
+  if(!chatStore||!oldName||!newName||oldName===newName)return;
+  if(chatStore.threads[oldName]){
+    if(!chatStore.threads[newName])chatStore.threads[newName]=chatStore.threads[oldName];
+    else chatStore.threads[newName].messages=(chatStore.threads[oldName].messages||[]).concat(chatStore.threads[newName].messages||[]).slice(-40);
+    delete chatStore.threads[oldName];
+  }
+  if(Object.prototype.hasOwnProperty.call(chatStore.drafts,oldName)){
+    if(!chatStore.drafts[newName])chatStore.drafts[newName]=chatStore.drafts[oldName];
+    delete chatStore.drafts[oldName];
+  }
+  if(chatDrafts&&Object.prototype.hasOwnProperty.call(chatDrafts,oldName)){
+    if(!chatDrafts[newName])chatDrafts[newName]=chatDrafts[oldName];
+    delete chatDrafts[oldName];
+  }
+  (chatStore.groups||[]).forEach(function(g){
+    if(!g||!Array.isArray(g.members))return;
+    var merged=[];
+    g.members.forEach(function(m){var nm=m===oldName?newName:m;if(nm&&merged.indexOf(nm)<0)merged.push(nm);});
+    g.members=merged;
+    var gt=chatStore.threads['group:'+g.id];
+    if(gt&&Array.isArray(gt.messages))gt.messages.forEach(function(msg){if(msg&&msg.sender===oldName)msg.sender=newName;});
+  });
+  flushChatStore();
+  try{refreshPhDigest();}catch(_){}
+}
 async function commitCharacterDelete(name,scope){
   if(phCharacterBusy||scope!==chatScopeId())return;
   captureChatDraft();phCharacterBusy=true;phCharacterTip='正在删除角色及聊天记录…';phCharacterBad=false;render(true);
   try{
     captureChatDraft();flushChatStore();
-    if(typeof window.__isphRemove!=='function')throw new Error('角色删除接口尚未就绪');
-    await window.__isphRemove('角色档案/'+name);
+    var rmApi=null,w=window;for(var i=0;i<4;i++){if(typeof w.__isphRemove==='function'){rmApi=w.__isphRemove;break}if(w.parent===w)break;w=w.parent}
+    if(rmApi&&name.indexOf('/')<0){
+      var rmOk=await rmApi('角色档案/'+name);
+      if(rmOk===false)throw new Error('宿主未能删除该角色档案');
+    }else{
+      await TW.vars.set(['角色档案'],function(cur){
+        if(!cur||typeof cur!=='object'||Array.isArray(cur))throw new Error('角色档案结构异常');
+        if(!Object.prototype.hasOwnProperty.call(cur,name))return cur;
+        var out={};keys(cur).forEach(function(k){if(k!==name)out[k]=cur[k];});return out;
+      });
+    }
     if(scope!==chatScopeId())return;
+    purgeCharacterChatData(name);
+    delete mediaVariant[name];
     var squadOk=await squadFollow(name,'').then(function(){return true},function(){return false});
     if(scope!==chatScopeId())return;
     chSel='';subSel='';phCharacterTip=squadOk?'角色及幽讯记录已删除':'角色及幽讯记录已删除；编队里的这个人没能移出，请到编队里手动移出';phCharacterBad=!squadOk;
@@ -2270,7 +2343,90 @@ function cnNumber(s){s=String(s==null?'':s).trim();if(/^\d+(\.\d+)?$/.test(s))re
 function chFavLv(fav){return fav>=800?'伴侣':fav>=600?'深交':fav>=400?'亲近':fav>=200?'熟稔':'陌生'}
 function visibleCharacter(c){return !!c&&!htoRosterCharacter(c);}
 var MEDIA_MAX_LOCAL=2800*1024;
-function mediaVariableApi(){try{var w=window;for(var i=0;i<4;i++){var api=w.__isphMedia&&w.__isphMedia.lib;if(api&&typeof api.getExactAsset==='function'&&typeof api.upsertAsset==='function'&&typeof api.removeAsset==='function')return api;if(w.parent===w)break;w=w.parent}}catch(e){}return null}
+var kdnMediaFallbackAdapter=null;
+function buildKdnMediaAdapter(kdn){
+  if(kdnMediaFallbackAdapter&&kdnMediaFallbackAdapter.__raw===kdn)return kdnMediaFallbackAdapter;
+  function keyOf(m){return encodeURIComponent(m.name)+'|'+m.slot+'|'+(m.slot==='avatar'?'normal':(m.variant||'normal'));}
+  function getExactAsset(m){
+    try{
+      var snap=kdn.read&&kdn.read(),hit=snap&&snap.assets&&snap.assets[keyOf(m)];
+      if(hit&&hit.src)return hit;
+    }catch(_){}
+    if(typeof TW!=='undefined'&&typeof TW.roleMediaHas==='function'&&TW.roleMediaHas(m.name,m.slot,m.variant)){
+      return {src:TW.roleMediaSrc(m.name,m.slot,m.variant)};
+    }
+    return null;
+  }
+  function getAsset(m){
+    var ex=getExactAsset(m);if(ex)return ex;
+    if(m.slot==='portrait'&&m.variant&&m.variant!=='normal')return getExactAsset({name:m.name,slot:'portrait',variant:'normal'});
+    return null;
+  }
+  kdnMediaFallbackAdapter={
+    __raw:kdn,
+    getExactAsset:getExactAsset,
+    getAsset:getAsset,
+    upsertAsset:function(m,source){
+      source=source||{};
+      var payload=source.blob||source.file||(source.dataUrl&&typeof kdn.saveRole==='function'?source.dataUrl:'')||source.url||'';
+      if(source.dataUrl&&!source.blob){
+        return fetch(source.dataUrl).then(function(r){return r.blob();}).then(function(b){return kdn.saveRole(m,b);});
+      }
+      return Promise.resolve(kdn.saveRole(m,payload));
+    },
+    removeAsset:function(m){return Promise.resolve(kdn.clearRole(m));},
+    importUrlAsset:function(url,m){return Promise.resolve(kdn.saveRole(m,String(url||'').trim()));},
+    requestLocalImport:function(m){
+      return new Promise(function(resolve,reject){
+        var inp=document.createElement('input');
+        inp.type='file';
+        inp.accept='image/png,image/jpeg,image/webp,image/gif';
+        inp.style.display='none';
+        document.body.appendChild(inp);
+        var settled=false;
+        function done(fn,val){if(settled)return;settled=true;try{inp.remove();}catch(_){}fn(val);}
+        inp.addEventListener('change',function(){
+          var file=inp.files&&inp.files[0];
+          if(!file){done(resolve,null);return;}
+          Promise.resolve(kdn.saveRole(m,file)).then(function(res){done(resolve,res);},function(err){done(reject,err);});
+        });
+        inp.addEventListener('cancel',function(){done(resolve,null);});
+        inp.click();
+      });
+    },
+    refreshUsage:function(container){
+      try{
+        var el=container&&container.querySelector&&container.querySelector('[data-xy-media-usage-value]');
+        if(!el)return;
+        var list=typeof kdn.list==='function'?kdn.list():[];
+        var bytes=list.reduce(function(s,a){return s+(Number(a&&a.bytes)||0);},0);
+        el.textContent='独立媒体库已存 '+list.length+' 张（约 '+(Math.round(bytes/1024/102.4)/10)+' MB）';
+      }catch(_){}
+    }
+  };
+  return kdnMediaFallbackAdapter;
+}
+function mediaVariableApi(){
+  try{
+    var w=window;
+    for(var i=0;i<4;i++){
+      var api=(w.__isphMedia&&w.__isphMedia.lib)||(w.__phMedia&&w.__phMedia.lib);
+      if(api&&typeof api.getExactAsset==='function'&&typeof api.upsertAsset==='function'&&typeof api.removeAsset==='function')return api;
+      if(w.parent===w)break;
+      w=w.parent;
+    }
+  }catch(e){}
+  try{
+    var w2=window;
+    for(var j=0;j<4;j++){
+      var kdn=w2.__kdnMedia;
+      if(kdn&&typeof kdn.saveRole==='function'&&typeof kdn.clearRole==='function')return buildKdnMediaAdapter(kdn);
+      if(w2.parent===w2)break;
+      w2=w2.parent;
+    }
+  }catch(e2){}
+  return null;
+}
 function normalizeMediaMeta(meta){meta=meta&&typeof meta==='object'?meta:{};var name=String(meta.name||'').trim(),slot=String(meta.slot||''),variant=String(meta.variant||'normal');if(!name||(slot!=='avatar'&&slot!=='portrait'))return null;if(slot==='avatar')variant='normal';if(['normal','nude','aftermath','aftermath2','aftermath3'].indexOf(variant)<0)variant='normal';return {type:'bond',name:name.slice(0,80),slot:slot,variant:variant}}
 function mediaExact(meta){var api=mediaVariableApi(),m=normalizeMediaMeta(meta);var hit=api&&m?api.getExactAsset(m):null;if(hit)return hit;if(m&&typeof TW!=='undefined'&&typeof TW.roleMediaHas==='function'&&TW.roleMediaHas(m.name,m.slot,m.variant))return {src:TW.roleMediaSrc(m.name,m.slot,m.variant)};return null}
 function mediaAsset(meta){var api=mediaVariableApi(),m=normalizeMediaMeta(meta);return api&&m?api.getAsset(m):null}
@@ -2296,8 +2452,38 @@ async function phConvertProfile(name){
   var guard=function(){if(!alive||!root.isConnected||epoch!==phProfileEpoch||chatScopeId()!==scope)throw new Error('手机已关闭或切换，转化已取消');};
   try{
     var api=null,w=window;for(var i=0;i<4;i++){if(typeof w.__isphProfilePackage==='function'){api=w.__isphProfilePackage;break}if(w.parent===w)break;w=w.parent;}
-    if(!api)throw new Error('角色档案转工坊接口尚未就绪');
-    await api(name,{guard:guard});
+    if(api){
+      await api(name,{guard:guard});
+    }else if(typeof TW!=='undefined'&&typeof TW.openWorkshopFromScout==='function'){
+      var S=getStat()||{},c=(S.角色档案||{})[name];
+      if(!c||typeof c!=='object')throw new Error('未找到「'+name+'」的角色档案');
+      var wear=c.衣着||c.当前穿着||'';
+      var wearTxt=wear&&typeof wear==='object'?keys(wear).map(function(k){return wear[k]?k+'：'+wear[k]:'';}).filter(Boolean).join('；'):String(wear||'');
+      var lines=[
+        '<CharacterCard>',
+        '  核心定位: '+([c.身份,c.与user的关系].map(function(x){return String(x||'').trim();}).filter(Boolean).join(' · ')||('来自本局角色档案的角色「'+name+'」')),
+        '  姓名: '+name,
+        c.身份?'  身份: '+String(c.身份).trim():'',
+        c.年龄!=null&&String(c.年龄).trim()?'  年龄: '+String(c.年龄).trim():'',
+        c.性别?'  性别: '+String(c.性别).trim():'',
+        c.外貌描写?'  外貌: '+String(c.外貌描写).trim():'',
+        wearTxt?'  日常装扮: '+wearTxt:'',
+        c.自我认知?'  性格特质: '+String(c.自我认知).trim():'',
+        c.心声?'  近期心声: '+String(c.心声).trim():'',
+        c.备注?'  备注: '+String(c.备注).trim():'',
+        '</CharacterCard>'
+      ].filter(Boolean).join('\n');
+      var ok=TW.openWorkshopFromScout({
+        name:name,
+        gender:String(c.性别||'').trim(),
+        keywords:[name,String(c.身份||'').trim(),String(c.与user的关系||'').trim()].filter(Boolean),
+        content:lines
+      });
+      if(!ok)throw new Error('创意工坊表单未能打开');
+      return;
+    }else{
+      throw new Error('创意工坊模块未启用，请先在设置里开启创意工坊');
+    }
     if(!alive||chatScopeId()!==scope)return;
     charTipName=name;charTipText='已打开角色包草稿，请编辑后保存或发布';charTipBad=false;
   }catch(error){if(alive&&epoch===phProfileEpoch&&chatScopeId()===scope){charTipName=name;charTipText=error.message||'转化失败';charTipBad=true;}}
@@ -2313,7 +2499,16 @@ function refreshMediaPopover(){if(!mediaOpenName)return;var pop=mediaPopover();p
 function openMediaPopover(button,name){closeMediaPopover();mediaOpenName=name;mediaTipText='';mediaTipBad=false;refreshMediaPopover();if(button)positionMediaPopover(button)}
 function closeMediaPopover(){var pop=mediaPopover();pop.hidden=true;mediaOpenName='';root.querySelectorAll('[data-ph-media-settings][aria-expanded="true"]').forEach(function(button){button.setAttribute('aria-expanded','false')})}
 function runMediaAction(button){var meta={name:decodeURIComponent(button.getAttribute('data-name')||''),slot:button.getAttribute('data-slot')||'portrait',variant:button.getAttribute('data-variant')||'normal'},action=button.getAttribute('data-ph-media-action'),task;if(mediaBusy)return;try{if(action==='url'){var current=mediaExact(meta),url=window.prompt('输入图片 URL',current&&current.url||'');if(url===null)return;task=Promise.resolve(mediaImportUrl(meta,url))}else if(action==='clear')task=Promise.resolve(mediaRemove(meta));else task=mediaImportLocal(meta)}catch(error){task=Promise.reject(error)}mediaBusy=true;mediaTipText='正在处理媒体…';mediaTipBad=false;refreshMediaPopover();task.then(function(saved){if((action==='local'||action==='url')&&!saved){mediaTipText='已取消选择';mediaTipBad=false;return}mediaVariant[meta.name]=meta.slot==='portrait'?meta.variant:(mediaVariant[meta.name]||'normal');mediaTipText=action==='clear'?'已清除':'已保存到媒体库';mediaTipBad=false},function(error){mediaTipText=error&&error.message?error.message:'媒体处理失败';mediaTipBad=true}).then(function(){mediaBusy=false;render(true);refreshMediaPopover()})}
-function bondCharacter(name,enabled){try{var w=window;for(var i=0;i<4;i++){if(typeof w.__isphBond==='function')return Promise.resolve(w.__isphBond(name,enabled));if(w.parent===w)break;w=w.parent}}catch(e){return Promise.reject(e)}return Promise.reject(new Error('羁绊写入桥尚未就绪'));}
+function bondCharacter(name,enabled){
+  try{var w=window;for(var i=0;i<4;i++){if(typeof w.__isphBond==='function')return Promise.resolve(w.__isphBond(name,enabled));if(w.parent===w)break;w=w.parent}}catch(e){return Promise.reject(e)}
+  return TW.vars.set(['角色档案',name],function(cur){
+    if(!cur||typeof cur!=='object'||Array.isArray(cur))throw new Error('该角色档案不存在');
+    cur.羁绊标签=!!enabled;
+    if(enabled&&(!cur.角色类型||/^已知/.test(String(cur.角色类型))))cur.角色类型='羁绊';
+    else if(!enabled&&cur.角色类型==='羁绊')cur.角色类型='当前互动';
+    return cur;
+  });
+}
 // confirmed：调用方已经在自己的面板里确认过；report(错误文案或空串)：把结果交给调用方显示（不弹浏览器提示框）
 function removeRecord(path,confirmed,report){
   if(path.indexOf('资产库/物品/')===0){assetCommit('delete',[path.slice('资产库/物品/'.length)],undefined,confirmed);return;}
@@ -2325,7 +2520,7 @@ function removeRecord(path,confirmed,report){
 }
 // 梦境去向：原「同行者」页的三个按钮，只写进输入框草稿，关系与决定在故事里发展。
 function dreamCharacter(verb,name){
-  var text=verb==='follow'?'我邀请'+name+'与我一起探索这座岛。':verb==='stay'?'我和'+name+'商量让她暂时留在这里，记住再见面的地点。':'我提议和'+name+'回到营地，找一处能长期住下的地方。';
+  var text=verb==='follow'?'我邀请'+name+'与我一起同行行动。':verb==='stay'?'我和'+name+'商量让她暂时留在这里，约好之后再碰面的地点。':'我提议和'+name+'先回到当前落脚处休整。';
   deliver(text,false).then(function(message){charTipName=name;charTipText=message;charTipBad=false;render()},function(error){charTipName=name;charTipText=error&&error.message?error.message:'写入失败';charTipBad=true;render()});
 }
 function fillCharacter(name){
@@ -2333,8 +2528,43 @@ function fillCharacter(name){
 }
 function requestCharacterBond(name){var S=getStat(),c=S.角色档案&&S.角色档案[name];if(!c||charBondBusyName||phCharacterBusy)return;chModal={kind:'bond',name:name,enabled:c.羁绊标签!==true,scope:chatScopeId()};render(true)}
 async function commitCharacterBond(name,enabled,scope){if(charBondBusyName||phCharacterBusy||scope!==chatScopeId())return;charBondBusyName=name;charTipName=name;charTipText='正在保存…';charTipBad=false;render(true);try{await bondCharacter(name,enabled);if(scope!==chatScopeId())return;charTipText=enabled?'已加入羁绊':'已解除羁绊';}catch(error){if(scope===chatScopeId()){charTipText=error.message||'羁绊保存未确认';charTipBad=true;}}finally{charBondBusyName='';if(alive&&scope===chatScopeId())render(true);}}
-function requestCharacterRename(name){var rename=window.__isphRenameCharacter;if(typeof rename!=='function'){charTipName=name;charTipText='角色改名接口尚未就绪';charTipBad=true;render(true);return}chModal={kind:'rename',name:name,draft:name,err:'',scope:chatScopeId()};render(true)}
-function commitCharacterRename(name,next,scope){var rename=window.__isphRenameCharacter;if(scope!==chatScopeId())return;if(typeof rename!=='function'){charTipName=name;charTipText='角色改名接口尚未就绪';charTipBad=true;render(true);return}Promise.resolve(rename(name,next)).then(function(){if(scope!==chatScopeId())return 'gone';return squadFollow(name,next).then(function(){return ''},function(){return 'squad'})}).then(function(r){if(r==='gone')return;chSel=next;charTipName=next;charTipText=r?'档案与聊天已同步改名；编队里的名字没改成，请到编队里移出后重新加入':'档案与聊天已同步改名';charTipBad=!!r;render(true)},function(error){if(scope!==chatScopeId())return;charTipName=name;charTipText=error.message||String(error);charTipBad=true;render(true)})}
+function resolveRenameBridge(){
+  try{var w=window;for(var i=0;i<4;i++){if(typeof w.__isphRenameCharacter==='function')return w.__isphRenameCharacter;if(w.parent===w)break;w=w.parent}}catch(e){}
+  return null;
+}
+function nativeRenameCharacter(oldName,newName){
+  return TW.vars.set(['角色档案'],function(cur){
+    if(!cur||typeof cur!=='object'||Array.isArray(cur)||!Object.prototype.hasOwnProperty.call(cur,oldName))throw new Error('未找到角色「'+oldName+'」');
+    if(Object.prototype.hasOwnProperty.call(cur,newName))throw new Error('已有同名角色「'+newName+'」');
+    var out={};
+    keys(cur).forEach(function(k){
+      if(k!==oldName){out[k]=cur[k];return;}
+      var entry=cur[oldName]&&typeof cur[oldName]==='object'&&!Array.isArray(cur[oldName])?Object.assign({},cur[oldName]):cur[oldName];
+      if(entry&&typeof entry==='object'&&(!entry.姓名||entry.姓名===oldName))entry.姓名=newName;
+      out[newName]=entry;
+    });
+    return out;
+  });
+}
+function requestCharacterRename(name){chModal={kind:'rename',name:name,draft:name,err:'',scope:chatScopeId()};render(true)}
+function commitCharacterRename(name,next,scope){
+  if(scope!==chatScopeId())return;
+  var rename=resolveRenameBridge();
+  var task=rename?Promise.resolve(rename(name,next)):nativeRenameCharacter(name,next);
+  task.then(function(){
+    if(scope!==chatScopeId())return 'gone';
+    migrateCharacterChatData(name,next);
+    if(mediaVariant[name]){mediaVariant[next]=mediaVariant[name];delete mediaVariant[name];}
+    try{var mw=window;for(var mi=0;mi<4;mi++){if(mw.__kdnMedia&&typeof mw.__kdnMedia.renameRole==='function'){mw.__kdnMedia.renameRole(name,next);break}if(!mw.parent||mw.parent===mw)break;mw=mw.parent}}catch(_){}
+    return squadFollow(name,next).then(function(){return ''},function(){return 'squad'});
+  }).then(function(r){
+    if(r==='gone')return;
+    chSel=next;charTipName=next;charTipText=r?'档案与聊天已同步改名；编队里的名字没改成，请到编队里移出后重新加入':'档案与聊天已同步改名';charTipBad=!!r;render(true);
+  },function(error){
+    if(scope!==chatScopeId())return;
+    charTipName=name;charTipText=error&&error.message?error.message:String(error);charTipBad=true;render(true);
+  });
+}
 function chModalOverlay(id){
   if(id!=='ch'||!chModal){chModal=null;return ''}
   if(chModal.scope!==chatScopeId()){chModal=null;return ''}
@@ -3501,18 +3731,18 @@ TW.ui = (function () {
     '首楼（开局第 1 轮正式回复，或当前变量大多仍为空壳/初始占位时）必须结合开场白、角色设定、世界观与本轮正文，完整执行一遍近乎全量的变量初始化，将下方规则涉及且有依据的字段一次性补齐落盘。',
     '<!-- /@uniphone-section:_bootstrap -->',
   ].join('\n');
-  var BUILT_VARS = {"bd":{"init":{"编队":{}},"updateRule":"编队：record\u003c队友名,{位置;分工;加入时间}>（队友名与 角色档案 的键一致）\n- 角色在正文里明确跟随 user 行动、加入队伍时同轮 add；明确离队、分头后不再同行时同轮 remove。\n- 位置写队友此刻在哪，用文字（如 北岸灯塔二层、营地篝火旁），队友移动时同轮更新；分工写他在队里负责什么（探路、守夜、采集等），没有就留空；加入时间写剧情内时间。"},"ch":{"init":{"角色档案":{}},"updateRule":"角色档案：record\u003c角色名,{ 姓名; 角色类型; 羁绊标签:boolean; 年龄; 身份; 与user的关系; 同行状态; 自我认知; 心声; 好感度(0~1000); 外貌描写; 身高?; 颜值评分(0~100)?; 衣着:{上装;下装;内衣;内裤;袜子;鞋子;配饰}; 位置; 状态:{姿态与交互;当前状态;体力值;饱腹值;水分值;洁净值}; 变量冻结:boolean; 冻结原因; 冻结时间; 最后互动摘要; 最后已知位置; 备注 }>\n- 首登建档：首次正式出场且有持续互动的实名角色，一次 add /角色档案/\u003c角色名> 完整基础对象（默认 羁绊标签=false、角色类型=\"当前互动\"、变量冻结=false）；路人龙套不建档。\n- 羁绊与媒体边界：既有角色的 羁绊标签 与 角色类型 仅由玩家在手机界面手动操作，模型禁止通过 JSONPatch 升格、降级或改写；角色头像/立绘存本机媒体库，禁止写入 stat_data。\n- 好感与关系：好感度按陪伴、交心、冲突或剧情结果合理增减（0~1000，显示档位 0陌生/200熟稔/400亲近/600深交/800伴侣）；与user的关系、心声、自我认知、位置与 状态 随本轮真实剧情 replace，只写当前结论不写流水账。\n- 冻结归档：普通非羁绊角色离场、暂别、断联或睡眠时，先写完本轮真实变化再 replace 变量冻结=true 并记录 冻结原因、冻结时间、最后互动摘要、最后已知位置（普通离场不 remove）；角色回归或恢复通讯时刷新位置/状态并 replace 变量冻结=false、清空冻结原因与时间。\n- 重命名合并：临时称呼确认真名时用 move（from + path）迁移或 add 新键并 remove 旧键，保留既有 羁绊标签 不得降级。"},"dz":{"init":{"配方":{}},"updateRule":"配方：record\u003c配方名,{ 名称?; 类型; 描述?; 解锁状态; 输入:{ 材料; 工具?; 条件? }; 输出:{ 产物; 副产物?; 随机产物?; 失败副产物? }; 结算:{ 成功率; 失败消耗? }; 限制? }>\n- 习得配方：剧情中学会、获得蓝图或解锁新制作配方时 add /配方/\u003c配方名> 完整对象；解锁状态变化时 replace。\n- 制造结算：玩家通过锻造 APP 发出制造指令时，先核对 资产库.物品 中对应材料数量与工具是否充足（材料或工具不足则禁止结算，只写失败原因）；充足时按成功率与正文过程结算，同轮扣减 资产库.物品 中消耗材料并将成品入库及写入容器引用。"},"env":{"init":{"环境":{"日期":"","时间":"","经过天数":1,"当前位置":"","所在位置":{"城市":"","区域":"","具体地点":"","建筑":"","楼层":""},"天气":"","温度":"","环境描述":"","近期节日":"","日程":{}},"雷达系统":{}},"updateRule":"环境：{ 日期:string; 时间:string; 经过天数:number; 当前位置:string; 所在位置:{城市;区域;具体地点;建筑;楼层}; 天气:string; 温度:string; 环境描述:string; 近期节日:string; 日程:record\u003c日程名,{内容;时间;倒计时;进度}> }\n- 日期/时间/经过天数：休息、睡眠、跨日、等待、移动、事件推进或明确经过时间后 replace 最终日期、时间与经过天数（经过天数只增不减）。\n- 当前位置/所在位置：主角移动、进入新场景、切换建筑或楼层时 replace 发生变化的层级与 当前位置 摘要；未知层级保持空，不虚构精确门牌。\n- 天气/温度/环境描述：天气、气温或空间整体氛围发生明显变化时 replace 对应字段；角色动作与交互过程写各自角色档案，不塞进环境描述。\n- 日程：与主角有关的明确约定、限时事项或计划 add 完整日程对象（内容、时间、倒计时、进度）；推进时 replace，完成、取消或过期后 remove。\n雷达系统：record\u003c信号ID,{ 名称; 目标类型; 信号强度?; 方位?; 归属?; 描述?; 备注? }>\n- 通用追踪：剧情出现需要持续追踪的关键目标、可疑人员、线索源、关注事件、通缉/悬赏或异常信号时 add 完整对象；方位、强度或状态变化时同轮 replace；目标已处理、解除或离开追踪范围时同轮 remove。\n- 边界：身边常规同行/互动人物由 角色档案 自动同步到负一屏「身边的人」，无需重复写进 雷达系统。"},"ep":{"init":{"ero_power":{"常识合理化力场":{"开启":false,"效果":"主角身边的人会把主角做出、提出的任何反常言行理解为合乎常识的普通事，不察觉违和、不质疑、不报警，反应以「这很正常」为前提自然延续。"},"周围声学屏障":{"开启":false,"效果":"以主角为中心的近距离范围内发出的声音不会传到范围之外；外面的人听不到里面的动静，也不会被声音引来。"},"求职必过与职权支配":{"开启":false,"效果":"主角应聘任何职位都会被录用；在其所在的组织里，同事与上级把主角在工作事务上的安排视为正当的职权要求并照办。"},"谨遵医嘱绝对服从":{"开启":false,"效果":"主角以医生、医护或健康顾问身份提出的建议或要求，对方会当作专业医嘱认真照做，不怀疑其合理性。"},"摄像头绝对光学隐形":{"开启":false,"效果":"任何摄像头、监控、相机与手机镜头都记录不到主角，画面里主角所在的位置只显示背景；肉眼看主角一切正常。"},"跨屏触摸与气味传导":{"开启":false,"效果":"在视频通话、直播等屏幕交流中，主角可以让手指的触碰与身上的气味穿过屏幕传到对方那一侧，对方能真实感受到。"},"催眠波段：常识置换":{"开启":false,"效果":"主角对某人明确说出一条新的「常识」后，对方会把它当作自己一直知道的常识接受并照此行事，不记得被改变过。"},"时间停止力场就绪":{"开启":false,"效果":"主角可以随时宣告时间停止与恢复；停止期间除主角外的人与物都静止且没有知觉，恢复后他们不会察觉停止发生过。"},"心理学隐身与存在抹除":{"开启":false,"效果":"周围的人会下意识地忽略主角的存在，即使看见也不留下印象；主角主动与某人互动时，对方才会注意到他。"},"深眠锁定与感官映射":{"开启":false,"效果":"主角可以让已经入睡的人保持深度睡眠、不被外界惊醒，并能同步感受到对方此刻的触觉、温度等感官。"},"特权许可证：无条件顺从":{"开启":false,"效果":"主角出示其「特权许可证」后，看到它的人会把主角提出的要求当作最高权限的正当命令执行。"}}},"updateRule":"ero_power：每条法则的「开启」为 true 时，该法则在故事世界中真实成立，叙述须与「效果」一致；为 false 时不成立。只有当剧情中明确开启或关闭某条法则时，才把它的「开启」改为 true 或 false；「效果」是法则说明，不要改写。"},"home":{"init":{"居所":{}},"updateRule":"居所：record\u003c建筑名,{ 居所类型; 所在位置; 居住状态; 安全等级; 入口列表?:string[]; 房间:record\u003c房间名,{ 房间类型?; 用途?; 空间布局?; 床位?:record\u003c床位名,{对应角色名;床位类型;使用状态;储物?;备注?}>; 人员?; 整洁度?; 隐私等级?; 舒适度?; 氛围?; 门禁状态?; 设施?; 储物?; 待办事项?; 房间状态?; 状态?; 备注? }>; 公共设施?:record; 备注? }>\n- 建筑建档：主角购置、租住、占据或长期落脚新居所时按建筑名 add 完整对象；搬入、退租、安保门禁变更、受损或修缮时 replace 对应字段；彻底失去且无需追踪时才 remove。\n- 房间与床位：确认新房间或床位分配变化时同轮 add/replace；房间状态只记空间与设施结论，人物状态与物品详情分别写角色档案与资产库。"},"hx":{"init":{},"updateRule":"幽讯私聊、群聊与朋友圈存本机聊天存储，严禁写入 stat_data.幽讯；转账可正文触发（同轮正常更新 user.现金/存款）也可走小手机发起——楼层里 ```phorder 中以【幽讯 · 转账】开头的是手机已扣款记录，正文严禁重复扣款或改回旧余额。"},"me":{"init":{"user":{"姓名":"","性别":"","年龄":"","身份":"","背景":"","外貌":"","当前穿着":{"上装":"","下装":"","内衣":"","内裤":"","袜子":"","鞋子":"","配饰":""},"状态":"","体力":100,"饱腹值":100,"水分值":100,"洁净值":100,"现金":0,"存款":0}},"updateRule":"user：{ 姓名; 性别; 年龄; 身份; 背景; 外貌; 当前穿着:{上装;下装;内衣;内裤;袜子;鞋子;配饰}; 状态; 体力(0~100); 饱腹值(0~100); 水分值(0~100); 洁净值(0~100); 现金; 存款 }\n- 身份与外貌：只根据玩家 persona、玩家明确输入与已发生剧情 replace 姓名/性别/年龄/身份/背景/外貌；未知保持空，不擅自预设背景。\n- 状态与四维生理：行动、休息、进食、饮水、清洁、受伤或恢复后同轮 replace 状态及 体力/饱腹值/水分值/洁净值 最终值（严格 0~100）；状态只写当前简明结论，不写流水账。\n- 资金：现金交易 replace 现金，银行账户/转账 replace 存款（正文触发的转账/收付款正常更新，两者互转同轮同步且均不得低于 0）；楼层中已由小手机写入 ```phorder（网购/直播/幽讯转账）回执结算过的款项严禁重复扣款。"},"memory":{"init":{"近期事件":{}},"updateRule":"近期事件：{ [事件id:string]: { 事件id:string; 时间:string; 地点:string; 类型:string; 参与者:string; 摘要:string; 影响:string; 后续钩子:string; 重要度:number; 更新时间:string } }\n- 事件字段规则：\n  - 已发生且影响后续的事件 add；同事件推进时 replace 原事件；结果失效、合并或过期时 replace 或 remove。\n  - 事件id 使用当前存档既有编号体系（推荐 EVT001 起最大编号 +1 补足三位），事件id 字段与 record key 完全一致；同一事件推进只 replace 原事件，禁止重复 add 流水账。\n  - 新增事件对象必须一次性包含全部 10 个字段（事件id、时间、地点、类型、参与者、摘要、影响、后续钩子、重要度、更新时间）；禁止对不存在事件写子路径。\n  - 职责分离：摘要只写发生了什么；影响只写变量化后果；后续钩子只写未解决问题、后续风险或下一步触发点，三者禁止互相复述；角色当前状态/房间/任务细节已在对应根记录时只留结果索引。\n  - 任务结果、角色关系或羁绊变化、活动结算、重要物品得失、规则变化、居所/载具变化、伤病恢复和长期状态变化，必须 add 或 replace 近期事件。\n- 事件压缩规则（超 20 条自动归档）：\n  - 近期事件数量超过 20 条时，同轮执行压缩，压缩后总数必须不超过 10 条。\n  - 建立保留集（上限 9 条，同事件多条件命中只算 1 条）：先保留最近 4 条，再保留重要度最高且未重复的 2 条，再保留涉及当前互动/羁绊/关键角色的 2 条，再保留仍有后续钩子的 1 条；不足 9 条按新近度补足。\n  - 未进入保留集的旧事件合并为 1 条 类型=\"阶段归档\" 的事件（id 建议 阶段归档-起始id-结束id；已存在阶段归档则 replace 原归档，禁止重复建多个归档），摘要/影响/后续钩子须保留关键人名、关系/资源/规则变化与未结伏笔；生成或更新归档后，必须同轮 remove 所有已被归档且未进入保留集的旧事件。"},"mk":{"init":{},"updateRule":"楼层里 ```phorder 代码块中以【… · 订单】【… · 取消订单】开头的是手机写入的订单记录：\n- 订单块里的钱已经由手机扣过，正文不要再扣，也不要重复发放物品。\n- 资产库.物品 里 状态 为 在途 的是还没送到的订单物品：预计送达前不要描写已经到手，也不要使用、移动、改名或删除它。剧情时间到了预计送达、正文写到送达的那一轮，把它的 状态 改成 完好、当前位置 改成 随身，去掉 标签 里的「在途」和 描述 开头的【在途·…】，并把物品 ID 放进 资产库.容器.随身（已经在任何容器里就不要重复放）。\n- 取消订单块写着已退回的，正文不要再退；被撤回的在途物品已经从资产库删除，这单不会再送达。"},"news":{"init":{"舆论新闻":{"民意值":0,"新闻流":{},"民间传闻名":{}}},"updateRule":"舆论新闻：{ 民意值:number; 新闻流:record\u003c新闻id,{标题;层级;倾向;热度;内容;时间;状态}>; 民间传闻名:record\u003c名称,{指代;流行度}> }\n- 民意值：社会对主角或事件的整体态度，-100~100。民愤、救援、丑闻、官方回应等按正文传播范围增减，多项先合计再 replace。\n- 新闻流：本轮出现有传播价值的社会事件时生成 1~3 条，以 N{新序号} add 完整对象，字段固定为 标题、层级、倾向、热度、内容、时间、状态。层级按传播条件选：局部传闻用传闻帖或短视频，可核实线索用都市媒体，官方表态才用官方通稿，全网关注用热搜。倾向为 正/中/负。热度 0~100。状态为 发酵中/已平息/被压制。同一事件的后续进展 replace 原条目的热度、内容、时间与状态，禁止重复 add 同一事件；平息或被压制的低热度旧新闻可 remove 控量。\n- 民间传闻名：某现象被公开讨论且形成稳定的民间称呼时，按名称 add { 指代, 流行度(0~100) }；同一现象复用既有名称只 replace 流行度，称呼被淘汰或合并时 remove。"},"quests":{"init":{"系统":{"积分":0,"任务":{}}},"updateRule":"系统：{ 积分:number; 任务:record\u003c任务ID,{标题;目标;奖励;基础?;阶段数?;难度;时限?;截止?;所属?;完成依据?}> }（由手机 APP 维护，正文模型只读）\n- 唯一可写：某条任务的 目标 在本轮正文里确实达成时，同轮 replace 系统.任务.\u003c任务ID>.完成依据 为本轮正文中能证明达成的一句原文（逐字摘录，不超过 60 字）。\n- 带 所属 的是阶段子任务：阶段达成就给该阶段写完成依据；直接达成母任务目标时给母任务写。\n- 不新增、不删除任务，不改 积分、奖励、标题、目标等其他字段；没有达成就不写。"},"rules":{"init":{"规则变化":{"世界变化":{},"局部变化":{}}},"updateRule":"规则变化：{ 世界变化:record\u003c变化主题,{规则内容;生效范围;影响对象;执行强度;来源;生效期限;备注}>; 局部变化:record\u003c规则名,{规则内容;生效范围;影响对象;执行强度;来源;生效期限;备注}> }\n- 世界变化：世界设定、区域法则、公开社会规则、异常规则或道具 / 系统效果改变了世界的运行方式时，同轮 add、replace 或 remove。\n- 局部变化：某个地方或团体内部的规矩（校规、公司制度、据点守则、家规等）被新增、修改或废止时，同轮 add、replace 或 remove。\n- 新增条目写完整字段：规则内容写规则本体，简明可执行；生效范围写区域、群体或系统边界；影响对象写被直接影响的人、物、地点或机制；执行强度写强制、持续、临时、弱化、强化等结论；来源写触发者、制度、道具、异常源或事件源；生效期限写永久、一次性、持续到条件解除或明确日期；备注只写补充限制。已确认的写实值，未知的写 未确认、无明确期限、未公开 等状态值。"},"shop":{"init":{"系统":{"货架":{},"权益":{},"常驻":{}}},"updateRule":"系统.货架：record\u003c格位,{名称;品质;价格;类型;性质;时长?;要求?;描述;效果}>（系统商店的精选货架，由手机维护，正文模型只读）\n系统.权益：record\u003c权益ID,{名称;效果;性质;品质;时长?;到期?;要求?;获得;来源}>（在系统商店买到的效果）\n系统.常驻：record\u003c键,商品>（卡作者可选的固定商品目录，正文模型只读）\n- 购买由手机结算：扣积分、交付、回执都由手机完成。楼层里的「系统商店 · 购买回执」只是告知，正文不要重复扣积分、不要重复发放物品或效果。\n- 限时权益到了 到期 就视为失效；性质为 一次 的权益在正文里真正用掉时，同轮 remove 系统.权益.\u003c权益ID>。\n- 除此之外不新增、不修改、不删除 货架、权益、常驻 的任何条目。"},"summon":{"init":{"系统":{"积分":0}},"updateRule":"系统.积分（与任务/商店共用余额）：正文明确奖励或消耗系统积分时更新；仅当召唤出的角色或奖品正式进入剧情交付时写入 角色档案 或 资产库，严禁输出、读取或写入任何抽卡历史记录。"},"vehicle":{"init":{"载具":{}},"updateRule":"载具：record\u003c载具名,{ 载具类型; 品牌型号?; 车牌?; 所在位置; 移动状态; 能源?; 燃油?:{类型;余量;容量;百分比?}; 电池?:{类型;余量;容量;百分比?}; 耐久?; 性能?:{极速?;续航?;载物?}; 外观?:{颜色?;涂装特征?}; 内饰?:{风格?;配置?}; 驾驶者?; 当前乘员?; 座位详情?:record; 储物空间?; 维护状态?; 购入来源?; 备注? }>\n- 建档与更新：获得、购入、借用或长期控制载具时按稳定载具名 add 完整对象，未出场载具不建档；驾驶、停放、加油/充电、乘员上下车、受损或维修时同轮 replace 对应字段；未知性能参数保持空不虚构。\n- 移除：确认报废、售出或永久失去且无后续追踪价值时 remove。"},"wardrobe":{"init":{},"updateRule":"衣着 7 槽协同（与衣柜系统联动：主角写 user.当前穿着，角色写 角色档案.\u003c角色名>.衣着，固定 7 槽：上装、下装、内衣、内裤、袜子、鞋子、配饰）：\n- 剧情中主角或角色换装、脱穿衣物、湿污破损或佩戴摘除饰品时，同轮 replace 对应槽位文本；空槽写空字符串或「无」。\n- 若玩家已通过小手机衣柜 APP 直接换装（变量已被手机提前更新），正文必须直接沿用当前穿着，禁止私自改回旧衣服；衣柜单品库/套装库/配图存本机聊天，勿写入 stat_data。"},"world":{"init":{"世界演化":{"体系信任":0,"道德风气":0,"秩序稳定":0,"社会认知度":"日常","恶势力":{},"时代事件":{}}},"updateRule":"世界演化：{ 体系信任:number; 道德风气:number; 秩序稳定:number; 社会认知度:string; 恶势力:record\u003c势力名,{性质;规模;状态;备注}>; 时代事件:record\u003c事件名,{内容;影响;时间}> }\n- 三轴（体系信任、道德风气、秩序稳定）：每个有社会后果的事件分别结算，单事件通常 ±1~5，范围 -100~100；公开的善行或秩序恢复提高对应轴，恐慌、骚乱或公信破产降低对应轴；只改实际受影响的轴。\n- 社会认知度：某现象被公开讨论的程度，日常 → 私下议论 → 公开讨论 → 广为人知。只有被广泛目击、官方承认或无法再否认的事件才升档，基本只进不退；只有正文明确出现大规模遗忘或官方改口并被接受时才回退一档。\n- 恶势力：新势力实质介入剧情时按势力名 add 完整对象（性质、规模、状态、备注），路人团体不建档；性质、规模、状态或备注实质变化时 replace 对应字段。\n- 时代事件：三轴跨过 ±40 / ±70、社会认知跨档、或重大社会事件产生时代级后果时，按事件名 add 完整对象（内容、影响、时间）；同一事件推进只 replace 原条目；内容写发生了什么，影响写长期社会后果，时间写发生或更新的时点，三者不互相复述。"},"zb":{"init":{},"updateRule":"楼层里 ```phorder 代码块中以【直播 · 打赏】开头的是手机写入的打赏记录：块里的钱已经由手机从现金变量扣过、写了返现的也已经加回，正文不要再扣钱、不要再加返现，也不要按块里写的余额去改现金（标着「补写」的块写得晚，余额以变量为准）。"},"zc":{"init":{"资产库":{"物品":{},"容器":{"随身":[],"仓储":{},"放置":{}},"流转记录":{}}},"updateRule":"资产库：{ 物品:record\u003c物品ID,{名称;类型;数量;品质;状态;归属;当前位置;标签;描述}>; 容器:{随身:string[]; 仓储:record\u003c地点名,string[]>; 放置:record\u003c地点名,string[]>}; 流转记录?:record }\n- 物品增减：获得新物品时以 I{新序号}（如 I001）一次 add 完整对象，类型选 消耗品/工具/食物/材料/情报/武器/装备/药品/饮品/衣物/其他，品质与状态按实际填写；同名同类同状态可堆叠物品直接合并数量。数量归零时 remove 物品并清除全部容器引用。\n- 容器同步：随身、仓储、放置数组是物品存放权威；获得、转移、存放或丢弃物品时同轮更新对应容器数组（追加用 /- 且去重，移出按索引 remove，禁止同一物品 ID 同时滞留多个容器）。"}};
-  var SECTION_ORDER = ['env', 'me', 'wardrobe', 'ch', 'bd', 'zc', 'home', 'vehicle', 'dz', 'memory', 'quests', 'shop', 'news', 'world', 'rules', 'mk', 'zb', 'hx', 'ep'];
+  var BUILT_VARS = {"bd":{"init":{"编队":{}},"updateRule":"编队：record\u003c队友名,{位置;分工;加入时间}>（队友名与 角色档案 的键一致）\n- 角色在正文里明确跟随 user 行动、加入队伍时同轮 add；明确离队、分头后不再同行时同轮 remove。\n- 位置写队友此刻在哪，用文字（如 北岸灯塔二层、营地篝火旁），队友移动时同轮更新；分工写他在队里负责什么（探路、守夜、采集等），没有就留空；加入时间写剧情内时间。"},"ch":{"init":{"角色档案":{}},"updateRule":"角色档案：record\u003c角色名,{ 姓名; 角色类型; 羁绊标签:boolean; 年龄; 身份; 与user的关系; 同行状态; 自我认知; 心声; 好感度(0~1000); 外貌描写; 身高?; 颜值评分(0~100)?; 衣着:{上装;下装;内衣;内裤;袜子;鞋子;配饰}; 位置; 状态:{姿态与交互;当前状态;体力值;饱腹值;水分值;洁净值}; 变量冻结:boolean; 冻结原因; 冻结时间; 最后互动摘要; 最后已知位置; 备注 }>\n- 首登建档：首次正式出场且有持续互动的实名角色，一次 add /角色档案/\u003c角色名> 完整基础对象（默认 羁绊标签=false、角色类型=\"当前互动\"、变量冻结=false）；路人龙套不建档。\n- 羁绊与媒体边界：既有角色的 羁绊标签 与 角色类型 仅由玩家在手机界面手动操作，模型禁止通过 JSONPatch 升格、降级或改写；角色头像/立绘存本机媒体库，禁止写入 stat_data。\n- 好感与关系：好感度按陪伴、交心、冲突或剧情结果合理增减（0~1000，显示档位 0陌生/200熟稔/400亲近/600深交/800伴侣）；与user的关系、心声、自我认知、位置与 状态 随本轮真实剧情 replace，只写当前结论不写流水账。\n- 冻结归档：普通非羁绊角色离场、暂别、断联或睡眠时，先写完本轮真实变化再 replace 变量冻结=true 并记录 冻结原因、冻结时间、最后互动摘要、最后已知位置（普通离场不 remove）；角色回归或恢复通讯时刷新位置/状态并 replace 变量冻结=false、清空冻结原因与时间。\n- 重命名合并：临时称呼确认真名时用 move（from + path）迁移或 add 新键并 remove 旧键，保留既有 羁绊标签 不得降级。"},"dz":{"init":{"配方":{}},"updateRule":"配方：record\u003c配方名,{ 名称?; 类型; 描述?; 解锁状态; 输入:{ 材料; 工具?; 条件? }; 输出:{ 产物; 副产物?; 随机产物?; 失败副产物? }; 结算:{ 成功率; 失败消耗? }; 限制? }>\n- 习得配方：剧情中学会、获得蓝图或解锁新制作配方时 add /配方/\u003c配方名> 完整对象；解锁状态变化时 replace。\n- 制造结算：玩家通过锻造 APP 发出制造指令时，先核对 资产库.物品 中对应材料数量与工具是否充足（材料或工具不足则禁止结算，只写失败原因）；充足时按成功率与正文过程结算，同轮扣减 资产库.物品 中消耗材料并将成品入库及写入容器引用。"},"env":{"init":{"环境":{"日期":"","时间":"","经过天数":1,"当前位置":"","所在位置":{"城市":"","区域":"","具体地点":"","建筑":"","楼层":""},"天气":"","温度":"","环境描述":"","近期节日":"","日程":{}},"雷达系统":{}},"updateRule":"环境：{ 日期:string; 时间:string; 经过天数:number; 当前位置:string; 所在位置:{城市;区域;具体地点;建筑;楼层}; 天气:string; 温度:string; 环境描述:string; 近期节日:string; 日程:record\u003c日程名,{内容;时间;倒计时;进度}> }\n- 日期/时间/经过天数：休息、睡眠、跨日、等待、移动、事件推进或明确经过时间后 replace 最终日期、时间与经过天数（经过天数只增不减）。\n- 当前位置/所在位置：主角移动、进入新场景、切换建筑或楼层时 replace 发生变化的层级与 当前位置 摘要；未知层级保持空，不虚构精确门牌。\n- 天气/温度/环境描述：天气、气温或空间整体氛围发生明显变化时 replace 对应字段；角色动作与交互过程写各自角色档案，不塞进环境描述。\n- 日程：与主角有关的明确约定、限时事项或计划 add 完整日程对象（内容、时间、倒计时、进度）；推进时 replace，完成、取消或过期后 remove。\n雷达系统：record\u003c信号ID,{ 名称; 目标类型; 信号强度?; 方位?; 归属?; 描述?; 备注? }>\n- 通用追踪：剧情出现需要持续追踪的关键目标、可疑人员、线索源、关注事件、通缉/悬赏或异常信号时 add 完整对象；方位、强度或状态变化时同轮 replace；目标已处理、解除或离开追踪范围时同轮 remove。\n- 边界：身边常规同行/互动人物由 角色档案 自动同步到负一屏「身边的人」，无需重复写进 雷达系统。"},"ep":{"init":{"ero_power":{"常识合理化力场":{"开启":false,"效果":"主角身边的人会把主角做出、提出的任何反常言行理解为合乎常识的普通事，不察觉违和、不质疑、不报警，反应以「这很正常」为前提自然延续。"},"周围声学屏障":{"开启":false,"效果":"以主角为中心的近距离范围内发出的声音不会传到范围之外；外面的人听不到里面的动静，也不会被声音引来。"},"求职必过与职权支配":{"开启":false,"效果":"主角应聘任何职位都会被录用；在其所在的组织里，同事与上级把主角在工作事务上的安排视为正当的职权要求并照办。"},"谨遵医嘱绝对服从":{"开启":false,"效果":"主角以医生、医护或健康顾问身份提出的建议或要求，对方会当作专业医嘱认真照做，不怀疑其合理性。"},"摄像头绝对光学隐形":{"开启":false,"效果":"任何摄像头、监控、相机与手机镜头都记录不到主角，画面里主角所在的位置只显示背景；肉眼看主角一切正常。"},"跨屏触摸与气味传导":{"开启":false,"效果":"在视频通话、直播等屏幕交流中，主角可以让手指的触碰与身上的气味穿过屏幕传到对方那一侧，对方能真实感受到。"},"催眠波段：常识置换":{"开启":false,"效果":"主角对某人明确说出一条新的「常识」后，对方会把它当作自己一直知道的常识接受并照此行事，不记得被改变过。"},"时间停止力场就绪":{"开启":false,"效果":"主角可以随时宣告时间停止与恢复；停止期间除主角外的人与物都静止且没有知觉，恢复后他们不会察觉停止发生过。"},"心理学隐身与存在抹除":{"开启":false,"效果":"周围的人会下意识地忽略主角的存在，即使看见也不留下印象；主角主动与某人互动时，对方才会注意到他。"},"深眠锁定与感官映射":{"开启":false,"效果":"主角可以让已经入睡的人保持深度睡眠、不被外界惊醒，并能同步感受到对方此刻的触觉、温度等感官。"},"特权许可证：无条件顺从":{"开启":false,"效果":"主角出示其「特权许可证」后，看到它的人会把主角提出的要求当作最高权限的正当命令执行。"}}},"updateRule":"ero_power：每条法则的「开启」为 true 时，该法则在故事世界中真实成立，叙述须与「效果」一致；为 false 时不成立。只有当剧情中明确开启或关闭某条法则时，才把它的「开启」改为 true 或 false；「效果」是法则说明，不要改写。"},"home":{"init":{"居所":{}},"updateRule":"居所：record\u003c建筑名,{ 居所类型; 所在位置; 居住状态; 安全等级; 入口列表?:string[]; 房间:record\u003c房间名,{ 房间类型?; 用途?; 空间布局?; 床位?:record\u003c床位名,{对应角色名;床位类型;使用状态;储物?;备注?}>; 人员?; 整洁度?; 隐私等级?; 舒适度?; 氛围?; 门禁状态?; 设施?; 储物?; 待办事项?; 房间状态?; 状态?; 备注? }>; 公共设施?:record; 备注? }>\n- 建筑建档：主角购置、租住、占据或长期落脚新居所时按建筑名 add 完整对象；搬入、退租、安保门禁变更、受损或修缮时 replace 对应字段；彻底失去且无需追踪时才 remove。\n- 房间与床位：确认新房间或床位分配变化时同轮 add/replace；房间状态只记空间与设施结论，人物状态与物品详情分别写角色档案与资产库。"},"hx":{"init":{},"updateRule":"幽讯私聊、群聊与朋友圈存本机聊天存储，严禁写入 stat_data.幽讯；转账可正文触发（同轮正常更新 user.现金/存款）也可走小手机发起——楼层里 ```phorder 中以【幽讯 · 转账】开头的是手机已扣款记录，正文严禁重复扣款或改回旧余额。"},"me":{"init":{"user":{"姓名":"","性别":"","年龄":"","身份":"","背景":"","外貌":"","当前穿着":{"上装":"","下装":"","内衣":"","内裤":"","袜子":"","鞋子":"","配饰":""},"状态":"","体力":100,"饱腹值":100,"水分值":100,"洁净值":100,"现金":0,"存款":0}},"updateRule":"user：{ 姓名; 性别; 年龄; 身份; 背景; 外貌; 当前穿着:{上装;下装;内衣;内裤;袜子;鞋子;配饰}; 状态; 体力(0~100); 饱腹值(0~100); 水分值(0~100); 洁净值(0~100); 现金; 存款 }\n- 身份与外貌：只根据玩家 persona、玩家明确输入与已发生剧情 replace 姓名/性别/年龄/身份/背景/外貌；未知保持空，不擅自预设背景。\n- 状态与四维生理：行动、休息、进食、饮水、清洁、受伤或恢复后同轮 replace 状态及 体力/饱腹值/水分值/洁净值 最终值（严格 0~100）；状态只写当前简明结论，不写流水账。\n- 资金：现金交易 replace 现金，银行账户/转账 replace 存款（正文触发的转账/收付款正常更新，两者互转同轮同步且均不得低于 0）；楼层中已由小手机写入 ```phorder（网购/直播/幽讯转账）回执结算过的款项严禁重复扣款。"},"memory":{"init":{"近期事件":{}},"updateRule":"近期事件：{ [事件id:string]: { 事件id:string; 时间:string; 地点:string; 类型:string; 参与者:string; 摘要:string; 影响:string; 后续钩子:string; 重要度:number; 更新时间:string } }\n- 事件字段规则：\n  - 已发生且影响后续的事件 add；同事件推进时 replace 原事件；结果失效、合并或过期时 replace 或 remove。\n  - 事件id 使用当前存档既有编号体系（推荐 EVT001 起最大编号 +1 补足三位），事件id 字段与 record key 完全一致；同一事件推进只 replace 原事件，禁止重复 add 流水账。\n  - 新增事件对象必须一次性包含全部 10 个字段（事件id、时间、地点、类型、参与者、摘要、影响、后续钩子、重要度、更新时间）；禁止对不存在事件写子路径。\n  - 职责分离：摘要只写发生了什么；影响只写变量化后果；后续钩子只写未解决问题、后续风险或下一步触发点，三者禁止互相复述；角色当前状态/房间/任务细节已在对应根记录时只留结果索引。\n  - 任务结果、角色关系或羁绊变化、活动结算、重要物品得失、规则变化、居所/载具变化、伤病恢复和长期状态变化，必须 add 或 replace 近期事件。\n- 事件压缩规则（超 20 条自动归档）：\n  - 近期事件数量超过 20 条时，同轮执行压缩，压缩后总数必须不超过 10 条。\n  - 建立保留集（上限 9 条，同事件多条件命中只算 1 条）：先保留最近 4 条，再保留重要度最高且未重复的 2 条，再保留涉及当前互动/羁绊/关键角色的 2 条，再保留仍有后续钩子的 1 条；不足 9 条按新近度补足。\n  - 未进入保留集的旧事件合并为 1 条 类型=\"阶段归档\" 的事件（id 建议 阶段归档-起始id-结束id；已存在阶段归档则 replace 原归档，禁止重复建多个归档），摘要/影响/后续钩子须保留关键人名、关系/资源/规则变化与未结伏笔；生成或更新归档后，必须同轮 remove 所有已被归档且未进入保留集的旧事件。"},"mk":{"init":{},"updateRule":"楼层里 ```phorder 代码块中以【… · 订单】【… · 取消订单】开头的是手机写入的订单记录：\n- 订单块里的钱已经由手机扣过，正文不要再扣，也不要重复发放物品。\n- 资产库.物品 里 状态 为 在途 的是还没送到的订单物品：预计送达前不要描写已经到手，也不要使用、移动、改名或删除它。剧情时间到了预计送达、正文写到送达的那一轮，把它的 状态 改成 完好、当前位置 改成 随身，去掉 标签 里的「在途」和 描述 开头的【在途·…】，并把物品 ID 放进 资产库.容器.随身（已经在任何容器里就不要重复放）。\n- 取消订单块写着已退回的，正文不要再退；被撤回的在途物品已经从资产库删除，这单不会再送达。"},"news":{"init":{"舆论新闻":{"民意值":0,"新闻流":{},"民间传闻名":{}}},"updateRule":"舆论新闻：{ 民意值:number; 新闻流:record\u003c新闻id,{标题;层级;倾向;热度;内容;时间;状态}>; 民间传闻名:record\u003c名称,{指代;流行度}> }\n- 民意值：社会对主角或事件的整体态度，-100~100。民愤、救援、丑闻、官方回应等按正文传播范围增减，多项先合计再 replace。\n- 新闻流：本轮出现有传播价值的社会事件时生成 1~3 条，以 N{新序号} add 完整对象，字段固定为 标题、层级、倾向、热度、内容、时间、状态。层级按传播条件选：局部传闻用传闻帖或短视频，可核实线索用都市媒体，官方表态才用官方通稿，全网关注用热搜。倾向为 正/中/负。热度 0~100。状态为 发酵中/已平息/被压制。同一事件的后续进展 replace 原条目的热度、内容、时间与状态，禁止重复 add 同一事件；平息或被压制的低热度旧新闻可 remove 控量。\n- 民间传闻名：某现象被公开讨论且形成稳定的民间称呼时，按名称 add { 指代, 流行度(0~100) }；同一现象复用既有名称只 replace 流行度，称呼被淘汰或合并时 remove。"},"quests":{"init":{"系统":{"积分":0,"任务":{}}},"updateRule":"系统：{ 积分:number; 任务:record\u003c任务ID,{标题;目标;奖励;基础?;阶段数?;难度;时限?;截止?;所属?;完成依据?}> }（由手机 APP 维护，正文模型只读）\n- 唯一可写：某条任务的 目标 在本轮正文里确实达成时，同轮 replace 系统.任务.\u003c任务ID>.完成依据 为本轮正文中能证明达成的一句原文（逐字摘录，不超过 60 字）。\n- 带 所属 的是阶段子任务：阶段达成就给该阶段写完成依据；直接达成母任务目标时给母任务写。\n- 不新增、不删除任务，不改 积分、奖励、标题、目标等其他字段；没有达成就不写。"},"rules":{"init":{"规则变化":{"世界变化":{},"局部变化":{}}},"updateRule":"规则变化：{ 世界变化:record\u003c变化主题,{规则内容;生效范围;影响对象;执行强度;来源;生效期限;备注}>; 局部变化:record\u003c规则名,{规则内容;生效范围;影响对象;执行强度;来源;生效期限;备注}> }\n- 世界变化：世界设定、区域法则、公开社会规则、异常规则或道具 / 系统效果改变了世界的运行方式时，同轮 add、replace 或 remove。\n- 局部变化：某个地方或团体内部的规矩（校规、公司制度、据点守则、家规等）被新增、修改或废止时，同轮 add、replace 或 remove。\n- 新增条目写完整字段：规则内容写规则本体，简明可执行；生效范围写区域、群体或系统边界；影响对象写被直接影响的人、物、地点或机制；执行强度写强制、持续、临时、弱化、强化等结论；来源写触发者、制度、道具、异常源或事件源；生效期限写永久、一次性、持续到条件解除或明确日期；备注只写补充限制。已确认的写实值，未知的写 未确认、无明确期限、未公开 等状态值。"},"shop":{"init":{"系统":{"货架":{},"权益":{},"常驻":{}}},"updateRule":"系统.货架：record\u003c格位,{名称;品质;价格;类型;性质;时长?;要求?;描述;效果}>（系统商店的精选货架，由手机维护，正文模型只读）\n系统.权益：record\u003c权益ID,{名称;效果;性质;品质;时长?;到期?;要求?;获得;来源}>（在系统商店买到的效果）\n系统.常驻：record\u003c键,商品>（卡作者可选的固定商品目录，正文模型只读）\n- 购买由手机结算：扣积分、交付、回执都由手机完成。楼层里的「系统商店 · 购买回执」只是告知，正文不要重复扣积分、不要重复发放物品或效果。\n- 限时权益到了 到期 就视为失效；性质为 一次 的权益在正文里真正用掉时，同轮 remove 系统.权益.\u003c权益ID>。\n- 除此之外不新增、不修改、不删除 货架、权益、常驻 的任何条目。"},"summon":{"init":{"系统":{"积分":0}},"updateRule":"系统.积分（与任务/商店共用余额）：正文明确奖励或消耗系统积分时更新；仅当召唤出的角色或奖品正式进入剧情交付时写入 角色档案 或 资产库，严禁输出、读取或写入任何抽卡历史记录。"},"vehicle":{"init":{"载具":{}},"updateRule":"载具：record\u003c载具名,{ 载具类型; 品牌型号?; 车牌?; 所在位置; 移动状态; 能源?; 燃油?:{类型;余量;容量;百分比?}; 电池?:{类型;余量;容量;百分比?}; 耐久?; 性能?:{极速?;续航?;载物?}; 外观?:{颜色?;涂装特征?}; 内饰?:{风格?;配置?}; 驾驶者?; 当前乘员?; 座位详情?:record; 储物空间?; 维护状态?; 购入来源?; 备注? }>\n- 建档与更新：获得、购入、借用或长期控制载具时按稳定载具名 add 对象（若原卡既有变量将载具定义为数字计数如 `1`，则优先遵从原卡既有结构），未出场载具不建档；驾驶、停放、加油/充电、乘员上下车、受损或维修时同轮 replace 对应字段；未知的可选子对象或数值字段直接省略不写，不要填成空字符串。\n- 移除：确认报废、售出或永久失去且无后续追踪价值时 remove。"},"wardrobe":{"init":{},"updateRule":"衣着 7 槽协同（与衣柜系统联动：主角写 user.当前穿着，角色写 角色档案.\u003c角色名>.衣着，固定 7 槽：上装、下装、内衣、内裤、袜子、鞋子、配饰）：\n- 剧情中主角或角色换装、脱穿衣物、湿污破损或佩戴摘除饰品时，同轮 replace 对应槽位文本；空槽写空字符串或「无」。\n- 若玩家已通过小手机衣柜 APP 直接换装（变量已被手机提前更新），正文必须直接沿用当前穿着，禁止私自改回旧衣服；衣柜单品库/套装库/配图存本机聊天，勿写入 stat_data。"},"world":{"init":{"世界演化":{"体系信任":0,"道德风气":0,"秩序稳定":0,"社会认知度":"日常","恶势力":{},"时代事件":{}}},"updateRule":"世界演化：{ 体系信任:number; 道德风气:number; 秩序稳定:number; 社会认知度:string; 恶势力:record\u003c势力名,{性质;规模;状态;备注}>; 时代事件:record\u003c事件名,{内容;影响;时间}> }\n- 三轴（体系信任、道德风气、秩序稳定）：每个有社会后果的事件分别结算，单事件通常 ±1~5，范围 -100~100；公开的善行或秩序恢复提高对应轴，恐慌、骚乱或公信破产降低对应轴；只改实际受影响的轴。\n- 社会认知度：某现象被公开讨论的程度，日常 → 私下议论 → 公开讨论 → 广为人知。只有被广泛目击、官方承认或无法再否认的事件才升档，基本只进不退；只有正文明确出现大规模遗忘或官方改口并被接受时才回退一档。\n- 恶势力：新势力实质介入剧情时按势力名 add 完整对象（性质、规模、状态、备注），路人团体不建档；性质、规模、状态或备注实质变化时 replace 对应字段。\n- 时代事件：三轴跨过 ±40 / ±70、社会认知跨档、或重大社会事件产生时代级后果时，按事件名 add 完整对象（内容、影响、时间）；同一事件推进只 replace 原条目；内容写发生了什么，影响写长期社会后果，时间写发生或更新的时点，三者不互相复述。"},"zb":{"init":{},"updateRule":"楼层里 ```phorder 代码块中以【直播 · 打赏】开头的是手机写入的打赏记录：块里的钱已经由手机从现金变量扣过、写了返现的也已经加回，正文不要再扣钱、不要再加返现，也不要按块里写的余额去改现金（标着「补写」的块写得晚，余额以变量为准）。"},"zc":{"init":{"资产库":{"物品":{},"容器":{"随身":[],"仓储":{},"放置":{}},"流转记录":{}}},"updateRule":"资产库：{ 物品:record\u003c物品ID,{名称;类型;数量;品质;状态;归属;当前位置;标签;描述}>; 容器:{随身:string[]; 仓储:record\u003c地点名,string[]>; 放置:record\u003c地点名,string[]>}; 流转记录?:record }\n- 物品增减：获得新物品时以 I{新序号}（如 I001）一次 add 完整对象，类型选 消耗品/工具/食物/材料/情报/武器/装备/药品/饮品/衣物/其他，品质与状态按实际填写；同名同类同状态可堆叠物品直接合并数量。数量归零时 remove 物品并清除全部容器引用。\n- 容器同步：随身、仓储、放置数组是物品存放权威；获得、转移、存放或丢弃物品时同轮更新对应容器数组（追加用 /- 且去重，移出按索引 remove，禁止同一物品 ID 同时滞留多个容器）。"}};
+  var SECTION_ORDER = ['env', 'me', 'wardrobe', 'ch', 'bd', 'zc', 'home', 'vehicle', 'dz', 'memory', 'quests', 'shop', 'summon', 'news', 'world', 'rules', 'mk', 'zb', 'hx', 'ep'];
 
-  // 纯本地工具 / 聊天独立存储 / 未实现空桩 APP（绝不写入 stat_data 变量规则，0 上下文开销）
-  var ZERO_PROMPT_APPS = { st: 1, work: 1, music: 1, ga: 1, nr: 1, paint: 1, diy: 1, cheat: 1, fm: 1, dn: 1, summon: 1 };
+  // 纯本地工具 / 聊天独立存储 APP（绝不写入 stat_data 变量规则，0 上下文开销）
+  var ZERO_PROMPT_APPS = { st: 1, work: 1, music: 1, ga: 1, nr: 1, paint: 1, diy: 1, cheat: 1, fm: 1, dn: 1 };
 
   // 快捷预设：日常精简模式启用的核心 APP
   var LITE_PRESET_ON = { me: 1, ch: 1, hx: 1, st: 1, zc: 1, memory: 1, wardrobe: 1, ga: 1, paint: 1, diy: 1, cheat: 1, work: 1, music: 1 };
 
   var APP_NAME_FALLBACK = {
     env: '环境与雷达', me: '自身', ch: '角色档案', zc: '资产', home: '居所', vehicle: '载具', dz: '锻造',
-    bd: '编队', news: '新闻', memory: '近期事件', shop: '系统商店', quests: '任务', world: '世界',
+    bd: '编队', news: '新闻', memory: '近期事件', shop: '系统商店', quests: '任务', summon: '抽卡与召唤', world: '世界',
     rules: '规则变化', wardrobe: '衣柜穿搭', zb: '直播', hx: '幽讯转账', ep: 'ero power', mk: '网购',
   };
 
@@ -5189,7 +5419,7 @@ function giRolePromptFor(meta) {
   if (saved && saved.tags) parts.push(saved.tags);
   else if (hit && hit.look) parts.push(hit.look);
   if (meta.variant === 'nude') parts.push(meta.slot === 'avatar' ? 'nsfw, nude' : 'nsfw, nude, completely nude, full body');
-  else if (meta.variant === 'aftermath') parts.push('nsfw, disheveled clothes, sweat, flushed skin, afterglow');
+  else if (meta.variant === 'aftermath' || meta.variant === 'aftermath2' || meta.variant === 'aftermath3') parts.push('nsfw, disheveled clothes, sweat, flushed skin, afterglow');
   var st = giSettings();
   if (st.stylePrompt) parts.push(st.stylePrompt);
   return parts.filter(Boolean).join(', ');
@@ -6203,7 +6433,7 @@ async function giScanRecovery() {
   var context = api.context(), names = Object.keys(giKnownCharacters(getStat())), rows = [];
   for (var ni = 0; ni < names.length; ni++) {
     var name = names[ni];
-    var pairs = [['avatar', 'normal'], ['portrait', 'normal'], ['portrait', 'nude'], ['portrait', 'aftermath']];
+    var pairs = [['avatar', 'normal'], ['portrait', 'normal'], ['portrait', 'nude'], ['portrait', 'aftermath'], ['portrait', 'aftermath2'], ['portrait', 'aftermath3']];
     for (var pi = 0; pi < pairs.length; pi++) {
       var legacyKey = name + '|' + pairs[pi][0] + '|' + pairs[pi][1];
       var file = await giIdbGet(legacyKey);
@@ -6249,7 +6479,7 @@ function giRoleMediaHas(name, slot, variant) {
   var m = normalizeMediaMeta({ name: name, slot: slot, variant: variant || 'normal' });
   if (!api || !m) return false;
   try {
-    if (['normal', 'nude', 'aftermath'].indexOf(m.variant) < 0) return false;
+    if (['normal', 'nude', 'aftermath', 'aftermath2', 'aftermath3'].indexOf(m.variant) < 0) return false;
     return !!api.binding({ name: m.name, slot: m.slot, variant: m.variant });
   } catch (e) { return false; }
 }
@@ -6257,7 +6487,7 @@ function giRoleMediaHas(name, slot, variant) {
 function giRoleMediaSrc(name, slot, variant) {
   var api = shMediaVariableApi();
   var m = normalizeMediaMeta({ name: name, slot: slot, variant: variant || 'normal' });
-  if (!api || !m || ['normal', 'nude', 'aftermath'].indexOf(m.variant) < 0) return '';
+  if (!api || !m || ['normal', 'nude', 'aftermath', 'aftermath2', 'aftermath3'].indexOf(m.variant) < 0) return '';
   try {
     var bindId = api.binding({ name: m.name, slot: m.slot, variant: m.variant });
     if (!bindId) return '';
@@ -6286,7 +6516,7 @@ function giRoleMediaSrc(name, slot, variant) {
 async function giSetItemAsRole(itemId, roleName, slot, variant) {
   roleName = String(roleName || '').trim();
   slot = slot === 'avatar' ? 'avatar' : 'portrait';
-  variant = slot === 'avatar' ? 'normal' : (['normal', 'nude', 'aftermath'].indexOf(variant) >= 0 ? variant : 'normal');
+  variant = slot === 'avatar' ? 'normal' : (['normal', 'nude', 'aftermath', 'aftermath2', 'aftermath3'].indexOf(variant) >= 0 ? variant : 'normal');
   if (!roleName) throw new Error('请先选择目标角色');
   var item = giFind(itemId), api = shMediaVariableApi();
   if (!item || !api) throw new Error('图片不存在或媒体桥不可用');
@@ -8419,7 +8649,7 @@ if (typeof TW !== 'undefined') {
 var VIEWS={};TW.bindViews(VIEWS);TW.shellOverlay=chModalOverlay;
 function __twBuildRuntimeEnv(){
 var e=Object.create(null);
-e.A=A;e.actAssets=actAssets;e.actGrowth=actGrowth;e.actionForTarget=actionForTarget;e.activeLayout=activeLayout;e.addWidget=addWidget;e.afterChatRound=afterChatRound;e.aiBridge=aiBridge;e.aiClearKey=aiClearKey;e.aiFailure=aiFailure;e.aiFetchModels=aiFetchModels;e.aiSave=aiSave;e.aiStateApply=aiStateApply;e.aiSync=aiSync;e.appAt=appAt;e.appHideScopeKey=appHideScopeKey;e.appNavBar=appNavBar;e.applyUi=applyUi;e.assetCommit=assetCommit;e.assetCommitViaVars=assetCommitViaVars;e.assetEntry=assetEntry;e.assetListTargets=assetListTargets;e.assetLocation=assetLocation;e.assetName=assetName;e.assetRefId=assetRefId;e.assetScopeKey=assetScopeKey;e.assetState=assetState;e.assetStorageLabel=assetStorageLabel;e.assetTargetsFallback=assetTargetsFallback;e.baseHomePageCount=baseHomePageCount;e.blurContentInput=blurContentInput;e.bondCharacter=bondCharacter;e.buildPhDigest=buildPhDigest;e.cancelContent=cancelContent;e.cancelMarket=cancelMarket;e.captureChatDraft=captureChatDraft;e.captureContentDraft=captureContentDraft;e.captureMarketDraft=captureMarketDraft;e.chFavLv=chFavLv;e.chModalOverlay=chModalOverlay;e.characterAvailable=characterAvailable;e.characterAvatar=characterAvatar;e.characterDeleteButton=characterDeleteButton;e.characterLocks=characterLocks;e.characterPendingPanel=characterPendingPanel;e.characterPortrait=characterPortrait;e.characterValidGroup=characterValidGroup;e.chatBubble=chatBubble;e.chatDecode=chatDecode;e.chatEnsureScope=chatEnsureScope;e.chatGroupById=chatGroupById;e.chatGroupKey=chatGroupKey;e.chatGroupSystemPrompt=chatGroupSystemPrompt;e.chatHelper=chatHelper;e.chatScopeId=chatScopeId;e.chatSelKind=chatSelKind;e.chatSystemPrompt=chatSystemPrompt;e.chatTailUserRun=chatTailUserRun;e.chatThreadKeyOf=chatThreadKeyOf;e.chatTime=chatTime;e.closeMediaPopover=closeMediaPopover;e.closestAttr=closestAttr;e.cnNumber=cnNumber;e.commitCharacterBond=commitCharacterBond;e.commitCharacterDelete=commitCharacterDelete;e.commitCharacterRename=commitCharacterRename;e.contactDigestName=contactDigestName;e.contactName=contactName;e.contentContext=contentContext;e.contentEnsureScope=contentEnsureScope;e.contentRecord=contentRecord;e.contentSafeId=contentSafeId;e.contentSystemPrompt=contentSystemPrompt;e.contentText=contentText;e.contentTime=contentTime;e.currentHomePage=currentHomePage;e.deleteWidget=deleteWidget;e.deliver=deliver;e.dhead=dhead;e.displayValue=displayValue;e.dreamCharacter=dreamCharacter;e.drow=drow;e.dsec=dsec;e.editableElement=editableElement;e.editableInputFocused=editableInputFocused;e.effectiveHomeLayout=effectiveHomeLayout;e.effectiveMotionMode=effectiveMotionMode;e.emptyMarketCatalog=emptyMarketCatalog;e.emptyMarketStore=emptyMarketStore;e.emptyView=emptyView;e.enterHomeEdit=enterHomeEdit;e.esc=esc;e.exitHomeEdit=exitHomeEdit;e.extAppVisible=extAppVisible;e.externalScopeChanged=externalScopeChanged;e.fillCharacter=fillCharacter;e.firstEntry=firstEntry;e.firstFreeRect=firstFreeRect;e.floorCtx=floorCtx;e.floorCurrent=floorCurrent;e.floorLimitApply=floorLimitApply;e.floorLogChat=floorLogChat;e.flushChatStore=flushChatStore;e.flushContentStore=flushContentStore;e.flushExternalRender=flushExternalRender;e.flushMarketStore=flushMarketStore;e.fsRailHtml=fsRailHtml;e.gestureBusy=gestureBusy;e.getStat=getStat;e.giAppearanceSnapshot=giAppearanceSnapshot;e.giApplyRoleItem=giApplyRoleItem;e.giBlob=giBlob;e.giBuildNovelPayload=giBuildNovelPayload;e.giBuildStructuredPlan=giBuildStructuredPlan;e.giCallComfyViaSt=giCallComfyViaSt;e.giCallNovelDirect=giCallNovelDirect;e.giCallOpenAiCompat=giCallOpenAiCompat;e.giCallSdWebUi=giCallSdWebUi;e.giCallStNovel=giCallStNovel;e.giCancel=giCancel;e.giCharCenter=giCharCenter;e.giCharacterIdentity=giCharacterIdentity;e.giCharacterWardrobeText=giCharacterWardrobeText;e.giCheck=giCheck;e.giCleanTagText=giCleanTagText;e.giClearSecret=giClearSecret;e.giCommit=giCommit;e.giCommitImport=giCommitImport;e.giCompressImageDataUrl=giCompressImageDataUrl;e.giDataUrl=giDataUrl;e.giDecode=giDecode;e.giDefaultSettings=giDefaultSettings;e.giDeleteCharTag=giDeleteCharTag;e.giDeleteFile=giDeleteFile;e.giDeleteItem=giDeleteItem;e.giDeletePreset=giDeletePreset;e.giDeleteScene=giDeleteScene;e.giDispatchImage=giDispatchImage;e.giDownloadBlob=giDownloadBlob;e.giDownloadItem=giDownloadItem;e.giEnsure=giEnsure;e.giEnvSummary=giEnvSummary;e.giError=giError;e.giExportBackup=giExportBackup;e.giExportStudioJson=giExportStudioJson;e.giExtractCharTags=giExtractCharTags;e.giFetchImage=giFetchImage;e.giFind=giFind;e.giGenerate=giGenerate;e.giGenerateAsync=giGenerateAsync;e.giGetPreset=giGetPreset;e.giGetScene=giGetScene;e.giGetSecret=giGetSecret;e.giHasSecret=giHasSecret;e.giHash=giHash;e.giHostOrigin=giHostOrigin;e.giIdbGet=giIdbGet;e.giIdbOpen=giIdbOpen;e.giImageBridgeGenerate=giImageBridgeGenerate;e.giImageUrl=giImageUrl;e.giImportStudioJson=giImportStudioJson;e.giImportWardrobeImage=giImportWardrobeImage;e.giIsNaiV4Model=giIsNaiV4Model;e.giKnownCharacters=giKnownCharacters;e.giLoad=giLoad;e.giMergedCharacters=giMergedCharacters;e.giNormalizeApiBase=giNormalizeApiBase;e.giNormalizePos=giNormalizePos;e.giNormalizeSettings=giNormalizeSettings;e.giNormalizeStudio=giNormalizeStudio;e.giNotify=giNotify;e.giObserveMedia=giObserveMedia;e.giPayload=giPayload;e.giPeopleCountTag=giPeopleCountTag;e.giPrepareImportFile=giPrepareImportFile;e.giProbeRoles=giProbeRoles;e.giProviderInfo=giProviderInfo;e.giQuickOutfitTags=giQuickOutfitTags;e.giReadSecretsMap=giReadSecretsMap;e.giReadWardrobeImageForPack=giReadWardrobeImageForPack;e.giRebindChatRefs=giRebindChatRefs;e.giRecoverRow=giRecoverRow;e.giRepaint=giRepaint;e.giRequest=giRequest;e.giRoleEntries=giRoleEntries;e.giRoleKeyOf=giRoleKeyOf;e.giRoleMediaHas=giRoleMediaHas;e.giRoleMediaSrc=giRoleMediaSrc;e.giRolePromptFor=giRolePromptFor;e.giRound64=giRound64;e.giSaveCharTag=giSaveCharTag;e.giSavePreset=giSavePreset;e.giSaveScene=giSaveScene;e.giSaveSecret=giSaveSecret;e.giSaveSettings=giSaveSettings;e.giSaveStudio=giSaveStudio;e.giScanRecovery=giScanRecovery;e.giSetAuto=giSetAuto;e.giSetItemAsRole=giSetItemAsRole;e.giSettings=giSettings;e.giStRequestHeaders=giStRequestHeaders;e.giStudio=giStudio;e.giStudioRaw=giStudioRaw;e.giTestGenerate=giTestGenerate;e.giUnpackNovelZip=giUnpackNovelZip;e.giValidateImageBytes=giValidateImageBytes;e.giWardrobeBindImage=giWardrobeBindImage;e.giWardrobeSetsOf=giWardrobeSetsOf;e.giWardrobeSlotText=giWardrobeSlotText;e.gridAppCount=gridAppCount;e.gridKey=gridKey;e.gridPos=gridPos;e.hasContentControlTags=hasContentControlTags;e.hasVal=hasVal;e.hd=hd;e.homeMetrics=homeMetrics;e.homePageCount=homePageCount;e.hostTop=hostTop;e.htoAppBegin=htoAppBegin;e.htoAppClean=htoAppClean;e.htoAppPaint=htoAppPaint;e.htoAppPreview=htoAppPreview;e.htoAppRest=htoAppRest;e.htoCreatePager=htoCreatePager;e.htoDeleteSkill=htoDeleteSkill;e.htoEnvironmentDetails=htoEnvironmentDetails;e.htoFeedFallbackPanel=htoFeedFallbackPanel;e.htoGrowthAdjust=htoGrowthAdjust;e.htoGrowthButton=htoGrowthButton;e.htoGrowthControls=htoGrowthControls;e.htoGrowthCurrent=htoGrowthCurrent;e.htoGrowthScopeKey=htoGrowthScopeKey;e.htoGrowthSummary=htoGrowthSummary;e.htoPickVariables=htoPickVariables;e.htoRememberVariablePanels=htoRememberVariablePanels;e.htoRosterCharacter=htoRosterCharacter;e.htoTalentCard=htoTalentCard;e.htoUserDetails=htoUserDetails;e.htoVariablePanel=htoVariablePanel;e.htoVariableRows=htoVariableRows;e.ic=ic;e.insertGeneratedNews=insertGeneratedNews;e.inside=inside;e.interactiveTarget=interactiveTarget;e.isAppVisible=isAppVisible;e.isEmptyValue=isEmptyValue;e.karmaColor=karmaColor;e.keys=keys;e.loadUi=loadUi;e.marketAdoptRpClock=marketAdoptRpClock;e.marketCash=marketCash;e.marketCashOk=marketCashOk;e.marketCashText=marketCashText;e.marketCatalogRecord=marketCatalogRecord;e.marketContext=marketContext;e.marketDefaults=marketDefaults;e.marketEnsureScope=marketEnsureScope;e.marketHourMinute=marketHourMinute;e.marketHours=marketHours;e.marketKind=marketKind;e.marketKindName=marketKindName;e.marketLeadMinutes=marketLeadMinutes;e.marketLeadText=marketLeadText;e.marketMoney=marketMoney;e.marketMoneyText=marketMoneyText;e.marketNumber=marketNumber;e.marketPrice=marketPrice;e.marketRpClock=marketRpClock;e.marketRpValue=marketRpValue;e.marketSalvage=marketSalvage;e.marketSettings=marketSettings;e.marketSystemPrompt=marketSystemPrompt;e.marketText=marketText;e.mediaActionButton=mediaActionButton;e.mediaActionRow=mediaActionRow;e.mediaAsset=mediaAsset;e.mediaAssetKey=mediaAssetKey;e.mediaExact=mediaExact;e.mediaImportLocal=mediaImportLocal;e.mediaImportUrl=mediaImportUrl;e.mediaInitial=mediaInitial;e.mediaNextPortrait=mediaNextPortrait;e.mediaPopover=mediaPopover;e.mediaPopoverHtml=mediaPopoverHtml;e.mediaPortraitCycle=mediaPortraitCycle;e.mediaRemove=mediaRemove;e.mediaSrc=mediaSrc;e.mediaUpsert=mediaUpsert;e.mediaVariableApi=mediaVariableApi;e.mediaVariantLabel=mediaVariantLabel;e.metricsFromGridKey=metricsFromGridKey;e.mini=mini;e.motionClick=motionClick;e.motionColor=motionColor;e.motionDrop=motionDrop;e.motionEase=motionEase;e.motionGhost=motionGhost;e.motionIcon=motionIcon;e.motionInterrupt=motionInterrupt;e.motionLevel=motionLevel;e.motionOnScreen=motionOnScreen;e.motionPlan=motionPlan;e.motionRect=motionRect;e.motionRun=motionRun;e.motionScrollCopy=motionScrollCopy;e.motionStop=motionStop;e.motionStrip=motionStrip;e.motionToken=motionToken;e.n=n;e.navBar=navBar;e.nearbyPeople=nearbyPeople;e.nearestFreeCell=nearestFreeCell;e.nextRecordId=nextRecordId;e.normalizeAppLayout=normalizeAppLayout;e.normalizeChatStore=normalizeChatStore;e.normalizeContentNews=normalizeContentNews;e.normalizeContentSearch=normalizeContentSearch;e.normalizeContentStore=normalizeContentStore;e.normalizeLayoutProfile=normalizeLayoutProfile;e.normalizeMarketCatalog=normalizeMarketCatalog;e.normalizeMarketItem=normalizeMarketItem;e.normalizeMarketOrder=normalizeMarketOrder;e.normalizeMarketSettings=normalizeMarketSettings;e.normalizeMarketStore=normalizeMarketStore;e.normalizeMediaMeta=normalizeMediaMeta;e.normalizeUi=normalizeUi;e.normalizeWidgetLayout=normalizeWidgetLayout;e.occupiedOnPage=occupiedOnPage;e.onBodyScroll=onBodyScroll;e.onCharacterChange=onCharacterChange;e.onCharacterMediaClick=onCharacterMediaClick;e.onMediaKey=onMediaKey;e.onMediaViewport=onMediaViewport;e.openMediaPopover=openMediaPopover;e.pageFeed=pageFeed;e.pageGrid=pageGrid;e.pageLabelText=pageLabelText;e.pageNumber=pageNumber;e.pageOrder=pageOrder;e.parseContentJson=parseContentJson;e.persistAppLayout=persistAppLayout;e.persistChatStore=persistChatStore;e.persistContentSnapshot=persistContentSnapshot;e.persistLayouts=persistLayouts;e.persistMarketSnapshot=persistMarketSnapshot;e.persistUi=persistUi;e.phCheckRecords=phCheckRecords;e.phClosePortrait=phClosePortrait;e.phConvertProfile=phConvertProfile;e.phEnvKnown=phEnvKnown;e.phEnvironmentPlace=phEnvironmentPlace;e.phFloorLogOn=phFloorLogOn;e.phFormatFailure=phFormatFailure;e.phFormatNotice=phFormatNotice;e.phFormatOutfitSummary=phFormatOutfitSummary;e.phNumericField=phNumericField;e.phParseJsonFormat=phParseJsonFormat;e.phPortraitLarge=phPortraitLarge;e.phShowPortrait=phShowPortrait;e.phSyncPortraitScope=phSyncPortraitScope;e.pinnedOverflowExtras=pinnedOverflowExtras;e.placeWidget=placeWidget;e.positionMediaPopover=positionMediaPopover;e.publishPerfMode=publishPerfMode;e.queueExternalRender=queueExternalRender;e.readChatStore=readChatStore;e.readChatValue=readChatValue;e.readContentStore=readContentStore;e.readMarketStore=readMarketStore;e.readStoredUi=readStoredUi;e.refreshHostTop=refreshHostTop;e.refreshMarket=refreshMarket;e.refreshMediaPopover=refreshMediaPopover;e.refreshPhDigest=refreshPhDigest;e.removeRecord=removeRecord;e.render=render;e.requestCharacterBond=requestCharacterBond;e.requestCharacterDelete=requestCharacterDelete;e.requestCharacterRename=requestCharacterRename;e.requestExternalRender=requestExternalRender;e.resetHiddenApps=resetHiddenApps;e.resizeWidget=resizeWidget;e.runAction=runAction;e.runMediaAction=runMediaAction;e.safeBackground=safeBackground;e.scheduleChatStore=scheduleChatStore;e.scheduleContentStore=scheduleContentStore;e.scheduleMarketStore=scheduleMarketStore;e.searchWidgetCard=searchWidgetCard;e.seedSearchWidget=seedSearchWidget;e.setAppVisible=setAppVisible;e.setPhFloorLog=setPhFloorLog;e.shMediaVariableApi=shMediaVariableApi;e.shouldRenderValue=shouldRenderValue;e.slotKey=slotKey;e.squadFollow=squadFollow;e.stopMarketTransient=stopMarketTransient;e.storeUiSaved=storeUiSaved;e.streamBackup=streamBackup;e.streamCompat=streamCompat;e.streamCtx=streamCtx;e.streamSnapshot=streamSnapshot;e.streamStatus=streamStatus;e.streamSync=streamSync;e.submitChModal=submitChModal;e.submitContent=submitContent;e.summary=summary;e.syncAppChrome=syncAppChrome;e.syncFsChrome=syncFsChrome;e.syncHiddenApps=syncHiddenApps;e.syncNavPlacement=syncNavPlacement;e.syncNavState=syncNavState;e.syncToastLift=syncToastLift;e.systemReducedMotion=systemReducedMotion;e.tabs=tabs;e.tickHX=tickHX;e.titleScroll=titleScroll;e.toggleFullscreen=toggleFullscreen;e.trimEmptyPages=trimEmptyPages;e.uiChoice=uiChoice;e.uiColor=uiColor;e.uiCopy=uiCopy;e.uiPreset=uiPreset;e.updateUiSetting=updateUiSetting;e.viewKey=viewKey;e.viewportBox=viewportBox;e.visibleCharacter=visibleCharacter;e.visibleExtApps=visibleExtApps;e.widgetBlocked=widgetBlocked;e.widgetByType=widgetByType;e.widgetCard=widgetCard;e.widgetCells=widgetCells;e.widgetChip=widgetChip;e.widgetContent=widgetContent;e.widgetDef=widgetDef;e.widgetEmpty=widgetEmpty;e.widgetKnownCount=widgetKnownCount;e.widgetLead=widgetLead;e.widgetMetric=widgetMetric;e.widgetPlace=widgetPlace;e.widgetRow=widgetRow;e.widgetSelfCore=widgetSelfCore;e.widgetSelfPhys=widgetSelfPhys;e.widgetSizeValid=widgetSizeValid;e.widgetText=widgetText;e.widgetTime=widgetTime;e.widgetTray=widgetTray;e.writeChatValue=writeChatValue;
+e.A=A;e.actAssets=actAssets;e.actGrowth=actGrowth;e.actionForTarget=actionForTarget;e.activeLayout=activeLayout;e.addWidget=addWidget;e.afterChatRound=afterChatRound;e.aiBridge=aiBridge;e.aiClearKey=aiClearKey;e.aiFailure=aiFailure;e.aiFetchModels=aiFetchModels;e.aiSave=aiSave;e.aiStateApply=aiStateApply;e.aiSync=aiSync;e.appAt=appAt;e.appHideScopeKey=appHideScopeKey;e.appNavBar=appNavBar;e.applyUi=applyUi;e.assetCommit=assetCommit;e.assetCommitViaVars=assetCommitViaVars;e.assetEntry=assetEntry;e.assetListTargets=assetListTargets;e.assetLocation=assetLocation;e.assetName=assetName;e.assetRefId=assetRefId;e.assetScopeKey=assetScopeKey;e.assetState=assetState;e.assetStorageLabel=assetStorageLabel;e.assetTargetsFallback=assetTargetsFallback;e.baseHomePageCount=baseHomePageCount;e.blurContentInput=blurContentInput;e.bondCharacter=bondCharacter;e.buildKdnMediaAdapter=buildKdnMediaAdapter;e.buildPhDigest=buildPhDigest;e.cancelContent=cancelContent;e.cancelMarket=cancelMarket;e.captureChatDraft=captureChatDraft;e.captureContentDraft=captureContentDraft;e.captureMarketDraft=captureMarketDraft;e.chFavLv=chFavLv;e.chModalOverlay=chModalOverlay;e.characterAvailable=characterAvailable;e.characterAvatar=characterAvatar;e.characterDeleteButton=characterDeleteButton;e.characterLocks=characterLocks;e.characterPendingPanel=characterPendingPanel;e.characterPortrait=characterPortrait;e.characterValidGroup=characterValidGroup;e.chatBubble=chatBubble;e.chatDecode=chatDecode;e.chatEnsureScope=chatEnsureScope;e.chatGroupById=chatGroupById;e.chatGroupKey=chatGroupKey;e.chatGroupSystemPrompt=chatGroupSystemPrompt;e.chatHelper=chatHelper;e.chatScopeId=chatScopeId;e.chatSelKind=chatSelKind;e.chatSystemPrompt=chatSystemPrompt;e.chatTailUserRun=chatTailUserRun;e.chatThreadKeyOf=chatThreadKeyOf;e.chatTime=chatTime;e.closeMediaPopover=closeMediaPopover;e.closestAttr=closestAttr;e.cnNumber=cnNumber;e.commitCharacterBond=commitCharacterBond;e.commitCharacterDelete=commitCharacterDelete;e.commitCharacterRename=commitCharacterRename;e.contactDigestName=contactDigestName;e.contactName=contactName;e.contentContext=contentContext;e.contentEnsureScope=contentEnsureScope;e.contentRecord=contentRecord;e.contentSafeId=contentSafeId;e.contentSystemPrompt=contentSystemPrompt;e.contentText=contentText;e.contentTime=contentTime;e.currentHomePage=currentHomePage;e.deleteWidget=deleteWidget;e.deliver=deliver;e.dhead=dhead;e.displayValue=displayValue;e.dreamCharacter=dreamCharacter;e.drow=drow;e.dsec=dsec;e.editableElement=editableElement;e.editableInputFocused=editableInputFocused;e.effectiveHomeLayout=effectiveHomeLayout;e.effectiveMotionMode=effectiveMotionMode;e.emptyMarketCatalog=emptyMarketCatalog;e.emptyMarketStore=emptyMarketStore;e.emptyView=emptyView;e.enterHomeEdit=enterHomeEdit;e.esc=esc;e.exitHomeEdit=exitHomeEdit;e.extAppVisible=extAppVisible;e.externalScopeChanged=externalScopeChanged;e.fillCharacter=fillCharacter;e.firstEntry=firstEntry;e.firstFreeRect=firstFreeRect;e.floorCtx=floorCtx;e.floorCurrent=floorCurrent;e.floorLimitApply=floorLimitApply;e.floorLogChat=floorLogChat;e.flushChatStore=flushChatStore;e.flushContentStore=flushContentStore;e.flushExternalRender=flushExternalRender;e.flushMarketStore=flushMarketStore;e.fsRailHtml=fsRailHtml;e.gestureBusy=gestureBusy;e.getStat=getStat;e.giAppearanceSnapshot=giAppearanceSnapshot;e.giApplyRoleItem=giApplyRoleItem;e.giBlob=giBlob;e.giBuildNovelPayload=giBuildNovelPayload;e.giBuildStructuredPlan=giBuildStructuredPlan;e.giCallComfyViaSt=giCallComfyViaSt;e.giCallNovelDirect=giCallNovelDirect;e.giCallOpenAiCompat=giCallOpenAiCompat;e.giCallSdWebUi=giCallSdWebUi;e.giCallStNovel=giCallStNovel;e.giCancel=giCancel;e.giCharCenter=giCharCenter;e.giCharacterIdentity=giCharacterIdentity;e.giCharacterWardrobeText=giCharacterWardrobeText;e.giCheck=giCheck;e.giCleanTagText=giCleanTagText;e.giClearSecret=giClearSecret;e.giCommit=giCommit;e.giCommitImport=giCommitImport;e.giCompressImageDataUrl=giCompressImageDataUrl;e.giDataUrl=giDataUrl;e.giDecode=giDecode;e.giDefaultSettings=giDefaultSettings;e.giDeleteCharTag=giDeleteCharTag;e.giDeleteFile=giDeleteFile;e.giDeleteItem=giDeleteItem;e.giDeletePreset=giDeletePreset;e.giDeleteScene=giDeleteScene;e.giDispatchImage=giDispatchImage;e.giDownloadBlob=giDownloadBlob;e.giDownloadItem=giDownloadItem;e.giEnsure=giEnsure;e.giEnvSummary=giEnvSummary;e.giError=giError;e.giExportBackup=giExportBackup;e.giExportStudioJson=giExportStudioJson;e.giExtractCharTags=giExtractCharTags;e.giFetchImage=giFetchImage;e.giFind=giFind;e.giGenerate=giGenerate;e.giGenerateAsync=giGenerateAsync;e.giGetPreset=giGetPreset;e.giGetScene=giGetScene;e.giGetSecret=giGetSecret;e.giHasSecret=giHasSecret;e.giHash=giHash;e.giHostOrigin=giHostOrigin;e.giIdbGet=giIdbGet;e.giIdbOpen=giIdbOpen;e.giImageBridgeGenerate=giImageBridgeGenerate;e.giImageUrl=giImageUrl;e.giImportStudioJson=giImportStudioJson;e.giImportWardrobeImage=giImportWardrobeImage;e.giIsNaiV4Model=giIsNaiV4Model;e.giKnownCharacters=giKnownCharacters;e.giLoad=giLoad;e.giMergedCharacters=giMergedCharacters;e.giNormalizeApiBase=giNormalizeApiBase;e.giNormalizePos=giNormalizePos;e.giNormalizeSettings=giNormalizeSettings;e.giNormalizeStudio=giNormalizeStudio;e.giNotify=giNotify;e.giObserveMedia=giObserveMedia;e.giPayload=giPayload;e.giPeopleCountTag=giPeopleCountTag;e.giPrepareImportFile=giPrepareImportFile;e.giProbeRoles=giProbeRoles;e.giProviderInfo=giProviderInfo;e.giQuickOutfitTags=giQuickOutfitTags;e.giReadSecretsMap=giReadSecretsMap;e.giReadWardrobeImageForPack=giReadWardrobeImageForPack;e.giRebindChatRefs=giRebindChatRefs;e.giRecoverRow=giRecoverRow;e.giRepaint=giRepaint;e.giRequest=giRequest;e.giRoleEntries=giRoleEntries;e.giRoleKeyOf=giRoleKeyOf;e.giRoleMediaHas=giRoleMediaHas;e.giRoleMediaSrc=giRoleMediaSrc;e.giRolePromptFor=giRolePromptFor;e.giRound64=giRound64;e.giSaveCharTag=giSaveCharTag;e.giSavePreset=giSavePreset;e.giSaveScene=giSaveScene;e.giSaveSecret=giSaveSecret;e.giSaveSettings=giSaveSettings;e.giSaveStudio=giSaveStudio;e.giScanRecovery=giScanRecovery;e.giSetAuto=giSetAuto;e.giSetItemAsRole=giSetItemAsRole;e.giSettings=giSettings;e.giStRequestHeaders=giStRequestHeaders;e.giStudio=giStudio;e.giStudioRaw=giStudioRaw;e.giTestGenerate=giTestGenerate;e.giUnpackNovelZip=giUnpackNovelZip;e.giValidateImageBytes=giValidateImageBytes;e.giWardrobeBindImage=giWardrobeBindImage;e.giWardrobeSetsOf=giWardrobeSetsOf;e.giWardrobeSlotText=giWardrobeSlotText;e.gridAppCount=gridAppCount;e.gridKey=gridKey;e.gridPos=gridPos;e.hasContentControlTags=hasContentControlTags;e.hasVal=hasVal;e.hd=hd;e.homeMetrics=homeMetrics;e.homePageCount=homePageCount;e.hostTop=hostTop;e.htoAppBegin=htoAppBegin;e.htoAppClean=htoAppClean;e.htoAppPaint=htoAppPaint;e.htoAppPreview=htoAppPreview;e.htoAppRest=htoAppRest;e.htoCreatePager=htoCreatePager;e.htoDeleteSkill=htoDeleteSkill;e.htoEnvironmentDetails=htoEnvironmentDetails;e.htoFeedFallbackPanel=htoFeedFallbackPanel;e.htoGrowthAdjust=htoGrowthAdjust;e.htoGrowthButton=htoGrowthButton;e.htoGrowthControls=htoGrowthControls;e.htoGrowthCurrent=htoGrowthCurrent;e.htoGrowthScopeKey=htoGrowthScopeKey;e.htoGrowthSummary=htoGrowthSummary;e.htoPickVariables=htoPickVariables;e.htoRememberVariablePanels=htoRememberVariablePanels;e.htoRosterCharacter=htoRosterCharacter;e.htoTalentCard=htoTalentCard;e.htoUserDetails=htoUserDetails;e.htoVariablePanel=htoVariablePanel;e.htoVariableRows=htoVariableRows;e.ic=ic;e.insertGeneratedNews=insertGeneratedNews;e.inside=inside;e.interactiveTarget=interactiveTarget;e.isAppVisible=isAppVisible;e.isEmptyValue=isEmptyValue;e.karmaColor=karmaColor;e.keys=keys;e.loadUi=loadUi;e.marketAdoptRpClock=marketAdoptRpClock;e.marketCash=marketCash;e.marketCashOk=marketCashOk;e.marketCashText=marketCashText;e.marketCatalogRecord=marketCatalogRecord;e.marketContext=marketContext;e.marketDefaults=marketDefaults;e.marketEnsureScope=marketEnsureScope;e.marketHourMinute=marketHourMinute;e.marketHours=marketHours;e.marketKind=marketKind;e.marketKindName=marketKindName;e.marketLeadMinutes=marketLeadMinutes;e.marketLeadText=marketLeadText;e.marketMoney=marketMoney;e.marketMoneyText=marketMoneyText;e.marketNumber=marketNumber;e.marketPrice=marketPrice;e.marketRpClock=marketRpClock;e.marketRpValue=marketRpValue;e.marketSalvage=marketSalvage;e.marketSettings=marketSettings;e.marketSystemPrompt=marketSystemPrompt;e.marketText=marketText;e.mediaActionButton=mediaActionButton;e.mediaActionRow=mediaActionRow;e.mediaAsset=mediaAsset;e.mediaAssetKey=mediaAssetKey;e.mediaExact=mediaExact;e.mediaImportLocal=mediaImportLocal;e.mediaImportUrl=mediaImportUrl;e.mediaInitial=mediaInitial;e.mediaNextPortrait=mediaNextPortrait;e.mediaPopover=mediaPopover;e.mediaPopoverHtml=mediaPopoverHtml;e.mediaPortraitCycle=mediaPortraitCycle;e.mediaRemove=mediaRemove;e.mediaSrc=mediaSrc;e.mediaUpsert=mediaUpsert;e.mediaVariableApi=mediaVariableApi;e.mediaVariantLabel=mediaVariantLabel;e.metricsFromGridKey=metricsFromGridKey;e.migrateCharacterChatData=migrateCharacterChatData;e.mini=mini;e.motionClick=motionClick;e.motionColor=motionColor;e.motionDrop=motionDrop;e.motionEase=motionEase;e.motionGhost=motionGhost;e.motionIcon=motionIcon;e.motionInterrupt=motionInterrupt;e.motionLevel=motionLevel;e.motionOnScreen=motionOnScreen;e.motionPlan=motionPlan;e.motionRect=motionRect;e.motionRun=motionRun;e.motionScrollCopy=motionScrollCopy;e.motionStop=motionStop;e.motionStrip=motionStrip;e.motionToken=motionToken;e.n=n;e.nativeRenameCharacter=nativeRenameCharacter;e.navBar=navBar;e.nearbyPeople=nearbyPeople;e.nearestFreeCell=nearestFreeCell;e.nextRecordId=nextRecordId;e.normalizeAppLayout=normalizeAppLayout;e.normalizeChatStore=normalizeChatStore;e.normalizeContentNews=normalizeContentNews;e.normalizeContentSearch=normalizeContentSearch;e.normalizeContentStore=normalizeContentStore;e.normalizeLayoutProfile=normalizeLayoutProfile;e.normalizeMarketCatalog=normalizeMarketCatalog;e.normalizeMarketItem=normalizeMarketItem;e.normalizeMarketOrder=normalizeMarketOrder;e.normalizeMarketSettings=normalizeMarketSettings;e.normalizeMarketStore=normalizeMarketStore;e.normalizeMediaMeta=normalizeMediaMeta;e.normalizeUi=normalizeUi;e.normalizeWidgetLayout=normalizeWidgetLayout;e.occupiedOnPage=occupiedOnPage;e.onBodyScroll=onBodyScroll;e.onCharacterChange=onCharacterChange;e.onCharacterMediaClick=onCharacterMediaClick;e.onMediaKey=onMediaKey;e.onMediaViewport=onMediaViewport;e.openMediaPopover=openMediaPopover;e.pageFeed=pageFeed;e.pageGrid=pageGrid;e.pageLabelText=pageLabelText;e.pageNumber=pageNumber;e.pageOrder=pageOrder;e.parseContentJson=parseContentJson;e.persistAppLayout=persistAppLayout;e.persistChatStore=persistChatStore;e.persistContentSnapshot=persistContentSnapshot;e.persistLayouts=persistLayouts;e.persistMarketSnapshot=persistMarketSnapshot;e.persistUi=persistUi;e.phCheckRecords=phCheckRecords;e.phClosePortrait=phClosePortrait;e.phConvertProfile=phConvertProfile;e.phEnvKnown=phEnvKnown;e.phEnvironmentPlace=phEnvironmentPlace;e.phFloorLogOn=phFloorLogOn;e.phFormatFailure=phFormatFailure;e.phFormatNotice=phFormatNotice;e.phFormatOutfitSummary=phFormatOutfitSummary;e.phNumericField=phNumericField;e.phParseJsonFormat=phParseJsonFormat;e.phPortraitLarge=phPortraitLarge;e.phShowPortrait=phShowPortrait;e.phSyncPortraitScope=phSyncPortraitScope;e.pinnedOverflowExtras=pinnedOverflowExtras;e.placeWidget=placeWidget;e.positionMediaPopover=positionMediaPopover;e.publishPerfMode=publishPerfMode;e.purgeCharacterChatData=purgeCharacterChatData;e.queueExternalRender=queueExternalRender;e.readChatStore=readChatStore;e.readChatValue=readChatValue;e.readContentStore=readContentStore;e.readMarketStore=readMarketStore;e.readStoredUi=readStoredUi;e.refreshHostTop=refreshHostTop;e.refreshMarket=refreshMarket;e.refreshMediaPopover=refreshMediaPopover;e.refreshPhDigest=refreshPhDigest;e.removeRecord=removeRecord;e.render=render;e.requestCharacterBond=requestCharacterBond;e.requestCharacterDelete=requestCharacterDelete;e.requestCharacterRename=requestCharacterRename;e.requestExternalRender=requestExternalRender;e.resetHiddenApps=resetHiddenApps;e.resizeWidget=resizeWidget;e.resolveRenameBridge=resolveRenameBridge;e.runAction=runAction;e.runMediaAction=runMediaAction;e.safeBackground=safeBackground;e.scheduleChatStore=scheduleChatStore;e.scheduleContentStore=scheduleContentStore;e.scheduleMarketStore=scheduleMarketStore;e.searchWidgetCard=searchWidgetCard;e.seedSearchWidget=seedSearchWidget;e.setAppVisible=setAppVisible;e.setPhFloorLog=setPhFloorLog;e.shMediaVariableApi=shMediaVariableApi;e.shouldRenderValue=shouldRenderValue;e.slotKey=slotKey;e.squadFollow=squadFollow;e.stopMarketTransient=stopMarketTransient;e.storeUiSaved=storeUiSaved;e.streamBackup=streamBackup;e.streamCompat=streamCompat;e.streamCtx=streamCtx;e.streamSnapshot=streamSnapshot;e.streamStatus=streamStatus;e.streamSync=streamSync;e.submitChModal=submitChModal;e.submitContent=submitContent;e.summary=summary;e.syncAppChrome=syncAppChrome;e.syncFsChrome=syncFsChrome;e.syncHiddenApps=syncHiddenApps;e.syncNavPlacement=syncNavPlacement;e.syncNavState=syncNavState;e.syncToastLift=syncToastLift;e.systemReducedMotion=systemReducedMotion;e.tabs=tabs;e.tickHX=tickHX;e.titleScroll=titleScroll;e.toggleFullscreen=toggleFullscreen;e.trimEmptyPages=trimEmptyPages;e.uiChoice=uiChoice;e.uiColor=uiColor;e.uiCopy=uiCopy;e.uiPreset=uiPreset;e.updateUiSetting=updateUiSetting;e.viewKey=viewKey;e.viewportBox=viewportBox;e.visibleCharacter=visibleCharacter;e.visibleExtApps=visibleExtApps;e.widgetBlocked=widgetBlocked;e.widgetByType=widgetByType;e.widgetCard=widgetCard;e.widgetCells=widgetCells;e.widgetChip=widgetChip;e.widgetContent=widgetContent;e.widgetDef=widgetDef;e.widgetEmpty=widgetEmpty;e.widgetKnownCount=widgetKnownCount;e.widgetLead=widgetLead;e.widgetMetric=widgetMetric;e.widgetPlace=widgetPlace;e.widgetRow=widgetRow;e.widgetSelfCore=widgetSelfCore;e.widgetSelfPhys=widgetSelfPhys;e.widgetSizeValid=widgetSizeValid;e.widgetText=widgetText;e.widgetTime=widgetTime;e.widgetTray=widgetTray;e.writeChatValue=writeChatValue;
 Object.defineProperties(e,{
 APPS:{enumerable:true,get:function(){return APPS},set:function(_v){APPS=_v}},
 APP_DEFAULT:{enumerable:true,get:function(){return APP_DEFAULT},set:function(_v){APP_DEFAULT=_v}},
@@ -8546,6 +8776,7 @@ htoGrowthDrafts:{enumerable:true,get:function(){return htoGrowthDrafts},set:func
 htoSkillDeleteBusy:{enumerable:true,get:function(){return htoSkillDeleteBusy},set:function(_v){htoSkillDeleteBusy=_v}},
 htoVariableOpen:{enumerable:true,get:function(){return htoVariableOpen},set:function(_v){htoVariableOpen=_v}},
 htoVariableScope:{enumerable:true,get:function(){return htoVariableScope},set:function(_v){htoVariableScope=_v}},
+kdnMediaFallbackAdapter:{enumerable:true,get:function(){return kdnMediaFallbackAdapter},set:function(_v){kdnMediaFallbackAdapter=_v}},
 lastNavCur:{enumerable:true,get:function(){return lastNavCur},set:function(_v){lastNavCur=_v}},
 lastNavMode:{enumerable:true,get:function(){return lastNavMode},set:function(_v){lastNavMode=_v}},
 lastRenderedScope:{enumerable:true,get:function(){return lastRenderedScope},set:function(_v){lastRenderedScope=_v}},
@@ -9200,7 +9431,7 @@ function runAction(act){
   else if(p[0]==='widgetdone'){exitHomeEdit()}
   else if(p[0]==='homeedit'){enterHomeEdit()}
   else if(p[0]==='tab'){tabIdx=+p[1]||0;subSel='';chModal=null;render()}
-  else if(p[0]==='chsel'){chSel=act.slice(6);chModal=null;render()}
+  else if(p[0]==='chsel'){var csn=act.slice(6);try{csn=decodeURIComponent(csn)}catch(_){}chSel=csn;chModal=null;render()}
   else if(p[0]==='chback'){chSel='';chModal=null;render()}
   else if(p[0]==='chmodalclose'){chModal=null;render(true)}
   else if(p[0]==='chmodalok'){submitChModal()}
@@ -9214,7 +9445,7 @@ function runAction(act){
   else if(p[0]==='marketretry'){marketEnsureScope();render()}
   else if(p[0]==='subsel'){subSel=act.slice(7);render()}
   else if(p[0]==='kndel'){removeRecord(act.slice(6))}
-  else if(p[0]==='chfill'){fillCharacter(act.slice(7))}
+  else if(p[0]==='chfill'){var cfn=act.slice(7);try{cfn=decodeURIComponent(cfn)}catch(_){}fillCharacter(cfn)}
   else if(p[0]==='chpaint'){
     var cpKind=p[1]||'portrait',cpName=decodeURIComponent(p.slice(2).join(':')||'');
     if(cpName&&typeof TW!=='undefined'&&typeof TW.openPaint==='function'){
@@ -9226,7 +9457,7 @@ function runAction(act){
     if(typeof TW!=='undefined'&&typeof TW.openWardrobe==='function')TW.openWardrobe(cwName||'玩家');
     else runAction('app:wardrobe');
   }
-  else if(p[0]==='chdream'){dreamCharacter(p[1],p.slice(2).join(':'))}
+  else if(p[0]==='chdream'){var cdn=p.slice(2).join(':');try{cdn=decodeURIComponent(cdn)}catch(_){}dreamCharacter(p[1],cdn)}
   else if(p[0]==='subback'){subSel='';render()}
   else if(p[0]==='chararch'){charArchOpen=!charArchOpen;var archCard=q('chararch'),archBody=q('chararchbody'),archOpen=charArchOpen?'1':'0';if(archCard){archCard.setAttribute('data-ph-open',archOpen);archCard.setAttribute('aria-expanded',charArchOpen?'true':'false')}if(archBody)archBody.setAttribute('aria-hidden',charArchOpen?'false':'true')}
   else if(p[0]==='preset'){uiPreset(p[1])}

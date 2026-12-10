@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: dz (锻造) · v1.2.3 · hash=197a2b9f3224 · minShellApi=1 */
+/* UniPhone Runtime App Module: dz (锻造) · v1.2.4 · hash=197a2b9f3224 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("dz", { id: "dz", name: "锻造", version: "1.2.3", hash: "197a2b9f3224", minShellApi: 1 }, function (__twEnv) {
+  reg("dz", { id: "dz", name: "锻造", version: "1.2.4", hash: "197a2b9f3224", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/dz.js ---- */
 /* 制造 / 锻造（契约 APP，替代外壳里孤岛的 appDZ；驾驶员 10-26：去掉内置配方，以星月为基线）

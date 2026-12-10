@@ -27,7 +27,7 @@
     const raw = EXT_BASE.split('/').filter(Boolean).pop() || EXT_ID;
     try { return decodeURIComponent(raw); } catch (_) { return raw; }
   })();
-  const EXT_VERSION = '1.2.3';
+  const EXT_VERSION = '1.2.4';
   const EXT_API_VERSION = 1;
   const APP_MOD_DB_NAME = 'tw_uniphone_app_store_v1';
   const APP_MOD_STORE = 'apps';
@@ -138,12 +138,30 @@
     },
     {
       id: 'residence',
-      label: '居所、载具与锻造',
+      label: '居所与据点',
       phonePath: '居所',
-      appIds: ['home', 'vehicle', 'dz'],
-      aliases: ['居所', '据点', '安全屋', '房产', '载具', '车辆', '配方', '锻造', '制造', 'home', 'vehicle', 'crafting'],
+      appIds: ['home'],
+      aliases: ['居所', '据点', '安全屋', '房产', '住处', '营地', '基地', 'home', 'residence', 'houses'],
       subAliases: {},
-      mergeHint: '保留原卡居所/载具/制造数据，小手机只读原卡并仅在缺少状态或耐久字段时增量更新。',
+      mergeHint: '保留原卡居所/据点数据，小手机只读原卡并仅在缺少房间或居住状态字段时增量更新。',
+    },
+    {
+      id: 'vehicle',
+      label: '载具与车库',
+      phonePath: '载具',
+      appIds: ['vehicle'],
+      aliases: ['载具', '车辆', '车库', '坐骑', '舰船', '机甲', '飞行器与载具', '飞船', 'vehicle', 'vehicles', 'garage'],
+      subAliases: {},
+      mergeHint: '保留原卡载具结构（含数字计数制如 {"大众朗逸": 1} 或对象档案），绝不强迫原卡改写类型。',
+    },
+    {
+      id: 'crafting',
+      label: '配方与锻造',
+      phonePath: '配方',
+      appIds: ['dz'],
+      aliases: ['配方', '锻造', '制造', '合成', '蓝图', '工艺', 'crafting', 'recipes', 'blueprints'],
+      subAliases: {},
+      mergeHint: '保留原卡配方/蓝图记录，仅在缺少解锁状态或输入输出说明时增量补充。',
     },
   ]);
   const BRIDGE_STRATEGIES = Object.freeze(['bridge', 'merge', 'suite', 'separate']);
@@ -203,6 +221,8 @@
   let agentConsoleLoading = null;
   let overlayRev = 0;
   let textStatusMemo = { key: '', value: null };
+  let statBridgeRev = 0;
+  let statBridgeMemo = { rev: -1, rawRef: null, msgId: null, bridgeStamp: '', legacyMode: '', rootName: '', value: null };
   let phoneDirtyWhileClosed = false;
   const appliedFallbackPatchKeys = new Set();
   const deletingAvatarsInFlight = new Set();
@@ -304,6 +324,27 @@
       h4 = (h4 + e) | 0; h5 = (h5 + f) | 0; h6 = (h6 + g) | 0; h7 = (h7 + h) | 0;
     }
     return [h0, h1, h2, h3, h4, h5, h6, h7].map((x) => (x >>> 0).toString(16).padStart(8, '0')).join('');
+  }
+
+  function hasOrigEnabledSchemaScript(scripts) {
+    return (Array.isArray(scripts) ? scripts : []).some((s) => {
+      if (!s || s.enabled === false) return false;
+      const metaText = `${s.id || ''} ${s.name || ''}`;
+      if (/zod[-_\s]*schema|变量结构(?:注册|校验)?|schema\s*(?:注册|校验)/i.test(metaText)) return true;
+      const body = String(s.content || '');
+      return /\bregisterMvuSchema\s*\(|\bregisterVariableSchema\s*\(|(?:\.|\[['"])__(?:ph|kaidan)?[Mm]vuSchema['"]?\]?\s*=/.test(body);
+    });
+  }
+
+  function hasOrigEnabledMvuLoaderScript(scripts) {
+    return (Array.isArray(scripts) ? scripts : []).some((s) => {
+      if (!s || s.enabled === false) return false;
+      const metaText = `${s.id || ''} ${s.name || ''}`;
+      const body = String(s.content || '');
+      if (/(?:MagVarUpdate|mvu_zod)(?:\/|\.[a-z]+|\b)/i.test(`${metaText} ${body}`)) return true;
+      if (/mvu[-_\s]?zod[-_\s]?(global|cn)|mvu.*加载器|mvu\s*zod\s*脚本/i.test(metaText)) return true;
+      return false;
+    });
   }
 
   function buildScriptContentHashMap(scripts) {
@@ -699,13 +740,16 @@
     const id = String(appInfo.id || '');
     const latestHash = String(appInfo.hash || '');
     const hasCache = !!(cached && typeof cached.js === 'string' && cached.js.length > 0 && cached.hash);
-    if (!hasCache || cached.hash === latestHash) {
+    if (!hasCache) {
       return { id, useCached: false, status: 'latest', reasons: [] };
     }
     const cachedMinApi = Number(cached.minShellApi || 1);
     const curApi = Number(shellApiVersion || 1);
     if (cachedMinApi > curApi) {
       return { id, useCached: false, status: 'forced-compat', reasons: [`旧快照需要 shellApi v${cachedMinApi}，已自动同步至新版`] };
+    }
+    if (cached.hash === latestHash) {
+      return { id, useCached: true, status: 'latest', reasons: [] };
     }
     const adaptReasons = Array.isArray(adaptedMap && adaptedMap[id]) ? adaptedMap[id] : [];
     if (adaptReasons.length) {
@@ -746,15 +790,17 @@
 
       if (plan.useCached && cached) {
         try {
+          const isLatestHit = plan.status === 'latest';
+          const verLabel = isLatestHit ? (meta.version || cached.version || EXT_VERSION) : (cached.version || '旧版');
           execAppModuleIntoRoot(rootEl, id, cached.js, cached.css || '', {
-            version: cached.version || '旧版',
+            version: verLabel,
             hash: cached.hash,
             source: plan.status,
           });
           nextModules[id] = {
             id,
             name: appInfo.name || id,
-            runningVersion: cached.version || '旧版',
+            runningVersion: verLabel,
             runningHash: cached.hash,
             latestVersion: meta.version || EXT_VERSION,
             latestHash: appInfo.hash,
@@ -800,6 +846,9 @@
     await Promise.all(tasks);
     if (seq !== mountSeq) return { loaded: 0, superseded: true };
     runtime.appModules = nextModules;
+    if (rootEl && typeof rootEl.__isphRender === 'function') {
+      try { rootEl.__isphRender(); } catch (_) {}
+    }
     renderAppModuleStatusUi();
 
     if (lockedAdaptedList.length) {
@@ -842,6 +891,9 @@
         hash: appInfo.hash,
         source: 'hot-upgraded',
       });
+      if (typeof rootEl.__isphRender === 'function') {
+        try { rootEl.__isphRender(); } catch (_) {}
+      }
       liveSwapped = true;
     }
     runtime.appModules[id] = {
@@ -1536,13 +1588,24 @@
     return String(p || '').trim().replace(/^\/+|\/+$/g, '').split(/[./]+/).map((s) => s.trim()).filter(Boolean);
   }
 
+  function isNonNegIntSeg(seg) {
+    return /^(?:0|[1-9]\d*)$/.test(String(seg));
+  }
+
   function getByPath(obj, segs) {
     if (!obj || typeof obj !== 'object' || !Array.isArray(segs) || !segs.length) return undefined;
     let cur = obj;
     for (let i = 0; i < segs.length; i++) {
       if (cur == null || typeof cur !== 'object') return undefined;
-      if (!Object.prototype.hasOwnProperty.call(cur, segs[i])) return undefined;
-      cur = cur[segs[i]];
+      if (Array.isArray(cur)) {
+        if (!isNonNegIntSeg(segs[i])) return undefined;
+        const idx = Number(segs[i]);
+        if (idx >= cur.length) return undefined;
+        cur = cur[idx];
+      } else {
+        if (!Object.prototype.hasOwnProperty.call(cur, segs[i])) return undefined;
+        cur = cur[segs[i]];
+      }
     }
     return cur;
   }
@@ -1551,10 +1614,29 @@
     if (!obj || typeof obj !== 'object' || !Array.isArray(segs) || !segs.length) return;
     let cur = obj;
     for (let i = 0; i < segs.length - 1; i++) {
-      if (!isPlainObj(cur[segs[i]])) cur[segs[i]] = {};
-      cur = cur[segs[i]];
+      const k = segs[i];
+      if (Array.isArray(cur)) {
+        if (!isNonNegIntSeg(k)) return;
+        const idx = Number(k);
+        if (idx > cur.length) return;
+        if (cur[idx] == null || typeof cur[idx] !== 'object') {
+          cur[idx] = segs[i + 1] === '-' ? [] : {};
+        }
+        cur = cur[idx];
+      } else {
+        if (!isPlainObj(cur[k]) && !Array.isArray(cur[k])) {
+          cur[k] = segs[i + 1] === '-' ? [] : {};
+        }
+        cur = cur[k];
+      }
     }
-    cur[segs[segs.length - 1]] = val;
+    const last = segs[segs.length - 1];
+    if (Array.isArray(cur)) {
+      if (last === '-') cur.push(val);
+      else if (isNonNegIntSeg(last) && Number(last) <= cur.length) cur[Number(last)] = val;
+    } else {
+      cur[last] = val;
+    }
   }
 
   function extractKeysFromYamlOrJson(text) {
@@ -1719,6 +1801,18 @@
     };
   }
 
+  function resolveLegacySplitDomain(prevById, sc) {
+    const direct = prevById.get(sc.id);
+    if (direct) return direct;
+    if (sc.id !== 'vehicle' && sc.id !== 'crafting') return null;
+    const oldRes = prevById.get('residence');
+    if (!oldRes || !oldRes.cardPath) return null;
+    const def = BRIDGE_DOMAINS.find((x) => x.id === sc.id);
+    const leaf = String(oldRes.cardPath).split('.').pop().toLowerCase();
+    if (def && def.aliases.some((a) => a.toLowerCase() === leaf)) return oldRes;
+    return null;
+  }
+
   function buildBridgeConfigForCard(diag, legacyMode, prevBridge) {
     const scanDomains = (diag && diag.varScan && Array.isArray(diag.varScan.domains))
       ? diag.varScan.domains
@@ -1734,10 +1828,11 @@
       version: 1,
       root: String((isPlainObj(prevBridge) && prevBridge.root) || (diag && diag.detectedMvuRoot) || '').trim(),
       domains: scanDomains.map((sc) => {
-        const old = prevById.get(sc.id);
+        const old = resolveLegacySplitDomain(prevById, sc);
         let defStrategy = 'suite';
         if (sc.detected && isKeepBridge) defStrategy = 'bridge';
         else if (sc.detected && isAdapt && diag && diag.cardType === 'mvu-zod') defStrategy = 'bridge';
+        const oldWasMisroutedResidence = !!(sc.id === 'residence' && old && /^(载具|车辆|vehicle|vehicles|配方|锻造|crafting|recipes)$/i.test(String(old.cardPath || '').split('.').pop() || ''));
         return {
           id: sc.id,
           label: sc.label,
@@ -1746,11 +1841,11 @@
           detected: !!sc.detected,
           source: sc.source || '',
           sampleKeys: Array.isArray(sc.sampleKeys) ? sc.sampleKeys.slice(0, 8) : [],
-          cardPath: String((old && old.cardPath) || sc.cardPath || sc.phonePath).trim(),
-          strategy: (old && BRIDGE_STRATEGIES.includes(old.strategy)) ? old.strategy : defStrategy,
-          mergeFields: String((old && old.mergeFields) || '').trim(),
+          cardPath: String((!oldWasMisroutedResidence && old && old.cardPath) || sc.cardPath || sc.phonePath).trim(),
+          strategy: (!oldWasMisroutedResidence && old && BRIDGE_STRATEGIES.includes(old.strategy)) ? old.strategy : defStrategy,
+          mergeFields: String((!oldWasMisroutedResidence && old && old.mergeFields) || '').trim(),
           mergeHint: sc.mergeHint || '',
-          hideDuplicateApp: !!(old && old.hideDuplicateApp),
+          hideDuplicateApp: !!(!oldWasMisroutedResidence && old && old.hideDuplicateApp),
         };
       }),
       updatedAt: (isPlainObj(prevBridge) && prevBridge.updatedAt) || new Date().toISOString(),
@@ -1768,8 +1863,11 @@
       version: 1,
       root: String(raw.root != null ? raw.root : base.root).trim().replace(/^\/+|\/+$/g, '').slice(0, 48),
       domains: base.domains.map((b) => {
-        const u = byId.get(b.id);
+        const u = resolveLegacySplitDomain(byId, b);
         if (!u) return b;
+        if (b.id === 'residence' && /^(载具|车辆|vehicle|vehicles|配方|锻造|crafting|recipes)$/i.test(String(u.cardPath || '').split('.').pop() || '')) {
+          return b;
+        }
         return {
           id: b.id,
           label: b.label,
@@ -1807,12 +1905,13 @@
   function applyBridgeReadProjection(rawStat, bridgeConfig, legacyMode) {
     if (!isPlainObj(rawStat)) return rawStat;
     if (!isPlainObj(bridgeConfig) || !Array.isArray(bridgeConfig.domains)) return rawStat;
+    const activeDoms = bridgeConfig.domains.filter((d) => d && (d.strategy === 'bridge' || d.strategy === 'merge'));
+    if (!activeDoms.length && legacyMode !== 'keep-and-bridge') return rawStat;
     const out = cloneJson(rawStat);
     let bridgeCnt = 0;
     let mergeCnt = 0;
 
-    bridgeConfig.domains.forEach((d) => {
-      if (!d || (d.strategy !== 'bridge' && d.strategy !== 'merge')) return;
+    activeDoms.forEach((d) => {
       if (d.strategy === 'bridge') bridgeCnt++;
       else mergeCnt++;
       const cardSegs = splitBridgePath(d.cardPath);
@@ -2323,16 +2422,8 @@
       }
       return copy;
     });
-    const origHasEnabledSchemaScript = nextExistingScripts.some((s) => s && s.enabled !== false && /schema|registerMvuSchema|__phMvuSchema|__kaidanMvuSchema/i.test(`${s.id || ''} ${s.name || ''} ${String(s.content || '').slice(0, 800)}`));
-    const origHasEnabledMvuScript = nextExistingScripts.some((s) => {
-      if (!s || s.enabled === false) return false;
-      const metaText = `${s.id || ''} ${s.name || ''}`;
-      const bodyHead = String(s.content || '').slice(0, 800);
-      if (/magvarupdate/i.test(`${metaText} ${bodyHead}`)) return true;
-      if (/mvu[-_\s]?zod[-_\s]?(global|cn)|mvu.*加载器|mvu\s*zod\s*脚本/i.test(metaText)) return true;
-      if (/mvu/i.test(metaText) && !/schema|registerMvuSchema/i.test(`${metaText} ${bodyHead}`)) return true;
-      return false;
-    });
+    const origHasEnabledSchemaScript = hasOrigEnabledSchemaScript(nextExistingScripts);
+    const origHasEnabledMvuScript = hasOrigEnabledMvuLoaderScript(nextExistingScripts);
     const rawAddedScripts = cloneJson(tpl);
     MODULE_KEYS.forEach((mk) => {
       if (effectiveMods[mk] && modMap[mk] && Array.isArray(modMap[mk].scripts)) {
@@ -2740,16 +2831,8 @@
 
     const allCardScripts = extractThScripts(card);
     const existingScripts = allCardScripts.filter((s) => !isUniPhoneScript(s));
-    const origHasEnabledSchemaScript = existingScripts.some((s) => s && s.enabled !== false && /schema|registerMvuSchema|__phMvuSchema|__kaidanMvuSchema/i.test(`${s.id || ''} ${s.name || ''} ${String(s.content || '').slice(0, 800)}`));
-    const origHasEnabledMvuScript = existingScripts.some((s) => {
-      if (!s || s.enabled === false) return false;
-      const metaText = `${s.id || ''} ${s.name || ''}`;
-      const bodyHead = String(s.content || '').slice(0, 800);
-      if (/magvarupdate/i.test(`${metaText} ${bodyHead}`)) return true;
-      if (/mvu[-_\s]?zod[-_\s]?(global|cn)|mvu.*加载器|mvu\s*zod\s*脚本/i.test(metaText)) return true;
-      if (/mvu/i.test(metaText) && !/schema|registerMvuSchema/i.test(`${metaText} ${bodyHead}`)) return true;
-      return false;
-    });
+    const origHasEnabledSchemaScript = hasOrigEnabledSchemaScript(existingScripts);
+    const origHasEnabledMvuScript = hasOrigEnabledMvuLoaderScript(existingScripts);
 
     const addedScripts = cloneJson(tpl);
     MODULE_KEYS.forEach((mk) => {
@@ -2847,16 +2930,8 @@
     const allCardScripts = extractThScripts(card);
     const curUniById = new Map(allCardScripts.filter(isUniPhoneScript).map((s) => [String(s.id || ''), s]));
     const existingNonUni = allCardScripts.filter((s) => !isUniPhoneScript(s));
-    const origHasEnabledSchemaScript = existingNonUni.some((s) => s && s.enabled !== false && /schema|registerMvuSchema|__phMvuSchema|__kaidanMvuSchema/i.test(`${s.id || ''} ${s.name || ''} ${String(s.content || '').slice(0, 800)}`));
-    const origHasEnabledMvuScript = existingNonUni.some((s) => {
-      if (!s || s.enabled === false) return false;
-      const metaText = `${s.id || ''} ${s.name || ''}`;
-      const bodyHead = String(s.content || '').slice(0, 800);
-      if (/magvarupdate/i.test(`${metaText} ${bodyHead}`)) return true;
-      if (/mvu[-_\s]?zod[-_\s]?(global|cn)|mvu.*加载器|mvu\s*zod\s*脚本/i.test(metaText)) return true;
-      if (/mvu/i.test(metaText) && !/schema|registerMvuSchema/i.test(`${metaText} ${bodyHead}`)) return true;
-      return false;
-    });
+    const origHasEnabledSchemaScript = hasOrigEnabledSchemaScript(existingNonUni);
+    const origHasEnabledMvuScript = hasOrigEnabledMvuLoaderScript(existingNonUni);
 
     const targetScripts = cloneJson(tpl);
     MODULE_KEYS.forEach((mk) => {
@@ -3734,7 +3809,8 @@
         const loc = kv.当前位置 || kv.所在位置 || kv.地点 || kv.位置 || kv.场景;
         if (loc) {
           if (!base.环境.当前位置) base.环境.当前位置 = String(loc);
-          if (!base.环境.所在位置) base.环境.所在位置 = String(loc);
+          if (!isPlainObj(base.环境.所在位置)) base.环境.所在位置 = { 具体地点: String(loc) };
+          else if (!base.环境.所在位置.具体地点) base.环境.所在位置.具体地点 = String(loc);
         }
         if (!base.环境.天气 && kv.天气) base.环境.天气 = String(kv.天气);
       } else if (isPlayer) {
@@ -3743,7 +3819,8 @@
         const pLoc = kv.位置 || kv.地点 || kv.当前位置 || kv.所在位置;
         if (pLoc) {
           base.环境.当前位置 = base.环境.当前位置 || String(pLoc);
-          base.环境.所在位置 = base.环境.所在位置 || String(pLoc);
+          if (!isPlainObj(base.环境.所在位置)) base.环境.所在位置 = { 具体地点: String(pLoc) };
+          else if (!base.环境.所在位置.具体地点) base.环境.所在位置.具体地点 = String(pLoc);
         }
       } else if (isChar) {
         const roleObj = Object.assign({ 姓名: title }, kv);
@@ -3918,6 +3995,7 @@
   }
 
   function refreshMountedPhone(force) {
+    statBridgeRev++;
     const r = document.getElementById('is-phone-root');
     if (!r || typeof r.__isphRender !== 'function') return;
     // 性能优化：小手机处于收起态时仅标记脏位，避免每楼后台无效全量重建 DOM，展开瞬间再补渲
@@ -3950,11 +4028,13 @@
     const lastIdx = ctx.chat.length - 1;
     const msg = ctx.chat[lastIdx];
     if (!msg || msg.is_user || !msg.mes) return;
-    const m = /<UpdateVariable(?:variable)?>[\s\S]*?<JSONPatch>([\s\S]*?)<\/JSONPatch>[\s\S]*?<\/UpdateVariable(?:variable)?>/i.exec(String(msg.mes));
+    const matches = [...String(msg.mes).matchAll(/<UpdateVariable(?:variable)?>[\s\S]*?<JSONPatch>([\s\S]*?)<\/JSONPatch>[\s\S]*?<\/UpdateVariable(?:variable)?>/gi)];
+    const m = matches.length ? matches[matches.length - 1] : null;
     if (!m || !m[1]) return;
 
     const rawPatch = String(m[1]).trim();
-    const dedupKey = `${currentChatScopeKey()}#${lastIdx}:${rawPatch.length}:${rawPatch.slice(0, 64)}`;
+    const swipeId = Number.isFinite(Number(msg.swipe_id)) ? Number(msg.swipe_id) : 0;
+    const dedupKey = `${currentChatScopeKey()}#${lastIdx}@${swipeId}:${rawPatch.length}:${sha256HexSync(rawPatch).slice(0, 16)}`;
     if (appliedFallbackPatchKeys.has(dedupKey)) return;
 
     let ops;
@@ -3969,6 +4049,51 @@
     const curState = typeof window.__isphStatBridge === 'function' ? cloneJson(window.__isphStatBridge() || {}) : {};
     let applied = 0;
 
+    const removeInMemory = (rootObj, pathSegs) => {
+      let pNode = rootObj;
+      for (let i = 0; i < pathSegs.length - 1; i++) {
+        pNode = getByPath(rootObj, pathSegs.slice(0, i + 1));
+        if (!pNode || typeof pNode !== 'object') return;
+      }
+      const last = pathSegs[pathSegs.length - 1];
+      if (Array.isArray(pNode)) {
+        if (isNonNegIntSeg(last) && Number(last) < pNode.length) pNode.splice(Number(last), 1);
+      } else if (isPlainObj(pNode)) {
+        delete pNode[last];
+      }
+    };
+
+    const writeSegValue = async (pathSegs, val, isInsert) => {
+      if (!window.__isphVars || typeof window.__isphVars.set !== 'function') return false;
+      const last = pathSegs[pathSegs.length - 1];
+      const parentPath = pathSegs.slice(0, -1);
+      const parentNode = parentPath.length ? getByPath(curState, parentPath) : curState;
+      if (last === '-') {
+        const nextArr = Array.isArray(parentNode) ? parentNode.slice() : [];
+        nextArr.push(cloneJson(val));
+        await window.__isphVars.set(parentPath, nextArr);
+        setByPath(curState, parentPath, nextArr);
+        return true;
+      }
+      if (Array.isArray(parentNode) && isNonNegIntSeg(last)) {
+        const idx = Number(last);
+        const nextArr = parentNode.slice();
+        if (isInsert) {
+          if (idx > nextArr.length) return false;
+          nextArr.splice(idx, 0, cloneJson(val));
+        } else {
+          if (idx >= nextArr.length) return false;
+          nextArr[idx] = cloneJson(val);
+        }
+        await window.__isphVars.set(parentPath, nextArr);
+        setByPath(curState, parentPath, nextArr);
+        return true;
+      }
+      await window.__isphVars.set(pathSegs, cloneJson(val));
+      setByPath(curState, pathSegs, cloneJson(val));
+      return true;
+    };
+
     for (const opObj of ops) {
       if (!opObj || typeof opObj !== 'object' || typeof opObj.path !== 'string') continue;
       let segs = opObj.path.split('/').slice(1).map(decodeJsonPointerSeg).filter(Boolean);
@@ -3979,23 +4104,29 @@
       if (op === 'remove') {
         if (typeof window.__isphRemove === 'function') {
           await window.__isphRemove(segs.join('/'));
+          removeInMemory(curState, segs);
           applied++;
         }
-      } else if (op === 'add' || op === 'replace') {
-        if (segs[segs.length - 1] === '-') {
-          const arrPath = segs.slice(0, -1);
-          let curNode = curState;
-          for (const s of arrPath) curNode = isPlainObj(curNode) ? curNode[s] : undefined;
-          const nextArr = Array.isArray(curNode) ? curNode.slice() : [];
-          nextArr.push(opObj.value);
-          if (window.__isphVars && typeof window.__isphVars.set === 'function') {
-            await window.__isphVars.set(arrPath, nextArr);
-            applied++;
-          }
-        } else if (window.__isphVars && typeof window.__isphVars.set === 'function') {
-          await window.__isphVars.set(segs, opObj.value);
-          applied++;
+      } else if (op === 'move' && typeof opObj.from === 'string') {
+        let fromSegs = opObj.from.split('/').slice(1).map(decodeJsonPointerSeg).filter(Boolean);
+        if (mvuRoot && fromSegs[0] === mvuRoot) fromSegs = fromSegs.slice(1);
+        if (!fromSegs.length) continue;
+        const movedVal = getByPath(curState, fromSegs);
+        if (movedVal !== undefined && typeof window.__isphRemove === 'function') {
+          await window.__isphRemove(fromSegs.join('/'));
+          removeInMemory(curState, fromSegs);
+          if (await writeSegValue(segs, movedVal, true)) applied++;
         }
+      } else if (op === 'delta') {
+        const curVal = getByPath(curState, segs);
+        const cv = (curVal === undefined || curVal === null || curVal === '') ? 0 : Number(typeof curVal === 'string' ? curVal.trim() : curVal);
+        const dv = Number(typeof opObj.value === 'string' ? opObj.value.trim() : opObj.value);
+        if (Number.isFinite(cv) && Number.isFinite(dv)) {
+          const nextVal = Math.round((cv + dv) * 1e6) / 1e6;
+          if (await writeSegValue(segs, nextVal, false)) applied++;
+        }
+      } else if (op === 'add' || op === 'insert' || op === 'replace') {
+        if (await writeSegValue(segs, opObj.value, op === 'add' || op === 'insert')) applied++;
       }
     }
 
@@ -4141,13 +4272,28 @@
           return sd;
         }
         const rootName = (bridgeConfig && bridgeConfig.root) || (adapterMap && adapterMap.mvuRoot) || '';
+        const bridgeStamp = bridgeConfig ? String(bridgeConfig.updatedAt || '') : '';
+        const msgId = floorHit.messageId ?? 'latest';
+        if (
+          statBridgeMemo.rev === statBridgeRev
+          && statBridgeMemo.rawRef === sd
+          && statBridgeMemo.msgId === msgId
+          && statBridgeMemo.bridgeStamp === bridgeStamp
+          && statBridgeMemo.legacyMode === legacyMode
+          && statBridgeMemo.rootName === rootName
+          && statBridgeMemo.value
+        ) {
+          return statBridgeMemo.value;
+        }
         let baseStat = sd;
         if (rootName && isPlainObj(sd[rootName])) {
           baseStat = Object.assign({ __twSource: 'mvu-adapted' }, sd[rootName]);
         } else if (isPlainObj(sd.island) && !sd.环境 && !sd.角色档案) {
           baseStat = Object.assign({ __twSource: 'mvu-adapted' }, sd.island);
         }
-        return bridgeConfig ? applyBridgeReadProjection(baseStat, bridgeConfig, legacyMode) : baseStat;
+        const projected = bridgeConfig ? applyBridgeReadProjection(baseStat, bridgeConfig, legacyMode) : baseStat;
+        statBridgeMemo = { rev: statBridgeRev, rawRef: sd, msgId, bridgeStamp, legacyMode, rootName, value: projected };
+        return projected;
       }
 
       if (!autoAdapt) {
@@ -4204,24 +4350,52 @@
       let node = rootTarget;
       for (let i = 0; i < segs.length - 1; i++) {
         const k = segs[i];
-        if (!isPlainObj(node[k])) node[k] = {};
-        node = node[k];
+        if (Array.isArray(node)) {
+          if (!isNonNegIntSeg(k)) return;
+          const idx = Number(k);
+          if (idx > node.length) return;
+          if (node[idx] == null || typeof node[idx] !== 'object') {
+            node[idx] = segs[i + 1] === '-' ? [] : {};
+          }
+          node = node[idx];
+        } else {
+          if (!isPlainObj(node[k]) && !Array.isArray(node[k])) {
+            node[k] = segs[i + 1] === '-' ? [] : {};
+          }
+          node = node[k];
+        }
       }
-      node[segs[segs.length - 1]] = cloneJson(val);
+      const last = segs[segs.length - 1];
+      if (Array.isArray(node)) {
+        if (last === '-') node.push(cloneJson(val));
+        else if (isNonNegIntSeg(last) && Number(last) <= node.length) node[Number(last)] = cloneJson(val);
+      } else if (isPlainObj(node)) {
+        node[last] = cloneJson(val);
+      }
     }
 
     function applyPathDelOnTarget(rootTarget, segs, asTombstone) {
       let node = rootTarget;
       for (let i = 0; i < segs.length - 1; i++) {
         const k = segs[i];
-        if (!isPlainObj(node[k])) {
-          if (!asTombstone) return;
-          node[k] = {};
+        if (Array.isArray(node)) {
+          if (!isNonNegIntSeg(k) || Number(k) >= node.length || typeof node[Number(k)] !== 'object' || node[Number(k)] === null) return;
+          node = node[Number(k)];
+        } else {
+          if (!isPlainObj(node[k]) && !Array.isArray(node[k])) {
+            if (!asTombstone) return;
+            node[k] = {};
+          }
+          node = node[k];
         }
-        node = node[k];
       }
-      if (asTombstone) node[segs[segs.length - 1]] = '__TW_DELETED__';
-      else delete node[segs[segs.length - 1]];
+      const last = segs[segs.length - 1];
+      if (Array.isArray(node)) {
+        if (isNonNegIntSeg(last) && Number(last) < node.length) node.splice(Number(last), 1);
+      } else if (isPlainObj(node)) {
+        if (asTombstone) node[last] = '__TW_DELETED__';
+        else delete node[last];
+      }
     }
 
     setGlobal('__isphVars', {
@@ -4334,15 +4508,30 @@
         const realSegs = bridgeConfig ? translatePhonePathToCardPath(segs, bridgeConfig, target) : segs;
         let node = target;
         for (let i = 0; i < realSegs.length - 1; i++) {
-          if (!isPlainObj(node[realSegs[i]])) return false;
-          node = node[realSegs[i]];
+          const k = realSegs[i];
+          if (Array.isArray(node)) {
+            if (!isNonNegIntSeg(k) || Number(k) >= node.length || typeof node[Number(k)] !== 'object' || node[Number(k)] === null) return false;
+            node = node[Number(k)];
+          } else {
+            if (!isPlainObj(node[k]) && !Array.isArray(node[k])) return false;
+            node = node[k];
+          }
         }
-        delete node[realSegs[realSegs.length - 1]];
+        const lastKey = realSegs[realSegs.length - 1];
+        if (Array.isArray(node)) {
+          if (!isNonNegIntSeg(lastKey) || Number(lastKey) >= node.length) return false;
+          node.splice(Number(lastKey), 1);
+        } else if (isPlainObj(node)) {
+          delete node[lastKey];
+        } else {
+          return false;
+        }
         if (floorHit.mvu && typeof floorHit.mvu.replaceMvuData === 'function') {
           await floorHit.mvu.replaceMvuData(data, { type: 'message', message_id: floorHit.messageId || 'latest' });
         } else {
           floorHit.th.replaceVariables(data, { type: 'message', message_id: floorHit.messageId ?? 'latest' });
         }
+        window.dispatchEvent(new CustomEvent('tw-var-tree-sync', { detail: { source: 'host-remove', path: '-' + realSegs.join('/'), ts: Date.now() } }));
         refreshMountedPhone();
         return true;
       }
@@ -4356,11 +4545,12 @@
       }
       node[realSegs[realSegs.length - 1]] = '__TW_DELETED__';
       writeTextOverlay(overlay);
+      window.dispatchEvent(new CustomEvent('tw-var-tree-sync', { detail: { source: 'host-remove', path: '-' + realSegs.join('/'), ts: Date.now() } }));
       refreshMountedPhone();
       return true;
     });
 
-    // 4. AI 桥、发信桥、输入同步桥
+    // 4. AI 桥、发信桥、输入同步桥、角色羁绊/改名桥与媒体库别名兼容
     setGlobal('__isphAi', buildHostAiBridge());
     setGlobal('__isphCanSend', function () {
       const stopBtn = document.getElementById('mes_stop');
@@ -4376,6 +4566,100 @@
       }
       return String(text || '');
     });
+    setGlobal('__isphSend', async function (rawText) {
+      const text = String(rawText == null ? '' : rawText).trim();
+      if (!text) throw new Error('发送内容不能为空');
+      const can = typeof window.__isphCanSend === 'function' ? window.__isphCanSend() : { ok: true };
+      if (can && can.ok === false) throw new Error('主线正在生成回复，请等本轮结束后再发送');
+      const ta = document.getElementById('send_textarea');
+      const btn = document.getElementById('send_but');
+      if (ta && btn) {
+        ta.value = text;
+        ta.dispatchEvent(new Event('input', { bubbles: true }));
+        btn.click();
+        return true;
+      }
+      throw new Error('未找到酒馆发送输入框');
+    });
+    function readEditableRolesSnapshot() {
+      const suiteMeta = currentCardSuiteMeta();
+      const legacyMode = normalizeLegacyMode(suiteMeta);
+      const autoAdapt = legacyMode === 'disable-and-adapt' || legacyMode === 'keep-and-bridge';
+      const adapterMap = suiteMeta && suiteMeta.adapterMap;
+      const bridgeConfig = autoAdapt && suiteMeta && isPlainObj(suiteMeta.bridgeConfig) ? suiteMeta.bridgeConfig : null;
+      const floorHit = readLatestFloorStatData();
+      if (floorHit && floorHit.data && isPlainObj(floorHit.data.stat_data)) {
+        let target = floorHit.data.stat_data;
+        const rootName = autoAdapt
+          ? ((bridgeConfig && bridgeConfig.root) || (adapterMap && adapterMap.mvuRoot) || (isPlainObj(target.island) && !target.环境 && !target.角色档案 ? 'island' : ''))
+          : '';
+        if (rootName && isPlainObj(target[rootName])) target = target[rootName];
+        const rolesPath = bridgeConfig ? translatePhonePathToCardPath(['角色档案'], bridgeConfig, target) : ['角色档案'];
+        const rawRoles = getByPath(target, rolesPath);
+        return { isFloorMvu: true, roles: isPlainObj(rawRoles) ? cloneJson(rawRoles) : {}, rolesPath };
+      }
+      const curState = typeof window.__isphStatBridge === 'function' ? (window.__isphStatBridge() || {}) : {};
+      return { isFloorMvu: false, roles: isPlainObj(curState.角色档案) ? cloneJson(curState.角色档案) : {}, rolesPath: ['角色档案'] };
+    }
+
+    setGlobal('__isphBond', async function (name, enabled) {
+      const targetName = String(name || '').trim();
+      if (!targetName) throw new Error('角色名不能为空');
+      const snap = readEditableRolesSnapshot();
+      const roles = snap.roles;
+      if (!isPlainObj(roles[targetName])) throw new Error(`未找到角色「${targetName}」`);
+      const nextEntry = cloneJson(roles[targetName]);
+      nextEntry.羁绊标签 = !!enabled;
+      if (enabled && (!nextEntry.角色类型 || /^已知/.test(String(nextEntry.角色类型)))) nextEntry.角色类型 = '羁绊';
+      else if (!enabled && nextEntry.角色类型 === '羁绊') nextEntry.角色类型 = '当前互动';
+      await window.__isphVars.set(['角色档案', targetName], nextEntry);
+      return true;
+    });
+    setGlobal('__isphRenameCharacter', async function (oldName, newName) {
+      const from = String(oldName || '').trim();
+      const to = String(newName || '').trim();
+      if (!from || !to) throw new Error('角色名不能为空');
+      if (from === to) return true;
+      const snap = readEditableRolesSnapshot();
+      const roles = snap.roles;
+      if (!Object.prototype.hasOwnProperty.call(roles, from)) throw new Error(`未找到角色「${from}」`);
+      if (Object.prototype.hasOwnProperty.call(roles, to)) throw new Error(`已有同名角色「${to}」`);
+      const nextRoles = {};
+      Object.keys(roles).forEach((k) => {
+        if (k !== from) {
+          nextRoles[k] = cloneJson(roles[k]);
+          return;
+        }
+        const entry = isPlainObj(roles[from]) ? cloneJson(roles[from]) : roles[from];
+        if (isPlainObj(entry) && (!entry.姓名 || entry.姓名 === from)) entry.姓名 = to;
+        nextRoles[to] = entry;
+      });
+      if (!snap.isFloorMvu) {
+        nextRoles[from] = '__TW_DELETED__';
+      }
+      await window.__isphVars.set(['角色档案'], nextRoles);
+      return true;
+    });
+    const mediaBridgeCleanup = [];
+    try {
+      [window, hw].filter(Boolean).forEach((w) => {
+        const desc = Object.getOwnPropertyDescriptor(w, '__isphMedia');
+        if (!desc) {
+          Object.defineProperty(w, '__isphMedia', {
+            configurable: true,
+            get() { return this.__twIsphMediaOverride || this.__phMedia || undefined; },
+            set(v) { this.__twIsphMediaOverride = v; },
+          });
+          mediaBridgeCleanup.push(() => {
+            try { delete w.__isphMedia; } catch (_) {}
+            try { delete w.__twIsphMediaOverride; } catch (_) {}
+          });
+        }
+      });
+    } catch (_) {}
+    if (mediaBridgeCleanup.length) {
+      runtime.cleanupFns.push(() => { mediaBridgeCleanup.forEach((fn) => fn()); });
+    }
 
     // 5. 动态 APP 变量规则同步桥：严格保持标准三条目结构，原地识别并同步单个 [mvu_update]变量更新规则 条目内的分区提示词组（同时兼容独立世界书与内嵌 character_book）
     let wbRuleSyncTimer = 0;
@@ -5687,7 +5971,7 @@
 
     const visible = bridgeShowAll ? allDoms : allDoms.filter((d) => d.detected || d.strategy !== 'suite');
     if (!visible.length) {
-      listEl.innerHTML = '<div class="tw-up-empty" style="padding:10px">未自动检出同名重叠变量域（可勾选上方「显示全部 9 域」手动配置任意映射，或点「Agent 规划」深度分析）。</div>';
+      listEl.innerHTML = `<div class="tw-up-empty" style="padding:10px">未自动检出同名重叠变量域（可勾选上方「显示全部 ${BRIDGE_DOMAINS.length} 域」手动配置任意映射，或点「Agent 规划」深度分析）。</div>`;
       return;
     }
 

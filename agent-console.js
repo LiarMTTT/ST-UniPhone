@@ -518,7 +518,7 @@
         '交流原则：全程用简明大白话中文回答，先讲结论和影响，再给依据；绝不编造未在上下文中出现的角色卡字段。',
         '安全与操作提案规范：你不能直接静默修改任何数据。只要涉及写入动作，必须在回复末尾输出严格合法的 `<AgentAction>JSON</AgentAction>` 块，界面会将其渲染为「操作提案卡」由玩家审查后点击确认才执行。',
         '支持的操作类型（kind 仅限以下 5 种）：',
-        '1. apply_bridge_config：调整目标卡的状态栏策略与变量搭桥/合并。格式：{"kind":"apply_bridge_config","title":"...","summary":"...","payload":{"legacyMode":"keep-and-bridge|disable-and-adapt|disable-only|keep","domains":[{"id":"env|player|characters|inventory|wardrobe|quests|shop|memory|residence","strategy":"bridge|merge|suite|separate","cardPath":"原卡路径","mergeFields":"merge时的增量字段","hideDuplicateApp":false}]}}',
+        '1. apply_bridge_config：调整目标卡的状态栏策略与变量搭桥/合并。格式：{"kind":"apply_bridge_config","title":"...","summary":"...","payload":{"legacyMode":"keep-and-bridge|disable-and-adapt|disable-only|keep","domains":[{"id":"env|player|characters|inventory|wardrobe|quests|shop|memory|residence|vehicle|crafting","strategy":"bridge|merge|suite|separate","cardPath":"原卡路径","mergeFields":"merge时的增量字段","hideDuplicateApp":false}]}}',
         '2. patch_variables：修改当前聊天的变量路径。格式：{"kind":"patch_variables","title":"...","summary":"...","payload":{"ops":[{"op":"set|remove","path":"user/现金","value":500}]}}',
         '3. set_app_visibility：批量显示或隐藏小手机 APP（立改动态提示词）。格式：{"kind":"set_app_visibility","title":"...","summary":"...","payload":{"changes":[{"id":"dn","visible":false}]}}',
         '4. upsert_diy_item：创建或更新 DIY 积木应用（DSL）或原生拓展包。格式：{"kind":"upsert_diy_item","title":"...","summary":"...","payload":{"itemKind":"app|mod","item":{...}}}',

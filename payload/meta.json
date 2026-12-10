@@ -1,23 +1,23 @@
 {
   "schema": "tavernweave/uniphone-extension-payload/v4",
   "extensionId": "tw-uniphone-suite",
-  "version": "1.2.3",
-  "buildLabel": "UniPhone v1.2.3",
-  "builtAt": "2026-12-09T14:01:22.874Z",
+  "version": "1.2.4",
+  "buildLabel": "UniPhone v1.2.4",
+  "builtAt": "2026-12-10T03:21:58.088Z",
   "modular": true,
   "shellApiVersion": 2,
   "appCount": 29,
-  "phoneBytes": 2306103,
-  "phoneSha256": "845939cb7b0ddf261249f7e5786f4f53a8b93be2af5406bf4ae54a0ade4327aa",
-  "shellBytes": 886759,
-  "shellSha256": "a1fe702d636e09f954b8e4bbedb43e15f9c03b2574954efa8491116b4b724cab",
-  "mediaBytes": 19436,
-  "mediaSha256": "f7f615bf3debf587b944c725e4251dad19b3e503bc9329ccbff8db8e3b85b8ba",
-  "zodSchemaBytes": 26439,
-  "zodSchemaSha256": "9427403c9a919d245d832cedcb6771cb3aded66ae58f2cfd659251a75cad26de",
+  "phoneBytes": 2432061,
+  "phoneSha256": "86714694c0b2ca606bb4a472b2d27a8a3407c5ae1c5e5d39981be38f3b61c06b",
+  "shellBytes": 898074,
+  "shellSha256": "b9ad7c36c8e22147d1a566494694e02e39fa4617da1c431367000df61aba4e4c",
+  "mediaBytes": 21309,
+  "mediaSha256": "7eeee73e8d91fcfdd6472ffd649f8b601140e01b16a7ffc3d63ff4bd24433a8b",
+  "zodSchemaBytes": 27884,
+  "zodSchemaSha256": "640c7c57d0b9ceb1d455a03419a03d67665d02bf92d30f8a049c76df585b35e1",
   "orbBytes": 29292,
   "orbSha256": "41cf3fd1d1ee052058f4541195ecb44578cf22b92701b3790d123edb08e752ca",
-  "modulesSha256": "14effedd3cb2d69e2b35a5b0f2dcb89e9fbeac679476f37c2c3742278f4acc01",
+  "modulesSha256": "ecb0dd780f2639985caebf744fe43e16f4ddc58e10f0b4e5826fc276fa2264df",
   "availableModules": [
     "bubble",
     "options",
@@ -27,23 +27,23 @@
   ],
   "appHashes": {
     "me": "3cb751f4a257",
-    "ch": "eacc2e4fda34",
+    "ch": "96d9695d72e3",
     "hx": "e74d4fa98603",
     "st": "2e96726f547b",
     "zc": "432be58f40e2",
     "home": "5c447d2caac4",
-    "vehicle": "4c1cc5f407c8",
+    "vehicle": "c3b42732992c",
     "dz": "197a2b9f3224",
     "fm": "3bde5fe5b8bd",
     "bd": "52b728692e25",
     "news": "9546c5aa0ae7",
     "memory": "3b0fdf0115f6",
     "shop": "68891e5a8d6d",
-    "quests": "b5255d512add",
+    "quests": "db84dc5827b6",
     "world": "8a7e641cdf31",
-    "work": "2e39eca8eec3",
+    "work": "c7e837fd0b92",
     "music": "3a88fcc2701c",
-    "summon": "689b06c554ef",
+    "summon": "f8022b86c396",
     "rules": "26c1ad091489",
     "wardrobe": "fa2347c1dcd1",
     "ga": "7bc8591d3b17",
@@ -54,7 +54,7 @@
     "dn": "79987c76661d",
     "paint": "6ece9f5e1a85",
     "diy": "9a43e2267c78",
-    "cheat": "7137b0ba7a1c"
+    "cheat": "0b53d7be2f34"
   },
   "appCatalog": [
     {
@@ -71,10 +71,10 @@
       "id": "ch",
       "name": "角色档案",
       "impl": "contract",
-      "hash": "eacc2e4fda34",
+      "hash": "96d9695d72e3",
       "minShellApi": 1,
       "hasCss": false,
-      "jsBytes": 15650,
+      "jsBytes": 15689,
       "cssBytes": 0
     },
     {
@@ -121,10 +121,10 @@
       "id": "vehicle",
       "name": "载具",
       "impl": "contract",
-      "hash": "4c1cc5f407c8",
+      "hash": "c3b42732992c",
       "minShellApi": 1,
       "hasCss": true,
-      "jsBytes": 13526,
+      "jsBytes": 15403,
       "cssBytes": 7403
     },
     {
@@ -191,10 +191,10 @@
       "id": "quests",
       "name": "任务",
       "impl": "contract",
-      "hash": "b5255d512add",
+      "hash": "db84dc5827b6",
       "minShellApi": 1,
       "hasCss": true,
-      "jsBytes": 32295,
+      "jsBytes": 32320,
       "cssBytes": 8365
     },
     {
@@ -211,10 +211,10 @@
       "id": "work",
       "name": "创意工坊",
       "impl": "contract",
-      "hash": "2e39eca8eec3",
+      "hash": "c7e837fd0b92",
       "minShellApi": 1,
       "hasCss": true,
-      "jsBytes": 170406,
+      "jsBytes": 171301,
       "cssBytes": 25376
     },
     {
@@ -231,11 +231,11 @@
       "id": "summon",
       "name": "抽卡与召唤",
       "impl": "contract",
-      "hash": "689b06c554ef",
+      "hash": "f8022b86c396",
       "minShellApi": 1,
-      "hasCss": false,
-      "jsBytes": 1116,
-      "cssBytes": 0
+      "hasCss": true,
+      "jsBytes": 95618,
+      "cssBytes": 16972
     },
     {
       "id": "rules",
@@ -341,56 +341,56 @@
       "id": "cheat",
       "name": "金手指",
       "impl": "contract",
-      "hash": "7137b0ba7a1c",
+      "hash": "0b53d7be2f34",
       "minShellApi": 1,
       "hasCss": true,
-      "jsBytes": 32253,
+      "jsBytes": 32553,
       "cssBytes": 7202
     }
   ],
   "scriptHashes": {
-    "tw-uniphone-zod-schema": "9427403c9a91",
-    "tw-uniphone-mvu-global": "ccb60b60b48c",
-    "tw-uniphone-mvu-cn": "91eba0427eed",
-    "tw-uniphone-media-service": "f7f615bf3deb",
-    "tw-uniphone-launcher": "334e47d486e6",
+    "tw-uniphone-zod-schema": "640c7c57d0b9",
+    "tw-uniphone-mvu-global": "8ad9bcad663f",
+    "tw-uniphone-mvu-cn": "26c01d8c256f",
+    "tw-uniphone-media-service": "7eeee73e8d91",
+    "tw-uniphone-launcher": "ddf7193d529d",
     "tw-uniphone-orb": "41cf3fd1d1ee",
     "tw-uniphone-media-library": "d9e6961315b2",
     "tw-uniphone-avatar-bubble": "7361e785be60",
     "tw-uniphone-options-bridge": "9859bfeeb445",
     "tw-uniphone-dice-bridge": "126f7dc50286",
-    "tw-uniphone-var-toolbox": "117fb9f975ec"
+    "tw-uniphone-var-toolbox": "b2360588a4eb"
   },
   "scriptCatalog": [
     {
       "id": "tw-uniphone-zod-schema",
       "name": "[UniPhone·MVU] UniPhone Zod Schema",
       "scope": "core",
-      "hash": "9427403c9a91"
+      "hash": "640c7c57d0b9"
     },
     {
       "id": "tw-uniphone-mvu-global",
       "name": "[UniPhone·MVU] MVU Zod 脚本（国外使用·自动切国内镜像）",
       "scope": "core",
-      "hash": "ccb60b60b48c"
+      "hash": "8ad9bcad663f"
     },
     {
       "id": "tw-uniphone-mvu-cn",
       "name": "[UniPhone·MVU] MVU Zod 脚本（国内镜像备用）",
       "scope": "core",
-      "hash": "91eba0427eed"
+      "hash": "26c01d8c256f"
     },
     {
       "id": "tw-uniphone-media-service",
       "name": "[UniPhone] 媒体存储与本机图库服务",
       "scope": "core",
-      "hash": "f7f615bf3deb"
+      "hash": "7eeee73e8d91"
     },
     {
       "id": "tw-uniphone-launcher",
-      "name": "[UniPhone] 通用小手机启动器 (UniPhone v1.2.3)",
+      "name": "[UniPhone] 通用小手机启动器 (UniPhone v1.2.4)",
       "scope": "core",
-      "hash": "334e47d486e6"
+      "hash": "ddf7193d529d"
     },
     {
       "id": "tw-uniphone-orb",
@@ -426,7 +426,7 @@
       "id": "tw-uniphone-var-toolbox",
       "name": "[UniPhone] 变量更新栏与万金油工具箱",
       "scope": "varbar",
-      "hash": "117fb9f975ec"
+      "hash": "b2360588a4eb"
     }
   ],
   "scripts": [
@@ -448,7 +448,7 @@
     },
     {
       "id": "tw-uniphone-launcher",
-      "name": "[UniPhone] 通用小手机启动器 (UniPhone v1.2.3)"
+      "name": "[UniPhone] 通用小手机启动器 (UniPhone v1.2.4)"
     },
     {
       "id": "tw-uniphone-orb",

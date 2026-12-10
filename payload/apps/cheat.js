@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: cheat (金手指) · v1.2.3 · hash=7137b0ba7a1c · minShellApi=1 */
+/* UniPhone Runtime App Module: cheat (金手指) · v1.2.4 · hash=0b53d7be2f34 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("cheat", { id: "cheat", name: "金手指", version: "1.2.3", hash: "7137b0ba7a1c", minShellApi: 1 }, function (__twEnv) {
+  reg("cheat", { id: "cheat", name: "金手指", version: "1.2.4", hash: "0b53d7be2f34", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/cheat.js ---- */
 /* 金手指 / 世界调试（契约 APP · 第 29 APP）
@@ -482,9 +482,16 @@
     if (det && det.path) focusPathInTree(det.path);
     TW.redraw('cheat');
   }
+  if (window.__twCheatVarSyncListener) {
+    window.removeEventListener('tw-var-tree-sync', window.__twCheatVarSyncListener);
+  }
+  window.__twCheatVarSyncListener = onExternalVarSync;
   window.addEventListener('tw-var-tree-sync', onExternalVarSync);
   if (typeof disposers !== 'undefined' && Array.isArray(disposers)) {
-    disposers.push(function () { window.removeEventListener('tw-var-tree-sync', onExternalVarSync); });
+    disposers.push(function () {
+      window.removeEventListener('tw-var-tree-sync', onExternalVarSync);
+      if (window.__twCheatVarSyncListener === onExternalVarSync) window.__twCheatVarSyncListener = null;
+    });
   }
 
   TW.register({

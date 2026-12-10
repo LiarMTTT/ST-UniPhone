@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: work (创意工坊) · v1.2.3 · hash=2e39eca8eec3 · minShellApi=1 */
+/* UniPhone Runtime App Module: work (创意工坊) · v1.2.4 · hash=c7e837fd0b92 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("work", { id: "work", name: "创意工坊", version: "1.2.3", hash: "2e39eca8eec3", minShellApi: 1 }, function (__twEnv) {
+  reg("work", { id: "work", name: "创意工坊", version: "1.2.4", hash: "c7e837fd0b92", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/work.js ---- */
 /* 创意工坊（契约 APP，彻底替代 IslandUI 的空跳转桩，直连云端 Workshop Gateway + 本聊天世界书投影）
@@ -644,7 +644,7 @@
     if (!pkg || pkg.type !== 'character') return;
     try {
       var hw = hostWin();
-      var lib = window.XingyueMediaLibrary || hw.XingyueMediaLibrary || window.CrossedZoneMediaLibrary || hw.CrossedZoneMediaLibrary || (window.__isphMedia && window.__isphMedia.lib) || null;
+      var lib = window.XingyueMediaLibrary || hw.XingyueMediaLibrary || window.CrossedZoneMediaLibrary || hw.CrossedZoneMediaLibrary || (window.__isphMedia && window.__isphMedia.lib) || (window.__phMedia && window.__phMedia.lib) || (hw.__isphMedia && hw.__isphMedia.lib) || (hw.__phMedia && hw.__phMedia.lib) || (typeof mediaVariableApi === 'function' ? mediaVariableApi() : null) || null;
       if (!lib || typeof lib.upsertAsset !== 'function') return;
       var name = trim(obj(pkg.payload).name || pkg.title);
       var media = obj(obj(pkg.payload).media), pts = obj(media.portraits);
@@ -1311,10 +1311,15 @@
     if (ev.data.handoffId && ev.data.handoffId !== loginPoll.handoffId) return;
     if (loginPoll.timer) { clearTimeout(loginPoll.timer); loginPoll.timer = setTimeout(function () {}, 0); }
   }
+  if (window.__twWorkHandoffListener) {
+    window.removeEventListener('message', window.__twWorkHandoffListener);
+  }
+  window.__twWorkHandoffListener = onHandoffPostMessage;
   window.addEventListener('message', onHandoffPostMessage);
   disposers.push(function () {
     stopLoginPoll(false);
     window.removeEventListener('message', onHandoffPostMessage);
+    if (window.__twWorkHandoffListener === onHandoffPostMessage) window.__twWorkHandoffListener = null;
   });
 
   /* ---- 辅助动作：下载 JSON、从表单组装包、从星探读取角色 ---- */
@@ -1509,7 +1514,7 @@
     if (!pkg || pkg.type !== 'character' || !localAssets) return;
     try {
       var hw = hostWin();
-      var lib = window.XingyueMediaLibrary || hw.XingyueMediaLibrary || window.CrossedZoneMediaLibrary || hw.CrossedZoneMediaLibrary || (window.__isphMedia && window.__isphMedia.lib) || null;
+      var lib = window.XingyueMediaLibrary || hw.XingyueMediaLibrary || window.CrossedZoneMediaLibrary || hw.CrossedZoneMediaLibrary || (window.__isphMedia && window.__isphMedia.lib) || (window.__phMedia && window.__phMedia.lib) || (hw.__isphMedia && hw.__isphMedia.lib) || (hw.__phMedia && hw.__phMedia.lib) || (typeof mediaVariableApi === 'function' ? mediaVariableApi() : null) || null;
       if (!lib || typeof lib.upsertAsset !== 'function') return;
       var name = trim(obj(pkg.payload).name || pkg.title);
       if (!name) return;
@@ -3127,9 +3132,10 @@
         });
       }
 
-      if (layer && !layer.__wkBound) {
-        layer.__wkBound = true;
-        layer.addEventListener('input', function (e) {
+      if (layer) {
+        if (layer.__wkInputFn) layer.removeEventListener('input', layer.__wkInputFn);
+        if (layer.__wkChangeFn) layer.removeEventListener('change', layer.__wkChangeFn);
+        layer.__wkInputFn = function (e) {
           if (ca !== 'work') return;
           var fk = e.target && e.target.getAttribute && e.target.getAttribute('data-tw-f');
           if (!fk) return;
@@ -3175,8 +3181,9 @@
             st.form[map[fk]] = e.target.value;
             if (st.formErr) st.formErr = '';
           }
-        });
-        layer.addEventListener('change', function (e) {
+        };
+        layer.addEventListener('input', layer.__wkInputFn);
+        layer.__wkChangeFn = function (e) {
           if (ca !== 'work') return;
           if (e.target && e.target.hasAttribute && e.target.hasAttribute('data-wk-wimg')) {
             if (!st.compForm || st.compForm.kind !== 'wardrobe' || !st.compForm.wardrobeDraft) return;
@@ -3247,7 +3254,8 @@
             TW.redraw('work');
           };
           reader.readAsDataURL(file);
-        });
+        };
+        layer.addEventListener('change', layer.__wkChangeFn);
       }
     },
 

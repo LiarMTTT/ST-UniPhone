@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: st (设置) · v1.2.3 · hash=2e96726f547b · minShellApi=1 */
+/* UniPhone Runtime App Module: st (设置) · v1.2.4 · hash=2e96726f547b · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("st", { id: "st", name: "设置", version: "1.2.3", hash: "2e96726f547b", minShellApi: 1 }, function (__twEnv) {
+  reg("st", { id: "st", name: "设置", version: "1.2.4", hash: "2e96726f547b", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/st.js ---- */
 /* 设置（契约 APP，替代外壳旧 appST / settingsPanel / 沙盒临时注入的 mountPanel）

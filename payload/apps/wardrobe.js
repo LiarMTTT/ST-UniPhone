@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: wardrobe (衣柜) · v1.2.3 · hash=fa2347c1dcd1 · minShellApi=1 */
+/* UniPhone Runtime App Module: wardrobe (衣柜) · v1.2.4 · hash=fa2347c1dcd1 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("wardrobe", { id: "wardrobe", name: "衣柜", version: "1.2.3", hash: "fa2347c1dcd1", minShellApi: 1 }, function (__twEnv) {
+  reg("wardrobe", { id: "wardrobe", name: "衣柜", version: "1.2.4", hash: "fa2347c1dcd1", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/wardrobe.js ---- */
 /* 衣柜（契约 APP，替代旧原型 legacy/wardrobe-app.js；验收标准见 对照/第二版/功能对照表.md 第四节）
