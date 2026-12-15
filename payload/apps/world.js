@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: world (世界) · v1.2.5 · hash=8a7e641cdf31 · minShellApi=1 */
+/* UniPhone Runtime App Module: world (世界) · v1.2.6 · hash=0ab285e5f491 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("world", { id: "world", name: "世界", version: "1.2.5", hash: "8a7e641cdf31", minShellApi: 1 }, function (__twEnv) {
+  reg("world", { id: "world", name: "世界", version: "1.2.6", hash: "0ab285e5f491", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/world.js ---- */
 /* 世界（契约 APP，替代外壳的 appWD）
@@ -17,7 +17,13 @@
   function obj(v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
   function text(v) { if (v == null) return ''; if (typeof v === 'object') return Array.isArray(v) ? v.map(text).join('、') : Object.keys(v).map(function (k) { return k + '：' + text(v[k]); }).join('；'); return String(v).trim(); }
   function num(v) { var n = Number(v); return v === null || v === undefined || v === '' || !isFinite(n) ? null : n; }
-  function stamp(t) { var m = /第\s*(\d+)\s*天/.exec(t || ''); return m ? Number(m[1]) : null; }
+
+
+  function stamp(t) {
+    if (TW.ui.storyTime) return TW.ui.storyTime(t).order;
+    var m = /第\s*(\d+)\s*天/.exec(t || '');
+    return m ? Number(m[1]) : -1;
+  }
 
   function axis(name, v) {
     if (v === null) return '<div class="wd-axis wd-none"><span class="wd-ax-top"><b>' + name + '</b><em>无记录</em></span><div class="wd-track"><i class="wd-zero"></i></div></div>';
@@ -49,7 +55,7 @@
     var keys = Object.keys(es);
     if (!keys.length) return '';
     var list = keys.map(function (k, i) { var x = obj(es[k]); return { name: text(x.名称) || k, body: text(x.内容 || x.描述), effect: text(x.影响), time: text(x.时间), i: i, t: stamp(text(x.时间)) }; });
-    list.sort(function (a, b) { return (b.t === null ? -1 : b.t) - (a.t === null ? -1 : a.t) || b.i - a.i; });
+    list.sort(function (a, b) { return b.t - a.t || b.i - a.i; });
     return '<section class="wd-sec"><h3 class="wd-h">' + TW.ui.glyph('clock') + '时代事件<small>' + keys.length + '</small></h3><ol class="wd-era">' + list.map(function (e) {
       return '<li><i></i><div><span class="wd-era-top"><b>' + esc(e.name) + '</b>' + (e.time ? '<time>' + esc(e.time) + '</time>' : '') + '</span>' + (e.body ? '<p>' + esc(e.body) + '</p>' : '') + (e.effect ? '<p class="wd-effect">影响：' + esc(e.effect) + '</p>' : '') + '</div></li>';
     }).join('') + '</ol></section>';

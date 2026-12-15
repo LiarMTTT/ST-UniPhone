@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: dz (锻造) · v1.2.5 · hash=197a2b9f3224 · minShellApi=1 */
+/* UniPhone Runtime App Module: dz (锻造) · v1.2.6 · hash=81b3b2970326 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("dz", { id: "dz", name: "锻造", version: "1.2.5", hash: "197a2b9f3224", minShellApi: 1 }, function (__twEnv) {
+  reg("dz", { id: "dz", name: "锻造", version: "1.2.6", hash: "81b3b2970326", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/dz.js ---- */
 /* 制造 / 锻造（契约 APP，替代外壳里孤岛的 appDZ；驾驶员 10-26：去掉内置配方，以星月为基线）
@@ -51,7 +51,9 @@
   }
   function locked(r) { return /未解锁|已失效|已锁定|^锁定$/.test(text(r.解锁状态)); }
   function conds(r) {
-    var c = obj(obj(r.输入).条件), l = obj(r.限制), out = [];
+    var raw = obj(r.输入).条件, c = obj(raw), l = obj(r.限制), out = [];
+    if (typeof raw === 'string' && raw.trim()) out.push(raw.trim());
+    if (Array.isArray(raw)) raw.forEach(function (v) { if (typeof v === 'string' && v.trim()) out.push(v.trim()); });
     Object.keys(c).forEach(function (k) { if (text(c[k])) out.push(k + ' ' + text(c[k])); });
     // 「可重复」默认为真，只在不可重复时提示
     Object.keys(l).forEach(function (k) { var v = l[k]; if (k === '可重复') { if (v === false || v === '否') out.push('不可重复'); return; } if (v === true) out.push(k); else if (v !== false && text(v)) out.push(k + ' ' + text(v)); });

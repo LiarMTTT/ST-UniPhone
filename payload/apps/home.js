@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: home (居所) · v1.2.5 · hash=5c447d2caac4 · minShellApi=1 */
+/* UniPhone Runtime App Module: home (居所) · v1.2.6 · hash=84317ab653ef · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("home", { id: "home", name: "居所", version: "1.2.5", hash: "5c447d2caac4", minShellApi: 1 }, function (__twEnv) {
+  reg("home", { id: "home", name: "居所", version: "1.2.6", hash: "84317ab653ef", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/home.js ---- */
 /* 居所（契约 APP，替代星月移植的 appJS / homeDetail）
@@ -24,10 +24,12 @@
   function homes(S) { var h = obj(S && S.居所); return Object.keys(h).filter(function (k) { return h[k] && typeof h[k] === 'object'; }).map(function (k) { return { name: k, x: h[k] }; }); }
   function beds(room) { var b = obj(room.床位); return Object.keys(b).map(function (k) { return { name: k, x: obj(b[k]) }; }); }
   function who(v) { v = text(v); return NOBODY.test(v) ? '' : v; }
+  // 用户可能先单独热更 APP，旧外壳尚未提供玩家称呼格式化。
+  var displayPerson = TW.ui.personLabel || function (S, value) { return value; };
   function occupied(bed) { var u = text(bed.使用状态); return BUSY.test(u) && !FREE.test(u) || !!who(bed.对应角色名); }
 
   // 一个「标签 值」小气泡；值空就不出
-  function kv(label, v) { v = text(v); return v ? '<span class="ho-kv"><i>' + label + '</i><b>' + esc(v) + '</b></span>' : ''; }
+  function kv(label, v) { v = text(v); return v ? '<span class="ho-kv' + (v.length > 3 ? ' ho-kv-wide' : '') + '"><i>' + label + '</i><b>' + esc(v) + '</b></span>' : ''; }
 
   function overview(rows) {
     var rooms = 0, all = 0, used = 0, fac = 0, people = {};
@@ -43,26 +45,26 @@
       (all ? '<div class="ho-beds-bar"><span>床位 ' + used + ' / ' + all + '</span><i><em style="width:' + pct + '%"></em></i></div>' : '') + '</section>';
   }
 
-  function bedBubble(b) {
-    var name = who(b.x.对应角色名), busy = occupied(b.x), meta = [text(b.x.床位类型), text(b.x.使用状态)].filter(Boolean).join(' · '), more = [text(b.x.储物) ? '储物 ' + text(b.x.储物) : '', text(b.x.备注)].filter(Boolean).join(' · ');
+  function bedBubble(b, S) {
+    var name = displayPerson(S, who(b.x.对应角色名)), busy = occupied(b.x), meta = [text(b.x.床位类型), text(b.x.使用状态)].filter(Boolean).join(' · '), more = [text(b.x.储物) ? '储物 ' + text(b.x.储物) : '', text(b.x.备注)].filter(Boolean).join(' · ');
     return '<span class="ho-bed' + (busy ? ' ho-busy' : '') + '"><span class="ho-bed-top">' + TW.ui.glyph('bed') + '<b>' + esc(name || '空床') + '</b><em>' + esc(b.name) + '</em></span>' +
       (meta ? '<small>' + esc(meta) + '</small>' : '') + (more ? '<small class="ho-faint">' + esc(more) + '</small>' : '') + '</span>';
   }
-  function room(name, x) {
+  function room(name, x, S) {
     var bs = beds(x), state = text(x.房间状态 || x.状态), type = text(x.房间类型 || x.用途);
     var stats = [kv('整洁', x.整洁度), kv('隐私', x.隐私等级), kv('舒适', x.舒适度), kv('氛围', x.氛围), kv('门禁', x.门禁状态)].join('');
-    var lines = [['人员', x.人员], ['设施', x.设施], ['储物', x.储物]].filter(function (p) { return text(p[1]); });
+    var lines = [['人员', displayPerson(S, text(x.人员))], ['设施', x.设施], ['储物', x.储物]].filter(function (p) { return text(p[1]); });
     return '<section class="ho-room">' +
       '<div class="ho-room-head"><b>' + esc(name) + '</b>' + (type ? '<span class="ho-tag">' + esc(type) + '</span>' : '') + (state ? '<span class="ho-state' + (/损坏|漏|脏|乱|危险|封锁|异常|故障|待修|不可用/.test(state) ? ' ho-warn' : '') + '">' + esc(state) + '</span>' : '') + '</div>' +
       (text(x.空间布局) ? '<p class="ho-layout">' + esc(text(x.空间布局)) + '</p>' : '') +
-      (bs.length ? '<div class="tw-flow ho-bedflow">' + bs.map(bedBubble).join('') + '</div>' : '') +
+      (bs.length ? '<div class="tw-flow ho-bedflow">' + bs.map(function (b) { return bedBubble(b, S); }).join('') + '</div>' : '') +
       (stats ? '<div class="ho-stats">' + stats + '</div>' : '') +
       (lines.length ? '<dl class="ho-dl">' + lines.map(function (p) { return '<dt>' + p[0] + '</dt><dd>' + esc(text(p[1])) + '</dd>'; }).join('') + '</dl>' : '') +
       (text(x.待办事项) ? '<p class="ho-todo">' + TW.ui.glyph('checks') + esc(text(x.待办事项)) + '</p>' : '') +
       (text(x.备注) ? '<p class="ho-note">' + esc(text(x.备注)) + '</p>' : '') + '</section>';
   }
-  function facility(name, x) {
-    var open = text(x.开放状态), who = text(x.当前所在人员), detail = [text(x.设施), text(x.空间布局)].filter(Boolean).join(' · ');
+  function facility(name, x, S) {
+    var open = text(x.开放状态), who = displayPerson(S, text(x.当前所在人员)), detail = [text(x.设施), text(x.空间布局)].filter(Boolean).join(' · ');
     return '<span class="ho-fac' + (open && /关闭|停用|损坏/.test(open) ? ' ho-closed' : '') + '"><span class="ho-fac-top"><b>' + esc(name) + '</b>' + (text(x.设施类型) ? '<em>' + esc(text(x.设施类型)) + '</em>' : '') + (open ? '<em>' + esc(open) + '</em>' : '') + '</span>' +
       (detail ? '<small>' + esc(detail) + '</small>' : '') +
       (who && who !== '无' ? '<small>' + TW.ui.glyph('users') + esc(who) + '</small>' : '') +
@@ -76,8 +78,8 @@
         (safe ? '<span class="ho-safe" style="--c:' + (SAFE[safe] || 'var(--tw-outline)') + '">' + TW.ui.glyph('shield') + '安全 ' + esc(safe) + '</span>' : '') + '</header>' +
       ((text(x.所在位置) || text(x.居住状态)) ? '<p class="ho-where">' + TW.ui.glyph('pin') + esc([text(x.所在位置), text(x.居住状态)].filter(Boolean).join(' · ')) + '</p>' : '') +
       (entries.length ? '<div class="ho-entries">' + TW.ui.glyph('door') + entries.map(function (e) { return '<span>' + esc(e) + '</span>'; }).join('') + '</div>' : '') +
-      Object.keys(rs).map(function (k) { return room(k, obj(rs[k])); }).join('') +
-      (Object.keys(fs).length ? '<h4 class="ho-sub">公共设施</h4><div class="tw-flow">' + Object.keys(fs).map(function (k) { return facility(k, obj(fs[k])); }).join('') + '</div>' : '') +
+      Object.keys(rs).map(function (k) { return room(k, obj(rs[k]), ctx.S); }).join('') +
+      (Object.keys(fs).length ? '<h4 class="ho-sub">公共设施</h4><div class="tw-flow">' + Object.keys(fs).map(function (k) { return facility(k, obj(fs[k]), ctx.S); }).join('') + '</div>' : '') +
       (text(x.备注) ? '<p class="ho-res-note">' + esc(text(x.备注)) + '</p>' : '') +
       '<footer class="ho-foot"><button type="button" class="ho-del" data-ph-act="' + ctx.act('askdel', r.name) + '">' + TW.ui.glyph('trash') + '删除这处居所</button></footer></article>';
   }

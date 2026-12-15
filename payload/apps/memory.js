@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: memory (近期事件) · v1.2.5 · hash=3b0fdf0115f6 · minShellApi=1 */
+/* UniPhone Runtime App Module: memory (近期事件) · v1.2.6 · hash=3460b8af98e1 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("memory", { id: "memory", name: "近期事件", version: "1.2.5", hash: "3b0fdf0115f6", minShellApi: 1 }, function (__twEnv) {
+  reg("memory", { id: "memory", name: "近期事件", version: "1.2.6", hash: "3460b8af98e1", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/memory.js ---- */
 /* 近期事件 · MVU 记忆系统（星月 2.5.0 近期事件 10 字段 + 阶段归档压缩 + 记忆体检 + 世界搜索/事件生成）
@@ -36,15 +36,33 @@
   }
   function text(v) { return v == null ? '' : String(v).trim(); }
   function dayOf(e) { var m = /第\s*(\d+)\s*天/.exec(e.时间 || '') || /第\s*(\d+)\s*天/.exec(e.更新时间 || ''); return m ? Number(m[1]) : null; }
-  function clockOf(e) { var t = text(e.时间).replace(/第\s*\d+\s*天/, '').trim(); return t || text(e.更新时间).replace(/第\s*\d+\s*天/, '').trim(); }
+  function newest(a, b) { return b.when.order - a.when.order || b.i - a.i; }
   function envTime(S) {
     var env = S && (S.环境 || S.世界状态);
     if (!env || typeof env !== 'object') return '第 1 天';
     return text(env.当前时间 || env.时间 || env.日期) || '第 1 天';
   }
+  function formTime(S) {
+    var env = S && (S.环境 || S.世界状态), clock = envTime(S);
+    var date = env && text(env.日期);
+    if (date && /^\d{1,2}[:：]\d{2}/.test(clock)) return date.indexOf(clock) < 0 ? date + ' ' + clock : date;
+    return clock;
+  }
   function envLoc(S) {
     var env = S && (S.环境 || S.世界状态);
     return env && typeof env === 'object' ? (text(env.当前位置 || env.地点 || env.场景) || '') : '';
+  }
+
+  function displayTime(e) {
+    var raw = text(e.时间) || text(e.更新时间), day = dayOf(e);
+    // 单独热更新到旧外壳时，保留原始日期及原有剧情天筛选。
+    if (!TW.ui.storyTime) return {
+      day: day, group: day == null ? (raw || '未标日期') : '第 ' + day + ' 天',
+      clock: day == null ? '' : raw.replace(/第\s*\d+\s*天/, '').trim(), order: day == null ? -1 : day
+    };
+    var when = TW.ui.storyTime(raw);
+    if (when.group === '未标日期' && when.clock && day != null) return TW.ui.storyTime('第 ' + day + ' 天 ' + when.clock);
+    return when;
   }
 
   function events(S) {
@@ -55,6 +73,7 @@
       var title = text(e.标题) || text(e.摘要) || k;
       var body = text(e.内容) || (text(e.标题) ? text(e.摘要) : '');
       var evtNumMatch = /(\d+)$/.exec(k);
+      var when = displayTime(e);
       return {
         key: k,
         i: i,
@@ -64,7 +83,7 @@
         title: title,
         body: body === title ? '' : body,
         day: dayOf(e),
-        clock: clockOf(e),
+        when: when,
         imp: Number(e.重要度),
         archive: text(e.类型) === '阶段归档',
       };
@@ -175,7 +194,7 @@
       var stCtx = window.SillyTavern && window.SillyTavern.getContext && window.SillyTavern.getContext();
       var ch = stCtx && stCtx.characters && stCtx.characters[stCtx.characterId];
       var meta = ch && ch.data && ch.data.extensions && ch.data.extensions.tw_uniphone_suite;
-      if (meta && meta.modules && meta.modules.memory) return { ok: true, label: '已通过 UniPhone 套件注入星月 2.5.0 记忆规则' };
+      if (meta && meta.modules && meta.modules.memory) return { ok: true, label: '已通过 UniPhone 套件注入近期事件记忆规则' };
       var entries = ch && ch.data && ch.data.character_book && ch.data.character_book.entries;
       if (Array.isArray(entries)) {
         var hit = entries.some(function (e) {
@@ -217,7 +236,7 @@
     var over = all.length > COMPRESS_THRESHOLD;
     var h = '<div class="mem-bar">';
     h += '<div class="mem-bar-info"><b>MVU 近期事件（' + all.length + ' 条）</b>' +
-      (over ? '<span class="mem-warn-pill">超 20 条建议压缩</span>' : '<small>星月 2.5.0 · 10 字段记忆</small>') +
+      (over ? '<span class="mem-warn-pill">超 20 条建议压缩</span>' : '<small>剧情时间线</small>') +
     '</div>';
     h += '<div class="mem-bar-acts">';
     h += '<button type="button" class="mem-btn is-pri" data-ph-act="' + ctx.act('openadd') + '">+ 记一笔</button>';
@@ -230,12 +249,12 @@
   }
 
   function strip(list, ctx) {
-    var days = list.map(function (x) { return x.day; }).filter(function (d) { return d != null; });
+    var days = list.map(function (x) { return x.when.day; }).filter(function (d) { return d != null; });
     if (!days.length) return '';
     var lo = Math.min.apply(null, days), hi = Math.max.apply(null, days), cols = '';
     if (hi - lo > 13) lo = hi - 13;
     for (var d = lo; d <= hi; d++) {
-      var on = list.filter(function (x) { return x.day === d; }), dots = on.slice(0, 4).map(function (x) { return '<i style="--c:' + typeColor(x.type) + '"></i>'; }).join('') + (on.length > 4 ? '<em>+' + (on.length - 4) + '</em>' : '');
+      var on = list.filter(function (x) { return x.when.day === d; }), dots = on.slice(0, 4).map(function (x) { return '<i style="--c:' + typeColor(x.type) + '"></i>'; }).join('') + (on.length > 4 ? '<em>+' + (on.length - 4) + '</em>' : '');
       cols += '<button type="button" class="mem-day' + (st.day === d ? ' mem-sel' : '') + (on.length ? '' : ' mem-quiet') + '" aria-pressed="' + (st.day === d) + '"' + (on.length ? ' data-ph-act="' + ctx.act('day', d) + '"' : ' disabled') + '><span class="mem-dots">' + dots + '</span><b>' + d + '</b></button>';
     }
     return '<section class="mem-strip"><div class="mem-strip-head"><span>活动带</span>' + (st.day != null || st.type ? '<button type="button" class="mem-clear" data-ph-act="' + ctx.act('clear') + '">清除筛选</button>' : '<small>第 ' + lo + '–' + hi + ' 天 · 点一天只看那天</small>') + '</div><div class="mem-days">' + cols + '</div></section>';
@@ -252,7 +271,7 @@
   function eventRow(x, ctx) {
     var e = x.e, open = !!st.open[x.key], c = typeColor(x.type), imp = isFinite(x.imp) ? Math.max(0, Math.min(100, x.imp)) : null;
     if (x.archive) {
-      return '<div class="mem-archive" style="--c:' + c + '"><div class="mem-arch-hd"><b>阶段归档 · ' + esc(x.key) + '</b><div class="mem-ev-ops">' +
+      return '<div class="mem-archive" style="--c:' + c + '"><div class="mem-arch-hd"><b>阶段归档 · ' + esc(x.key.replace(/^阶段归档-/, '')) + '</b><div class="mem-ev-ops">' +
         '<button type="button" class="mem-op" data-ph-act="' + ctx.act('openedit', x.key) + '">编辑</button>' +
         '<button type="button" class="mem-op is-del" data-ph-act="' + ctx.act('askdel', x.key) + '">删</button>' +
       '</div></div><p>' + esc(x.body || x.title) + '</p>' +
@@ -260,13 +279,13 @@
       (text(e.后续钩子) ? '<p class="mem-arch-sub"><b>未结钩子：</b>' + esc(e.后续钩子) + '</p>' : '') +
       '</div>';
     }
-    var meta = [text(e.地点) ? '<span>' + TW.ui.glyph('pin') + esc(e.地点) + '</span>' : '', text(e.参与者) ? '<span>' + TW.ui.glyph('users') + esc(e.参与者) + '</span>' : ''].join('');
+    var meta = [text(e.地点) ? '<span>' + TW.ui.glyph('pin') + esc(e.地点) + '</span>' : '', text(e.参与者) ? '<span>' + TW.ui.glyph('users') + esc(TW.ui.personLabel ? TW.ui.personLabel(ctx.S, e.参与者) : e.参与者) + '</span>' : ''].join('');
     var more = [['事件id', e.事件id || x.key], ['影响', e.影响], ['后续钩子', e.后续钩子], ['状态', e.状态], ['更新于', e.更新时间]].filter(function (p) { return text(p[1]); });
     return '<article class="mem-ev' + (imp != null && imp >= 70 ? ' mem-key' : '') + '" style="--c:' + c + '">' +
-      '<div class="mem-rail"><span>' + esc(x.clock) + '</span><i></i></div>' +
+      '<div class="mem-rail" aria-hidden="true"><i></i></div>' +
       '<div class="mem-card-wrap">' +
         '<button type="button" class="mem-card" aria-expanded="' + open + '" data-ph-act="' + ctx.act('open', x.key) + '">' +
-          '<div class="mem-top"><span class="mem-type">' + esc(x.type) + '</span>' + (imp != null ? '<span class="mem-imp" title="重要度 ' + imp + '"><i style="width:' + imp + '%"></i></span>' : '') + '</div>' +
+          '<div class="mem-top"><span class="mem-type">' + esc(x.type) + '</span>' + (x.when.clock ? '<time>' + esc(x.when.clock) + '</time>' : '') + (imp != null ? '<span class="mem-imp" title="重要度 ' + imp + '"><i style="width:' + imp + '%"></i></span>' : '') + '</div>' +
           '<b class="mem-title">' + esc(x.title) + '</b>' + (x.body ? '<p class="mem-body">' + esc(x.body) + '</p>' : '') +
           (meta ? '<div class="mem-meta">' + meta + '</div>' : '') +
           (open && more.length ? '<dl class="mem-more">' + more.map(function (p) { return '<dt>' + p[0] + '</dt><dd>' + esc(p[1]) + '</dd>'; }).join('') + '</dl>' : '') +
@@ -283,15 +302,17 @@
     var h = toolbar(all, ctx);
     if (st.tip) h += TW.ui.status(st.tip, st.bad);
     if (!all.length) return h + TW.ui.empty('clock', '最近风平浪静', '点上方「+ 记一笔」手动记录，或在 ST 插件面板启用「MVU 记忆模块」让剧情自动同步。');
-    var list = all.filter(function (x) { return (st.day == null || x.day === st.day) && (!st.type || x.type === st.type); });
-    list.sort(function (a, b) { return (b.day == null ? -1 : b.day) - (a.day == null ? -1 : a.day) || b.i - a.i; });
+    if (st.type && !all.some(function (x) { return x.type === st.type; })) st.type = '';
+    if (st.day != null && !all.some(function (x) { return x.when.day === st.day; })) st.day = null;
+    var list = all.filter(function (x) { return (st.day == null || x.when.day === st.day) && (!st.type || x.type === st.type); });
+    list.sort(newest);
     h += strip(all, ctx) + typeChips(all, ctx);
     if (!list.length) return h + TW.ui.empty('filter', '没有符合的事件', '换一天或换个类型看看。');
     h += '<div class="mem-line">';
     var last;
     list.forEach(function (x) {
-      var g = x.day == null ? '未标日期' : '第 ' + x.day + ' 天';
-      if (g !== last) { h += '<h3 class="mem-group">' + g + '</h3>'; last = g; }
+      var g = x.when.group;
+      if (g !== last) { h += '<h3 class="mem-group">' + esc(g) + '</h3>'; last = g; }
       h += eventRow(x, ctx);
     });
     return h + '</div>';
@@ -311,7 +332,7 @@
           '<label class="mem-f"><span>重要度（0~100）</span><input class="mem-in" type="number" min="0" max="100" data-tw-f="mf-imp" data-mem-f="重要度" value="' + esc(String(f.重要度)) + '"></label>' +
         '</div>' +
         '<div class="mem-grid2">' +
-          '<label class="mem-f"><span>时间</span><input class="mem-in" data-tw-f="mf-time" data-mem-f="时间" placeholder="如：第 1 天 夜晚" value="' + esc(f.时间) + '"></label>' +
+          '<label class="mem-f"><span>时间</span><input class="mem-in" data-tw-f="mf-time" data-mem-f="时间" placeholder="如：7月18日 16:30 或第 1 天" value="' + esc(f.时间) + '"></label>' +
           '<label class="mem-f"><span>地点</span><input class="mem-in" data-tw-f="mf-loc" data-mem-f="地点" placeholder="事件发生地点" value="' + esc(f.地点) + '"></label>' +
         '</div>' +
         '<label class="mem-f"><span>类型</span><div class="mem-type-picks">' +
@@ -342,11 +363,18 @@
 
     if (sh.kind === 'compress') {
       var plan = buildCompressionPlan(ctx.S);
+      var afterCount = plan.total - plan.toArchive.length + (plan.toArchive.length && !plan.existingArchive ? 1 : 0);
+      function previewEvent(x) {
+        var title = Array.from(text(x.title)), time = text(x.e.时间) || text(x.e.更新时间) || '未标日期';
+        return '<small>' + esc(x.key + ' · ' + time) + '<br>' + esc(title.slice(0, 24).join('') + (title.length > 24 ? '…' : '')) + '</small>';
+      }
       var bodyC = '<div class="mem-form">' +
-        '<p class="mem-note">按<strong>星月 2.5.0 事件压缩规则</strong>：保留关键近期事件 <b>' + plan.keepList.length + '</b> 条，将较早的 <b>' + plan.toArchive.length + '</b> 条合并为 1 条 <code>' + esc(plan.archiveId) + '</code> 并清理旧条目（压缩后总计 ' + (plan.keepList.length + (plan.toArchive.length ? 1 : 0)) + ' 条）。</p>' +
+        '<p class="mem-note">当前 <b>' + plan.total + '</b> 条，归档后预计 <b>' + afterCount + '</b> 条。</p>' +
         (plan.toArchive.length ? (
-          '<div class="mem-preview-box"><b>将归档的旧事件（' + plan.toArchive.length + ' 条）</b><small>' + esc(plan.toArchive.map(function (x) { return x.key + ' ' + x.title.slice(0, 14); }).join(' · ')) + '</small></div>' +
-          '<div class="mem-preview-box"><b>归档摘要预览（本地零额度规则）</b><small>' + esc(plan.archiveObj.摘要.slice(0, 180)) + '</small></div>' +
+          '<p class="mem-note mem-archive-notice">' + (afterCount >= plan.total ? '<strong>这次归档不会减少条数。</strong>' : '') + '合并后会移除对应原记录。归档顺序可能与时间线不同，请核对下方清单。</p>' +
+          '<div class="mem-preview-box"><b>将合并到摘要（' + plan.toArchive.length + ' 条）</b>' + plan.toArchive.map(previewEvent).join('') + '</div>' +
+          '<div class="mem-preview-box"><b>保留原记录（' + plan.keepList.length + ' 条）</b>' + plan.keepList.map(previewEvent).join('') + '</div>' +
+          '<div class="mem-preview-box"><b>' + (plan.existingArchive ? '更新归档' : '新建归档') + ' · ' + esc(plan.archiveId) + '</b><small>本地摘要预览</small><small>' + esc(plan.archiveObj.摘要.slice(0, 180)) + (plan.archiveObj.摘要.length > 180 ? '…' : '') + '</small></div>' +
           '<div class="mem-form-acts">' +
             '<button type="button" class="mem-btn is-pri" data-ph-act="' + ctx.act('docompress', 'local') + '"' + (st.busy ? ' disabled' : '') + '>本地规则归档（0 额度）</button>' +
             '<button type="button" class="mem-btn" data-ph-act="' + ctx.act('docompress', 'ai') + '"' + (st.busy ? ' disabled' : '') + '>' + (st.busy ? 'AI 压缩中…' : 'AI 深度摘要归档') + '</button>' +
@@ -397,7 +425,7 @@
       opencompress: function () { st.sheet = { kind: 'compress' }; },
       openadd: function (ctx) {
         var id = nextEvtId(events(ctx.S));
-        var nowT = envTime(ctx.S);
+        var nowT = formTime(ctx.S);
         st.sheet = {
           kind: 'form',
           isEdit: false,

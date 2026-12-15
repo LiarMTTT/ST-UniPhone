@@ -1,6 +1,6 @@
 /* 直播：正在播（招牌：几间在播、收藏一排、换一批）、直播间网格（封面按主播与标题取色）、直播间页面（画面 + 主播的话 + 弹幕 + 发弹幕）、设置 */
 #is-phone-root .zb-hero{margin:2px 0 12px;padding:14px 16px;border-radius:var(--tw-radius);background:radial-gradient(120% 130% at 0% 0%,color-mix(in oklab,var(--tw-primary-container) 75%,transparent),transparent 70%),var(--tw-surface-low)}
-#is-phone-root .zb-hero-head{display:flex;align-items:center;gap:8px}
+#is-phone-root .zb-hero-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #is-phone-root .zb-hero-head b{font-size:15px;font-size:calc(15px * var(--ph-font-scale));font-weight:600;white-space:nowrap}
 #is-phone-root .zb-hero-head small{flex:1;min-width:0;font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--tw-on-surface-variant);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #is-phone-root .zb-hero-head .tw-btn{flex:none;min-height:34px;padding:0 12px;font-size:13px;font-size:calc(13px * var(--ph-font-scale))}

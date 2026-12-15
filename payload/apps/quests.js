@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: quests (任务) · v1.2.5 · hash=db84dc5827b6 · minShellApi=1 */
+/* UniPhone Runtime App Module: quests (任务) · v1.2.6 · hash=44cca37af343 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("quests", { id: "quests", name: "任务", version: "1.2.5", hash: "db84dc5827b6", minShellApi: 1 }, function (__twEnv) {
+  reg("quests", { id: "quests", name: "任务", version: "1.2.6", hash: "44cca37af343", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/quests.js ---- */
 /* 任务（契约 APP，替代星月移植的 appTASK；基线是孤岛 1.9.6 终端「求生任务」：母子任务、补到上限、上限设置、删除、领奖公式）
@@ -50,8 +50,8 @@ TW.quests = (function () {
     map = obj(map);
     var all = Object.keys(map).map(function (id) {
       var x = obj(map[id]), diff = text(x.难度);
-      return { id: id, title: text(x.标题) || id, goal: text(x.目标), reward: Math.max(0, Math.round(num(x.奖励))), base: Math.max(0, Math.round(num(x.基础))), diff: own(MULT, diff) ? diff : '普通',
-        time: TIMES.indexOf(text(x.时限)) >= 0 ? text(x.时限) : '', due: text(x.截止), parent: text(x.所属), proof: text(x.完成依据), stages: Math.max(0, Math.round(num(x.阶段数))), kids: [] };
+      return { id: id, title: text(x.标题) || id, goal: text(x.目标), reward: Math.max(0, Math.round(num(x.奖励))), base: Math.max(0, Math.round(num(x.基础))), diffLabel: diff || '普通', diff: own(MULT, diff) ? diff : '普通',
+        time: text(x.时限), due: text(x.截止), parent: text(x.所属), proof: text(x.完成依据), stages: Math.max(0, Math.round(num(x.阶段数))), kids: [] };
     }), by = {}, tops = [];
     all.forEach(function (t) { by[t.id] = t; });
     all.forEach(function (t) { var p = t.parent && by[t.parent]; if (p && !p.parent) p.kids.push(t); else tops.push(t); });
@@ -248,7 +248,7 @@ TW.quests = (function () {
     return TW.ui.pending(g.kind === 'one' ? '正在换一条任务…' : g.kind === 'all' ? '正在整页重来（' + g.count + ' 条）…' : '正在生成 ' + g.count + ' 条任务…', ctx.act('cancel'));
   }
   function head(t, b) {
-    return '<header class="qs-head"><span class="qs-diff">' + t.diff + '</span>' + (t.time ? '<span class="qs-time">' + t.time + '</span>' : '') + '<b class="qs-reward" title="' + esc(formula(b)) + '">+' + b.total + '</b></header>';
+    return '<header class="qs-head"><span class="qs-diff">' + esc(t.diffLabel || t.diff) + '</span>' + (t.time ? '<span class="qs-time">' + esc(t.time) + '</span>' : '') + '<b class="qs-reward" title="' + esc(formula(b)) + '">+' + b.total + '</b></header>';
   }
   function step(ctx, k, h) {
     var c = check(k.proof, h), model = k.proof && k.proof !== MANUAL;
@@ -294,9 +294,10 @@ TW.quests = (function () {
       if (tab === 2) return out + history(s ? s.已领.slice().reverse() : []);
       if (tab === 1) return out + (readyList.length ? '<div class="tw-cols qs-cols">' + readyList.map(function (t) { return readyCard(ctx, t, h); }).join('') + '</div>' : TW.ui.empty('checks', '没有待领的任务', '主线写下完成依据、或你手动标记完成后，任务会到这里。'));
       if (!active.length) return out + TW.ui.empty('list', '没有进行中的任务', '点「补满」，按你现在的处境生成任务。');
-      var counts = {}; active.forEach(function (t) { if (t.time) counts[t.time] = (counts[t.time] || 0) + 1; });
+      var counts = Object.create(null); active.forEach(function (t) { if (t.time) counts[t.time] = (counts[t.time] || 0) + 1; });
+      if (st.time && !counts[st.time]) st.time = '';
       var shown = active.filter(function (t) { return !st.time || t.time === st.time; });
-      if (Object.keys(counts).length) out += TW.ui.chips([{ key: '', label: '全部', count: active.length }].concat(TIMES.filter(function (k) { return counts[k]; }).map(function (k) { return { key: k, label: k, count: counts[k] }; })), st.time, function (k) { return ctx.act('time', k); });
+      if (Object.keys(counts).length) out += TW.ui.chips([{ key: '', label: '全部', count: active.length }].concat(TIMES.filter(function (k) { return counts[k]; }).concat(Object.keys(counts).filter(function (k) { return TIMES.indexOf(k) < 0; })).map(function (k) { return { key: k, label: k, count: counts[k] }; })), st.time, function (k) { return ctx.act('time', k); });
       return out + (shown.length ? '<div class="tw-cols qs-cols">' + shown.map(function (t) { return card(ctx, t, S, h); }).join('') + '</div>' : TW.ui.empty('filter', '这个时限下没有任务', ''));
     },
     overlay: function (ctx) {

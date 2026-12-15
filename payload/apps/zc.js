@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: zc (资产) · v1.2.5 · hash=432be58f40e2 · minShellApi=1 */
+/* UniPhone Runtime App Module: zc (资产) · v1.2.6 · hash=17777c0680ca · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("zc", { id: "zc", name: "资产", version: "1.2.5", hash: "432be58f40e2", minShellApi: 1 }, function (__twEnv) {
+  reg("zc", { id: "zc", name: "资产", version: "1.2.6", hash: "17777c0680ca", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/zc.js ---- */
 /* 资产（契约 APP，替代外壳原生的 appZC / assetDetail）
@@ -111,7 +111,7 @@
       '<section class="zc-detail" style="--c:' + color(TYPE_COLORS, type) + '"><span class="zc-tile" style="--c:' + color(TYPE_COLORS, type) + '">' + esc(type.slice(0, 1)) + '</span>' +
       '<div><span class="zc-qty">×' + num(x.数量) + '</span><div class="zc-chips">' + [type, q, text(x.状态)].filter(Boolean).map(function (v, i) { return '<span class="zc-tag"' + (i === 1 ? ' style="--c:' + color(QUALITY, q) + '"' : '') + '>' + esc(v) + '</span>'; }).join('') + '</div>' +
       '<span class="zc-loc" style="--c:' + locColor(loc.kind) + '"><b>' + esc(loc.kind) + '</b>' + (loc.place && loc.place !== loc.kind ? esc(loc.place) : '') + '</span></div></section>';
-    var rows = [['归属', text(x.归属)], ['当前位置', text(x.当前位置)], ['标签', tags.join(' · ')]].filter(function (p) { return p[1]; });
+    var rows = [['归属', TW.ui.personLabel ? TW.ui.personLabel(S, text(x.归属)) : text(x.归属)], ['当前位置', text(x.当前位置)], ['标签', tags.join(' · ')]].filter(function (p) { return p[1]; });
     if (rows.length) h += '<dl class="zc-dl">' + rows.map(function (p) { return '<dt>' + p[0] + '</dt><dd>' + esc(p[1]) + '</dd>'; }).join('') + '</dl>';
     if (text(x.描述)) h += '<p class="zc-desc">' + esc(x.描述) + '</p>';
     if (d.tip) h += TW.ui.status(d.tip, !/^已/.test(d.tip) && d.tip !== '正在保存…');

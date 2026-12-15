@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: vehicle (载具) · v1.2.5 · hash=c3b42732992c · minShellApi=1 */
+/* UniPhone Runtime App Module: vehicle (载具) · v1.2.6 · hash=11be0906b8b6 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("vehicle", { id: "vehicle", name: "载具", version: "1.2.5", hash: "c3b42732992c", minShellApi: 1 }, function (__twEnv) {
+  reg("vehicle", { id: "vehicle", name: "载具", version: "1.2.6", hash: "11be0906b8b6", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/vehicle.js ---- */
 /* 载具（契约 APP，替代孤岛 IslandUI 的载具页）
@@ -63,24 +63,42 @@
     });
     return out;
   }
-  function callname(S) { return text(obj(obj(S && S.island).player).callname) || '你'; }
-  function person(S, v) { v = text(v); if (NOBODY.test(v)) return ''; return v === '玩家' || v === '{{user}}' ? callname(S) : v; }
+
+  function person(S, v) {
+    v = text(v);
+    if (NOBODY.test(v)) return '';
+    if (TW.ui.personLabel) return TW.ui.personLabel(S, v);
+    return /^(?:玩家|\{\{user\}\}|user)$/i.test(v) ? text(obj(obj(S && S.island).player).callname) || text(obj(S && S.user).姓名) || '你' : v;
+  }
   function people(v) { return Array.isArray(v) ? v.map(text).filter(Boolean) : text(v).split(/[、，,]/).map(function (x) { return x.trim(); }).filter(Boolean); }
   function lockedByCamp(S, name) { var c = obj(obj(S && S.island).camps); return Object.keys(c).some(function (k) { return obj(c[k]).vehicleId === 'vehicle:' + name; }); }
 
   // 油量 / 电量：比例 = 余量 ÷ 容量（容量 > 0），否则用百分比；没有这个系统时显示「不适用」
+  function reading(g, unit) {
+    g = obj(g);
+    function amount(value, expected) {
+      if (typeof value === 'number') return num(value);
+      if (typeof value !== 'string') return null;
+      var m = /^([+-]?(?:\d+(?:\.\d+)?|\.\d+))\s*(L|升|kWh|千瓦时|%|％)?$/i.exec(value.trim());
+      if (!m) return null;
+      var suffix = (m[2] || '').toLowerCase().replace('升', 'l').replace('千瓦时', 'kwh').replace('％', '%');
+      return !suffix || suffix === expected.toLowerCase() ? num(m[1]) : null;
+    }
+    var left = amount(g.余量, unit), cap = amount(g.容量, unit);
+    var pct = cap > 0 && left !== null ? left / cap * 100 : amount(g.百分比, '%');
+    return { left: left, cap: cap, pct: pct === null ? null : Math.max(0, Math.min(100, pct)) };
+  }
   function gauge(label, g, unit) {
     g = obj(g);
-    var type = text(g.类型), left = num(g.余量), cap = num(g.容量), pct = cap > 0 && left !== null ? left / cap * 100 : num(g.百分比);
+    var type = text(g.类型), info = reading(g, unit), left = info.left, cap = info.cap, pct = info.pct;
     var na = /^(无|无燃油|无电池|无系统|不适用)/.test(type) && !/汽油|柴油|电池组/.test(type) && !(left > 0) && !(cap > 0);
     if (na) return '<div class="vh-gauge vh-na"><span class="vh-g-top"><i>' + label + '</i><small>不适用</small></span><span class="vh-g-bar"><em style="width:0"></em></span><small>' + esc(type) + '</small></div>';
-    pct = pct === null ? null : Math.max(0, Math.min(100, pct));
+
     var lvl = pct === null ? '' : pct < 20 ? ' vh-low' : pct < 45 ? ' vh-mid' : '';
     return '<div class="vh-gauge' + lvl + '"><span class="vh-g-top"><i>' + label + (type ? ' · ' + esc(type) : '') + '</i><b>' + (pct === null ? '待检查' : Math.round(pct) + '%') + '</b></span>' +
       '<span class="vh-g-bar"><em style="width:' + (pct || 0) + '%"></em></span><small>' + (left === null ? '余量待检查' : left) + ' / ' + (cap === null ? '容量待检查' : cap) + ' ' + unit + '</small></div>';
   }
-  // 余量比例（0~100）：余量 ÷ 容量，否则百分比；没有就是 null
-  function level(g) { g = obj(g); var l = num(g.余量), c = num(g.容量), p = c > 0 && l !== null ? l / c * 100 : num(g.百分比); return p === null ? null : Math.max(0, Math.min(100, p)); }
+
   function kw(v) { v = num(v); return v === null ? '待检查' : (Math.round(v * 10) / 10) + ' kW'; }
   function energy(es) {
     if (!es || typeof es !== 'object') return '';
@@ -107,7 +125,7 @@
     var fuelObj = x.燃油 && typeof x.燃油 === 'object' && !Array.isArray(x.燃油) ? x.燃油 : null;
     var batObj = x.电池 && typeof x.电池 === 'object' && !Array.isArray(x.电池) ? x.电池 : null;
     var xy = obj(x.坐标), cx = num(xy.x), cy = num(xy.y);
-    var hasReading = num(obj(fuelObj).余量) !== null || num(obj(batObj).余量) !== null;
+    var hasReading = reading(fuelObj, 'L').left !== null || reading(batObj, 'kWh').left !== null;
     var range = text(perf.续航) === '待检查，能源余量未确认' && hasReading ? '车机读数未同步' : text(perf.续航);
     var stats = [['耐久', x.耐久], ['续航', range], ['极速', perf.极速], ['载重', perf.载物], ['维护', x.维护状态]].filter(function (p) { return text(p[1]); });
     if (typeof x.性能 === 'string' && text(x.性能)) stats.push(['性能', x.性能]);
@@ -132,7 +150,7 @@
   function overview(S, list) {
     var goingN = list.filter(function (r) { return moving(r.x); }).length;
     return '<section class="vh-over"><div class="vh-big"><b>' + list.length + '</b><span>辆载具</span></div><div class="vh-mini">' + list.map(function (r) {
-      var pf = level(r.x.燃油), pb = level(r.x.电池);
+      var pf = reading(r.x.燃油, 'L').pct, pb = reading(r.x.电池, 'kWh').pct;
       var p = pf !== null && pb !== null ? Math.min(pf, pb) : pf !== null ? pf : pb;
       return '<span><i>' + esc(r.name) + '</i><span class="vh-mbar' + (p !== null && p < 20 ? ' vh-low' : '') + '"><em style="width:' + (p === null ? 0 : Math.round(p)) + '%"></em></span><b>' + (p === null ? '—' : Math.round(p) + '%') + '</b></span>';
     }).join('') + '<small>' + (goingN ? goingN + ' 辆在路上 · ' : '') + '余量取油、电里较低的那个</small></div></section>';

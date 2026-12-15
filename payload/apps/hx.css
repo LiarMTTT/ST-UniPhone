@@ -43,7 +43,18 @@
 #is-phone-root .hx-on{position:absolute;right:-2px;bottom:-2px;width:8px;height:8px;border-radius:50%;background:#3dd68c;border:1.5px solid var(--tw-surface)}
 
 /* 会话页 */
-#is-phone-root .hx-thread{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+#is-phone-root .hx-thread{container:hx-thread / size;flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
+#is-phone-root .hx-thread .tw-head-text{flex-flow:column nowrap;align-items:stretch;gap:2px}
+#is-phone-root .hx-thread .tw-head-text span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;line-height:1.35}
+#is-phone-root .hx-thread .tw-head{flex:none}
+#is-phone-root .hx-thread .hx-log.ph-chat-messages{min-height:0;padding:2px 2px 6px}
+@container (max-width:330px){
+  #is-phone-root .hx-thread .tw-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:3px 5px}
+  #is-phone-root .hx-thread .tw-head-text{display:contents}
+  #is-phone-root .hx-thread .tw-head-text h1{grid-column:2;grid-row:1}
+  #is-phone-root .hx-thread .tw-head-text span{grid-column:1 / -1;grid-row:2}
+  #is-phone-root .hx-thread .tw-head-actions{grid-column:3;grid-row:1}
+}
 #is-phone-root .hx-log{flex:1;min-height:0;display:flex;flex-direction:column;gap:7px;overflow-y:auto;padding:2px 2px 6px}
 #is-phone-root .hx-empty-chat{padding:36px 12px;text-align:center;font-size:12px;font-size:calc(12px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
 #is-phone-root .hx-msg{display:flex;align-items:flex-end;gap:6px;max-width:100%}
@@ -87,6 +98,13 @@
 #is-phone-root .hx-tray button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border:1px solid var(--tw-outline-variant);border-radius:10px;background:var(--tw-surface-low);color:var(--tw-on-surface);font:inherit;font-size:10.5px;font-size:calc(10.5px * var(--ph-font-scale));cursor:pointer}
 #is-phone-root .hx-tray button:disabled{opacity:.45;cursor:default}
 #is-phone-root .hx-tray .tw-g{width:16px;height:16px;color:var(--tw-primary)}
+@container hx-thread (max-height:300px){
+  #is-phone-root .hx-thread .tw-head-text span{-webkit-line-clamp:1}
+  #is-phone-root .hx-empty-chat{padding:3px 6px}
+  #is-phone-root .hx-tray{min-height:0;overflow-y:auto;gap:3px;padding:0}
+  #is-phone-root .hx-tray button{min-height:38px;padding:4px 1px;line-height:1.2;text-wrap:balance}
+  #is-phone-root .hx-in{max-height:44px}
+}
 
 /* 朋友圈（动态） */
 #is-phone-root .hx-mo-hero{margin:0 0 7px;padding:9px 11px;border-radius:var(--tw-radius);background:radial-gradient(120% 130% at 0% 0%,color-mix(in oklab,var(--tw-primary-container) 70%,transparent),transparent 70%),var(--tw-surface-low)}

@@ -27,7 +27,7 @@
     const raw = EXT_BASE.split('/').filter(Boolean).pop() || EXT_ID;
     try { return decodeURIComponent(raw); } catch (_) { return raw; }
   })();
-  const EXT_VERSION = '1.2.5';
+  const EXT_VERSION = '1.2.6';
   const EXT_API_VERSION = 1;
   const APP_MOD_DB_NAME = 'tw_uniphone_app_store_v1';
   const APP_MOD_STORE = 'apps';

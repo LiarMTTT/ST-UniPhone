@@ -11,6 +11,11 @@
 #is-phone-root .sm-wallet b{font-size:28px;font-size:calc(28px * var(--ph-font-scale));font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--tw-primary)}
 #is-phone-root .sm-wallet em,#is-phone-root .sm-wallet small{margin-top:3px;font-style:normal;font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--tw-on-surface-variant);text-decoration:underline dotted;cursor:pointer}
 #is-phone-root .sm-wallet em{color:#ffc53d}
+@container (max-width:330px){
+  #is-phone-root .sm-hero{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}
+  #is-phone-root .sm-wallet{flex-direction:row;align-items:baseline;justify-content:flex-start;flex-wrap:wrap;gap:4px 10px;padding:0;border:0;overflow-wrap:anywhere}
+  #is-phone-root .sm-wallet b{font-size:calc(22px * var(--ph-font-scale))}
+}
 
 #is-phone-root .sm-odds{display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0}
 #is-phone-root .sm-odds-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;font-size:12px;font-size:calc(12px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}

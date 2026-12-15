@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: me (自身) · v1.2.5 · hash=3cb751f4a257 · minShellApi=1 */
+/* UniPhone Runtime App Module: me (自身) · v1.2.6 · hash=6680e2a8b9ab · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("me", { id: "me", name: "自身", version: "1.2.5", hash: "3cb751f4a257", minShellApi: 1 }, function (__twEnv) {
+  reg("me", { id: "me", name: "自身", version: "1.2.6", hash: "6680e2a8b9ab", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/me.js ---- */
 /* 自身（独立契约 APP · 由外壳迁出，保留 legacyChrome 顶栏与成长六维雷达） */
@@ -75,7 +75,7 @@
       if (u.存款 != null && Number(u.存款) !== 0) moneyBits.push('存款 <b>' + esc(u.存款) + '</b>');
       if (S.系统 && S.系统.积分 != null && Number(S.系统.积分) !== 0) moneyBits.push('积分 <b>' + esc(S.系统.积分) + '</b>');
       if (!moneyBits.length && u.状态) moneyBits.push('<b>' + esc(u.状态) + '</b>');
-      headBadge = moneyBits.length ? '<span class="ph-survival-points">' + moneyBits.join(' · ') + '</span>' : '';
+      headBadge = moneyBits.length ? '<span class="ph-survival-points">' + '<span>' + moneyBits.join('</span><span>') + '</span>' + '</span>' : '';
     }
     h += '<section class="ph-gl ph-survival" aria-label="主角状态"><div class="ph-survival-head"><strong>' + headTitle + '</strong>' + headBadge + '</div><div class="ph-survival-grid">';
     if (isIsland) {

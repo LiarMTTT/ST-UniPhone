@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: shop (系统商店) · v1.2.5 · hash=68891e5a8d6d · minShellApi=1 */
+/* UniPhone Runtime App Module: shop (系统商店) · v1.2.6 · hash=c6d618e21f3c · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("shop", { id: "shop", name: "系统商店", version: "1.2.5", hash: "68891e5a8d6d", minShellApi: 1 }, function (__twEnv) {
+  reg("shop", { id: "shop", name: "系统商店", version: "1.2.6", hash: "c6d618e21f3c", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/shop.js ---- */
 /* 系统商店（契约 APP，替代星月移植的 appSHOP）
@@ -51,13 +51,22 @@ TW.shop = (function () {
   // ---------- 商品与货架 ----------
   function goods(x, id) {
     x = obj(x); var tier = TIERS.indexOf(text(x.品质)) >= 0 ? text(x.品质) : 'N', nat = NATURE.indexOf(text(x.性质)) >= 0 ? text(x.性质) : '一次';
-    return { id: id, name: text(x.名称) || id, tier: tier, price: Math.max(0, Math.round(num(x.价格))), type: text(x.类型), nature: nat, duration: text(x.时长), req: text(x.要求), desc: text(x.描述), effect: text(x.效果), raw: x };
+    return { id: id, name: text(x.名称) || id, tier: tier, tierLabel: text(x.品质) || tier, natureLabel: text(x.性质) || nat, price: Math.max(0, Math.round(num(x.价格))), type: text(x.类型), nature: nat, duration: text(x.时长), req: text(x.要求), desc: text(x.描述), effect: text(x.效果), raw: x };
+  }
+  // 沿用卡片原有的货架键，兼容 S1、S001 和混合编号。按实际条目遍历，不按最大编号分配空格。
+  function shelfKeys(g, n) {
+    var keys = Object.keys(g).filter(function (k) { return /^S\d+$/.test(k) && +k.slice(1) > 0; });
+    var indices = new Set(keys.map(function (k) { return +k.slice(1); }));
+    var digits = keys.length && keys.every(function (k) { return k.length === keys[0].length && /^S0/.test(k); }) ? keys[0].length - 1 : 1;
+    for (var i = 1; i <= n; i++) if (!indices.has(i)) keys.push('S' + String(i).padStart(digits, '0'));
+    return keys.sort(function (a, b) { return +a.slice(1) - +b.slice(1); });
   }
   function shelf(sys, n) {
-    var g = obj(sys.货架), max = n, out = [];
-    Object.keys(g).forEach(function (k) { var m = /^S(\d+)$/.exec(k); if (m) max = Math.max(max, +m[1]); });
-    for (var i = 1; i <= max; i++) { var k = 'S' + i, x = g[k]; if (x && typeof x === 'object' && !Array.isArray(x)) out.push(goods(x, k)); else if (i <= n) out.push({ id: k, empty: true }); }
-    return out;
+    var g = obj(sys.货架);
+    return shelfKeys(g, n).map(function (k) {
+      var x = g[k];
+      return x && typeof x === 'object' && !Array.isArray(x) ? goods(x, k) : +k.slice(1) <= n ? { id: k, empty: true } : null;
+    }).filter(Boolean);
   }
   function searchItems(s) { return arr(obj(s && s.搜索).items).map(function (x) { return goods(x, text(obj(x).编号)); }).filter(function (x) { return x.id; }); }
   function balanceOf(sys) { var n = sys.积分 == null || sys.积分 === '' ? 0 : Number(sys.积分); return isFinite(n) ? Math.round(n) : NaN; }
@@ -216,8 +225,8 @@ TW.shop = (function () {
     if (st.gen) { if (kind === 'slot') st.refill = true; return; }
     var b = ready(); if (!b) { if (!quiet) say('先在「设置 → API」里配好小手机的生成接口', true); return; }
     var s = load(); if (!s) { if (!quiet) say('商店记录存储暂时不可用，稍后再试', true); return; }
-    var S = getStat(), g = obj(obj(TW.vars.get([ROOT])).货架), keys = [];
-    for (var i = 1; i <= s.格数; i++) keys.push('S' + i);
+    var S = getStat(), g = obj(obj(TW.vars.get([ROOT])).货架);
+    var keys = shelfKeys(g, s.格数).filter(function (k) { return +k.slice(1) <= s.格数; });
     var targets = kind === 'all' ? keys : kind === 'slot' ? [slot] : keys.filter(function (k) { return !g[k]; });
     if (!targets.length) { if (!quiet) say('货架是满的', false); return; }
     var want = targets.map(function (k) { var t = roll(); return { slot: k, tier: t, priceMin: PRICE[t][0], priceMax: PRICE[t][1], was: g[k] ? canon(g[k]) : '' }; });
@@ -287,10 +296,10 @@ TW.shop = (function () {
   // 价格就是购买键；价格不对（不到 1 积分）的不卖，免得字段被写坏的商品白拿
   function card(ctx, it, src, bal) {
     var off = !(it.price >= 1);
-    return '<article class="sp-card" data-t="' + it.tier + '"><header class="sp-head"><span class="sp-tier">' + it.tier + '</span><b class="sp-name">' + esc(it.name) + '</b>' +
+    return '<article class="sp-card" data-t="' + it.tier + '"><header class="sp-head"><span class="sp-tier">' + esc(it.tierLabel) + '</span><b class="sp-name">' + esc(it.name) + '</b>' +
       (off ? '<button type="button" class="sp-buy" data-lack="1" disabled><small>暂不出售</small></button>' :
         '<button type="button" class="sp-buy"' + (!isNaN(bal) && it.price > bal ? ' data-lack="1"' : '') + ' aria-label="购买 ' + esc(it.name) + '，' + it.price + ' 积分" data-ph-act="' + ctx.act('ask', 'buy', src, it.id) + '"><b>' + it.price + '</b><small>积分</small></button>') + '</header>' +
-      '<div class="sp-tags"><span>' + esc(it.type || '道具') + '</span><span class="sp-nat" data-n="' + it.nature + '">' + it.nature + (it.nature === '限时' && it.duration ? ' · ' + esc(it.duration) : '') + '</span>' + (it.req ? '<span class="sp-req">' + TW.ui.glyph('lock') + esc(it.req) + '</span>' : '') + '</div>' +
+      '<div class="sp-tags"><span>' + esc(it.type || '道具') + '</span><span class="sp-nat" data-n="' + it.nature + '">' + esc(it.natureLabel) + (it.nature === '限时' && it.duration ? ' · ' + esc(it.duration) : '') + '</span>' + (it.req ? '<span class="sp-req">' + TW.ui.glyph('lock') + esc(it.req) + '</span>' : '') + '</div>' +
       (it.desc ? '<p class="sp-desc">' + esc(it.desc) + '</p>' : '') + (it.effect ? '<p class="sp-effect">' + TW.ui.glyph('sparkles') + '<span>' + esc(it.effect) + '</span></p>' : '') + '</article>';
   }
   function slotCard(ctx, it) {
@@ -355,7 +364,8 @@ TW.shop = (function () {
         if (!it || canon(it.raw) !== a.sig) return TW.ui.sheet('购买', [{ icon: 'close', label: it ? '这一格刚换了货，请关掉重新选' : '这件商品已经不在了', act: ctx.act('close') }], ctx.act('close'));
         var lack = isNaN(bal) || it.price > bal;
         return TW.ui.sheet('购买确认', [
-          { html: '<div class="sp-confirm" data-t="' + it.tier + '"><p><span class="sp-tier">' + it.tier + '</span><b>' + esc(it.name) + '</b></p><small>' + esc([it.type, it.nature + (it.nature === '限时' && it.duration ? ' ' + it.duration : ''), it.req ? '要求：' + it.req : ''].filter(Boolean).join(' · ')) + '</small>' + (it.effect ? '<q>' + esc(it.effect) + '</q>' : '') +
+          { html: '<div class="sp-confirm" data-t="' + it.tier + '"><p><span class="sp-tier">' + esc(it.tierLabel) + '</span><b>' + esc(it.name) + '</b></p><small>' + esc([it.type, it.natureLabel + (it.nature === '限时' && it.duration ? ' ' + it.duration : ''), it.req ? '要求：' + it.req : ''].filter(Boolean).join(' · ')) + '</small>' + (it.effect ? '<q>' + esc(it.effect) + '</q>' : '') +
+            (it.tierLabel !== it.tier || it.natureLabel !== it.nature ? '<small class="sp-receipt-note">购买回执将记为 ' + esc(it.tier) + ' · ' + esc(it.nature) + '</small>' : '') +
             '<p class="sp-sum">' + (isNaN(bal) ? '积分读不出来' : '积分 ' + bal + ' → <b>' + (bal - it.price) + '</b>') + '</p></div>' },
           { icon: 'check', label: lack ? (isNaN(bal) ? '积分不是数字，买不了' : '积分不足（还差 ' + (it.price - bal) + '）') : '确认购买 -' + it.price, desc: it.nature === '资产' ? '实物放进随身物品；回执写进最后一楼。' : '效果记进权益；回执写进最后一楼。', act: ctx.act('buy', a.src, a.key), disabled: lack || st.busy },
         ], ctx.act('close'));

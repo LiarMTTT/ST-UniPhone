@@ -25,19 +25,30 @@
 #is-phone-root .sp-legend b{margin-right:3px;font-weight:700;color:var(--t)}
 #is-phone-root .sp-hero-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
 #is-phone-root .sp-hero-acts .tw-btn{min-height:36px;padding:0 14px;font-size:13px;font-size:calc(13px * var(--ph-font-scale))}
+@container (max-width:330px){
+  #is-phone-root .sp-hero{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}
+  #is-phone-root .sp-wallet{flex-direction:row;align-items:baseline;justify-content:flex-start;flex-wrap:wrap;gap:4px 10px;padding:0;border:0;overflow-wrap:anywhere}
+  #is-phone-root .sp-wallet b{font-size:calc(22px * var(--ph-font-scale))}
+}
 
 #is-phone-root .sp-cols{--tw-col-min:280px}
 #is-phone-root .sp-card{--t:#8b8d98;padding:12px 14px;border-radius:var(--tw-radius);background:var(--tw-surface-low);box-shadow:inset 3px 0 0 var(--t)}
 #is-phone-root .sp-card[data-t="UR"]{background:radial-gradient(120% 100% at 100% 0%,color-mix(in oklab,var(--t) 16%,transparent),transparent 60%),var(--tw-surface-low)}
 #is-phone-root .sp-head{display:flex;align-items:center;gap:8px}
-#is-phone-root .sp-tier{flex:none;min-width:30px;padding:2px 6px;border-radius:6px;background:color-mix(in oklab,var(--t,#8b8d98) 22%,transparent);color:color-mix(in oklab,var(--t,#8b8d98) 70%,white);font-size:11px;font-size:calc(11px * var(--ph-font-scale));font-weight:700;line-height:1.5;text-align:center}
+@container (max-width:315px){
+  #is-phone-root .sp-head{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  #is-phone-root .sp-head .sp-tier{max-width:100%;justify-self:start}
+  #is-phone-root .sp-head .sp-name{grid-row:2;grid-column:1 / -1}
+  #is-phone-root .sp-head .sp-buy{grid-row:1;grid-column:2}
+}
+#is-phone-root .sp-tier{flex:none;max-width:35%;overflow-wrap:anywhere;min-width:30px;padding:2px 6px;border-radius:6px;background:color-mix(in oklab,var(--t,#8b8d98) 22%,transparent);color:color-mix(in oklab,var(--t,#8b8d98) 70%,white);font-size:11px;font-size:calc(11px * var(--ph-font-scale));font-weight:700;line-height:1.5;text-align:center}
 #is-phone-root .sp-name{flex:1;min-width:0;font-size:15px;font-size:calc(15px * var(--ph-font-scale));font-weight:600;line-height:1.35;overflow-wrap:anywhere}
 #is-phone-root .sp-buy{flex:none;display:inline-flex;align-items:baseline;gap:2px;padding:6px 12px;border:0;border-radius:var(--tw-radius-chip);background:var(--tw-primary);color:var(--tw-on-primary);cursor:pointer}
 #is-phone-root .sp-buy b{font-size:15px;font-size:calc(15px * var(--ph-font-scale));font-weight:700;font-variant-numeric:tabular-nums}
 #is-phone-root .sp-buy small{font-size:10px;font-size:calc(10px * var(--ph-font-scale));opacity:.8}
 #is-phone-root .sp-buy[data-lack]{background:var(--tw-surface-high);color:var(--tw-on-surface-variant)}
 #is-phone-root .sp-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-#is-phone-root .sp-tags span{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:var(--tw-radius-chip);background:var(--tw-surface-high);color:var(--tw-on-surface-variant);font-size:11px;font-size:calc(11px * var(--ph-font-scale))}
+#is-phone-root .sp-tags span{display:inline-flex;max-width:100%;overflow-wrap:anywhere;align-items:center;gap:3px;padding:2px 8px;border-radius:var(--tw-radius-chip);background:var(--tw-surface-high);color:var(--tw-on-surface-variant);font-size:11px;font-size:calc(11px * var(--ph-font-scale))}
 #is-phone-root .sp-tags .tw-g{width:12px;height:12px}
 #is-phone-root .sp-nat[data-n="永久"],#is-phone-root .sp-perk-side em[data-n="永久"]{color:#3dd68c}
 #is-phone-root .sp-nat[data-n="限时"],#is-phone-root .sp-perk-side em[data-n="限时"]{color:#ffc53d}
@@ -79,6 +90,7 @@
 #is-phone-root .sp-confirm p{display:flex;align-items:center;gap:8px;margin:0}
 #is-phone-root .sp-confirm p b{font-size:16px;font-size:calc(16px * var(--ph-font-scale));font-weight:600}
 #is-phone-root .sp-confirm small{display:block;margin-top:6px;font-size:12px;font-size:calc(12px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
+#is-phone-root .sp-confirm .sp-receipt-note{color:var(--tw-on-surface);font-weight:600;line-height:1.5;overflow-wrap:anywhere}
 #is-phone-root .sp-confirm q{display:block;margin-top:8px;font-size:13px;font-size:calc(13px * var(--ph-font-scale));line-height:1.55;quotes:"「" "」"}
 #is-phone-root .sp-confirm .sp-sum{margin-top:10px;font-size:13px;font-size:calc(13px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
 #is-phone-root .sp-confirm .sp-sum b{font-size:15px;color:var(--tw-on-surface)}

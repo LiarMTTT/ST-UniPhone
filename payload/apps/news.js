@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: news (新闻) · v1.2.5 · hash=9546c5aa0ae7 · minShellApi=1 */
+/* UniPhone Runtime App Module: news (新闻) · v1.2.6 · hash=d851f4de3832 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("news", { id: "news", name: "新闻", version: "1.2.5", hash: "9546c5aa0ae7", minShellApi: 1 }, function (__twEnv) {
+  reg("news", { id: "news", name: "新闻", version: "1.2.6", hash: "d851f4de3832", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/news.js ---- */
 /* 新闻（契约 APP，替代外壳的 appNW）
@@ -18,15 +18,21 @@
   function num(v) { var n = Number(v); return v === null || v === '' || !isFinite(n) ? null : n; }
   function clamp(v, lo, hi) { return v === null ? null : Math.max(lo, Math.min(hi, v)); }
   function color(k) { if (LEVEL[k]) return LEVEL[k]; var h = 0; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0; return SPARE[h % SPARE.length]; }
-  // 「第 3 天 09:20」→ 可比较的分钟数；解析不了返回 null（按原顺序排在后面）
-  function stamp(t) { var m = /第\s*(\d+)\s*天(?:[^\d]*(\d{1,2}):(\d{2}))?/.exec(t || ''); return m ? Number(m[1]) * 1440 + (m[2] ? Number(m[2]) * 60 + Number(m[3]) : 0) : null; }
+  // 同时支持公历与剧情天数，未知时间仍以原条目序兜底。
+
+
+  function stamp(t) {
+    if (TW.ui.storyTime) return TW.ui.storyTime(t).order;
+    var m = /第\s*(\d+)\s*天(?:[^\d]*(\d{1,2}):(\d{2}))?/.exec(t || '');
+    return m ? Number(m[1]) * 1440 + (m[2] ? Number(m[2]) * 60 + Number(m[3]) : 0) : -1;
+  }
 
   function items(S) {
     var out = [], flow = obj(obj(S && S.舆论新闻).新闻流), env = obj(obj(S && S.环境).新闻);
     Object.keys(flow).forEach(function (k, i) { var x = obj(flow[k]); out.push({ id: k, i: i, title: text(x.标题) || k, level: text(x.层级) || '新闻', tone: text(x.倾向), heat: clamp(num(x.热度), 0, 100), body: text(x.内容), time: text(x.时间), status: text(x.状态), extra: [] }); });
     Object.keys(env).forEach(function (k, i) { var x = obj(env[k]); out.push({ id: 'env:' + k, i: 1000 + i, title: text(x.标题) || k, level: text(x.来源) || '新闻', tone: '', heat: clamp(num(x.热度), 0, 100), body: text(x.内容), time: text(x.时间), status: text(x.状态), extra: [['地点', text(x.地点)], ['范围', text(x.影响范围)], ['可信度', text(x.可信度)]].filter(function (p) { return p[1]; }) }); });
     out.forEach(function (x) { x.t = stamp(x.time); });
-    return out.sort(function (a, b) { return (b.t === null ? -1 : b.t) - (a.t === null ? -1 : a.t) || b.i - a.i; });
+    return out.sort(function (a, b) { return b.t - a.t || b.i - a.i; });
   }
 
   // 招牌模块：民意值量表（-100 ~ 100，中线为 0）+ 传闻
@@ -61,8 +67,9 @@
       '</button></article>';
   }
   function feed(S, ctx) {
-    var all = items(S), count = {};
+    var all = items(S), count = Object.create(null);
     all.forEach(function (x) { if (x.status) count[x.status] = (count[x.status] || 0) + 1; });
+    if (st.status && (!count[st.status] || Object.keys(count).length < 2)) st.status = '';
     var list = all.filter(function (x) { return !st.status || x.status === st.status; });
     var h = mood(S);
     if (!all.length) return h + TW.ui.empty('newspaper', '世界还很安静', '剧情里有传播价值的社会事件时，会以新闻的形式出现在这里。');

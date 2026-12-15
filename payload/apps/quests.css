@@ -16,6 +16,11 @@
 #is-phone-root .qs-cells i.qs-on{background:var(--tw-primary)}
 #is-phone-root .qs-cells i.qs-overcap{background:color-mix(in oklab,#e5484d 70%,transparent)}
 #is-phone-root .qs-slots>.tw-btn{align-self:flex-start;min-height:38px}
+@container (max-width:330px){
+  #is-phone-root .qs-hero{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}
+  #is-phone-root .qs-wallet{flex-direction:row;align-items:baseline;justify-content:flex-start;flex-wrap:wrap;gap:4px 10px;padding:0;border:0;overflow-wrap:anywhere}
+  #is-phone-root .qs-wallet b{font-size:calc(22px * var(--ph-font-scale))}
+}
 
 #is-phone-root .qs-cols{--tw-col-min:300px}
 #is-phone-root .qs-card{--d:#0090ff;padding:12px 14px;border-radius:var(--tw-radius);background:var(--tw-surface-low);box-shadow:inset 3px 0 0 var(--d)}
@@ -23,7 +28,7 @@
 #is-phone-root .qs-card[data-d="hard"]{--d:#f76b15}
 #is-phone-root .qs-card[data-d="epic"]{--d:#e5484d}
 #is-phone-root .qs-late{opacity:.7}
-#is-phone-root .qs-head{display:flex;align-items:center;gap:6px}
+#is-phone-root .qs-head{display:flex;flex-wrap:wrap;overflow-wrap:anywhere;align-items:center;gap:6px}
 #is-phone-root .qs-diff,#is-phone-root .qs-time{padding:2px 8px;border-radius:var(--tw-radius-chip);font-size:11px;font-size:calc(11px * var(--ph-font-scale));line-height:1.5}
 #is-phone-root .qs-diff{background:color-mix(in oklab,var(--d) 22%,transparent);color:color-mix(in oklab,var(--d) 70%,white);font-weight:600}
 #is-phone-root .qs-time{background:var(--tw-surface-high);color:var(--tw-on-surface-variant)}

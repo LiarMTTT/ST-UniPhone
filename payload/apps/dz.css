@@ -25,9 +25,13 @@
 #is-phone-root .dz-ins,#is-phone-root .dz-outs{gap:6px}
 #is-phone-root .dz-arrow{color:var(--tw-primary)}
 #is-phone-root .dz-arrow .tw-g{width:20px;height:20px}
+@container (max-width:390px){
+  #is-phone-root .dz-formula{grid-template-columns:minmax(0,1fr);gap:4px}
+  #is-phone-root .dz-arrow{justify-self:center;transform:rotate(90deg)}
+}
 #is-phone-root .dz-b{display:inline-flex;flex-direction:column;justify-content:center;gap:2px;padding:6px 10px;border-radius:11px;background:var(--tw-surface-mid);border:1px solid transparent}
 #is-phone-root .dz-b-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-#is-phone-root .dz-b b{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#is-phone-root .dz-b b{font-size:13px;font-weight:600;min-width:0;overflow-wrap:anywhere;line-height:1.4}
 #is-phone-root .dz-b em{flex:none;font-style:normal;font-size:12px;font-weight:700;font-variant-numeric:tabular-nums}
 #is-phone-root .dz-b small{font-size:10.5px;color:var(--tw-on-surface-variant)}
 #is-phone-root .dz-mat em{color:#7ee2a8}

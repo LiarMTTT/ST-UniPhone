@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: mk (网购) · v1.2.5 · hash=3938bb9916f4 · minShellApi=1 */
+/* UniPhone Runtime App Module: mk (网购) · v1.2.6 · hash=994eb2267055 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("mk", { id: "mk", name: "网购", version: "1.2.5", hash: "3938bb9916f4", minShellApi: 1 }, function (__twEnv) {
+  reg("mk", { id: "mk", name: "网购", version: "1.2.6", hash: "994eb2267055", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/mk.js ---- */
 /* 网购（契约 APP，接上外壳里一直没注册的旧黑市页 appMK）
@@ -280,7 +280,7 @@
   }
   function hero(rows, s, S) {
     var raw = s.settle ? marketCash(S, s.cash) : null, c = marketCashOk(raw), next = live(rows)[0], loading = !S || !Object.keys(S).length;
-    var h = '<section class="mk-hero"><div class="mk-wallet"><span>' + (s.settle ? '余额' : '结算') + '</span><b>' + (s.settle ? (c ? esc(marketPrice(c.value, s)) : '—') : '已关') + '</b><small>' + esc(s.settle ? (c ? c.path : loading ? '变量还没读到' : marketCashText(raw, s.cash)) : '只记订单') + '</small></div>';
+    var h = '<section class="mk-hero"><div class="mk-wallet"><span>' + (s.settle ? '余额' : '结算') + '</span><b>' + (s.settle ? (c ? esc(marketPrice(c.value, s)) : '—') : '已关') + '</b><small>' + esc(s.settle ? (c ? (c.path === 'user.现金' ? '随身现金' : c.path) : loading ? '变量还没读到' : marketCashText(raw, s.cash)) : '只记订单') + '</small></div>';
     if (!next) return h + '<div class="mk-track mk-idle"><b>没有进行中的订单</b><small>下单后这里显示配送进度，随剧情时间推进。</small></div></section>';
     return h + '<div class="mk-track"><p class="mk-track-top"><b>' + esc(next.o.item.title) + '</b><span>' + esc(next.s.label) + '</span></p>' + (next.s.stage >= 0 ? steps(next.s) : '') +
       '<small>' + esc(next.s.stage >= 0 ? etaLine(next.o, next.s) : '去「订单」里核对') + '</small></div></section>';

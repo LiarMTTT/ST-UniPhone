@@ -1,7 +1,7 @@
 /* 衣柜：人物头像条 + 今日穿搭卡 + 槽位清单；单品分布条 + 搜索筛选 + 网格；套装卡；浮层表单 */
 #is-phone-root .wr-people{display:flex;gap:12px;overflow-x:auto;margin:0 calc(-1 * var(--tw-pad)) 10px;padding:7px var(--tw-pad) 4px;scrollbar-width:none}
 #is-phone-root .wr-people::-webkit-scrollbar{display:none}
-#is-phone-root .wr-person{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;width:48px;padding:0;border:0;background:none;color:var(--tw-on-surface-variant);font-size:11px;font-size:calc(11px * var(--ph-font-scale));cursor:pointer}
+#is-phone-root .wr-person{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:48px;max-width:7em;padding:0;border:0;background:none;color:var(--tw-on-surface-variant);font-size:11px;font-size:calc(11px * var(--ph-font-scale));cursor:pointer}
 #is-phone-root .wr-person>span:last-child{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #is-phone-root .wr-avatar{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;overflow:hidden;background:linear-gradient(150deg,color-mix(in oklab,var(--sw) 70%,#fff),var(--sw));color:#fff;font-size:16px;font-weight:700;box-shadow:0 0 0 2px var(--tw-surface),0 0 0 3px transparent;transition:box-shadow .15s ease}
 #is-phone-root .wr-avatar img{width:100%;height:100%;object-fit:cover;display:block}
@@ -24,7 +24,7 @@
 #is-phone-root .wr-stack i{flex:1;border-radius:6px;background:linear-gradient(180deg,color-mix(in oklab,var(--sw) 75%,#fff),var(--sw))}
 
 /* 今日穿搭 */
-#is-phone-root .wr-look{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:center;margin:0 0 12px;padding:12px;border-radius:var(--tw-radius);background:linear-gradient(150deg,color-mix(in oklab,var(--tw-primary-container) 60%,var(--tw-surface-low)),var(--tw-surface-low) 75%)}
+#is-phone-root .wr-look{display:grid;grid-template-columns:clamp(80px,38%,118px) minmax(0,1fr);gap:12px;align-items:center;margin:0 0 12px;padding:12px;border-radius:var(--tw-radius);background:linear-gradient(150deg,color-mix(in oklab,var(--tw-primary-container) 60%,var(--tw-surface-low)),var(--tw-surface-low) 75%)}
 #is-phone-root .wr-look-info{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
 #is-phone-root .wr-kicker{font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--tw-primary)}
 #is-phone-root .wr-look-info>b{font-size:20px;font-size:calc(20px * var(--ph-font-scale));font-weight:700;line-height:1.25}
@@ -39,13 +39,18 @@
 #is-phone-root .wr-slot:first-child{border-top:0}
 #is-phone-root .wr-slot-name{font-size:12px;font-size:calc(12px * var(--ph-font-scale));color:var(--tw-on-surface-variant)}
 #is-phone-root .wr-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sw);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
-#is-phone-root .wr-slot-val{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;font-size:calc(14px * var(--ph-font-scale));font-weight:500}
-#is-phone-root .wr-slot-val small{margin-left:6px;font-size:10px;font-weight:400;color:var(--tw-on-surface-variant)}
+#is-phone-root .wr-slot-val{min-width:0;padding:6px 0;overflow-wrap:anywhere;line-height:1.4;font-size:14px;font-size:calc(14px * var(--ph-font-scale));font-weight:500}
+#is-phone-root .wr-slot-val small{display:inline-block;margin-left:6px;white-space:nowrap;font-size:10px;font-weight:400;color:var(--tw-on-surface-variant)}
 #is-phone-root .wr-empty .wr-slot-val{color:var(--tw-outline);font-weight:400}
 #is-phone-root .wr-empty .wr-dot{box-shadow:inset 0 0 0 1px var(--tw-outline-variant)}
 #is-phone-root .wr-mini{height:28px;padding:0 11px;border:0;border-radius:999px;background:var(--tw-secondary-container);color:var(--tw-on-secondary-container);font-size:12px;font-weight:600;cursor:pointer}
 #is-phone-root .wr-mini-ghost{background:transparent;color:var(--tw-on-surface-variant);border:1px solid var(--tw-outline-variant)}
 #is-phone-root .wr-mini-sp{width:38px}
+@container (max-width:325px){
+  #is-phone-root .wr-slot:not(.wr-empty){row-gap:4px;padding:8px 12px}
+  #is-phone-root .wr-slot:not(.wr-empty) .wr-slot-val{grid-column:1 / -1;grid-row:2;padding:0}
+  #is-phone-root .wr-slot-val+.wr-mini{grid-column:4}
+}
 #is-phone-root .wr-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
 #is-phone-root .wr-row .tw-btn{flex:1;min-width:0}
 
