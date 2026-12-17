@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: work (创意工坊) · v1.2.6 · hash=c7e837fd0b92 · minShellApi=1 */
+/* UniPhone Runtime App Module: work (创意工坊) · v1.2.7 · hash=d6c7621c65e1 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("work", { id: "work", name: "创意工坊", version: "1.2.6", hash: "c7e837fd0b92", minShellApi: 1 }, function (__twEnv) {
+  reg("work", { id: "work", name: "创意工坊", version: "1.2.7", hash: "d6c7621c65e1", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/work.js ---- */
 /* 创意工坊（契约 APP，彻底替代 IslandUI 的空跳转桩，直连云端 Workshop Gateway + 本聊天世界书投影）
@@ -988,7 +988,7 @@
       setCount: cleanPack.sets.length,
       imageCount: imgIndex.length,
       coverRef: imgIndex[0] ? imgIndex[0].ref : '',
-      uniphoneVersion: '1.2.1'
+      uniphoneVersion: String(document.getElementById('is-phone-root')?.getAttribute('data-ph-build') || '').replace(/^UniPhone v/, '')
     };
 
     var readmeLines = [

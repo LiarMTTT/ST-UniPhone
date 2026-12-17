@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: paint (AI 绘坊) · v1.2.6 · hash=41b8ac4cf065 · minShellApi=1 */
+/* UniPhone Runtime App Module: paint (AI 绘坊) · v1.2.7 · hash=d32cb3faff42 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("paint", { id: "paint", name: "AI 绘坊", version: "1.2.6", hash: "41b8ac4cf065", minShellApi: 1 }, function (__twEnv) {
+  reg("paint", { id: "paint", name: "AI 绘坊", version: "1.2.7", hash: "d32cb3faff42", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/paint.js ---- */
 /* AI 绘坊 v2（契约 APP，id = paint，对齐 Plana-App 低门槛 4 签层级）
@@ -369,7 +369,7 @@
       '<div class="pt-card-hd pt-click" data-ph-act="' + ctx.act('toggleChars') + '">' +
         TW.ui.glyph('users') + '<span class="pt-card-title">角色</span>' +
         '<span class="pt-badge">' + chars.length + ' / 4</span><span class="pt-sp"></span>' +
-        '<button type="button" class="pt-ic" title="角色词库" data-ph-act="' + ctx.act('goTab', '2', 'char') + '">' + TW.ui.glyph('grid') + '</button>' +
+        '<button type="button" class="pt-xsbtn" title="角色词库" data-ph-act="' + ctx.act('goTab', '2', 'char') + '">角色词库' + (studio.cardCharacterCount ? ' · ' + studio.cardCharacterCount : '') + '</button>' +
         (chars.length < 4 ? '<button type="button" class="pt-ic pt-ac" title="添加出场角色" data-ph-act="' + ctx.act('sheet', 'addchar') + '">' + TW.ui.glyph('plus') + '</button>' : '') +
         '<span class="pt-ic" aria-hidden="true">' + TW.ui.glyph(showChars ? 'down' : 'right') + '</span>' +
       '</div>';
@@ -576,7 +576,7 @@
         var av = roleAvatarSrc(c.name), on = !!inUse[c.name];
         return '<article class="pt-codex-card' + (on ? ' pt-on' : '') + '">' +
           '<div class="pt-codex-art">' + (av ? '<img src="' + esc(av) + '" alt="' + esc(c.name) + '">' : '<span class="pt-codex-init">' + esc(c.name.slice(0, 1)) + '</span>') +
-            '<span class="pt-codex-badge">' + (c.fromCard ? '档案同步' : '自建') + '</span>' +
+            '<span class="pt-codex-badge">' + (c.fromPreset ? '卡内预设' : (c.fromCard ? '档案同步' : '自建')) + '</span>' +
             (on ? '<span class="pt-codex-badge" style="background:var(--tw-primary);color:var(--tw-on-primary)">已上场</span>' : '') +
           '</div>' +
           '<div class="pt-codex-body"><b>' + esc(c.name) + '</b><small>' + esc(c.tags || c.sourceLook || '待提炼英文外观词条') + '</small>' +
@@ -793,7 +793,7 @@
       return sheetWrap(cd.isNew ? '新建角色词条' : ('编辑角色 · ' + cd.name),
         (cd.isNew ? '<label class="pt-field"><span>角色名</span><input type="text" data-tw-focus data-tw-f="name" value="' + esc(cd.name) + '" placeholder="如：千早爱音"></label>' : '') +
         '<label class="pt-field"><span>性别</span><select data-tw-f="gender"><option value="female"' + (cd.gender !== 'male' ? ' selected' : '') + '>女性 (1girl)</option><option value="male"' + (cd.gender === 'male' ? ' selected' : '') + '>男性 (1boy)</option></select></label>' +
-        '<label class="pt-field"><span>英文外观 Tag（逗号分隔）</span><textarea data-tw-f="tags" rows="3" placeholder="1girl, long black hair, amber eyes...">' + esc(cd.tags) + '</textarea></label>' +
+        '<label class="pt-field"><span>英文外观 Tag（逗号分隔）</span><textarea data-tw-f="tags" rows="7" placeholder="1girl, long black hair, amber eyes...">' + esc(cd.tags) + '</textarea></label>' +
         '<label class="pt-field"><span>角色防串色负面词（选填）</span><input type="text" data-tw-f="uc" value="' + esc(cd.uc) + '" placeholder="如：blonde hair, blue eyes"></label>' +
         (cd.sourceLook ? '<p class="tw-sheet-note" style="padding:0">档案外貌参考：' + esc(cd.sourceLook.slice(0, 120)) + '</p>' : ''),
         TW.ui.btn('保存', ctx.act('saveCharEdit'), 'filled', 'check') +
@@ -994,6 +994,7 @@
     syncScope();
     var S = getStat() || {};
     var targetTab = opts.tab !== undefined ? Number(opts.tab) : 0;
+    st.sheet = ''; st.draft = null;
     if (opts.codexSub) st.codexSub = opts.codexSub;
     if (opts.char) {
       if (targetTab === 0) {

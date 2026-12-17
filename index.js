@@ -7,7 +7,7 @@
  *  3. 4 页签管理面板：注入与适配 / 已装卡一览与一键升级 / DIY 内容版本管理与回退 / 类 Agent 额度提醒开关与快捷工具；
  *  4. 宿主实时可写变量桥（__isphVars / __isphRemove）与「金手指 ↔ 楼层变量更新栏」双向联动入口 openCheatAt。
  */
-(function () {
+(function (cardOnly) {
   'use strict';
 
   const EXT_ID = 'tw-uniphone-suite';
@@ -27,7 +27,7 @@
     const raw = EXT_BASE.split('/').filter(Boolean).pop() || EXT_ID;
     try { return decodeURIComponent(raw); } catch (_) { return raw; }
   })();
-  const EXT_VERSION = '1.2.6';
+  const EXT_VERSION = '1.2.7';
   const EXT_API_VERSION = 1;
   const APP_MOD_DB_NAME = 'tw_uniphone_app_store_v1';
   const APP_MOD_STORE = 'apps';
@@ -233,7 +233,6 @@
     appModules: {},
     helperWindow: null,
     cardAvatar: '',
-    tickTimer: 0,
     promptSync: null,
     cleanupFns: [],
     prevBridges: {},
@@ -1418,9 +1417,20 @@
     }
   }
 
+  // 独立卡自带宿主，通用扩展仅管理其他卡。按元数据识别，改名不会改变归属。
+  function hasCardPhone(card) {
+    return card?.data?.extensions?.sotoba_uniphone?.source === 'card';
+  }
+
+  async function loadInjectionTarget(avatarUrl) {
+    const card = await stPostJson('/api/characters/get', { avatar_url: avatarUrl });
+    if (hasCardPhone(card)) throw new Error('此卡已内置专用 UniPhone，无需注入通用套件。');
+    return card;
+  }
+
   function cardHasUniPhone(charObj) {
     const ext = charObj && charObj.data && charObj.data.extensions;
-    if (!ext) return false;
+    if (!ext || hasCardPhone(charObj)) return false;
     if (ext.tw_uniphone_suite && ext.tw_uniphone_suite.installed) return true;
     return extractThScripts(charObj).some(isUniPhoneScript);
   }
@@ -2283,7 +2293,7 @@
   async function dryRunInject(avatarUrl, opts) {
     opts = opts || buildModuleOptionsFromUi();
     const [card, tpl, modMap, meta] = await Promise.all([
-      stPostJson('/api/characters/get', { avatar_url: avatarUrl }),
+      loadInjectionTarget(avatarUrl),
       loadThScriptsTemplate(),
       loadSuiteModules(),
       loadPayloadMeta(),
@@ -2361,7 +2371,8 @@
 
   async function injectIntoCharacter(avatarUrl, opts) {
     opts = opts || buildModuleOptionsFromUi();
-    const [tpl, modMap, meta] = await Promise.all([
+    const [sourceCard, tpl, modMap, meta] = await Promise.all([
+      loadInjectionTarget(avatarUrl),
       loadThScriptsTemplate(),
       loadSuiteModules(true),
       loadPayloadMeta(true),
@@ -2376,7 +2387,7 @@
       duplicatedFrom = avatarUrl;
     }
 
-    const card = await stPostJson('/api/characters/get', { avatar_url: targetAvatar });
+    const card = duplicatedFrom ? await loadInjectionTarget(targetAvatar) : sourceCard;
     const wbInfo = await loadEffectiveCardWorldbook(card);
     const diag = inspectCardObject(card, wbInfo.entries, wbInfo.sourceKind === 'linked' ? `独立书「${wbInfo.sourceName}」` : '内嵌 character_book');
     const prevMeta = (card.data && card.data.extensions && card.data.extensions.tw_uniphone_suite) || {};
@@ -2845,7 +2856,7 @@
 
   async function upgradeCharacterScriptsOnly(avatarUrl) {
     const [card, tpl, modMap, meta] = await Promise.all([
-      stPostJson('/api/characters/get', { avatar_url: avatarUrl }),
+      loadInjectionTarget(avatarUrl),
       loadThScriptsTemplate(),
       loadSuiteModules(true),
       loadPayloadMeta(true),
@@ -2943,7 +2954,7 @@
   async function autoSyncCardScripts(avatarUrl, allowedScriptIdSet, opts) {
     opts = opts || {};
     const [card, tpl, modMap, meta] = await Promise.all([
-      stPostJson('/api/characters/get', { avatar_url: avatarUrl }),
+      loadInjectionTarget(avatarUrl),
       loadThScriptsTemplate(),
       loadSuiteModules(true),
       loadPayloadMeta(true),
@@ -3518,7 +3529,7 @@
     opts = opts || {};
     const deleteCard = !!opts.deleteCard;
     const deleteChats = !!opts.deleteChats;
-    const card = await stPostJson('/api/characters/get', { avatar_url: avatarUrl });
+    const card = await loadInjectionTarget(avatarUrl);
     const cardName = (card.data && card.data.name) || card.name || avatarUrl;
     const prevMeta = (card.data && card.data.extensions && card.data.extensions.tw_uniphone_suite) || {};
     const settings = getSettings();
@@ -4703,6 +4714,7 @@
     // 5. 动态 APP 变量规则同步桥：严格保持标准三条目结构，原地识别并同步单个 [mvu_update]变量更新规则 条目内的分区提示词组（同时兼容独立世界书与内嵌 character_book）
     let wbRuleSyncTimer = 0;
     setGlobal('__isphWorldbookRuleSync', function (compiled) {
+      if (cardOnly) return true; // 独立卡的专用规则由卡作者维护。
       if (!compiled || typeof compiled !== 'object' || (typeof compiled.rulesBlock !== 'string' && !Array.isArray(compiled.sectionStates))) {
         return false;
       }
@@ -4819,6 +4831,7 @@
     setGlobal('__isphPromptSync', function (payload) {
       payload = payload || {};
       const key = String(payload.id || 'tw_uniphone_app_var_rules');
+      if (cardOnly && key === 'tw_uniphone_app_var_rules') return true;
       const text = payload.enabled ? String(payload.promptText || '') : '';
       runtime.promptSync = {
         id: key,
@@ -4870,21 +4883,6 @@
     runtime.prevBridges = {};
   }
 
-  function drivePhoneSpring() {
-    if (runtime.tickTimer) clearInterval(runtime.tickTimer);
-    let ticks = 0;
-    runtime.tickTimer = setInterval(() => {
-      ticks++;
-      const root = document.getElementById('is-phone-root');
-      let keep = false;
-      try { keep = !!(root && root.__isphTick && root.__isphTick()); } catch (_) {}
-      if (!keep || ticks >= 120) {
-        clearInterval(runtime.tickTimer);
-        runtime.tickTimer = 0;
-      }
-    }, 33);
-  }
-
   function togglePhone(forceOpen) {
     const root = document.getElementById('is-phone-root');
     if (!root || !root.__isphSheet) return false;
@@ -4896,7 +4894,6 @@
       try { if (typeof root.__isphRender === 'function') root.__isphRender(); } catch (_) {}
     }
     if (sheet.settle) sheet.settle(next);
-    drivePhoneSpring();
     return next;
   }
 
@@ -4915,7 +4912,7 @@
     try {
       const ctx = getCtx();
       const ch = ctx && ctx.characters && ctx.characters[ctx.characterId];
-      return !!(ch && cardHasUniPhone(ch));
+      return cardOnly ? !!(runtime.mounted && ch?.avatar === runtime.cardAvatar) : !!(ch && cardHasUniPhone(ch));
     } catch (_) {
       return false;
     }
@@ -5552,6 +5549,8 @@
   }
 
   async function cleanChatBubbleMarkup(opts) {
+    const current = getCtx();
+    if (hasCardPhone(current?.characters?.[current.characterId])) throw new Error('本卡由内置手机管理，通用插件不会清理聊天内容。');
     opts = opts || {};
     const can = typeof window.__isphCanSend === 'function' ? window.__isphCanSend() : { ok: true };
     if (can && can.ok === false) {
@@ -5703,6 +5702,7 @@
     }
     if (!card) throw new Error(`未找到角色卡：${targetAvatar}`);
 
+    if (hasCardPhone(card)) throw new Error('本卡的头像气泡由开局第 6 步设置，通用插件不改写。');
     const modMap = targetEnabled ? await loadSuiteModules(false).catch(() => ({})) : {};
     const bubbleMod = (modMap && modMap.bubble) || null;
     const prevMeta = (card.data && card.data.extensions && card.data.extensions.tw_uniphone_suite) || {};
@@ -6086,6 +6086,7 @@
 
   function purgeAllPhoneRoots() {
     document.querySelectorAll('#is-phone-root').forEach((node) => {
+      if (!cardOnly && node.hasAttribute('data-ph-card-host')) return;
       try { if (typeof node.__isphDestroy === 'function') node.__isphDestroy(); } catch (_) {}
       try { node.remove(); } catch (_) {}
     });
@@ -6503,8 +6504,37 @@
     }
   }
 
+  // 卡内和扩展共用同一份单文件挂载逻辑。切换布局前先释放原壳的计时器和事件。
+  function mountPhoneDocument(phHtml) {
+    let rootEl;
+    const tpl = document.createElement('template');
+    tpl.innerHTML = phHtml.trim();
+    rootEl = tpl.content.querySelector('#is-phone-root');
+    if (!rootEl) throw new Error('phone.html 缺少 #is-phone-root');
+    if (cardOnly) rootEl.setAttribute('data-ph-card-host', '');
+
+    purgeAllPhoneRoots();
+
+    const scripts = Array.from(rootEl.querySelectorAll('script'));
+    const scriptTexts = scripts.map((s) => { const txt = s.textContent; s.remove(); return txt; });
+    document.body.appendChild(rootEl);
+
+    for (const code of scriptTexts) {
+      const sc = document.createElement('script');
+      sc.setAttribute('data-tw-uniphone-boot', '1');
+      sc.textContent = code;
+      rootEl.appendChild(sc);
+    }
+    if (!rootEl.__twRuntime) throw new Error('UniPhone 外壳初始化失败');
+    return rootEl;
+  }
+
   async function mountUniPhone(opts) {
     opts = opts || {};
+    if (!cardOnly) {
+      const ctx = getCtx();
+      if (hasCardPhone(ctx?.characters?.[ctx.characterId])) return { mounted:false, skipped:true };
+    }
     if (opts.reason === 'ext-fallback' && (runtime.mounted || mountInFlight)) {
       return { mounted: runtime.mounted, skipped: true };
     }
@@ -6517,7 +6547,7 @@
     try {
       installHostBridges(opts.helperWindow || null);
 
-      if (!window.__kdnMedia) {
+      if (!opts.phoneHtml && !window.__kdnMedia) {
         try {
           const msCode = await loadCachedPayload('mediaJs', 'payload/media-service.js', 'mediaSha256');
           if (seq !== mountSeq) return { mounted: false, superseded: true };
@@ -6527,7 +6557,7 @@
         }
       }
 
-      const meta = await loadPayloadMeta(false).catch(() => null);
+      const meta = opts.phoneHtml ? null : await loadPayloadMeta(false).catch(() => null);
       let rootEl = null;
       let usedModular = false;
 
@@ -6564,26 +6594,10 @@
       }
 
       if (!rootEl) {
-        const phHtml = await loadCachedPayload('phoneHtml', 'payload/phone.html', 'phoneSha256');
+        const phHtml = opts.phoneHtml || await loadCachedPayload('phoneHtml', 'payload/phone.html', 'phoneSha256');
         if (seq !== mountSeq) return { mounted: false, superseded: true };
 
-        const tpl = document.createElement('template');
-        tpl.innerHTML = phHtml.trim();
-        rootEl = tpl.content.querySelector('#is-phone-root');
-        if (!rootEl) throw new Error('phone.html 缺少 #is-phone-root');
-
-        purgeAllPhoneRoots();
-
-        const scripts = Array.from(rootEl.querySelectorAll('script'));
-        const scriptTexts = scripts.map((s) => { const txt = s.textContent; s.remove(); return txt; });
-        document.body.appendChild(rootEl);
-
-        for (const code of scriptTexts) {
-          const sc = document.createElement('script');
-          sc.setAttribute('data-tw-uniphone-boot', '1');
-          sc.textContent = code;
-          rootEl.appendChild(sc);
-        }
+        rootEl = mountPhoneDocument(phHtml);
       }
 
       // 挂饰（charmtag）的点击与拖拽展开/收起已由手机壳内 sheet.beginSheet/endSheet 唯一接管，此处不再重复绑定 click 以防双触发回弹
@@ -6597,11 +6611,13 @@
       syncExternalAppsToRoot(rootEl);
 
       // 挂载沙盒同款动态粒子轮盘悬浮球 + 本卡已启用的楼层配套套件（气泡/选项/骰子/变量更新栏）
-      try { await mountDynamicOrb(seq); } catch (err) { console.error('[UniPhone] orb mount error:', err); }
-      try { await mountCompanionModules(seq, false); } catch (err) { console.error('[UniPhone] companion modules mount error:', err); }
+      if (!opts.phoneHtml) {
+        try { await mountDynamicOrb(seq); } catch (err) { console.error('[UniPhone] orb mount error:', err); }
+        try { await mountCompanionModules(seq, false); } catch (err) { console.error('[UniPhone] companion modules mount error:', err); }
+      }
       try { ensureQrBarObserver(); syncQrButtons(); } catch (_) {}
 
-      emitUniPhoneEvent('tw-uniphone:mounted', {
+      emitUniPhoneEvent(cardOnly ? 'tw-uniphone-card:mounted' : 'tw-uniphone:mounted', {
         cardAvatar: runtime.cardAvatar,
         version: (meta && meta.version) || EXT_VERSION,
         apiVersion: EXT_API_VERSION,
@@ -6627,17 +6643,13 @@
       mountSeq++;
       mountInFlight = false;
     }
-    if (runtime.tickTimer) {
-      clearInterval(runtime.tickTimer);
-      runtime.tickTimer = 0;
-    }
     if (!opts || !opts.keepCompanions) {
       destroyCompanionRuntimes();
     }
     closeDisabledBubblePanel();
     purgeAllPhoneRoots();
     if (wasMounted) {
-      emitUniPhoneEvent('tw-uniphone:unmounted', { cardAvatar: prevAvatar });
+      emitUniPhoneEvent(cardOnly ? 'tw-uniphone-card:unmounted' : 'tw-uniphone:unmounted', { cardAvatar: prevAvatar });
     }
     const stageStyle = document.getElementById('ph-fs-host-stage');
     if (stageStyle) stageStyle.remove();
@@ -6665,6 +6677,19 @@
     runtime.helperWindow = null;
     runtime.cardAvatar = '';
   }
+
+  // 单卡构建入口。仅导出手机和酒馆之间的桥接功能，不启动扩展管理器和自动更新。
+  if (cardOnly) {
+    return {
+      id: EXT_ID, version: EXT_VERSION, apiVersion: EXT_API_VERSION,
+      mount: mountUniPhone, mountPhoneDocument, unmount: unmountUniPhone,
+      registerExternalApp, unregisterExternalApp, listExternalApps, redrawExternalApp,
+      getCurrentStat, togglePhone, toggleFullscreen, openApp, openCheatAt,
+      openBubbleManager, isCurrentCardInstalled, refreshMountedPhone,
+      getStatus: () => ({ cardAvatar: runtime.cardAvatar, mounted: runtime.mounted, version: EXT_VERSION }),
+    };
+  }
+  // @TW:END_CARD_RUNTIME
 
   /* ---- 独立管理窗口（魔棒菜单呼出 · 浮窗 / 全屏切换 · 标题栏拖拽 · Esc 关闭） ---- */
   let managerFullscreen = false;
@@ -6976,7 +7001,7 @@
       listAllCharacters() {
         const ctx = getCtx();
         const chars = (ctx && Array.isArray(ctx.characters)) ? ctx.characters : [];
-        return chars.filter((c) => c && c.avatar).map((c) => ({
+        return chars.filter((c) => c && c.avatar && !hasCardPhone(c)).map((c) => ({
           avatar: c.avatar,
           name: c.name || c.avatar,
           installed: cardHasUniPhone(c),
@@ -7170,6 +7195,16 @@
     const ctx = getCtx();
     const ch = ctx && ctx.characters && ctx.characters[ctx.characterId];
     const installedCount = listInstalledCharacters().length;
+    const dedicated = hasCardPhone(ch);
+    for (const id of ['tw_up_toggle_bubble', 'tw_up_disable_clean_bubble', 'tw_up_clean_bubble_floors']) {
+      const button = document.getElementById(id);
+      if (button) button.disabled = dedicated;
+    }
+    if (qBtn) { qBtn.disabled = dedicated; qBtn.style.display = dedicated ? 'none' : ''; }
+    if (dedicated) {
+      if (line) line.textContent = `当前角色卡：${ch.name || ch.avatar} · 已内置专用 UniPhone，通用插件不接管`;
+      return;
+    }
     if (line) {
       if (ch && ch.avatar) {
         const hasUp = cardHasUniPhone(ch);
@@ -7217,7 +7252,7 @@
     }
 
     chars.forEach((c) => {
-      if (!c || !c.avatar) return;
+      if (!c || !c.avatar || hasCardPhone(c)) return;
       const opt = document.createElement('option');
       opt.value = c.avatar;
       const mark = cardHasUniPhone(c) ? ' [已装 UniPhone]' : '';
@@ -8017,14 +8052,14 @@
     });
 
     const applyMetaBadges = (m) => {
-      if (!m) return;
-      const verText = m.buildLabel || (`UniPhone v${m.version || EXT_VERSION}`);
-      const hashText = `载荷 ${String(m.phoneSha256 || '').slice(0, 12)} · ${m.appCount || 29} APP`;
+      const verText = m?.buildLabel || `UniPhone v${m?.version || EXT_VERSION}`;
       document.querySelectorAll('[data-tw-up-ver]').forEach((el) => { el.textContent = verText; });
+      if (!m) return;
+      const hashText = `载荷 ${String(m.phoneSha256 || '').slice(0, 12)} · ${m.appCount || 29} APP`;
       document.querySelectorAll('[data-tw-up-hash]').forEach((el) => { el.textContent = hashText; });
     };
-    if (bootMeta) applyMetaBadges(bootMeta);
-    else loadPayloadMeta().then(applyMetaBadges).catch((e) => appendLog(`读取载荷信息失败：${e.message}`));
+    applyMetaBadges(bootMeta);
+    if (!bootMeta) loadPayloadMeta().then(applyMetaBadges).catch((e) => appendLog(`读取载荷信息失败：${e.message}`));
 
     populateCharacterSelect();
     renderDiyVersionList();

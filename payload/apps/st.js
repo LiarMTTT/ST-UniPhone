@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: st (设置) · v1.2.6 · hash=49d17e173aa6 · minShellApi=1 */
+/* UniPhone Runtime App Module: st (设置) · v1.2.7 · hash=1b19d5432740 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("st", { id: "st", name: "设置", version: "1.2.6", hash: "49d17e173aa6", minShellApi: 1 }, function (__twEnv) {
+  reg("st", { id: "st", name: "设置", version: "1.2.7", hash: "1b19d5432740", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/st.js ---- */
 /* 设置（契约 APP，替代外壳旧 appST / settingsPanel / 沙盒临时注入的 mountPanel）
@@ -39,6 +39,7 @@
   };
 
   function hostUniPhoneExt() {
+    if (document.getElementById('is-phone-root')?.hasAttribute('data-ph-card-host')) return null;
     try {
       var mw = window;
       for (var mi = 0; mi < 4; mi++) {
@@ -137,7 +138,7 @@
         '<p class="st-note">独立「AI 绘坊」应用已支持免智绘姬直连 NovelAI（含 V4/V4.5 多人分栏与站位）、酒馆原生 NAI、硅基流动、OpenAI、SD WebUI 或 ComfyUI；API Key 仅保存在本机浏览器。</p>' +
         '<div class="st-chips-wrap">' +
           TW.ui.btn('打开 AI 绘坊', ctx.act('openpaint', 0), 'filled', 'palette') +
-          TW.ui.btn('角色词库', ctx.act('openpaint', 1), 'tonal', 'users') +
+          TW.ui.btn('角色词库', ctx.act('openpaint', 2), 'tonal', 'users') +
           TW.ui.btn('渠道参数', ctx.act('openpaint', 3), 'tonal', 'sliders') +
           TW.ui.btn('一键测图', ctx.act('testimg'), 'tonal', 'wand', { disabled: ms.busy }) +
         '</div>' +
@@ -190,17 +191,9 @@
         '<p class="st-tip" data-test-tip aria-live="polite"></p></section>';
     }
 
-    var hasHostMgr = false;
-    try {
-      var mw = window;
-      for (var mi = 0; mi < 4; mi++) {
-        if (mw.__twUniPhoneExt && typeof mw.__twUniPhoneExt.openManager === 'function') { hasHostMgr = true; break; }
-        if (mw.parent === mw) break;
-        mw = mw.parent;
-      }
-    } catch (e) {}
+    var hasHostMgr = !!(hostExt && typeof hostExt.openManager === 'function');
     h += '<section class="st-card st-about"><div class="st-card-h"><b>关于</b></div>' +
-      '<div class="st-kv"><span>小手机版本</span><b>' + esc((typeof PHONE_BUILD === 'string' && PHONE_BUILD) || 'UniPhone v1.2.1') + '</b></div>' +
+      '<div class="st-kv"><span>小手机版本</span><b>' + esc((typeof PHONE_BUILD === 'string' && PHONE_BUILD) || document.getElementById('is-phone-root')?.getAttribute('data-ph-build') || 'UniPhone') + '</b></div>' +
       '<div class="st-kv"><span>当前角色卡</span><b>' + esc(charCardName()) + '</b></div>' +
       '<div class="st-kv"><span>桌面应用</span><b>已启用 ' + enabledCnt + ' / ' + APPS.length + '</b></div>' +
       (hasHostMgr ? '<div class="st-chips-wrap" style="margin-top:8px">' +
@@ -449,7 +442,7 @@
         st.appQuery = ''; st.qTyping = null;
       },
       openpaint: function (ctx, tab) {
-        if (typeof TW !== 'undefined' && typeof TW.openPaint === 'function') TW.openPaint({ tab: Number(tab) || 0 });
+        if (typeof TW !== 'undefined' && typeof TW.openPaint === 'function') TW.openPaint(Number(tab) === 2 ? { tab: 2, codexSub: 'char' } : { tab: Number(tab) || 0 });
         else runAction('app:paint');
         return false;
       },
@@ -462,17 +455,8 @@
         return false;
       },
       openmanager: function () {
-        try {
-          var mw = window;
-          for (var mi = 0; mi < 4; mi++) {
-            if (mw.__twUniPhoneExt && typeof mw.__twUniPhoneExt.openManager === 'function') {
-              mw.__twUniPhoneExt.openManager();
-              break;
-            }
-            if (mw.parent === mw) break;
-            mw = mw.parent;
-          }
-        } catch (e) {}
+        var ext = hostUniPhoneExt();
+        if (ext && typeof ext.openManager === 'function') ext.openManager();
         return false;
       },
       openagent: function () {

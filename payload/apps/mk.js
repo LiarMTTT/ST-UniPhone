@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: mk (网购) · v1.2.6 · hash=994eb2267055 · minShellApi=1 */
+/* UniPhone Runtime App Module: mk (网购) · v1.2.7 · hash=994eb2267055 · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("mk", { id: "mk", name: "网购", version: "1.2.6", hash: "994eb2267055", minShellApi: 1 }, function (__twEnv) {
+  reg("mk", { id: "mk", name: "网购", version: "1.2.7", hash: "994eb2267055", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/mk.js ---- */
 /* 网购（契约 APP，接上外壳里一直没注册的旧黑市页 appMK）

@@ -1,4 +1,4 @@
-<div id="is-phone-root" data-ph-hud-root data-ph-build="UniPhone v1.2.6">
+<div id="is-phone-root" data-ph-hud-root data-ph-build="UniPhone v1.2.7">
 <style>
 /*!
  * Tabler Icons v3.46.0 - embedded 51-icon subset
@@ -96,7 +96,7 @@
 #is-phone-root :where(.ph-screen[data-tw-full] small:not(.is-camp-studio,.is-camp-studio *)){color:inherit;opacity:1}
 
 /* ---- 可收起、可在安全视口内自由悬浮的手机壳 ---- */
-#is-phone-root .ph-drawer{position:fixed;top:0;left:0;z-index:3004;width:330px;max-width:calc(100vw - 16px);background:var(--shell);border-radius:38px;padding:10px;border:.5px solid rgba(255,255,255,.1);box-shadow:0 0 0 2px #16181f,0 18px 50px rgba(0,0,0,.55);transform:translate3d(-200vw,-200vh,0);user-select:none}
+#is-phone-root .ph-drawer{position:fixed;top:0;left:0;z-index:3004;width:330px;max-width:calc(100vw - 16px);background:var(--shell);border-radius:34px;padding:4px;border:.5px solid rgba(255,255,255,.1);box-shadow:0 0 0 2px #16181f,0 18px 50px rgba(0,0,0,.55);transform:translate3d(-200vw,-200vh,0);user-select:none}
 #is-phone-root .ph-drawer[data-ph-moving]{will-change:transform}
 #is-phone-root .ph-screen{position:relative;background-color:var(--bg);background-position:center;background-size:cover;background-repeat:no-repeat;border-radius:29px;overflow:hidden;clip-path:inset(0 round 29px);isolation:isolate;height:560px;display:flex;flex-direction:column;container-type:inline-size}
 #is-phone-root button,#is-phone-root [data-ph-act]{touch-action:manipulation}
@@ -627,6 +627,17 @@
 #is-phone-root .chd-portrait{position:relative;width:100%;aspect-ratio:9/16;align-self:start;padding:0;border:0;border-radius:calc(var(--tw-radius) - 4px);overflow:hidden;background:var(--tw-surface-high);color:var(--tw-on-surface-variant);display:flex;align-items:center;justify-content:center;text-align:center;font-size:10px;font-size:calc(10px * var(--ph-font-scale));line-height:1.5;cursor:pointer}
 #is-phone-root .chd-hero[data-big="true"] .chd-portrait{max-width:360px;justify-self:center}
 #is-phone-root .chd-portrait img{width:100%;height:100%;display:block;object-fit:cover}
+/* 大图按档案滚动区分栏。左侧保留 9:16 立绘，右侧至少 310px，和小窗共用同一条滚动区。 */
+#is-phone-root .ph-body:has(> .chd > .chd-hero[data-big="true"]){container:chd-scroll / size}
+@container chd-scroll (min-width:540px){
+  #is-phone-root .ph-body .chd{display:flow-root;--chd-art:min(48%,100% - 324px,360px,56.25cqh - 8px)}
+  #is-phone-root .chd-hero[data-big="true"]{display:contents}
+  #is-phone-root .chd-hero[data-big="true"] .chd-portrait{float:left;position:sticky;top:0;width:var(--chd-art)}
+  #is-phone-root .chd-hero .chd-portrait img{object-fit:contain}
+  #is-phone-root .chd-hero .chd-id{padding:inherit;background:inherit;border-radius:inherit}
+  #is-phone-root .chd > :not(.chd-hero),#is-phone-root .chd-hero .chd-id{margin-left:calc(var(--chd-art) + 14px);margin-bottom:12px}
+  @media(max-width:759px){#is-phone-root .ph-body .chd{padding-inline:12px}}
+}
 #is-phone-root .chd-id{display:flex;flex-direction:column;gap:8px;min-width:0}
 #is-phone-root .chd-name{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;min-width:0}
 #is-phone-root .chd-name>b{min-width:0;font-size:22px;font-size:calc(22px * var(--ph-font-scale));font-weight:700;line-height:1.2;overflow-wrap:anywhere}
@@ -1371,7 +1382,7 @@ html[data-ph-perf="lite"] #is-phone-root :is(.ph-screen,.ph-stat,.chd-portrait,.
 <div class="ph-drawer" data-ph="drawer">
   <div class="ph-screen" data-ph="screen">
     <div class="ph-stat" data-ph="grab">
-      <span><span style="font-weight:500" data-ph="clock">--:--</span><span data-ph="src" style="font-size:10px;font-size:calc(10px * var(--ph-font-scale));color:rgba(255,255,255,.28);margin-left:6px"></span><span data-ph="build" style="font-weight:500;color:var(--g);margin-left:6px">UniPhone v1.2.6</span><span class="ph-stat-ctx" data-ph="statctx"></span></span>
+      <span><span style="font-weight:500" data-ph="clock">--:--</span><span data-ph="src" style="font-size:10px;font-size:calc(10px * var(--ph-font-scale));color:rgba(255,255,255,.28);margin-left:6px"></span><span data-ph="build" style="font-weight:500;color:var(--g);margin-left:6px">UniPhone v1.2.7</span><span class="ph-stat-ctx" data-ph="statctx"></span></span>
       <span style="display:flex;gap:6px;align-items:center"><span data-ph="statusicons" style="display:inline-flex;gap:6px;align-items:center"><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-2"></i></span><i class="ti ti-arrows-move" data-ph="floatgrab" title="拖动手机"></i><button type="button" class="ph-stat-btn ph-fs-dockbtn" data-ph="fsdockbtn" data-ph-act="fsdock" aria-pressed="false" title="展开右侧小手机"><svg class="ph-ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg><span class="ph-fs-lbl" data-ph="fsdocklbl">侧栏手机</span></button><button type="button" class="ph-stat-btn ph-osfs-btn" data-ph="osfsbtn" title="进入全屏" aria-label="全屏" aria-pressed="false"><i class="ti ti-fs-expand"></i><span class="ph-fs-lbl" data-ph="osfslbl">全屏</span></button><button type="button" class="ph-stat-btn" data-ph="fsbtn" data-ph-act="fullscreen" title="全屏模式" aria-label="全屏模式"><i class="ti ti-fs-expand"></i><span class="ph-fs-lbl">还原小窗</span></button><i class="ti ti-x" data-ph="close" title="收起手机" style="cursor:pointer;margin-left:2px;font-size:13px;font-size:calc(13px * var(--ph-font-scale))"></i></span>
     </div>
     <nav class="ph-fs-rail" data-ph="fsrail" aria-label="全屏导航"></nav>
@@ -1413,7 +1424,7 @@ function getStat(){if(window.__isphStatBridge){dataSrc='bridge';var dcS=window._
 /* ================= 状态与本地 UI 配置（不写 stat_data） ================= */
 var mode='page',cur=1,ca='',tabIdx=0,chSel='',subSel='',chModal=null,charArchOpen=false,uiTipText='',lastNavMode='',lastNavCur=-1,homeEditing=false,selectedWidgetId='',aiDraft={mode:'host',enabled:false,apiurl:'',key:'',model:'',maxTokens:63500,models:[],hasKey:false},aiReady=false,aiBusy=false,aiTipText='',aiTipBad=false,chatScope='',chatStore={threads:{},drafts:{},groups:[]},chatDrafts={},chatPending=null,chatFailedReply=null,chatTipText='',chatTipBad=false,chatTipRole='',chatSaveTimer=0,chatSeq=0,chatScrollBottom=false,contentScope='',contentStore={version:1,draft:'',searches:[],generatedNews:[]},contentDraft='',contentPending=null,contentTipText='',contentTipBad=false,contentSaveTimer=0,contentSeq=0,marketScope='',marketStore={version:1,drafts:{food:'',shopping:''},catalogs:{food:{revision:'',query:'',generatedAt:0,items:[]},shopping:{revision:'',query:'',generatedAt:0,items:[]}},orders:[]},marketDrafts={food:'',shopping:''},marketPending=null,marketTipText='',marketTipBad=false,marketSaveTimer=0,marketSeq=0,mediaVariant={},mediaOpenName='',mediaBusy=false,mediaTipText='',mediaTipBad=false,charTipName='',charTipText='',charTipBad=false,charBondBusyName='';
 /* APP 注册表与主屏布局由 build.mjs 按 apps.json 填入（通用套件 · 2026-10-26 分叉） */
-var PHONE_BUILD=(window.__twPhoneConfig&&window.__twPhoneConfig.buildLabel)||"UniPhone v1.2.6";
+var PHONE_BUILD=(window.__twPhoneConfig&&window.__twPhoneConfig.buildLabel)||"UniPhone v1.2.7";
 try{var buildEl=q('build');if(buildEl&&PHONE_BUILD)buildEl.textContent=String(PHONE_BUILD);if(PHONE_BUILD)root.setAttribute('data-ph-build',String(PHONE_BUILD))}catch(e){}
 var APPS=[{"id":"me","n":"自身","i":"user","c":"#3e63dd"},{"id":"ch","n":"角色档案","i":"users","c":"#e93d82"},{"id":"hx","n":"幽讯","i":"messages","c":"#12a594"},{"id":"st","n":"设置","i":"settings","c":"#696e77"},{"id":"zc","n":"资产","i":"briefcase","c":"#30a46c"},{"id":"home","n":"居所","i":"home","c":"#f76b15"},{"id":"vehicle","n":"载具","i":"car","c":"#0090ff"},{"id":"dz","n":"锻造","i":"hammer","c":"#e54d2e"},{"id":"fm","n":"论坛","i":"message-circle","c":"#5b5bd6"},{"id":"bd","n":"编队","i":"users-group","c":"#29a383"},{"id":"news","n":"新闻","i":"news","c":"#00a2c7"},{"id":"memory","n":"近期事件","i":"notebook","c":"#6e56cf"},{"id":"shop","n":"系统商店","i":"shopping-bag","c":"#ab4aba"},{"id":"quests","n":"任务","i":"clipboard-plus","c":"#ffc53d"},{"id":"world","n":"世界","i":"world","c":"#86ead4"},{"id":"work","n":"创意工坊","i":"tools","c":"#bdee63"},{"id":"music","n":"电台","i":"music","c":"#d6409f"},{"id":"summon","n":"抽卡与召唤","i":"sparkles","c":"#8e4ec6"},{"id":"rules","n":"规则变化","i":"shield-check","c":"#8da4ef"},{"id":"wardrobe","n":"衣柜","i":"shirt","c":"#e54666"},{"id":"ga","n":"相册","i":"photo","c":"#7ce2fe"},{"id":"zb","n":"直播","i":"antenna-bars-5","c":"#e5484d"},{"id":"nr","n":"星探","i":"eye","c":"#ffe629"},{"id":"ep","n":"ero power","i":"flame","c":"#ff3d8b"},{"id":"mk","n":"网购","i":"shopping-cart-plus","c":"#ad7f58"},{"id":"dn","n":"dark net","i":"ghost","c":"#3dd68c"},{"id":"paint","n":"AI 绘坊","i":"palette","c":"#ff7a45"},{"id":"diy","n":"DIY 工坊","i":"tools","c":"#8e4ec6"},{"id":"cheat","n":"金手指","i":"wand","c":"#f5a524"}];
 var BUILTIN_APP_IDS={};APPS.forEach(function(a){if(a&&a.id)BUILTIN_APP_IDS[a.id]=1});
@@ -1469,7 +1480,19 @@ function uiChoice(value,allowed,fallback){value=String(value||'');return allowed
 function uiColor(value,fallback){value=String(value||'');return /^#[0-9a-f]{6}$/i.test(value)?value.toLowerCase():fallback}
 function pageNumber(value){return Math.max(1,Math.min(HOME_PAGE_MAX,Math.floor(n(value))||1))}
 function slotKey(pos){return pos.zone==='dock'?'dock:'+pos.slot:'grid:'+pageNumber(pos.page)+':'+pos.slot}
-function homeMetrics(value){var width=n(value&&value.width)||UI_DEFAULT.width,height=n(value&&value.height)||UI_DEFAULT.height;if(value&&(value.fullscreen===true||value.fullscreen==='true')){var vp=viewportBox(),fm=(typeof fsStage!=='undefined'&&fsStage&&fsStage.effectiveMode)?fsStage.effectiveMode():'phone';if(fm==='dock'&&vp.width>=1180)return {cols:4,rows:5};width=vp.width>=760?vp.width-72:vp.width;height=Math.max(320,vp.height-(vp.width<760?100:44))}return {cols:width>=600?8:(width>=380?5:4),rows:height>=760?8:(height>=620?5:4)}}
+function homeMetrics(value){
+  var width=n(value&&value.width)||UI_DEFAULT.width,height=n(value&&value.height)||UI_DEFAULT.height;
+  var full=value&&(value.fullscreen===true||value.fullscreen==='true');
+  if(full){
+    var vp=viewportBox(),fm=(typeof fsStage!=='undefined'&&fsStage&&fsStage.effectiveMode)?fsStage.effectiveMode():'phone';
+    width=fm==='dock'&&vp.width>=1180?Math.min(430,Math.max(360,Math.round(vp.width*.3))):vp.width-(vp.width>=760?72:0);
+    height=vp.height-(vp.width<760?100:44);
+  }
+  // 留出状态栏、翻页和小窗底栏，图标和名称占一格。全屏不再沿用小窗的行数档位。
+  var cols=Math.max(4,Math.min(8,Math.floor((width-20)/67)));
+  var rows=Math.max(3,Math.min(10,Math.floor((height-(full?64:178))/78)));
+  return {cols:cols,rows:rows};
+}
 function gridKey(value){var m=homeMetrics(value);return m.cols+'x'+m.rows}
 function metricsFromGridKey(key){var hit=String(key||'').match(/^(\d+)x(\d+)$/);return hit?{cols:Math.max(1,Math.min(12,n(hit[1]))),rows:Math.max(1,Math.min(12,n(hit[2])))}:homeMetrics(UI_DEFAULT)}
 function widgetDef(type){for(var i=0;i<WIDGETS.length;i++)if(WIDGETS[i].type===type)return WIDGETS[i];return null}
@@ -1486,40 +1509,50 @@ function normalizeUi(value){value=value&&typeof value==='object'?value:{};var wi
 function readStoredUi(key){try{var raw=window.localStorage.getItem(key);return raw?JSON.parse(raw):null}catch(e){return null}}
 function loadUi(){var current=readStoredUi(UI_KEY),legacy=current?null:readStoredUi(UI_LEGACY_KEY),normalized=normalizeUi(current||legacy||{});if((!current&&legacy)||Math.floor(n((current||{}).widgetSeedVersion))<1||Math.floor(n((current||{}).appSeedVersion))<3)try{window.localStorage.setItem(UI_KEY,JSON.stringify(normalized))}catch(e){}return normalized}
 function activeLayout(value){value=value||uiDraft;var key=gridKey(value),metrics=homeMetrics(value);if(!value.layouts)value.layouts={};if(!value.layouts[key])value.layouts[key]=seedSearchWidget(normalizeLayoutProfile({},metrics),metrics);return value.layouts[key]}
-function effectiveHomeLayout(value){
+// 默认桌面按当前网格重排。拖过的应用和小组件保留原位，临时入口不写进布局存档。
+var autoProfiles={};
+function effectiveHomeLayout(value,S){
   value=value||uiDraft;
-  var base=activeLayout(value);
-  if(!(value&&(value.fullscreen===true||value.fullscreen==='true')))return base;
-  var m=homeMetrics(value),widgets=base.widgetLayout||[],appLayout=uiCopy(base.appLayout),pageCount=Math.max(1,base.pageCount||1),dockIds=[],occupiedByPage={};
+  var base=activeLayout(value),m=homeMetrics(value),widgets=base.widgetLayout||[],full=value.fullscreen===true||value.fullscreen==='true';
+  var key=m.cols+'x'+m.rows;
+  var initial=autoProfiles[key]||(autoProfiles[key]=seedSearchWidget(normalizeLayoutProfile({},m),m));
+  var manual=homeEditing||APP_DEFAULT.some(function(id){
+    var a=base.appLayout[id],b=initial.appLayout[id];
+    return !a||!b||a.zone!==b.zone||a.slot!==b.slot||a.page!==b.page;
+  });
+  var hidden=syncHiddenApps();
+  var appLayout={},pinned={},pending=[],dock=[],occupied={},pageCount=homeEditing?base.pageCount:1;
+  function cells(page){return occupied[page]||(occupied[page]=widgetBlocked(widgets,m,'',page))}
+  widgets.forEach(function(w){pageCount=Math.max(pageCount,pageNumber(w.page))});
   APP_DEFAULT.forEach(function(id){
-    var pos=appLayout[id];
-    if(!pos)return;
-    if(pos.zone==='dock'){dockIds.push({id:id,slot:Math.floor(n(pos.slot))});return}
-    if(pos.zone==='grid'){
-      var p=pageNumber(pos.page);
-      pageCount=Math.max(pageCount,p);
-      var occ=occupiedByPage[p]||(occupiedByPage[p]=widgetBlocked(widgets,m,'',p));
-      occ[Math.floor(n(pos.slot))]=1;
-    }
+    var pos=base.appLayout[id];if(!pos||(id!=='st'&&hidden.has(id)))return;
+    if(pos.zone==='dock'){
+      if(full)dock.push(id);else appLayout[id]=pos;
+    }else if(manual){
+      appLayout[id]=pos;cells(pos.page)[pos.slot]=1;pageCount=Math.max(pageCount,pos.page);
+    }else pending.push({id:id});
   });
-  dockIds.sort(function(a,b){return a.slot-b.slot});
-  dockIds.forEach(function(entry){
-    var placed=false;
-    for(var p=1;p<=pageCount&&!placed;p++){
-      var occ=occupiedByPage[p]||(occupiedByPage[p]=widgetBlocked(widgets,m,'',p));
-      for(var slot=0;slot<m.cols*m.rows;slot++){
-        if(!occ[slot]){occ[slot]=1;appLayout[entry.id]={zone:'grid',page:p,slot:slot};placed=true;break}
-      }
+  var ext=visibleExtApps(S||getStat(),function(a){return a.pinToHome!==false});
+  var items=ext.map(function(a){return {kind:'ext',item:a}});
+  dock.sort(function(a,b){return base.appLayout[a].slot-base.appLayout[b].slot});
+  dock.forEach(function(id){pending.push({id:id})});
+  if(typeof TW!=='undefined'&&TW&&TW.diy&&typeof TW.diy.pinnedApps==='function'){
+    TW.diy.pinnedApps().forEach(function(a){pending.push({kind:'diy',item:a})});
+  }
+  // 所有类型共用同一组空格。先用完前面的页，再考虑新增一页。
+  var page=1,slot=0,capacity=m.cols*m.rows;
+  items.concat(pending).forEach(function(entry){
+    while(page<=HOME_PAGE_MAX){
+      while(slot<capacity&&cells(page)[slot])slot++;
+      if(slot<capacity)break;
+      page++;slot=0;
     }
-    if(!placed&&pageCount<HOME_PAGE_MAX){
-      pageCount++;
-      var occNew=occupiedByPage[pageCount]||(occupiedByPage[pageCount]=widgetBlocked(widgets,m,'',pageCount));
-      for(var s2=0;s2<m.cols*m.rows;s2++){
-        if(!occNew[s2]){occNew[s2]=1;appLayout[entry.id]={zone:'grid',page:pageCount,slot:s2};placed=true;break}
-      }
-    }
+    if(page>HOME_PAGE_MAX)return;
+    if(entry.id)appLayout[entry.id]={zone:'grid',page:page,slot:slot};
+    else{entry.slot=slot;(pinned[page]||(pinned[page]=[])).push(entry)}
+    cells(page)[slot++]=1;pageCount=Math.max(pageCount,page);
   });
-  return {pageCount:pageCount,appLayout:appLayout,widgetLayout:widgets};
+  return {pageCount:pageCount,appLayout:appLayout,widgetLayout:widgets,pinned:pinned};
 }
 var APP_HIDE_PREFIX='tw.phone.apps.',hiddenAppsScope='',hiddenAppsSet=new Set(),hiddenAppsOverride=false;
 function appHideScopeKey(){try{var c=window.SillyTavern&&window.SillyTavern.getContext&&window.SillyTavern.getContext(),ch=c&&c.characters&&c.characters[c.characterId],k=(ch&&(ch.avatar||ch.name))||'default';return APP_HIDE_PREFIX+String(k)}catch(e){return APP_HIDE_PREFIX+'default'}}
@@ -1527,9 +1560,7 @@ function syncHiddenApps(){if(hiddenAppsOverride)return hiddenAppsSet;var k=appHi
 function isAppVisible(id){id=String(id||'');if(!id)return false;if(id==='st')return true;return !syncHiddenApps().has(id)}
 function setAppVisible(id,on,skipSync){id=String(id||'');if(!id||id==='st'||!A(id))return false;var s=syncHiddenApps();if(on)s.delete(id);else s.add(id);if(!hiddenAppsOverride){try{window.localStorage.setItem(appHideScopeKey(),JSON.stringify(Array.from(s)))}catch(e){}}cur=Math.min(cur,homePageCount());if(!skipSync&&typeof TW!=='undefined'&&TW.varRules&&typeof TW.varRules.sync==='function'){try{TW.varRules.sync({toggledId:id,toggledOn:!!on})}catch(e){}}return true}
 function resetHiddenApps(skipSync){var s=syncHiddenApps();s.clear();if(!hiddenAppsOverride){try{window.localStorage.removeItem(appHideScopeKey())}catch(e){}}cur=Math.min(cur,homePageCount());if(!skipSync&&typeof TW!=='undefined'&&TW.varRules&&typeof TW.varRules.sync==='function'){try{TW.varRules.sync({force:true})}catch(e){}}return true}
-function baseHomePageCount(){var lay=effectiveHomeLayout(uiDraft);if(homeEditing)return lay.pageCount;var keep=1;APP_DEFAULT.forEach(function(id){var p=lay.appLayout[id];if(p&&p.zone==='grid'&&isAppVisible(id))keep=Math.max(keep,pageNumber(p.page))});(lay.widgetLayout||[]).forEach(function(w){keep=Math.max(keep,pageNumber(w.page))});return Math.min(lay.pageCount,keep)}
-function pinnedOverflowExtras(S){var base=baseHomePageCount(),lay=effectiveHomeLayout(uiDraft),m=homeMetrics(uiDraft),blocked=widgetBlocked(lay.widgetLayout,m,'',base),used={};APP_DEFAULT.forEach(function(id){var pos=lay.appLayout[id],a=A(id);if(a&&isAppVisible(id)&&pos&&pos.zone==='grid'&&pageNumber(pos.page)===base)used[pos.slot]=1});var freeSlots=0;for(var s=0;s<m.cols*m.rows;s++)if(!used[s]&&!blocked[s])freeSlots++;var diyList=(typeof TW!=='undefined'&&TW&&TW.diy&&typeof TW.diy.pinnedApps==='function')?TW.diy.pinnedApps():[];var extList=visibleExtApps(S,function(a){return a.pinToHome!==false});return {base:base,freeSlots:freeSlots,diyList:diyList,extList:extList,total:diyList.length+extList.length}}
-function homePageCount(){var base=baseHomePageCount();if(homeEditing)return base;var ov=pinnedOverflowExtras(typeof getStat==='function'?getStat():{});if(ov.total>ov.freeSlots&&base<HOME_PAGE_MAX)return base+1;return base}
+function homePageCount(){return effectiveHomeLayout(uiDraft).pageCount}
 // 拖完 APP 后收掉末尾的空页（含拖动中为放 APP 新建、最后没用上的页）：只保留到真正有 APP 或小组件的那一页
 function trimEmptyPages(appLayout){var lay=activeLayout(uiDraft),keep=1;keys(appLayout||lay.appLayout).forEach(function(id){var pos=(appLayout||lay.appLayout)[id];if(pos&&pos.zone==='grid')keep=Math.max(keep,pageNumber(pos.page))});(lay.widgetLayout||[]).forEach(function(w){keep=Math.max(keep,pageNumber(w.page))});if(lay.pageCount<=keep)return false;uiDraft.layouts[gridKey(uiDraft)]=normalizeLayoutProfile({appLayout:lay.appLayout,widgetLayout:lay.widgetLayout,pageCount:keep},homeMetrics(uiDraft));cur=Math.min(cur,keep);return true}
 function currentHomePage(){return Math.max(1,Math.min(homePageCount(),cur||1))}
@@ -1621,7 +1652,7 @@ function applyUi(value){
     var w=Math.max(280,Math.min(value.width,vp.width-16));
     var floatReserve=Math.min(180,vp.height*.18)*(Math.max(0,Math.min(100,n(value.floatRange)))/100);
     // 小窗的设置下限不应超过可见区，横屏和键盘收窄时给两侧各 8px 安全边距及上下壳边留位。
-    var room=vp.top+vp.height-top,frame=value.shellTheme==='terminal'?0:22;
+    var room=vp.top+vp.height-top,frame=value.shellTheme==='terminal'?0:10;
     var maxH=Math.min(Math.max(0,Math.floor(room-16-frame)),Math.max(420,room-36-floatReserve)),h=Math.min(value.height,maxH);
     drawer.style.width=w+'px';screen.style.height=h+'px';
   }
@@ -1943,7 +1974,7 @@ function widgetCard(item,S,m){
   var def=widgetDef(item.type),selected=homeEditing&&selectedWidgetId===item.id;if(!def)return '';if(item.type==='sr')return searchWidgetCard(item,S,m,def,selected);
   return '<button class="ph-widget" data-ph-widget-id="'+item.id+'" data-ph-widget-type="'+item.type+'" data-ph-widget-span="'+item.w+'x'+item.h+'" data-ph-widget-density="'+(item.h<=1?'compact':item.w>=4?'wide':'regular')+'" data-ph-act="widgetopen:'+item.type+'" data-ph-widget-selected="'+(selected?'1':'0')+'" style="--wa:'+def.c+';'+gridPos(item.slot,item.w,item.h,m)+'" aria-label="'+esc(def.n)+'小组件，占用 '+item.w+'×'+item.h+' 网格">'+(homeEditing?'<div class="ph-widget-head"><i class="ti ti-'+def.i+'"></i><span>'+esc(def.n)+'</span><span style="margin-left:auto;color:var(--t3)">'+item.w+'×'+item.h+'</span></div>':'')+widgetContent(item.type,S,item.w,item.h)+(homeEditing?'<span class="ph-widget-editmark"><i class="ti ti-arrows-move"></i></span>'+(selected?'<span class="ph-widget-resize" data-ph-widget-resize="'+item.type+'" title="拖动调整小组件占用"><i class="ti ti-arrows-diagonal-2"></i></span>':''):'')+'</button>'
 }
-function pageGrid(S,page){page=pageNumber(page);var profile=effectiveHomeLayout(uiDraft),m=homeMetrics(uiDraft),blocked=widgetBlocked(profile.widgetLayout,m,'',page),used={},h='<div class="ph-appgrid" data-ph-home-grid data-ph-home-page="'+page+'" style="--ph-home-cols:'+m.cols+';--ph-home-rows:'+m.rows+'">';for(var slot=0;slot<m.cols*m.rows;slot++)h+='<div class="ph-appslot" data-ph-drop-slot data-ph-app-zone="grid" data-ph-home-page="'+page+'" data-ph-app-slot-index="'+slot+'" data-ph-widget-blocked="'+(blocked[slot]?'1':'0')+'" style="'+gridPos(slot,1,1,m)+'"></div>';APP_DEFAULT.forEach(function(id){var pos=profile.appLayout[id],a=A(id);if(!a||!isAppVisible(id)||!pos||pos.zone!=="grid"||pageNumber(pos.page)!==page)return;used[pos.slot]=1;h+='<div class="ph-home-app" data-ph-app-slot data-ph-app-zone="grid" data-ph-home-page="'+page+'" data-ph-app-slot-index="'+pos.slot+'" style="'+gridPos(pos.slot,1,1,m)+'"><button class="ph-appbtn" data-ph-app-id="'+a.id+'" data-ph-act="app:'+a.id+'">'+ic(a,44,13)+'<span style="font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--t2);text-align:center;line-height:1.15;max-width:58px">'+a.n+'</span></button></div>'});var ov=pinnedOverflowExtras(S);if(page===ov.base||page===ov.base+1){var combined=[];ov.diyList.forEach(function(pa){combined.push({kind:'diy',item:pa})});ov.extList.forEach(function(ea){combined.push({kind:'ext',item:ea})});var slice=page===ov.base?combined.slice(0,ov.freeSlots):combined.slice(ov.freeSlots);slice.forEach(function(entry){var free=-1;for(var s=0;s<m.cols*m.rows;s++)if(!used[s]&&!blocked[s]){free=s;break}if(free<0)return;used[free]=1;if(entry.kind==='diy'){var pa=entry.item;h+='<div class="ph-home-app ph-diy-pinned" style="'+gridPos(free,1,1,m)+'"><button class="ph-appbtn" data-ph-diy-id="'+esc(pa.id)+'" data-ph-act="diyapp:'+esc(pa.id)+'"><span class="ph-appicon" style="--ph-app-color:'+esc(pa.color)+';--ph-app-radius:13px;width:44px;height:44px"><i class="ti ti-'+esc(pa.icon)+'" style="font-size:22px"></i></span><span style="font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--t2);text-align:center;line-height:1.15;max-width:58px">'+esc(pa.name)+'</span></button></div>'}else{var ea=entry.item;h+='<div class="ph-home-app ph-ext-pinned" style="'+gridPos(free,1,1,m)+'"><button class="ph-appbtn" data-ph-app-id="'+esc(ea.id)+'" data-ph-ext-app="1" data-ph-act="app:'+esc(ea.id)+'">'+ic(ea,44,13)+'<span style="font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--t2);text-align:center;line-height:1.15;max-width:58px">'+esc(ea.n)+'</span></button></div>'}})}(profile.widgetLayout||[]).forEach(function(item){if(pageNumber(item.page)===page)h+=widgetCard(item,S,m)});if(homeEditing)h+='<div class="ph-home-edit-hint">拖到屏幕边缘可移到相邻主屏</div>';return h+'</div>'}
+function pageGrid(S,page){page=pageNumber(page);var profile=effectiveHomeLayout(uiDraft,S),m=homeMetrics(uiDraft),blocked=widgetBlocked(profile.widgetLayout,m,'',page),h='<div class="ph-appgrid" data-ph-home-grid data-ph-home-page="'+page+'" style="--ph-home-cols:'+m.cols+';--ph-home-rows:'+m.rows+'">';for(var slot=0;slot<m.cols*m.rows;slot++)h+='<div class="ph-appslot" data-ph-drop-slot data-ph-app-zone="grid" data-ph-home-page="'+page+'" data-ph-app-slot-index="'+slot+'" data-ph-widget-blocked="'+(blocked[slot]?'1':'0')+'" style="'+gridPos(slot,1,1,m)+'"></div>';APP_DEFAULT.forEach(function(id){var pos=profile.appLayout[id],a=A(id);if(!a||!isAppVisible(id)||!pos||pos.zone!=="grid"||pageNumber(pos.page)!==page)return;h+='<div class="ph-home-app" data-ph-app-slot data-ph-app-zone="grid" data-ph-home-page="'+page+'" data-ph-app-slot-index="'+pos.slot+'" style="'+gridPos(pos.slot,1,1,m)+'"><button class="ph-appbtn" data-ph-app-id="'+a.id+'" data-ph-act="app:'+a.id+'">'+ic(a,44,13)+'<span style="font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--t2);text-align:center;line-height:1.15;max-width:58px">'+a.n+'</span></button></div>'});(profile.pinned[page]||[]).forEach(function(entry){var free=entry.slot;if(entry.kind==='diy'){var pa=entry.item;h+='<div class="ph-home-app ph-diy-pinned" style="'+gridPos(free,1,1,m)+'"><button class="ph-appbtn" data-ph-diy-id="'+esc(pa.id)+'" data-ph-act="diyapp:'+esc(pa.id)+'"><span class="ph-appicon" style="--ph-app-color:'+esc(pa.color)+';--ph-app-radius:13px;width:44px;height:44px"><i class="ti ti-'+esc(pa.icon)+'" style="font-size:22px"></i></span><span style="font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--t2);text-align:center;line-height:1.15;max-width:58px">'+esc(pa.name)+'</span></button></div>'}else{var ea=entry.item;h+='<div class="ph-home-app ph-ext-pinned" style="'+gridPos(free,1,1,m)+'"><button class="ph-appbtn" data-ph-app-id="'+esc(ea.id)+'" data-ph-ext-app="1" data-ph-act="app:'+esc(ea.id)+'">'+ic(ea,44,13)+'<span style="font-size:11px;font-size:calc(11px * var(--ph-font-scale));color:var(--t2);text-align:center;line-height:1.15;max-width:58px">'+esc(ea.n)+'</span></button></div>'}});(profile.widgetLayout||[]).forEach(function(item){if(pageNumber(item.page)===page)h+=widgetCard(item,S,m)});if(homeEditing)h+='<div class="ph-home-edit-hint">拖到屏幕边缘可移到相邻主屏</div>';return h+'</div>'}
 /* 根页大标题：返回键统一在顶栏，这里只留 iOS 式大标题，滚动后折叠进顶栏小标题 */
 function hd(t){return '<h1 class="ph-large-title" data-ph-large-title>'+esc(t)+'</h1>'}
 function tabs(arr){var h='<div style="display:flex;gap:6px;margin-bottom:16px">';arr.forEach(function(t,i){h+='<button class="ph-tabbtn'+(i===tabIdx?' ph-on':'')+'" data-ph-act="tab:'+i+'">'+esc(t)+'</button>'});return h+'</div>'}
@@ -3887,7 +3918,8 @@ TW.ui = (function () {
         }
         if (sm.mvuRulesTargetComment) hasStandardMvuWb = true;
       }
-      if (!bridgeConfig && hw.__twUniPhoneExt && typeof hw.__twUniPhoneExt.getActiveBridgeConfig === 'function') {
+      if (!bridgeConfig && !document.getElementById('is-phone-root')?.hasAttribute('data-ph-card-host') &&
+          hw.__twUniPhoneExt && typeof hw.__twUniPhoneExt.getActiveBridgeConfig === 'function') {
         var liveB = hw.__twUniPhoneExt.getActiveBridgeConfig();
         if (liveB && isObj(liveB)) bridgeConfig = liveB;
       }
@@ -4646,6 +4678,13 @@ function giCleanTagText(s, cap) {
   return String(s || '').replace(/[`<>]/g, ' ').replace(/\r?\n/g, ', ').replace(/\s+/g, ' ').replace(/,\s*,+/g, ', ').replace(/^[\s,]+|[\s,]+$/g, '').slice(0, cap || 1200);
 }
 
+// 角色编辑器保留外貌与穿搭之间的空行，实际组装时再转换成一行 Tag。
+function giCharacterTags(text) {
+  return String(text || '').split(/\r?\n(?:[ \t]*\r?\n)+/).map(function (part) {
+    return giCleanTagText(part, 1000);
+  }).filter(Boolean).join('\n\n').slice(0, 1000);
+}
+
 function giNormalizePos(pos) {
   var p = String(pos || '').trim();
   if (['auto', 'left', 'middle', 'right'].indexOf(p) >= 0) return p;
@@ -4689,7 +4728,7 @@ function giNormalizeStudio(raw) {
     characters[nm] = {
       name: nm,
       gender: c.gender === 'male' ? 'male' : 'female',
-      tags: giCleanTagText(c.tags, 1000),
+      tags: giCharacterTags(c.tags),
       uc: giCleanTagText(c.uc, 600),
       pos: giNormalizePos(c.pos),
       outfitSync: c.outfitSync !== false
@@ -4735,7 +4774,7 @@ function giStudioRaw() {
   return giNormalizeStudio(null);
 }
 
-function giStudio() {
+function giStudio(includeCardDefaults) {
   var st = giStudioRaw();
   try {
     if (typeof TW !== 'undefined' && TW && TW.diy && typeof TW.diy.getPaintExtensions === 'function') {
@@ -4760,11 +4799,14 @@ function giStudio() {
       }
       if (ext && ext.chars) {
         Object.keys(ext.chars).forEach(function (nm) {
-          if (!st.characters[nm]) st.characters[nm] = Object.assign({ name: nm }, ext.chars[nm]);
+          var local = st.characters[nm];
+          if (!local) st.characters[nm] = Object.assign({ name: nm }, ext.chars[nm]);
+          else if (!local.tags && ext.chars[nm].tags) local.tags = ext.chars[nm].tags;
         });
       }
     }
   } catch (e) {}
+  if (includeCardDefaults !== false && typeof TW !== 'undefined' && typeof TW.applyCardPaintDefaults === 'function') TW.applyCardPaintDefaults(st);
   return st;
 }
 
@@ -4824,12 +4866,15 @@ function giSaveCharTag(entry) {
   entry = entry && typeof entry === 'object' ? entry : {};
   var nm = ThomasImages.text(entry.name, 60);
   if (!nm) throw new Error('请先填写角色名称');
+  // 档案可使用不带版本的显示名，保存时落到当前实际选中的词条。
+  var selected = giStudio().characters[nm];
+  if (selected && selected.presetKey) nm = selected.presetKey;
   return giSaveStudio(function (st) {
     var prev = st.characters[nm] || {};
     st.characters[nm] = {
       name: nm,
       gender: entry.gender ? (entry.gender === 'male' ? 'male' : 'female') : (prev.gender || 'female'),
-      tags: giCleanTagText(entry.tags !== undefined ? entry.tags : prev.tags, 1000),
+      tags: giCharacterTags(entry.tags !== undefined ? entry.tags : prev.tags),
       uc: giCleanTagText(entry.uc !== undefined ? entry.uc : prev.uc, 600),
       pos: entry.pos !== undefined ? giNormalizePos(entry.pos) : giNormalizePos(prev.pos),
       outfitSync: entry.outfitSync !== undefined ? !!entry.outfitSync : (prev.outfitSync !== false)
@@ -4863,7 +4908,8 @@ function giDeleteScene(sceneId) {
 }
 
 function giExportStudioJson() {
-  var st = giStudio();
+  // 导出个人配置时不把卡内默认词转存为所有卡共用的词条。
+  var st = giStudio(false);
   var payload = {
     format: 'uniphone-image-studio',
     version: 1,
@@ -5338,7 +5384,7 @@ function giKnownCharacters(S) {
     var rawWear = raw.衣着 || raw.当前穿着 || raw.服装 || null;
     var cloth = giWardrobeSlotText(rawWear);
     var look = [raw.生图tag, raw.外貌描写, raw.外貌, raw.印象, cloth].map(function (x) { return String(x || '').trim(); }).filter(Boolean).join(', ');
-    map[name] = { name: name, gender: /男|male/i.test(g) ? 'male' : 'female', raw: raw, look: look.slice(0, 600), cloth: cloth.slice(0, 260) };
+    map[name] = { name: name, gender: /男|^male$/i.test(g) ? 'male' : 'female', raw: raw, look: look.slice(0, 600), cloth: cloth.slice(0, 260) };
   }
   var u = S.user || S.player || {};
   if (u && typeof u === 'object' && (u.外貌描写 || u.外貌 || u.外貌身材 || u.生图tag || u.姓名 || u.name || u.当前穿着 || u.衣着)) {
@@ -5385,6 +5431,7 @@ function giMergedCharacters(S) {
       name: nm,
       gender: saved.gender || k.gender || 'female',
       tags: saved.tags || '',
+      fromPreset: saved.fromPreset === true,
       uc: saved.uc || '',
       pos: saved.pos || 'auto',
       outfitSync: saved.outfitSync !== false,
@@ -5400,6 +5447,7 @@ function giMergedCharacters(S) {
       name: nm,
       gender: saved.gender || 'female',
       tags: saved.tags || '',
+      fromPreset: saved.fromPreset === true,
       uc: saved.uc || '',
       pos: saved.pos || 'auto',
       outfitSync: saved.outfitSync !== false,
@@ -5421,6 +5469,7 @@ async function giExtractCharTags(name) {
   var bridge = aiBridge(), state = bridge && bridge.getState && bridge.getState();
   if (!bridge || !state || !state.enabled) throw new Error('请先在「设置 → 通用」开启文字模型接口，用于提取角色英文 Tag');
   giOp = true;
+  var scope = chatScopeId(), owner = giCharacterIdentity().id, epoch = giEpoch;
   giTip = '正在为「' + name + '」提炼英文外观 Tag…';
   giBad = false;
   giNotify();
@@ -5433,6 +5482,7 @@ async function giExtractCharTags(name) {
     });
     var tags = giCleanTagText(String((r && r.text) || '').replace(/^```[^\n]*\n?|```$/g, ''), 900);
     if (!tags || /<|>|https?:\/\//i.test(tags)) throw new Error('提取结果无效，请重试或手动编辑');
+    if (!alive || scope !== chatScopeId() || owner !== giCharacterIdentity().id || epoch !== giEpoch) throw new Error('聊天已切换，提炼结果未保存');
     giSaveCharTag({
       name: name,
       gender: merged ? merged.gender : 'female',
@@ -8438,7 +8488,7 @@ if (typeof TW !== 'undefined') {
       modKind: kind === 'mod' ? item.kind : undefined,
       targetApp: kind === 'mod' ? (modMeta.app || '') : 'desktop',
       requestedPermissions: reqPerms,
-      uniphoneVersion: '1.2.1',
+      uniphoneVersion: String(document.getElementById('is-phone-root')?.getAttribute('data-ph-build') || '').replace(/^UniPhone v/, ''),
     };
 
     var readmeLines = [
@@ -8719,7 +8769,7 @@ if (typeof TW !== 'undefined') {
 var VIEWS={};TW.bindViews(VIEWS);TW.shellOverlay=chModalOverlay;
 function __twBuildRuntimeEnv(){
 var e=Object.create(null);
-e.A=A;e.actAssets=actAssets;e.actGrowth=actGrowth;e.actionForTarget=actionForTarget;e.activeLayout=activeLayout;e.addWidget=addWidget;e.afterChatRound=afterChatRound;e.aiBridge=aiBridge;e.aiClearKey=aiClearKey;e.aiFailure=aiFailure;e.aiFetchModels=aiFetchModels;e.aiSave=aiSave;e.aiStateApply=aiStateApply;e.aiSync=aiSync;e.appAt=appAt;e.appHideScopeKey=appHideScopeKey;e.appNavBar=appNavBar;e.applyUi=applyUi;e.assetCommit=assetCommit;e.assetCommitViaVars=assetCommitViaVars;e.assetEntry=assetEntry;e.assetListTargets=assetListTargets;e.assetLocation=assetLocation;e.assetName=assetName;e.assetRefId=assetRefId;e.assetScopeKey=assetScopeKey;e.assetState=assetState;e.assetStorageLabel=assetStorageLabel;e.assetTargetsFallback=assetTargetsFallback;e.baseHomePageCount=baseHomePageCount;e.blurContentInput=blurContentInput;e.bondCharacter=bondCharacter;e.buildKdnMediaAdapter=buildKdnMediaAdapter;e.buildPhDigest=buildPhDigest;e.cancelContent=cancelContent;e.cancelMarket=cancelMarket;e.captureChatDraft=captureChatDraft;e.captureContentDraft=captureContentDraft;e.captureMarketDraft=captureMarketDraft;e.chFavLv=chFavLv;e.chModalOverlay=chModalOverlay;e.characterAvailable=characterAvailable;e.characterAvatar=characterAvatar;e.characterDeleteButton=characterDeleteButton;e.characterLocks=characterLocks;e.characterPendingPanel=characterPendingPanel;e.characterPortrait=characterPortrait;e.characterValidGroup=characterValidGroup;e.chatBubble=chatBubble;e.chatDecode=chatDecode;e.chatEnsureScope=chatEnsureScope;e.chatGroupById=chatGroupById;e.chatGroupKey=chatGroupKey;e.chatGroupSystemPrompt=chatGroupSystemPrompt;e.chatHelper=chatHelper;e.chatScopeId=chatScopeId;e.chatSelKind=chatSelKind;e.chatSystemPrompt=chatSystemPrompt;e.chatTailUserRun=chatTailUserRun;e.chatThreadKeyOf=chatThreadKeyOf;e.chatTime=chatTime;e.closeMediaPopover=closeMediaPopover;e.closestAttr=closestAttr;e.cnNumber=cnNumber;e.commitCharacterBond=commitCharacterBond;e.commitCharacterDelete=commitCharacterDelete;e.commitCharacterRename=commitCharacterRename;e.contactDigestName=contactDigestName;e.contactName=contactName;e.contentContext=contentContext;e.contentEnsureScope=contentEnsureScope;e.contentRecord=contentRecord;e.contentSafeId=contentSafeId;e.contentSystemPrompt=contentSystemPrompt;e.contentText=contentText;e.contentTime=contentTime;e.currentHomePage=currentHomePage;e.deleteWidget=deleteWidget;e.deliver=deliver;e.dhead=dhead;e.displayValue=displayValue;e.dreamCharacter=dreamCharacter;e.drow=drow;e.dsec=dsec;e.editableElement=editableElement;e.editableInputFocused=editableInputFocused;e.effectiveHomeLayout=effectiveHomeLayout;e.effectiveMotionMode=effectiveMotionMode;e.emptyMarketCatalog=emptyMarketCatalog;e.emptyMarketStore=emptyMarketStore;e.emptyView=emptyView;e.enterHomeEdit=enterHomeEdit;e.esc=esc;e.exitHomeEdit=exitHomeEdit;e.extAppVisible=extAppVisible;e.externalScopeChanged=externalScopeChanged;e.fillCharacter=fillCharacter;e.firstEntry=firstEntry;e.firstFreeRect=firstFreeRect;e.floorCtx=floorCtx;e.floorCurrent=floorCurrent;e.floorLimitApply=floorLimitApply;e.floorLogChat=floorLogChat;e.flushChatStore=flushChatStore;e.flushContentStore=flushContentStore;e.flushExternalRender=flushExternalRender;e.flushMarketStore=flushMarketStore;e.fsRailHtml=fsRailHtml;e.gestureBusy=gestureBusy;e.getStat=getStat;e.giAppearanceSnapshot=giAppearanceSnapshot;e.giApplyRoleItem=giApplyRoleItem;e.giBlob=giBlob;e.giBuildNovelPayload=giBuildNovelPayload;e.giBuildStructuredPlan=giBuildStructuredPlan;e.giCallComfyViaSt=giCallComfyViaSt;e.giCallNovelDirect=giCallNovelDirect;e.giCallOpenAiCompat=giCallOpenAiCompat;e.giCallSdWebUi=giCallSdWebUi;e.giCallStNovel=giCallStNovel;e.giCancel=giCancel;e.giCharCenter=giCharCenter;e.giCharacterIdentity=giCharacterIdentity;e.giCharacterWardrobeText=giCharacterWardrobeText;e.giCheck=giCheck;e.giCleanTagText=giCleanTagText;e.giClearSecret=giClearSecret;e.giCommit=giCommit;e.giCommitImport=giCommitImport;e.giCompressImageDataUrl=giCompressImageDataUrl;e.giDataUrl=giDataUrl;e.giDecode=giDecode;e.giDefaultSettings=giDefaultSettings;e.giDeleteCharTag=giDeleteCharTag;e.giDeleteFile=giDeleteFile;e.giDeleteItem=giDeleteItem;e.giDeletePreset=giDeletePreset;e.giDeleteScene=giDeleteScene;e.giDispatchImage=giDispatchImage;e.giDownloadBlob=giDownloadBlob;e.giDownloadItem=giDownloadItem;e.giEnsure=giEnsure;e.giEnvSummary=giEnvSummary;e.giError=giError;e.giExportBackup=giExportBackup;e.giExportStudioJson=giExportStudioJson;e.giExtractCharTags=giExtractCharTags;e.giFetchImage=giFetchImage;e.giFind=giFind;e.giGenerate=giGenerate;e.giGenerateAsync=giGenerateAsync;e.giGetPreset=giGetPreset;e.giGetScene=giGetScene;e.giGetSecret=giGetSecret;e.giHasSecret=giHasSecret;e.giHash=giHash;e.giHostOrigin=giHostOrigin;e.giIdbGet=giIdbGet;e.giIdbOpen=giIdbOpen;e.giImageBridgeGenerate=giImageBridgeGenerate;e.giImageUrl=giImageUrl;e.giImportStudioJson=giImportStudioJson;e.giImportWardrobeImage=giImportWardrobeImage;e.giIsNaiV4Model=giIsNaiV4Model;e.giKnownCharacters=giKnownCharacters;e.giLoad=giLoad;e.giMergedCharacters=giMergedCharacters;e.giNormalizeApiBase=giNormalizeApiBase;e.giNormalizePos=giNormalizePos;e.giNormalizeSettings=giNormalizeSettings;e.giNormalizeStudio=giNormalizeStudio;e.giNotify=giNotify;e.giObserveMedia=giObserveMedia;e.giPayload=giPayload;e.giPeopleCountTag=giPeopleCountTag;e.giPrepareImportFile=giPrepareImportFile;e.giProbeRoles=giProbeRoles;e.giProviderInfo=giProviderInfo;e.giQuickOutfitTags=giQuickOutfitTags;e.giReadSecretsMap=giReadSecretsMap;e.giReadWardrobeImageForPack=giReadWardrobeImageForPack;e.giRebindChatRefs=giRebindChatRefs;e.giRecoverRow=giRecoverRow;e.giRepaint=giRepaint;e.giRequest=giRequest;e.giRoleEntries=giRoleEntries;e.giRoleKeyOf=giRoleKeyOf;e.giRoleMediaHas=giRoleMediaHas;e.giRoleMediaSrc=giRoleMediaSrc;e.giRolePromptFor=giRolePromptFor;e.giRound64=giRound64;e.giSaveCharTag=giSaveCharTag;e.giSavePreset=giSavePreset;e.giSaveScene=giSaveScene;e.giSaveSecret=giSaveSecret;e.giSaveSettings=giSaveSettings;e.giSaveStudio=giSaveStudio;e.giScanRecovery=giScanRecovery;e.giSetAuto=giSetAuto;e.giSetItemAsRole=giSetItemAsRole;e.giSettings=giSettings;e.giStRequestHeaders=giStRequestHeaders;e.giStudio=giStudio;e.giStudioRaw=giStudioRaw;e.giTestGenerate=giTestGenerate;e.giUnpackNovelZip=giUnpackNovelZip;e.giValidateImageBytes=giValidateImageBytes;e.giWardrobeBindImage=giWardrobeBindImage;e.giWardrobeSetsOf=giWardrobeSetsOf;e.giWardrobeSlotText=giWardrobeSlotText;e.gridAppCount=gridAppCount;e.gridKey=gridKey;e.gridPos=gridPos;e.hasContentControlTags=hasContentControlTags;e.hasVal=hasVal;e.hd=hd;e.homeMetrics=homeMetrics;e.homePageCount=homePageCount;e.hostTop=hostTop;e.htoAppBegin=htoAppBegin;e.htoAppClean=htoAppClean;e.htoAppPaint=htoAppPaint;e.htoAppPreview=htoAppPreview;e.htoAppRest=htoAppRest;e.htoCreatePager=htoCreatePager;e.htoDeleteSkill=htoDeleteSkill;e.htoEnvironmentDetails=htoEnvironmentDetails;e.htoFeedFallbackPanel=htoFeedFallbackPanel;e.htoGrowthAdjust=htoGrowthAdjust;e.htoGrowthButton=htoGrowthButton;e.htoGrowthControls=htoGrowthControls;e.htoGrowthCurrent=htoGrowthCurrent;e.htoGrowthScopeKey=htoGrowthScopeKey;e.htoGrowthSummary=htoGrowthSummary;e.htoPickVariables=htoPickVariables;e.htoRememberVariablePanels=htoRememberVariablePanels;e.htoRosterCharacter=htoRosterCharacter;e.htoTalentCard=htoTalentCard;e.htoUserDetails=htoUserDetails;e.htoVariablePanel=htoVariablePanel;e.htoVariableRows=htoVariableRows;e.ic=ic;e.insertGeneratedNews=insertGeneratedNews;e.inside=inside;e.interactiveTarget=interactiveTarget;e.isAppVisible=isAppVisible;e.isEmptyValue=isEmptyValue;e.karmaColor=karmaColor;e.keys=keys;e.loadUi=loadUi;e.marketAdoptRpClock=marketAdoptRpClock;e.marketCash=marketCash;e.marketCashOk=marketCashOk;e.marketCashText=marketCashText;e.marketCatalogRecord=marketCatalogRecord;e.marketContext=marketContext;e.marketDefaults=marketDefaults;e.marketEnsureScope=marketEnsureScope;e.marketHourMinute=marketHourMinute;e.marketHours=marketHours;e.marketKind=marketKind;e.marketKindName=marketKindName;e.marketLeadMinutes=marketLeadMinutes;e.marketLeadText=marketLeadText;e.marketMoney=marketMoney;e.marketMoneyText=marketMoneyText;e.marketNumber=marketNumber;e.marketPrice=marketPrice;e.marketRpClock=marketRpClock;e.marketRpValue=marketRpValue;e.marketSalvage=marketSalvage;e.marketSettings=marketSettings;e.marketSystemPrompt=marketSystemPrompt;e.marketText=marketText;e.mediaActionButton=mediaActionButton;e.mediaActionRow=mediaActionRow;e.mediaAsset=mediaAsset;e.mediaAssetKey=mediaAssetKey;e.mediaExact=mediaExact;e.mediaImportLocal=mediaImportLocal;e.mediaImportUrl=mediaImportUrl;e.mediaInitial=mediaInitial;e.mediaNextPortrait=mediaNextPortrait;e.mediaPopover=mediaPopover;e.mediaPopoverHtml=mediaPopoverHtml;e.mediaPortraitCycle=mediaPortraitCycle;e.mediaRemove=mediaRemove;e.mediaSrc=mediaSrc;e.mediaUpsert=mediaUpsert;e.mediaVariableApi=mediaVariableApi;e.mediaVariantLabel=mediaVariantLabel;e.metricsFromGridKey=metricsFromGridKey;e.migrateCharacterChatData=migrateCharacterChatData;e.mini=mini;e.motionClick=motionClick;e.motionColor=motionColor;e.motionDrop=motionDrop;e.motionEase=motionEase;e.motionGhost=motionGhost;e.motionIcon=motionIcon;e.motionInterrupt=motionInterrupt;e.motionLevel=motionLevel;e.motionOnScreen=motionOnScreen;e.motionPlan=motionPlan;e.motionRect=motionRect;e.motionRun=motionRun;e.motionScrollCopy=motionScrollCopy;e.motionStop=motionStop;e.motionStrip=motionStrip;e.motionToken=motionToken;e.n=n;e.nativeRenameCharacter=nativeRenameCharacter;e.navBar=navBar;e.nearbyPeople=nearbyPeople;e.nearestFreeCell=nearestFreeCell;e.nextRecordId=nextRecordId;e.normalizeAppLayout=normalizeAppLayout;e.normalizeChatStore=normalizeChatStore;e.normalizeContentNews=normalizeContentNews;e.normalizeContentSearch=normalizeContentSearch;e.normalizeContentStore=normalizeContentStore;e.normalizeLayoutProfile=normalizeLayoutProfile;e.normalizeMarketCatalog=normalizeMarketCatalog;e.normalizeMarketItem=normalizeMarketItem;e.normalizeMarketOrder=normalizeMarketOrder;e.normalizeMarketSettings=normalizeMarketSettings;e.normalizeMarketStore=normalizeMarketStore;e.normalizeMediaMeta=normalizeMediaMeta;e.normalizeUi=normalizeUi;e.normalizeWidgetLayout=normalizeWidgetLayout;e.occupiedOnPage=occupiedOnPage;e.onBodyScroll=onBodyScroll;e.onCharacterChange=onCharacterChange;e.onCharacterMediaClick=onCharacterMediaClick;e.onMediaKey=onMediaKey;e.onMediaViewport=onMediaViewport;e.openMediaPopover=openMediaPopover;e.pageFeed=pageFeed;e.pageGrid=pageGrid;e.pageLabelText=pageLabelText;e.pageNumber=pageNumber;e.pageOrder=pageOrder;e.parseContentJson=parseContentJson;e.persistAppLayout=persistAppLayout;e.persistChatStore=persistChatStore;e.persistContentSnapshot=persistContentSnapshot;e.persistLayouts=persistLayouts;e.persistMarketSnapshot=persistMarketSnapshot;e.persistUi=persistUi;e.phCheckRecords=phCheckRecords;e.phClosePortrait=phClosePortrait;e.phConvertProfile=phConvertProfile;e.phEnvKnown=phEnvKnown;e.phEnvironmentPlace=phEnvironmentPlace;e.phFloorLogOn=phFloorLogOn;e.phFormatFailure=phFormatFailure;e.phFormatNotice=phFormatNotice;e.phFormatOutfitSummary=phFormatOutfitSummary;e.phNumericField=phNumericField;e.phParseJsonFormat=phParseJsonFormat;e.phPortraitLarge=phPortraitLarge;e.phShowPortrait=phShowPortrait;e.phSyncPortraitScope=phSyncPortraitScope;e.pinnedOverflowExtras=pinnedOverflowExtras;e.placeWidget=placeWidget;e.positionMediaPopover=positionMediaPopover;e.publishPerfMode=publishPerfMode;e.purgeCharacterChatData=purgeCharacterChatData;e.queueExternalRender=queueExternalRender;e.readChatStore=readChatStore;e.readChatValue=readChatValue;e.readContentStore=readContentStore;e.readMarketStore=readMarketStore;e.readStoredUi=readStoredUi;e.refreshHostTop=refreshHostTop;e.refreshMarket=refreshMarket;e.refreshMediaPopover=refreshMediaPopover;e.refreshPhDigest=refreshPhDigest;e.removeRecord=removeRecord;e.render=render;e.requestCharacterBond=requestCharacterBond;e.requestCharacterDelete=requestCharacterDelete;e.requestCharacterRename=requestCharacterRename;e.requestExternalRender=requestExternalRender;e.resetHiddenApps=resetHiddenApps;e.resizeWidget=resizeWidget;e.resolveRenameBridge=resolveRenameBridge;e.runAction=runAction;e.runMediaAction=runMediaAction;e.safeBackground=safeBackground;e.scheduleChatStore=scheduleChatStore;e.scheduleContentStore=scheduleContentStore;e.scheduleMarketStore=scheduleMarketStore;e.searchWidgetCard=searchWidgetCard;e.seedSearchWidget=seedSearchWidget;e.setAppVisible=setAppVisible;e.setPhFloorLog=setPhFloorLog;e.shMediaVariableApi=shMediaVariableApi;e.shouldRenderValue=shouldRenderValue;e.slotKey=slotKey;e.squadFollow=squadFollow;e.stopMarketTransient=stopMarketTransient;e.storeUiSaved=storeUiSaved;e.streamBackup=streamBackup;e.streamCompat=streamCompat;e.streamCtx=streamCtx;e.streamSnapshot=streamSnapshot;e.streamStatus=streamStatus;e.streamSync=streamSync;e.submitChModal=submitChModal;e.submitContent=submitContent;e.summary=summary;e.syncAppChrome=syncAppChrome;e.syncFsChrome=syncFsChrome;e.syncHiddenApps=syncHiddenApps;e.syncNavPlacement=syncNavPlacement;e.syncNavState=syncNavState;e.syncToastLift=syncToastLift;e.systemReducedMotion=systemReducedMotion;e.tabs=tabs;e.tickHX=tickHX;e.titleScroll=titleScroll;e.toggleFullscreen=toggleFullscreen;e.trimEmptyPages=trimEmptyPages;e.uiChoice=uiChoice;e.uiColor=uiColor;e.uiCopy=uiCopy;e.uiPreset=uiPreset;e.updateUiSetting=updateUiSetting;e.viewKey=viewKey;e.viewportBox=viewportBox;e.visibleCharacter=visibleCharacter;e.visibleExtApps=visibleExtApps;e.widgetBlocked=widgetBlocked;e.widgetByType=widgetByType;e.widgetCard=widgetCard;e.widgetCells=widgetCells;e.widgetChip=widgetChip;e.widgetContent=widgetContent;e.widgetDef=widgetDef;e.widgetEmpty=widgetEmpty;e.widgetKnownCount=widgetKnownCount;e.widgetLead=widgetLead;e.widgetMetric=widgetMetric;e.widgetPlace=widgetPlace;e.widgetRow=widgetRow;e.widgetSelfCore=widgetSelfCore;e.widgetSelfPhys=widgetSelfPhys;e.widgetSizeValid=widgetSizeValid;e.widgetText=widgetText;e.widgetTime=widgetTime;e.widgetTray=widgetTray;e.writeChatValue=writeChatValue;
+e.A=A;e.actAssets=actAssets;e.actGrowth=actGrowth;e.actionForTarget=actionForTarget;e.activeLayout=activeLayout;e.addWidget=addWidget;e.afterChatRound=afterChatRound;e.aiBridge=aiBridge;e.aiClearKey=aiClearKey;e.aiFailure=aiFailure;e.aiFetchModels=aiFetchModels;e.aiSave=aiSave;e.aiStateApply=aiStateApply;e.aiSync=aiSync;e.appAt=appAt;e.appHideScopeKey=appHideScopeKey;e.appNavBar=appNavBar;e.applyUi=applyUi;e.assetCommit=assetCommit;e.assetCommitViaVars=assetCommitViaVars;e.assetEntry=assetEntry;e.assetListTargets=assetListTargets;e.assetLocation=assetLocation;e.assetName=assetName;e.assetRefId=assetRefId;e.assetScopeKey=assetScopeKey;e.assetState=assetState;e.assetStorageLabel=assetStorageLabel;e.assetTargetsFallback=assetTargetsFallback;e.blurContentInput=blurContentInput;e.bondCharacter=bondCharacter;e.buildKdnMediaAdapter=buildKdnMediaAdapter;e.buildPhDigest=buildPhDigest;e.cancelContent=cancelContent;e.cancelMarket=cancelMarket;e.captureChatDraft=captureChatDraft;e.captureContentDraft=captureContentDraft;e.captureMarketDraft=captureMarketDraft;e.chFavLv=chFavLv;e.chModalOverlay=chModalOverlay;e.characterAvailable=characterAvailable;e.characterAvatar=characterAvatar;e.characterDeleteButton=characterDeleteButton;e.characterLocks=characterLocks;e.characterPendingPanel=characterPendingPanel;e.characterPortrait=characterPortrait;e.characterValidGroup=characterValidGroup;e.chatBubble=chatBubble;e.chatDecode=chatDecode;e.chatEnsureScope=chatEnsureScope;e.chatGroupById=chatGroupById;e.chatGroupKey=chatGroupKey;e.chatGroupSystemPrompt=chatGroupSystemPrompt;e.chatHelper=chatHelper;e.chatScopeId=chatScopeId;e.chatSelKind=chatSelKind;e.chatSystemPrompt=chatSystemPrompt;e.chatTailUserRun=chatTailUserRun;e.chatThreadKeyOf=chatThreadKeyOf;e.chatTime=chatTime;e.closeMediaPopover=closeMediaPopover;e.closestAttr=closestAttr;e.cnNumber=cnNumber;e.commitCharacterBond=commitCharacterBond;e.commitCharacterDelete=commitCharacterDelete;e.commitCharacterRename=commitCharacterRename;e.contactDigestName=contactDigestName;e.contactName=contactName;e.contentContext=contentContext;e.contentEnsureScope=contentEnsureScope;e.contentRecord=contentRecord;e.contentSafeId=contentSafeId;e.contentSystemPrompt=contentSystemPrompt;e.contentText=contentText;e.contentTime=contentTime;e.currentHomePage=currentHomePage;e.deleteWidget=deleteWidget;e.deliver=deliver;e.dhead=dhead;e.displayValue=displayValue;e.dreamCharacter=dreamCharacter;e.drow=drow;e.dsec=dsec;e.editableElement=editableElement;e.editableInputFocused=editableInputFocused;e.effectiveHomeLayout=effectiveHomeLayout;e.effectiveMotionMode=effectiveMotionMode;e.emptyMarketCatalog=emptyMarketCatalog;e.emptyMarketStore=emptyMarketStore;e.emptyView=emptyView;e.enterHomeEdit=enterHomeEdit;e.esc=esc;e.exitHomeEdit=exitHomeEdit;e.extAppVisible=extAppVisible;e.externalScopeChanged=externalScopeChanged;e.fillCharacter=fillCharacter;e.firstEntry=firstEntry;e.firstFreeRect=firstFreeRect;e.floorCtx=floorCtx;e.floorCurrent=floorCurrent;e.floorLimitApply=floorLimitApply;e.floorLogChat=floorLogChat;e.flushChatStore=flushChatStore;e.flushContentStore=flushContentStore;e.flushExternalRender=flushExternalRender;e.flushMarketStore=flushMarketStore;e.fsRailHtml=fsRailHtml;e.gestureBusy=gestureBusy;e.getStat=getStat;e.giAppearanceSnapshot=giAppearanceSnapshot;e.giApplyRoleItem=giApplyRoleItem;e.giBlob=giBlob;e.giBuildNovelPayload=giBuildNovelPayload;e.giBuildStructuredPlan=giBuildStructuredPlan;e.giCallComfyViaSt=giCallComfyViaSt;e.giCallNovelDirect=giCallNovelDirect;e.giCallOpenAiCompat=giCallOpenAiCompat;e.giCallSdWebUi=giCallSdWebUi;e.giCallStNovel=giCallStNovel;e.giCancel=giCancel;e.giCharCenter=giCharCenter;e.giCharacterIdentity=giCharacterIdentity;e.giCharacterTags=giCharacterTags;e.giCharacterWardrobeText=giCharacterWardrobeText;e.giCheck=giCheck;e.giCleanTagText=giCleanTagText;e.giClearSecret=giClearSecret;e.giCommit=giCommit;e.giCommitImport=giCommitImport;e.giCompressImageDataUrl=giCompressImageDataUrl;e.giDataUrl=giDataUrl;e.giDecode=giDecode;e.giDefaultSettings=giDefaultSettings;e.giDeleteCharTag=giDeleteCharTag;e.giDeleteFile=giDeleteFile;e.giDeleteItem=giDeleteItem;e.giDeletePreset=giDeletePreset;e.giDeleteScene=giDeleteScene;e.giDispatchImage=giDispatchImage;e.giDownloadBlob=giDownloadBlob;e.giDownloadItem=giDownloadItem;e.giEnsure=giEnsure;e.giEnvSummary=giEnvSummary;e.giError=giError;e.giExportBackup=giExportBackup;e.giExportStudioJson=giExportStudioJson;e.giExtractCharTags=giExtractCharTags;e.giFetchImage=giFetchImage;e.giFind=giFind;e.giGenerate=giGenerate;e.giGenerateAsync=giGenerateAsync;e.giGetPreset=giGetPreset;e.giGetScene=giGetScene;e.giGetSecret=giGetSecret;e.giHasSecret=giHasSecret;e.giHash=giHash;e.giHostOrigin=giHostOrigin;e.giIdbGet=giIdbGet;e.giIdbOpen=giIdbOpen;e.giImageBridgeGenerate=giImageBridgeGenerate;e.giImageUrl=giImageUrl;e.giImportStudioJson=giImportStudioJson;e.giImportWardrobeImage=giImportWardrobeImage;e.giIsNaiV4Model=giIsNaiV4Model;e.giKnownCharacters=giKnownCharacters;e.giLoad=giLoad;e.giMergedCharacters=giMergedCharacters;e.giNormalizeApiBase=giNormalizeApiBase;e.giNormalizePos=giNormalizePos;e.giNormalizeSettings=giNormalizeSettings;e.giNormalizeStudio=giNormalizeStudio;e.giNotify=giNotify;e.giObserveMedia=giObserveMedia;e.giPayload=giPayload;e.giPeopleCountTag=giPeopleCountTag;e.giPrepareImportFile=giPrepareImportFile;e.giProbeRoles=giProbeRoles;e.giProviderInfo=giProviderInfo;e.giQuickOutfitTags=giQuickOutfitTags;e.giReadSecretsMap=giReadSecretsMap;e.giReadWardrobeImageForPack=giReadWardrobeImageForPack;e.giRebindChatRefs=giRebindChatRefs;e.giRecoverRow=giRecoverRow;e.giRepaint=giRepaint;e.giRequest=giRequest;e.giRoleEntries=giRoleEntries;e.giRoleKeyOf=giRoleKeyOf;e.giRoleMediaHas=giRoleMediaHas;e.giRoleMediaSrc=giRoleMediaSrc;e.giRolePromptFor=giRolePromptFor;e.giRound64=giRound64;e.giSaveCharTag=giSaveCharTag;e.giSavePreset=giSavePreset;e.giSaveScene=giSaveScene;e.giSaveSecret=giSaveSecret;e.giSaveSettings=giSaveSettings;e.giSaveStudio=giSaveStudio;e.giScanRecovery=giScanRecovery;e.giSetAuto=giSetAuto;e.giSetItemAsRole=giSetItemAsRole;e.giSettings=giSettings;e.giStRequestHeaders=giStRequestHeaders;e.giStudio=giStudio;e.giStudioRaw=giStudioRaw;e.giTestGenerate=giTestGenerate;e.giUnpackNovelZip=giUnpackNovelZip;e.giValidateImageBytes=giValidateImageBytes;e.giWardrobeBindImage=giWardrobeBindImage;e.giWardrobeSetsOf=giWardrobeSetsOf;e.giWardrobeSlotText=giWardrobeSlotText;e.gridAppCount=gridAppCount;e.gridKey=gridKey;e.gridPos=gridPos;e.hasContentControlTags=hasContentControlTags;e.hasVal=hasVal;e.hd=hd;e.homeMetrics=homeMetrics;e.homePageCount=homePageCount;e.hostTop=hostTop;e.htoAppBegin=htoAppBegin;e.htoAppClean=htoAppClean;e.htoAppPaint=htoAppPaint;e.htoAppPreview=htoAppPreview;e.htoAppRest=htoAppRest;e.htoCreatePager=htoCreatePager;e.htoDeleteSkill=htoDeleteSkill;e.htoEnvironmentDetails=htoEnvironmentDetails;e.htoFeedFallbackPanel=htoFeedFallbackPanel;e.htoGrowthAdjust=htoGrowthAdjust;e.htoGrowthButton=htoGrowthButton;e.htoGrowthControls=htoGrowthControls;e.htoGrowthCurrent=htoGrowthCurrent;e.htoGrowthScopeKey=htoGrowthScopeKey;e.htoGrowthSummary=htoGrowthSummary;e.htoPickVariables=htoPickVariables;e.htoRememberVariablePanels=htoRememberVariablePanels;e.htoRosterCharacter=htoRosterCharacter;e.htoTalentCard=htoTalentCard;e.htoUserDetails=htoUserDetails;e.htoVariablePanel=htoVariablePanel;e.htoVariableRows=htoVariableRows;e.ic=ic;e.insertGeneratedNews=insertGeneratedNews;e.inside=inside;e.interactiveTarget=interactiveTarget;e.isAppVisible=isAppVisible;e.isEmptyValue=isEmptyValue;e.karmaColor=karmaColor;e.keys=keys;e.loadUi=loadUi;e.marketAdoptRpClock=marketAdoptRpClock;e.marketCash=marketCash;e.marketCashOk=marketCashOk;e.marketCashText=marketCashText;e.marketCatalogRecord=marketCatalogRecord;e.marketContext=marketContext;e.marketDefaults=marketDefaults;e.marketEnsureScope=marketEnsureScope;e.marketHourMinute=marketHourMinute;e.marketHours=marketHours;e.marketKind=marketKind;e.marketKindName=marketKindName;e.marketLeadMinutes=marketLeadMinutes;e.marketLeadText=marketLeadText;e.marketMoney=marketMoney;e.marketMoneyText=marketMoneyText;e.marketNumber=marketNumber;e.marketPrice=marketPrice;e.marketRpClock=marketRpClock;e.marketRpValue=marketRpValue;e.marketSalvage=marketSalvage;e.marketSettings=marketSettings;e.marketSystemPrompt=marketSystemPrompt;e.marketText=marketText;e.mediaActionButton=mediaActionButton;e.mediaActionRow=mediaActionRow;e.mediaAsset=mediaAsset;e.mediaAssetKey=mediaAssetKey;e.mediaExact=mediaExact;e.mediaImportLocal=mediaImportLocal;e.mediaImportUrl=mediaImportUrl;e.mediaInitial=mediaInitial;e.mediaNextPortrait=mediaNextPortrait;e.mediaPopover=mediaPopover;e.mediaPopoverHtml=mediaPopoverHtml;e.mediaPortraitCycle=mediaPortraitCycle;e.mediaRemove=mediaRemove;e.mediaSrc=mediaSrc;e.mediaUpsert=mediaUpsert;e.mediaVariableApi=mediaVariableApi;e.mediaVariantLabel=mediaVariantLabel;e.metricsFromGridKey=metricsFromGridKey;e.migrateCharacterChatData=migrateCharacterChatData;e.mini=mini;e.motionClick=motionClick;e.motionColor=motionColor;e.motionDrop=motionDrop;e.motionEase=motionEase;e.motionGhost=motionGhost;e.motionIcon=motionIcon;e.motionInterrupt=motionInterrupt;e.motionLevel=motionLevel;e.motionOnScreen=motionOnScreen;e.motionPlan=motionPlan;e.motionRect=motionRect;e.motionRun=motionRun;e.motionScrollCopy=motionScrollCopy;e.motionStep=motionStep;e.motionStop=motionStop;e.motionStrip=motionStrip;e.motionToken=motionToken;e.n=n;e.nativeRenameCharacter=nativeRenameCharacter;e.navBar=navBar;e.nearbyPeople=nearbyPeople;e.nearestFreeCell=nearestFreeCell;e.nextRecordId=nextRecordId;e.normalizeAppLayout=normalizeAppLayout;e.normalizeChatStore=normalizeChatStore;e.normalizeContentNews=normalizeContentNews;e.normalizeContentSearch=normalizeContentSearch;e.normalizeContentStore=normalizeContentStore;e.normalizeLayoutProfile=normalizeLayoutProfile;e.normalizeMarketCatalog=normalizeMarketCatalog;e.normalizeMarketItem=normalizeMarketItem;e.normalizeMarketOrder=normalizeMarketOrder;e.normalizeMarketSettings=normalizeMarketSettings;e.normalizeMarketStore=normalizeMarketStore;e.normalizeMediaMeta=normalizeMediaMeta;e.normalizeUi=normalizeUi;e.normalizeWidgetLayout=normalizeWidgetLayout;e.occupiedOnPage=occupiedOnPage;e.onBodyScroll=onBodyScroll;e.onCharacterChange=onCharacterChange;e.onCharacterMediaClick=onCharacterMediaClick;e.onMediaKey=onMediaKey;e.onMediaViewport=onMediaViewport;e.openMediaPopover=openMediaPopover;e.pageFeed=pageFeed;e.pageGrid=pageGrid;e.pageLabelText=pageLabelText;e.pageNumber=pageNumber;e.pageOrder=pageOrder;e.parseContentJson=parseContentJson;e.persistAppLayout=persistAppLayout;e.persistChatStore=persistChatStore;e.persistContentSnapshot=persistContentSnapshot;e.persistLayouts=persistLayouts;e.persistMarketSnapshot=persistMarketSnapshot;e.persistUi=persistUi;e.phCheckRecords=phCheckRecords;e.phClosePortrait=phClosePortrait;e.phConvertProfile=phConvertProfile;e.phEnvKnown=phEnvKnown;e.phEnvironmentPlace=phEnvironmentPlace;e.phFloorLogOn=phFloorLogOn;e.phFormatFailure=phFormatFailure;e.phFormatNotice=phFormatNotice;e.phFormatOutfitSummary=phFormatOutfitSummary;e.phNumericField=phNumericField;e.phParseJsonFormat=phParseJsonFormat;e.phPortraitLarge=phPortraitLarge;e.phShowPortrait=phShowPortrait;e.phSyncPortraitScope=phSyncPortraitScope;e.placeWidget=placeWidget;e.positionMediaPopover=positionMediaPopover;e.publishPerfMode=publishPerfMode;e.purgeCharacterChatData=purgeCharacterChatData;e.queueExternalRender=queueExternalRender;e.readChatStore=readChatStore;e.readChatValue=readChatValue;e.readContentStore=readContentStore;e.readMarketStore=readMarketStore;e.readStoredUi=readStoredUi;e.refreshHostTop=refreshHostTop;e.refreshMarket=refreshMarket;e.refreshMediaPopover=refreshMediaPopover;e.refreshPhDigest=refreshPhDigest;e.removeRecord=removeRecord;e.render=render;e.requestCharacterBond=requestCharacterBond;e.requestCharacterDelete=requestCharacterDelete;e.requestCharacterRename=requestCharacterRename;e.requestExternalRender=requestExternalRender;e.resetHiddenApps=resetHiddenApps;e.resizeWidget=resizeWidget;e.resolveRenameBridge=resolveRenameBridge;e.runAction=runAction;e.runMediaAction=runMediaAction;e.safeBackground=safeBackground;e.scheduleChatStore=scheduleChatStore;e.scheduleContentStore=scheduleContentStore;e.scheduleMarketStore=scheduleMarketStore;e.searchWidgetCard=searchWidgetCard;e.seedSearchWidget=seedSearchWidget;e.setAppVisible=setAppVisible;e.setPhFloorLog=setPhFloorLog;e.shMediaVariableApi=shMediaVariableApi;e.shouldRenderValue=shouldRenderValue;e.slotKey=slotKey;e.squadFollow=squadFollow;e.stopMarketTransient=stopMarketTransient;e.storeUiSaved=storeUiSaved;e.streamBackup=streamBackup;e.streamCompat=streamCompat;e.streamCtx=streamCtx;e.streamSnapshot=streamSnapshot;e.streamStatus=streamStatus;e.streamSync=streamSync;e.submitChModal=submitChModal;e.submitContent=submitContent;e.summary=summary;e.syncAppChrome=syncAppChrome;e.syncFsChrome=syncFsChrome;e.syncHiddenApps=syncHiddenApps;e.syncNavPlacement=syncNavPlacement;e.syncNavState=syncNavState;e.syncToastLift=syncToastLift;e.systemReducedMotion=systemReducedMotion;e.tabs=tabs;e.tickHX=tickHX;e.titleScroll=titleScroll;e.toggleFullscreen=toggleFullscreen;e.trimEmptyPages=trimEmptyPages;e.uiChoice=uiChoice;e.uiColor=uiColor;e.uiCopy=uiCopy;e.uiPreset=uiPreset;e.updateUiSetting=updateUiSetting;e.viewKey=viewKey;e.viewportBox=viewportBox;e.visibleCharacter=visibleCharacter;e.visibleExtApps=visibleExtApps;e.widgetBlocked=widgetBlocked;e.widgetByType=widgetByType;e.widgetCard=widgetCard;e.widgetCells=widgetCells;e.widgetChip=widgetChip;e.widgetContent=widgetContent;e.widgetDef=widgetDef;e.widgetEmpty=widgetEmpty;e.widgetKnownCount=widgetKnownCount;e.widgetLead=widgetLead;e.widgetMetric=widgetMetric;e.widgetPlace=widgetPlace;e.widgetRow=widgetRow;e.widgetSelfCore=widgetSelfCore;e.widgetSelfPhys=widgetSelfPhys;e.widgetSizeValid=widgetSizeValid;e.widgetText=widgetText;e.widgetTime=widgetTime;e.widgetTray=widgetTray;e.writeChatValue=writeChatValue;
 Object.defineProperties(e,{
 APPS:{enumerable:true,get:function(){return APPS},set:function(_v){APPS=_v}},
 APP_DEFAULT:{enumerable:true,get:function(){return APP_DEFAULT},set:function(_v){APP_DEFAULT=_v}},
@@ -8778,6 +8828,7 @@ alive:{enumerable:true,get:function(){return alive},set:function(_v){alive=_v}},
 appReturnPage:{enumerable:true,get:function(){return appReturnPage},set:function(_v){appReturnPage=_v}},
 appSwipe:{enumerable:true,get:function(){return appSwipe},set:function(_v){appSwipe=_v}},
 assetUi:{enumerable:true,get:function(){return assetUi},set:function(_v){assetUi=_v}},
+autoProfiles:{enumerable:true,get:function(){return autoProfiles},set:function(_v){autoProfiles=_v}},
 body:{enumerable:true,get:function(){return body},set:function(_v){body=_v}},
 ca:{enumerable:true,get:function(){return ca},set:function(_v){ca=_v}},
 cachedHostTop:{enumerable:true,get:function(){return cachedHostTop},set:function(_v){cachedHostTop=_v}},
@@ -9053,6 +9104,10 @@ function fsRailHtml(){
   var h='',homeOn=phoneFull&&mode==='page'&&cur>0,feedOn=phoneFull&&mode==='page'&&cur===0;
   h+='<button type="button" class="ph-fs-item" data-ph-act="fsstory" aria-pressed="'+storyOn+'" title="正文阅读（真实酒馆楼层）"><i class="ti ti-notebook"></i><span>正文</span></button>';
   h+='<button type="button" class="ph-fs-item" data-ph-act="fspage:'+(cur>0?cur:1)+'" aria-pressed="'+homeOn+'" title="主屏"><i class="ti ti-layout-grid"></i><span>主屏</span></button>';
+  visibleExtApps(typeof getStat==='function'?getStat():{},function(a){return a.pinToRail===true}).slice(0,4).forEach(function(ea){
+    var eOn=phoneFull&&mode==='app'&&ca===ea.id;
+    h+='<button type="button" class="ph-fs-item" data-ph-act="fsapp:'+esc(ea.id)+'" aria-pressed="'+eOn+'" title="'+esc(ea.n)+'（外部扩展）"><i class="ti ti-'+esc(ea.i)+'"></i><span>'+esc(ea.n)+'</span></button>';
+  });
   h+='<button type="button" class="ph-fs-item ph-fs-mob-hide" data-ph-act="fspage:0" aria-pressed="'+feedOn+'" title="负一屏"><i class="ti ti-activity"></i><span>负一屏</span></button>';
   var mobKeep={ch:1,paint:1,wardrobe:1};
   var seen={st:1};
@@ -9073,10 +9128,6 @@ function fsRailHtml(){
       h+='<button type="button" class="ph-fs-item ph-fs-mob-hide" data-ph-act="fsdiyapp:'+esc(pa.id)+'" aria-pressed="false" title="'+esc(pa.name)+'（自制）"><i class="ti ti-'+esc(pa.icon)+'"></i><span>'+esc(pa.name)+'</span></button>';
     });
   }
-  visibleExtApps(typeof getStat==='function'?getStat():{},function(a){return a.pinToRail===true}).slice(0,4).forEach(function(ea){
-    var eOn=phoneFull&&mode==='app'&&ca===ea.id;
-    h+='<button type="button" class="ph-fs-item ph-fs-mob-hide" data-ph-act="fsapp:'+esc(ea.id)+'" aria-pressed="'+eOn+'" title="'+esc(ea.n)+'（外部扩展）"><i class="ti ti-'+esc(ea.i)+'"></i><span>'+esc(ea.n)+'</span></button>';
-  });
   var stOn=phoneFull&&mode==='app'&&ca==='st';
   h+='<button type="button" class="ph-fs-item ph-fs-prefs" data-ph-act="fsapp:st" aria-pressed="'+stOn+'" title="设置"><i class="ti ti-settings"></i><span>设置</span></button>';
   return h;
@@ -9133,20 +9184,21 @@ var fsStage=(function(){
       'html body.ph-fs-story-stage #sheld{position:fixed!important;top:54px!important;left:84px!important;right:auto!important;bottom:auto!important;width:calc(100vw - 96px)!important;width:calc(100dvw - 96px)!important;height:calc(100vh - 66px)!important;height:calc(100dvh - 66px)!important;min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important;z-index:2147482900!important;display:flex!important;flex-direction:column!important;box-sizing:border-box!important;border-radius:14px!important;border:1px solid rgba(255,255,255,.10)!important;background:rgba(19,21,33,.90)!important;box-shadow:0 14px 40px rgba(0,0,0,.42)!important;overflow:hidden!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important}',
       'html body.ph-fs-story-stage.ph-fs-phone-cover #sheld{z-index:1!important;pointer-events:none!important;visibility:hidden!important;opacity:0!important}',
       /* 正文楼层滚动区：居中阅读列 + 舒适呼吸感，但不加 !important 覆盖卡内正则/HTML/iframe 自有排版配色 */
-      'html body.ph-fs-story-stage #sheld > #chat,html body.ph-fs-story-stage #chat{max-height:none!important;height:auto!important;flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;width:100%!important;box-sizing:border-box!important;padding:18px 22px 24px!important;background:transparent!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}',
-      'html body.ph-fs-story-stage #chat > .mes{width:100%!important;max-width:920px!important;margin:0 auto 12px!important;padding:16px 32px!important;border-radius:12px!important;background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.07)!important;box-sizing:border-box!important}',
+      'html body.ph-fs-story-stage #sheld > #chat,html body.ph-fs-story-stage #chat{max-height:none!important;height:auto!important;flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;width:100%!important;box-sizing:border-box!important;padding:10px clamp(6px,1.2vw,16px) 12px!important;background:transparent!important;border:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}',
+      'html body.ph-fs-story-stage #chat > .mes{width:100%!important;max-width:1200px!important;margin:0 auto 12px!important;padding:12px clamp(10px,1.4vw,20px)!important;border-radius:12px!important;background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.07)!important;box-sizing:border-box!important}',
       'html body.ph-fs-story-stage #chat > .mes.last_mes{margin-bottom:6px!important}',
-      'html body.ph-fs-story-stage #chat > .mes .mes_block{margin-right:0!important;flex:1 1 auto;min-width:0}',
+      'html body.ph-fs-story-stage #chat > .mes .mes_block{margin:0!important;padding-inline:6px 0!important;flex:1 1 auto;min-width:0}',
       'html body.ph-fs-story-stage #chat > .mes .mes_text{margin-left:0!important;padding:4px 0!important;line-height:1.78;color:var(--SmartThemeBodyColor,rgba(235,240,250,.92))}',
       /* 底部输入区：贴底整合进阅读面板卡片，单行干净输入槽 + 仅隐去全屏内多余的 UniPhone 自身入口按钮 */
       'html body.ph-fs-story-stage #form_sheld{flex:none!important;width:100%!important;max-width:none!important;margin:0!important;padding:8px 16px 10px!important;background:rgba(14,16,26,.86)!important;border-top:1px solid rgba(255,255,255,.08)!important;box-sizing:border-box!important}',
-      'html body.ph-fs-story-stage #send_form{width:100%!important;max-width:920px!important;margin:0 auto!important;border-radius:12px!important;border:1px solid rgba(255,255,255,.12)!important;background:rgba(255,255,255,.045)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;padding:2px 6px!important;box-sizing:border-box!important}',
-      'html body.ph-fs-story-stage #qr--bar{max-width:920px!important;margin:0 auto 6px!important;justify-content:flex-start!important}',
+      'html body.ph-fs-story-stage #send_form{width:100%!important;max-width:1200px!important;margin:0 auto!important;border-radius:12px!important;border:1px solid rgba(255,255,255,.12)!important;background:rgba(255,255,255,.045)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;padding:2px 6px!important;box-sizing:border-box!important}',
+      'html body.ph-fs-story-stage #qr--bar{max-width:1200px!important;margin:0 auto 6px!important;justify-content:flex-start!important}',
       'html body.ph-fs-story-stage #qr--bar [data-tw-fs-dup="1"],html body.ph-fs-story-stage #qr--bar[data-tw-fs-qr-empty="1"]{display:none!important}',
       /* 宽屏 dock 态：左阅读卡与右侧小手机卡片保持对称 12px 间距与 14px 圆角 */
       '@media (min-width:1180px){html body.ph-fs-story-stage.ph-fs-story-dock #sheld{width:calc(100vw - 108px - clamp(360px,30vw,430px))!important;width:calc(100dvw - 108px - clamp(360px,30vw,430px))!important}}',
       /* 移动端（< 760px）：顶栏 44px + 底部 56px 导航栏，留出 6px 四周呼吸边距 */
-      '@media (max-width:759px){html body.ph-fs-story-stage #sheld{top:50px!important;left:6px!important;width:calc(100vw - 12px)!important;width:calc(100dvw - 12px)!important;height:calc(100vh - 112px)!important;height:calc(100dvh - 112px)!important;border-radius:12px!important}html body.ph-fs-story-stage #chat{padding:10px 10px 14px!important}html body.ph-fs-story-stage #chat > .mes{padding:10px 14px!important;border-radius:10px!important}html body.ph-fs-story-stage #form_sheld{padding:6px 8px 8px!important}}',
+      '@media (max-width:759px){html body.ph-fs-story-stage #sheld{top:50px!important;left:6px!important;width:calc(100vw - 12px)!important;width:calc(100dvw - 12px)!important;height:calc(100vh - 112px)!important;height:calc(100dvh - 112px)!important;border-radius:12px!important}html body.ph-fs-story-stage #sheld > #chat,html body.ph-fs-story-stage #chat{padding:5px 4px 8px!important}html body.ph-fs-story-stage #chat > .mes{padding:8px!important;border-radius:10px!important;margin-bottom:7px!important}html body.ph-fs-story-stage #chat > .mes .mes_block{padding-inline:4px 0!important}html body.ph-fs-story-stage #chat .mes_text :is(.ph-dialog-list,.ph-cot-dialog-list){margin-inline:0!important;padding-inline:0!important}html body.ph-fs-story-stage #form_sheld{padding:6px 4px 8px!important}}',
+      '@media (max-width:759px){html body.ph-fs-story-stage:not(.documentstyle) #chat > .mes:not(.smallSysMes){display:flow-root}html body.ph-fs-story-stage:not(.documentstyle) #chat > .mes:not(.smallSysMes) > .mesAvatarWrapper{float:left;display:flex;align-items:center;flex-wrap:wrap;max-width:42%;gap:3px;padding:0 7px 4px 0;margin:0}html body.ph-fs-story-stage:not(.documentstyle) #chat > .mes:not(.smallSysMes) > .mesAvatarWrapper .avatar,html body.ph-fs-story-stage:not(.documentstyle) #chat > .mes:not(.smallSysMes) > .mesAvatarWrapper .avatar img{width:32px;height:32px}html body.ph-fs-story-stage:not(.documentstyle) #chat > .mes:not(.smallSysMes) > .mes_block{width:auto!important;overflow:visible;padding:0!important}html body.ph-fs-story-stage:not(.documentstyle) #chat > .mes:not(.smallSysMes) > .mes_block > .ch_name{width:auto!important;min-height:32px}html body.ph-fs-story-stage:not(.documentstyle) #chat > .mes:not(.smallSysMes) > .mes_block > :not(.ch_name){clear:both}}',
       'html body.ph-fs-story-stage #toast-container,html body.ph-fs-story-stage .popup,html body.ph-fs-story-stage dialog.popup,html body.ph-fs-story-stage #dialogue_popup,html body.ph-fs-story-stage .select2-container--open{z-index:2147483500!important}'
     ].join('\n');
   }
@@ -9414,9 +9466,11 @@ function render(preserveScroll,suppliedStat,suppliedScope){
 }
 /* ================= 单一导航物理：总位移提交，不依赖最后一帧速度 ================= */
 // Home pages and app tabs share one displacement/velocity/spring implementation.
+// 按实际帧间隔推进弹簧。上限约束切回前台时的物理步长，不跳过高刷帧。
+function motionStep(now,last){return last ? Math.max(.15,Math.min(1.5,(now-last)*.06)) : 1}
 function htoCreatePager(a){
   var SW={stiff:0.14,sdamp:0.55,distanceRatio:0.055,distanceMin:18,distanceMax:22,speed:0.10,speedMinDistance:12,axisStart:5,horizontalRatio:0.85,verticalRatio:1.15};
-  var measuredWidth=0,paintRaf=0,paintPending=false,lastPaint=null;
+  var measuredWidth=0,paintRaf=0,paintPending=false,lastPaint=null,lastStep=0,dragMax=0;
   var startX=0,startY=0,startT=0,axis=null,baseTx=0,tx=0,totalDx=0,avgVel=0,pressed=false,target=null,v=0,raf=0;
   var last={dx:0,velocity:0,threshold:0,committed:false,next:0,endReason:'init',sheetHeld:false};
   function width(){return measuredWidth||(measuredWidth=a.width()||300)}
@@ -9428,16 +9482,16 @@ function htoCreatePager(a){
   function rest(){if(a.rest)a.rest();flushExternalRender()}
   function sync(){stop();measuredWidth=0;lastPaint=null;pressed=false;axis=null;totalDx=0;avgVel=0;paint(-a.index()*width())}
   function jump(next){stop();measuredWidth=0;pressed=false;axis=null;a.select(Math.max(0,Math.min(a.max(),Math.floor(n(next)))));paint(-a.index()*width())}
-  function step(){if(target===null)return false;v+=-SW.stiff*(tx-target)-SW.sdamp*v;paint(tx+v);if(Math.abs(tx-target)<0.6&&Math.abs(v)<0.6){paint(target);target=null;v=0}return target!==null}
-  function loop(){raf=0;if(!alive||root.isConnected===false||!a.enabled()){cancel(true,'unavailable');rest();return}if(step())raf=requestAnimationFrame(loop);else rest()}
+  function step(dt){if(target===null)return false;dt=dt||1;v+=(-SW.stiff*(tx-target)-SW.sdamp*v)*dt;paint(tx+v*dt);if(Math.abs(tx-target)<0.6&&Math.abs(v)<0.6){paint(target);target=null;v=0}return target!==null}
+  function loop(now){raf=0;if(!alive||root.isConnected===false||!a.enabled()){cancel(true,'unavailable');rest();return}var dt=motionStep(now,lastStep);lastStep=now;if(step(dt))raf=requestAnimationFrame(loop);else rest()}
   function go(next){if(!a.enabled())return;a.select(Math.max(0,Math.min(a.max(),Math.floor(n(next)))));target=-a.index()*width();
     if(uiDraft.motionMode==='off'||systemReducedMotion()){paint(target);stop();rest();return}
-    if(!raf)raf=requestAnimationFrame(loop);
+    if(!raf){lastStep=performance.now();raf=requestAnimationFrame(loop)}
   }
-  function begin(ev){flushPaint();stop();var previousWidth=width();measuredWidth=a.width()||300;tx=tx*measuredWidth/previousWidth;pressed=true;startX=ev.clientX;startY=ev.clientY;startT=ev.timeStamp||Date.now();axis=null;totalDx=0;avgVel=0;baseTx=tx}
+  function begin(ev){flushPaint();stop();dragMax=a.max();var previousWidth=width();measuredWidth=a.width()||300;tx=tx*measuredWidth/previousWidth;pressed=true;startX=ev.clientX;startY=ev.clientY;startT=ev.timeStamp||Date.now();axis=null;totalDx=0;avgVel=0;baseTx=tx}
   function move(ev){if(!pressed||!a.enabled())return 'none';var dx=ev.clientX-startX,dy=ev.clientY-startY;
     if(!axis){var ax=Math.abs(dx),ay=Math.abs(dy);if(ax<SW.axisStart&&ay<SW.axisStart)return 'pending';if(ax>=SW.axisStart&&ax>=ay*SW.horizontalRatio)axis='h';else if(ay>=SW.axisStart&&ay>ax*SW.verticalRatio)axis='v';else return 'pending'}
-    if(axis!=='h')return 'vertical';totalDx=dx;avgVel=dx/Math.max(1,(ev.timeStamp||Date.now())-startT);var x=baseTx+dx,lo=-a.max()*width();paint(x>0?x*.25:x<lo?lo+(x-lo)*.25:x,true);ev.preventDefault&&ev.preventDefault();return 'horizontal';
+    if(axis!=='h')return 'vertical';totalDx=dx;avgVel=dx/Math.max(1,(ev.timeStamp||Date.now())-startT);var x=baseTx+dx,lo=-dragMax*width();paint(x>0?x*.25:x<lo?lo+(x-lo)*.25:x,true);ev.preventDefault&&ev.preventDefault();return 'horizontal';
   }
   function end(reason){flushPaint();pressed=false;if(!a.enabled()||axis!=='h'){axis=null;record(reason||'no-horizontal',false,a.index());rest();return last}var current=a.index(),candidate=Math.max(0,Math.min(a.max(),current+(totalDx<0?1:-1))),distance=Math.abs(totalDx),commit=reason!=='pointercancel'&&candidate!==current&&(distance>=threshold()||(distance>=SW.speedMinDistance&&Math.abs(avgVel)>=SW.speed)),next=commit?candidate:current;axis=null;record(reason||'pointerup',commit,next);go(next);return last;}
   function cancel(restore,reason){pressed=false;axis=null;stop();record(reason||'cancel',false,a.index());if(restore)paint(-a.index()*width());return last}
@@ -9606,7 +9660,7 @@ var sheet=(function(){
   var sheetDrag=false,sheetMoved=false,sheetStartX=0,sheetStartY=0,sheetBaseY=0,sheetLastY=0,sheetLastT=0,sheetVel=0,baseTailX=0,dragTailX=0;
   var floatDrag=false,floatStartX=0,floatStartY=0,floatBaseX=0,floatBaseY=0,floatBounds=null;
   var PX=0,nodes=[],lastFrameX=x,lastFrameY=y,lastFrameVx=0,lastFrameVy=0,lastDrawer='',lastPoints='',lastTag='';
-  var raf=0,inFrame=false,pageHeld=false,dirty=true,idleFrames=0,viewportDirty=false,stats={frames:0,drawerWrites:0,ropeWrites:0,wakes:0};
+  var lastTick=0,raf=0,inFrame=false,pageHeld=false,dirty=true,idleFrames=0,viewportDirty=false,stats={frames:0,drawerWrites:0,ropeWrites:0,wakes:0};
   function exposure(){var span=anchorY-motionClosed;return span<=0?1:Math.max(0,Math.min(1,(y-motionClosed)/span))}
   function clampSheetY(py){return Math.max(motionClosed,Math.min(anchorY,py))}
   function initRope(){nodes=[];var sl=CFG.len/CFG.seg;for(var i=0;i<=CFG.seg;i++)nodes.push({x:PX,y:i*sl,ox:PX,oy:i*sl})}
@@ -9636,19 +9690,19 @@ var sheet=(function(){
   function setSuspended(value){value=!!value;if(suspended===value)return;suspended=value;root.toggleAttribute('data-ph-idle',suspended);if(suspended){if(raf&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(raf);raf=0;return}wake()}
   function settle(toOpen){if(toOpen&&window.__IslandUI){var mapHost=root.querySelector('[data-dc-map]');if(mapHost&&typeof window.__IslandUI?.map?.mount==='function')window.__IslandUI.map.mount(mapHost)}if(!toOpen&&typeof window.__IslandUI?.map?.detach==='function')window.__IslandUI.map.detach();motionClosed=closedY();targetMode=toOpen?'open':'closed';targetY=toOpen?anchorY:motionClosed;sheetMomentum=0;booted=true;if(physicsMode==='off'){y=targetY;vy=0;targetY=null;targetMode=null}wake()}
   function savePosition(b){b=b||bounds();uiDraft.posX=b.maxX===b.minX?0:(anchorX-b.minX)/(b.maxX-b.minX);uiDraft.posY=b.maxY===b.minY?0:(anchorY-b.minY)/(b.maxY-b.minY);uiSaved.posX=uiDraft.posX;uiSaved.posY=uiDraft.posY;storeUiSaved()}
-  function tick(){
+  function tick(dt){
     stats.frames++;if(viewportDirty){viewportDirty=false;var gkBefore=gridKey(uiDraft),fmBefore=root.getAttribute('data-ph-fs-mode')||'';applyUi(uiDraft);if(typeof syncFsChrome==='function')syncFsChrome();if(gridKey(uiDraft)!==gkBefore||(root.getAttribute('data-ph-fs-mode')||'')!==fmBefore){cur=Math.min(cur,homePageCount());render(true)}}var wasDirty=dirty;dirty=false;
     if(!booted&&!sheetDrag&&!floatDrag){var p=pointFromSaved();anchorX=p.x;anchorY=p.y;motionClosed=closedY();y=motionClosed;vy=0;booted=true}
     if(physicsMode==='off'){x=anchorX;var straight=CFG.len/CFG.seg;for(var s=0;s<nodes.length;s++){nodes[s].x=PX;nodes[s].y=s*straight;nodes[s].ox=PX;nodes[s].oy=s*straight}lastFrameX=x;lastFrameY=y;lastFrameVx=0;lastFrameVy=0;renderRope(wasDirty);setDrawer();idleFrames=CFG.sleepFrames;return false}
-    if(targetY!==null&&!sheetDrag&&!floatDrag){var fy=-CFG.stiff*(y-targetY)-CFG.sdamp*vy;vy+=fy;var springNext=y+vy,b=bounds(),springFloor=motionClosed,springCeil=Math.min(b.visibleMaxY,anchorY+18);if(springNext<springFloor){y=springFloor;vy=Math.abs(vy)*.28}else if(springNext>springCeil){y=springCeil;vy=-Math.abs(vy)*.28}else y=springNext;if(Math.abs(y-targetY)<.4&&Math.abs(vy)<.4){y=targetY;vy=0;targetY=null;targetMode=null}}
-    else if(!sheetDrag&&!floatDrag&&Math.abs(sheetMomentum)>.05){var next=clampSheetY(y+sheetMomentum);if(next===y)sheetMomentum=0;else{y=next;sheetMomentum*=physicsMode==='balanced' ? .78 : .88}}
+    if(targetY!==null&&!sheetDrag&&!floatDrag){var fy=-CFG.stiff*(y-targetY)-CFG.sdamp*vy;vy+=fy*dt;var springNext=y+vy*dt,b=bounds(),springFloor=motionClosed,springCeil=Math.min(b.visibleMaxY,anchorY+18);if(springNext<springFloor){y=springFloor;vy=Math.abs(vy)*.28}else if(springNext>springCeil){y=springCeil;vy=-Math.abs(vy)*.28}else y=springNext;if(Math.abs(y-targetY)<.4&&Math.abs(vy)<.4){y=targetY;vy=0;targetY=null;targetMode=null}}
+    else if(!sheetDrag&&!floatDrag&&Math.abs(sheetMomentum)>.05){var next=clampSheetY(y+sheetMomentum*dt);if(next===y)sheetMomentum=0;else{y=next;sheetMomentum*=Math.pow(physicsMode==='balanced' ? .78 : .88,dt)}}
     x=anchorX;var frameVx=x-lastFrameX,frameVy=y-lastFrameY,accelX=frameVx-lastFrameVx,accelY=frameVy-lastFrameVy;lastFrameX=x;lastFrameY=y;lastFrameVx=frameVx;lastFrameVy=frameVy;
     var ropeMotion=stepRope(accelX,accelY);renderRope(wasDirty||ropeMotion>CFG.sleepEps);setDrawer();
     var mechanics=targetY!==null||Math.abs(sheetMomentum)>.05||Math.abs(vy)>.05;if(wasDirty||mechanics||ropeMotion>CFG.sleepEps)idleFrames=0;else idleFrames++;
     if(idleFrames>=CFG.sleepFrames){lastFrameVx=0;lastFrameVy=0;for(var i=1;i<nodes.length;i++){nodes[i].ox=nodes[i].x;nodes[i].oy=nodes[i].y}}
     return mechanics||idleFrames<CFG.sleepFrames;
   }
-  function frame(){raf=0;if(!alive||root.isConnected===false)return;inFrame=true;var keep=tick();inFrame=false;if(keep)schedule();else{setDrawerMoving(false);setDrawer()}}
+  function frame(now){raf=0;if(!alive||root.isConnected===false)return;inFrame=true;var keep=tick(motionStep(now,lastTick));lastTick=keep?now:0;inFrame=false;if(keep)schedule();else{setDrawerMoving(false);setDrawer()}}
   function beginSheet(ev){
     if(ev.button!==undefined&&ev.button!==0)return false;motionClosed=closedY();sheetDrag=true;sheetMoved=false;targetY=null;targetMode=null;sheetMomentum=0;booted=true;sheetStartX=ev.clientX;sheetStartY=ev.clientY;sheetBaseY=y;sheetLastY=ev.clientY;sheetLastT=ev.timeStamp||Date.now();sheetVel=0;baseTailX=nodes[nodes.length-1].x;drawer.classList.add('ph-dragging');wake();ev.preventDefault&&ev.preventDefault();return true;
   }
@@ -9668,7 +9722,7 @@ var sheet=(function(){
   function onVisibility(){var hidden=!!document.hidden;setSuspended(hidden);if(hidden){swipe.cancel(true,'hidden');htoAppClean();}else if(exposure()>.01){queueExternalRender();}}
   window.addEventListener('resize',onViewport);window.addEventListener('orientationchange',onViewport);document.addEventListener('visibilitychange',onVisibility);if(window.visualViewport){window.visualViewport.addEventListener('resize',onViewport);window.visualViewport.addEventListener('scroll',onViewport)}
   disposers.push(function(){if(raf&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(raf);raf=0;window.removeEventListener('resize',onViewport);window.removeEventListener('orientationchange',onViewport);document.removeEventListener('visibilitychange',onVisibility);if(window.visualViewport){window.visualViewport.removeEventListener('resize',onViewport);window.visualViewport.removeEventListener('scroll',onViewport)}});
-  configure(effectiveMotionMode(uiDraft),true);setDrawer();wake();root.__isphTick=tick;
+  configure(effectiveMotionMode(uiDraft),true);setDrawer();wake();
   return {settle:settle,isOpen:function(){return exposure()>=.98},getY:function(){return y},getPosition:function(){return {x:x,y:y}},getAnchor:function(){return {x:anchorX,y:anchorY}},getExposure:exposure,reflow:reflow,bounds:bounds,cfg:CFG,configure:configure,setSuspended:setSuspended,beginSheet:beginSheet,moveSheet:moveSheet,endSheet:endSheet,beginFloat:beginFloat,moveFloat:moveFloat,endFloat:endFloat,holdPage:holdPage,isPageHeld:function(){return pageHeld},getRopeTip:function(){var L=nodes[nodes.length-1];return {x:L.x,y:L.y}},getFrameStats:function(){return {frames:stats.frames,drawerWrites:stats.drawerWrites,ropeWrites:stats.ropeWrites,wakes:stats.wakes,pageHeld:pageHeld,suspended:suspended,mode:physicsMode,segments:CFG.seg,iterations:CFG.iter}},isAwake:function(){return !!raf}};
 })();
 /* ================= 唯一手势所有者：按下即捕获，方向判定后提交 ================= */
@@ -9823,7 +9877,6 @@ root.__isphDestroy=function(){
   window.removeEventListener('ph-character-change',onCharacterChange);try{var dcChat=window.__isphChat;if(dcChat&&typeof dcChat.uninjectPrompts==='function')dcChat.uninjectPrompts(['is-hx-digest'])}catch(e){}phProfileEpoch++;phClosePortrait();alive=false;if(externalRenderRaf&&typeof cancelAnimationFrame==='function')cancelAnimationFrame(externalRenderRaf);externalRenderRaf=0;externalRenderPending=false;
   aiDraft.key='';aiDraft.models=[];aiBusy=false;chModal=null;chatDrafts={};chatStore={threads:{},drafts:{},groups:[]};contentStore={version:1,draft:'',searches:[],generatedNews:[]};contentDraft='';marketStore=emptyMarketStore();marketDrafts={food:'',shopping:''};marketScope='';
   disposers.splice(0).forEach(function(dispose){try{dispose()}catch(e){}});
-  root.__isphTick=null;
   root.__isphSheet=null;
   root.__isphSwipeStep=null;
   root.__isphSyncNav=null;
