@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: hx (幽讯) · v1.2.7 · hash=d914c398a278 · minShellApi=1 */
+/* UniPhone Runtime App Module: hx (幽讯) · v1.2.8 · hash=deda06d9748f · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("hx", { id: "hx", name: "幽讯", version: "1.2.7", hash: "d914c398a278", minShellApi: 1 }, function (__twEnv) {
+  reg("hx", { id: "hx", name: "幽讯", version: "1.2.8", hash: "deda06d9748f", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/hx.js ---- */
 /* 幽讯（契约 APP，替代外壳的 appHX / chatThread / chatGroupEditor / 原生 dialog 转账）
@@ -287,7 +287,7 @@
     chatPending = tok; chatTipText = ''; chatTipBad = false; chatTipRole = key; chatScrollBottom = true;
     var sys = (kind === 'group' ? chatGroupSystemPrompt(group, S) : chatSystemPrompt(key, (S.角色档案 || {})[key] || {}, S)) + batchHint;
     var task;
-    try { task = Promise.resolve(b.generate({ generationId: gid, system: sys, messages: history, maxTokens: 800 })); } catch (e) { task = Promise.reject(e); }
+    try { task = Promise.resolve(b.generate({ generationId: gid, system: sys, messages: history, maxTokens: 800, contacts: (group ? group.members : [key]).flatMap(function (id) { return [id, contactName(id, S)]; }) })); } catch (e) { task = Promise.reject(e); }
     task.then(function (res) {
       if (!alive || chatPending !== tok) return;
       chatPending = null;

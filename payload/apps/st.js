@@ -1,7 +1,7 @@
-/* UniPhone Runtime App Module: st (设置) · v1.2.7 · hash=1b19d5432740 · minShellApi=1 */
+/* UniPhone Runtime App Module: st (设置) · v1.2.8 · hash=004af46b08db · minShellApi=1 */
 (function (reg) {
   if (typeof reg !== 'function') return;
-  reg("st", { id: "st", name: "设置", version: "1.2.7", hash: "1b19d5432740", minShellApi: 1 }, function (__twEnv) {
+  reg("st", { id: "st", name: "设置", version: "1.2.8", hash: "004af46b08db", minShellApi: 1 }, function (__twEnv) {
     with (__twEnv) {
 /* ---- apps/st.js ---- */
 /* 设置（契约 APP，替代外壳旧 appST / settingsPanel / 沙盒临时注入的 mountPanel）
@@ -126,6 +126,7 @@
           TW.ui.btn('推荐 63500', 'airecommended', 'tonal') + '</div></div>' +
       '</div>';
     }
+    h += switchRow('幽讯与正文互通', '单聊和群聊读取当前剧情与相关世界书，正文参考参与者的近期私信。使用独立模型时，剧情资料也会发到所填接口。保存模型设置后生效。', aiDraft.hxStory !== false, 'hxstory');
     h += '<div class="st-ai-foot">' + TW.ui.btn(aiBusy ? '正在处理…' : '保存模型设置', 'aisave', 'filled', 'check', { disabled: aiBusy }) + '</div>';
     if (aiTipText) h += '<p class="st-tip' + (aiTipBad ? ' st-tip-bad' : '') + '" data-ph="aitip" aria-live="polite">' + esc(aiTipText) + '</p>';
     h += '</section>';
